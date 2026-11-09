@@ -992,6 +992,12 @@ namespace guideXOS.DefaultApps {
         }
 
         public override void Dispose() {
+            // WindowManager may invoke Dispose again after the close event
+            // already disposed the window. The base guard runs too late for
+            // this override: its owner memory (including _drives) was freed
+            // by the first call.
+            if (IsDisposed) return;
+
             // CRITICAL FIX: Unsubscribe from keyboard events to prevent memory leak
             Keyboard.OnKeyChanged -= Keyboard_OnKeyChanged;
             
