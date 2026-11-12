@@ -990,6 +990,41 @@ namespace guideXOS.OS {
             Check(rootTargetKindPreserved, "C# root projects to typed folder activation",
                 ref passed, ref failed, ref failure);
 
+            string[] serverRootInputs = new string[] {
+                "gxos.shell.this-system", "This System", "Computer"
+            };
+            bool serverRootIdentityAndOperationPreserved = true;
+            for (int i = 0; i < serverRootInputs.Length; i++) {
+                string serverRootInput = serverRootInputs[i];
+                if (!ModernShellAdapter.TryCreateLaunchRequest(
+                        serverRootInput, out shellTarget, out shellRequest,
+                        out shellResolution, out shellFailure) ||
+                        shellTarget.ShellObjectId != "gxos.shell.root" ||
+                        shellTarget.Operation !=
+                            ApplicationShellOperation.OpenFolder ||
+                        shellTarget.TargetKind !=
+                            ApplicationShellTargetKind.FileSystem ||
+                        shellTarget.CanonicalTarget != "/" ||
+                        shellTarget.DefaultHandlerAppId !=
+                            "gxos.builtin.files" ||
+                        shellResolution.Input != serverRootInput ||
+                        shellResolution.MatchedAlias != serverRootInput ||
+                        shellRequest.SourceShellObjectId !=
+                            "gxos.shell.root" ||
+                        shellRequest.TargetAppId != "gxos.builtin.files" ||
+                        shellRequest.ShellTargetValue != "/" ||
+                        shellRequest.ShellTargetKind !=
+                            ApplicationShellTargetKind.FileSystem ||
+                        shellRequest.ActivationIntent !=
+                            LaunchActivationIntent.Launch) {
+                    serverRootIdentityAndOperationPreserved = false;
+                    break;
+                }
+            }
+            Check(serverRootIdentityAndOperationPreserved,
+                "Server This System maps to the local C# Root folder operation",
+                ref passed, ref failed, ref failure);
+
             ApplicationShellOpenRequest typedFolderServiceRequest =
                 ApplicationShellOpenRequest.ForShellFolder(
                     "gxos.shell.root", "/Documents");
@@ -1028,19 +1063,37 @@ namespace guideXOS.OS {
                 "noncanonical folder value is rejected before launch",
                 ref passed, ref failed, ref failure);
 
-            bool serverFolderBindingUnsupported =
-                !ModernShellAdapter.TryCreateFolderLaunchRequest(
+            bool serverRootFolderBindingSupported =
+                ModernShellAdapter.TryCreateFolderLaunchRequest(
                     "gxos.shell.this-system", "/", out shellTarget,
                     out shellRequest, out shellResolution, out shellFailure) &&
-                shellFailure != null && shellFailure.ErrorCode ==
-                    LaunchErrorCode.UnsupportedTarget &&
+                shellTarget.ShellObjectId == "gxos.shell.root" &&
+                shellTarget.Operation == ApplicationShellOperation.OpenFolder &&
+                shellTarget.CanonicalTarget == "/" &&
+                shellResolution.Input == "gxos.shell.this-system" &&
+                shellRequest.SourceShellObjectId == "gxos.shell.root" &&
+                shellRequest.TargetAppId == "gxos.builtin.files" &&
+                shellRequest.ShellTargetValue == "/" &&
+                shellRequest.ActivationIntent == LaunchActivationIntent.Launch;
+            Check(serverRootFolderBindingSupported,
+                "Server root supports only typed local-root folder activation",
+                ref passed, ref failed, ref failure);
+
+            bool serverNonRootFolderBindingUnsupported =
                 !ModernShellAdapter.TryCreateFolderLaunchRequest(
                     "gxos.shell.documents", "/Documents", out shellTarget,
                     out shellRequest, out shellResolution, out shellFailure) &&
                 shellFailure != null && shellFailure.ErrorCode ==
                     LaunchErrorCode.UnsupportedTarget;
-            Check(serverFolderBindingUnsupported,
-                "Server filesystem folders remain unsupported",
+            bool serverRootNonRootPathMalformed =
+                !ModernShellAdapter.TryCreateFolderLaunchRequest(
+                    "gxos.shell.this-system", "/Documents", out shellTarget,
+                    out shellRequest, out shellResolution, out shellFailure) &&
+                shellFailure != null && shellFailure.ErrorCode ==
+                    LaunchErrorCode.MalformedRequest;
+            Check(serverNonRootFolderBindingUnsupported &&
+                  serverRootNonRootPathMalformed,
+                "Server non-root folders stay unsupported and root value is fixed",
                 ref passed, ref failed, ref failure);
 
             bool deviceTargetKindPreserved =
@@ -1081,16 +1134,6 @@ namespace guideXOS.OS {
                 "non-action rejected by typed action route", ref passed,
                 ref failed, ref failure);
 
-            bool unsupportedServerObjectRejected =
-                !ModernShellAdapter.TryCreateLaunchRequest(
-                    "gxos.shell.this-system", out shellTarget,
-                    out shellRequest, out shellResolution, out shellFailure) &&
-                shellFailure != null && shellFailure.ErrorCode ==
-                    LaunchErrorCode.UnsupportedTarget;
-            Check(unsupportedServerObjectRejected,
-                "unsupported Server shell object is explicit", ref passed,
-                ref failed, ref failure);
-
             bool emptyShellRequestMalformed =
                 !ModernShellAdapter.TryCreateLaunchRequest(string.Empty,
                     out shellTarget, out shellRequest, out shellResolution,
@@ -1121,7 +1164,6 @@ namespace guideXOS.OS {
                 ref failed, ref failure);
 
             string[] unsupportedServerTargets = new string[] {
-                "gxos.shell.this-system", "This System", "Computer",
                 "gxos.shell.documents", "Documents",
                 "gxos.shell.pictures", "Pictures",
                 "gxos.shell.music", "Music",
@@ -1437,46 +1479,6 @@ namespace guideXOS.OS {
         }
     }
 
-    /// <summary>
-    /// Compatibility bridge for Server shell identities that are backed by an
-    /// equivalent existing C# shell object. Unsupported Server identities are
-    /// recognized explicitly so they do not fall through as unknown names.
-    /// This adapter is static and allocation-free; shell registry
-    /// initialization remains owned by ShellObjectRegistry.
-    /// </summary>
-    internal static class ServerShellObjectCompatibilityAdapter {
-        private const string CSharpFilesShellId = "gxos.shell.computerfiles";
-
-        internal static bool TryMapToCSharpShellId(string input,
-                                                   out string csharpShellId) {
-            csharpShellId = null;
-            if (input == "gxos.shell.files" || input == "Files" ||
-                    input == "File Manager" || input == "FileExplorer") {
-                csharpShellId = CSharpFilesShellId;
-                return true;
-            }
-            return false;
-        }
-
-        internal static bool IsKnownUnsupportedServerObject(string input) {
-            return input == "gxos.shell.desktop" ||
-                input == "Desktop" || input == "Desktop Home" ||
-                input == "Go to Desktop" ||
-                input == "gxos.shell.this-system" || input == "This System" ||
-                input == "Computer" ||
-                input == "gxos.shell.documents" || input == "Documents" ||
-                input == "gxos.shell.pictures" || input == "Pictures" ||
-                input == "gxos.shell.music" || input == "Music" ||
-                input == "gxos.shell.network" || input == "Network" ||
-                input == "gxos.shell.settings" || input == "Settings" ||
-                input == "System Settings" || input == "Display Options" ||
-                input == "Display Settings" || input == "Desktop Background" ||
-                input == "Wallpaper" ||
-                input == "gxos.shell.control-panel" || input == "Control Panel" ||
-                input == "gxos.shell.trash-open" || input == "Trash";
-        }
-    }
-
     public static class ModernShellAdapter {
         public static bool TryCreateLaunchRequest(
             string input, out ShellObjectTarget target,
@@ -1613,7 +1615,23 @@ namespace guideXOS.OS {
                 return false;
             }
 
-            resolution = ShellObjectRegistry.Resolve(shellObjectId);
+            string csharpShellId;
+            bool mappedServerIdentity =
+                ServerShellObjectCompatibilityAdapter.TryMapToCSharpShellId(
+                    shellObjectId, out csharpShellId);
+            bool mappedServerRoot = mappedServerIdentity &&
+                csharpShellId ==
+                    ServerShellObjectCompatibilityAdapter.CSharpRootShellId;
+            if (mappedServerRoot && canonicalFolderPath != "/") {
+                failure = LaunchResult.Failed(
+                    LaunchErrorCode.MalformedRequest,
+                    "Server This System only identifies the root folder",
+                    "gxos.builtin.files");
+                return false;
+            }
+
+            resolution = ShellObjectRegistry.Resolve(mappedServerIdentity
+                ? csharpShellId : shellObjectId);
             if (!resolution.Success) {
                 if (ServerShellObjectCompatibilityAdapter
                         .IsKnownUnsupportedServerObject(shellObjectId)) {
@@ -1626,6 +1644,10 @@ namespace guideXOS.OS {
                 failure = LaunchResult.Failed(LaunchErrorCode.NotFound,
                     resolution.FailureReason, null);
                 return false;
+            }
+            if (mappedServerIdentity) {
+                resolution.Input = shellObjectId;
+                resolution.MatchedAlias = shellObjectId;
             }
             if (resolution.ShellId != "gxos.shell.root" ||
                     resolution.Kind != ShellObjectKind.FileSystemLocation) {

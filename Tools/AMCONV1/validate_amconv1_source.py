@@ -33,6 +33,9 @@ def main() -> int:
     server_registry = read(server / "shell_object_registry.h")
     app_model = read(repo / "guideXOS/OS/AppModel.cs")
     modern = read(repo / "guideXOS/OS/ModernAppModel.cs")
+    compatibility_adapter = read(
+        repo / "guideXOS/OS/ServerShellObjectCompatibilityAdapter.cs"
+    )
     shell_services = read(repo / "guideXOS/OS/ApplicationShellServices.cs")
     program = read(repo / "guideXOS/Program.cs")
     taskbar = read(repo / "guideXOS/GUI/TaskbarApplicationEntry.cs")
@@ -65,7 +68,9 @@ def main() -> int:
                     return source[opening + 1 : index]
         return None
 
-    csharp_map = method_body(modern, r"TryMapToCSharpShellId\s*\(")
+    csharp_map = method_body(
+        compatibility_adapter, r"TryMapToCSharpShellId\s*\("
+    )
     try_request = method_body(
         modern,
         r"public static bool TryCreateLaunchRequest\s*\(\s*string input,",

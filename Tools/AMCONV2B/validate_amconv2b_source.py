@@ -38,6 +38,9 @@ def main() -> int:
         return (repo / relative).read_text(encoding="utf-8-sig")
 
     modern = read("guideXOS/OS/ModernAppModel.cs")
+    compatibility_adapter = read(
+        "guideXOS/OS/ServerShellObjectCompatibilityAdapter.cs"
+    )
     app_model = read("guideXOS/OS/AppModel.cs")
     app_services = read("guideXOS/OS/ApplicationServices.cs")
     services = read("guideXOS/OS/ApplicationShellServices.cs")
@@ -47,7 +50,8 @@ def main() -> int:
     folder_binding = read("guideXOS/OS/ShellFolderMountBinding.cs")
 
     compatibility = method_body(
-        modern, r"internal static bool TryMapToCSharpShellId\s*\("
+        compatibility_adapter,
+        r"internal static bool TryMapToCSharpShellId\s*\(",
     )
     modern_shell = modern[modern.index("public static class ModernShellAdapter") :]
     files_factory_class = factories[
@@ -160,13 +164,18 @@ def main() -> int:
     )
     checks.append(
         (
-            "Server root and Documents stay unsupported",
+            "Server This System maps to local C# Root while Documents stays unsupported",
             compatibility is not None
-            and '"gxos.shell.this-system"' not in compatibility
+            and '"gxos.shell.this-system"' in compatibility
+            and '"This System"' in compatibility
+            and '"Computer"' in compatibility
+            and "CSharpRootShellId" in compatibility
             and '"gxos.shell.documents"' not in compatibility
-            and '"gxos.shell.this-system"' in modern
+            and "serverRootIdentityAndOperationPreserved" in modern
+            and "serverRootFolderBindingSupported" in modern
             and '"gxos.shell.documents"' in modern
-            and "IsKnownUnsupportedServerObject" in adapter,
+            and "IsKnownUnsupportedServerObject" in adapter
+            and "canonicalFolderPath != \"/\"" in modern_shell,
         )
     )
     checks.append(
@@ -228,8 +237,9 @@ def main() -> int:
     )
     checks.append(
         (
-            "typed folder projection accepts only C# Root and uses ForShellObject",
+            "typed folder projection maps Server root only to C# Root and uses ForShellObject",
             "TryCreateFolderLaunchRequest" in modern_shell
+            and "mappedServerRoot" in modern_shell
             and 'resolution.ShellId != "gxos.shell.root"' in modern_shell
             and "LaunchRequest.ForShellObject" in modern_shell
             and '"gxos.builtin.files"' in modern_shell,
