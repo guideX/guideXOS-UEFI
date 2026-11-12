@@ -1,8 +1,11 @@
 # AMCONV3A — Server/C# Application Contract Convergence
 
-**Outcome:** `AMCONV3A_CONVERGENCE_HOSTED_VERIFIED`  
-**Date:** 2026-11-11  
-**Scope:** One bounded shell-object compatibility mapping: Server “This System” to the existing C# Root folder operation.  
+**Outcome:** `AMCONV3A_CONVERGENCE_HOSTED_VERIFIED`
+
+**Date:** 2026-11-11
+
+**Scope:** One bounded shell-object compatibility mapping: Server “This System” to the existing C# Root folder operation.
+
 **Guest status:** No AMCONV3A guest run was performed; this outcome is hosted/source qualified, not guest acceptance.
 
 ## Decision
