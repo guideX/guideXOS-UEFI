@@ -15,6 +15,8 @@ namespace guideXOS.OS {
         private const string ServerFilesAppId = "gxos.builtin.fileexplorer";
 
         internal static bool Run() {
+            FileSystem initialFileSystem =
+                FileSystemMountLifetime.ActiveFileSystem;
             int initialActive = ApplicationInstanceRegistry.ActiveCount;
             int initialWindows = GetWindowCount();
             int initialStale = ApplicationInstanceRegistry.StaleOwnershipCount;
@@ -36,7 +38,7 @@ namespace guideXOS.OS {
 
             try {
                 if (WindowManager.Windows == null || Desktop.Apps == null ||
-                        FileSystemMountLifetime.ActiveFileSystem == null) {
+                        initialFileSystem == null) {
                     Program.MarkUefiAppRuntime(
                         "SERVER_ROOT_DIAGNOSTIC_SETUP=FAIL;reason=runtime-unavailable");
                     return false;
@@ -116,6 +118,9 @@ namespace guideXOS.OS {
             }
 
             bool cleanup = setup &&
+                object.ReferenceEquals(
+                    FileSystemMountLifetime.ActiveFileSystem,
+                    initialFileSystem) &&
                 ApplicationInstanceRegistry.ActiveCount == initialActive &&
                 GetWindowCount() == initialWindows &&
                 ApplicationInstanceRegistry.StaleOwnershipCount == initialStale &&
@@ -472,6 +477,8 @@ namespace guideXOS.OS {
                 int baselineWindows, int baselineStale,
                 int baselineRootInstances, int baselineMountLeases,
                 int baselineRequests) {
+            FileSystem baselineFileSystem =
+                FileSystemMountLifetime.ActiveFileSystem;
             ApplicationShellResult shellResult;
             ApplicationServiceResultCode actual;
             bool submitted = SubmitShellRequest(requester, context, access,
@@ -482,6 +489,9 @@ namespace guideXOS.OS {
                 ApplicationInstanceRegistry.CountByDescriptor(FilesAppId) ==
                     baselineRootInstances &&
                 GetActiveMountLeaseCount() == baselineMountLeases &&
+                object.ReferenceEquals(
+                    FileSystemMountLifetime.ActiveFileSystem,
+                    baselineFileSystem) &&
                 ApplicationServiceRegistry.ActiveRequestCount == baselineRequests;
             bool passed = submitted && shellResult == null && actual == expected &&
                 noEffects;
