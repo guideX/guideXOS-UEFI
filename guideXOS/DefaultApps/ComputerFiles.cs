@@ -293,6 +293,32 @@ namespace guideXOS.DefaultApps {
             _entriesDirty = _requiresMountLease && _entriesCache == null;
         }
 
+#if UEFI_DIAGNOSTIC_APP_RUNTIME
+        internal bool RunUefiServerRootEnumerationDiagnostic(
+                out int entryCount, out ulong mountGeneration,
+                out int mountLeaseCount) {
+            entryCount = -1;
+            mountGeneration = 0;
+            mountLeaseCount = 0;
+            if (_showDrives || _currentPath != string.Empty || _fs == null ||
+                    _mountLease == null || !_requiresMountLease ||
+                    !_mountLease.IsValid || !_mountLease.IsCurrentMount ||
+                    FileSystemMountLifetime.ActiveFileSystem != _fs) {
+                return false;
+            }
+
+            EnsureEntries();
+            if (_entriesCache == null || _entriesCacheFor != _currentPath) {
+                return false;
+            }
+            entryCount = _entriesCache.Count;
+            mountGeneration = _mountLease.Generation;
+            mountLeaseCount = FileSystemMountLifetime.GetLeaseCount(
+                _mountLease);
+            return true;
+        }
+#endif
+
         private void MarkEntriesDirty() { _entriesDirty = true; }
 
         private void PushHistory(string path) {

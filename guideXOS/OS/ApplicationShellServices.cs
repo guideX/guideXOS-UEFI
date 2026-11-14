@@ -368,6 +368,18 @@ namespace guideXOS.OS {
             LaunchResult failure;
             if (!ModernShellAdapter.TryCreateLaunchRequest(shellObjectId,
                     out target, out request, out resolution, out failure)) {
+#if UEFI_DIAGNOSTIC_APP_RUNTIME
+                string rejectedCSharpShellId;
+                if (ServerShellObjectCompatibilityAdapter.TryMapToCSharpShellId(
+                        shellObjectId, out rejectedCSharpShellId) &&
+                        rejectedCSharpShellId ==
+                            ServerShellObjectCompatibilityAdapter.CSharpRootShellId) {
+                    Program.MarkUefiAppRuntime(
+                        "SERVER_ROOT_SHELL_RESOLVE=input=" +
+                        (shellObjectId ?? "") + ";success=0;code=" +
+                        (failure == null ? "NotFound" : failure.ErrorCodeName));
+                }
+#endif
 #if UEFI_DIAGNOSTIC_RING3_PHASE33
                 Program.MarkUefiRing3Phase33("OBJECT_RESOLVE=failed;id=" +
                     (shellObjectId ?? ""));
@@ -376,6 +388,23 @@ namespace guideXOS.OS {
                     LaunchErrorCode.NotFound,
                     "Shell object was not found", null);
             }
+#if UEFI_DIAGNOSTIC_APP_RUNTIME
+            string mappedCSharpShellId;
+            if (ServerShellObjectCompatibilityAdapter.TryMapToCSharpShellId(
+                    shellObjectId, out mappedCSharpShellId) &&
+                    mappedCSharpShellId ==
+                        ServerShellObjectCompatibilityAdapter.CSharpRootShellId) {
+                Program.MarkUefiAppRuntime(
+                    "SERVER_ROOT_SHELL_RESOLVE=input=" +
+                    (resolution.Input ?? shellObjectId) + ";success=1;resolved=" +
+                    (target.ShellObjectId ?? "") + ";operation=" +
+                    target.Operation.ToString() + ";kind=" +
+                    target.TargetKind.ToString() + ";path=" +
+                    (target.CanonicalTarget ?? "") + ";app=" +
+                    (target.DefaultHandlerAppId ?? "") + ";matched=" +
+                    (resolution.MatchedAlias ?? ""));
+            }
+#endif
 #if UEFI_DIAGNOSTIC_RING3_PHASE33
             Program.MarkUefiRing3Phase33("OBJECT_RESOLVE=success;id=" +
                 resolution.ShellId + ";kind=" + resolution.Kind.ToString() +
@@ -393,7 +422,23 @@ namespace guideXOS.OS {
                     request.TargetAppId);
             }
             if (target.Operation == ApplicationShellOperation.OpenFolder) {
-                return LaunchPreparedFolderRequest(request);
+                LaunchResult folderResult = LaunchPreparedFolderRequest(request);
+#if UEFI_DIAGNOSTIC_APP_RUNTIME
+                if (mappedCSharpShellId ==
+                        ServerShellObjectCompatibilityAdapter.CSharpRootShellId) {
+                    Program.MarkUefiAppRuntime(
+                        "SERVER_ROOT_SHELL_RESULT=input=" +
+                        (resolution.Input ?? shellObjectId) + ";success=" +
+                        (folderResult != null && folderResult.Success ? "1" : "0") +
+                        ";code=" + (folderResult == null ?
+                            "BackendUnavailable" : folderResult.ErrorCodeName) +
+                        ";app=" + (folderResult == null ? "" :
+                            (folderResult.AppId ?? "")) + ";instance=" +
+                        (folderResult == null ? "" :
+                            (folderResult.InstanceId ?? "")));
+                }
+#endif
+                return folderResult;
             }
             if (string.IsNullOrEmpty(request.TargetAppId)) {
                 return LaunchResult.Failed(
@@ -418,6 +463,20 @@ namespace guideXOS.OS {
             if (!ModernShellAdapter.TryCreateFolderLaunchRequest(
                     shellObjectId, canonicalFolderPath, out target,
                     out request, out resolution, out failure)) {
+#if UEFI_DIAGNOSTIC_APP_RUNTIME
+                string rejectedCSharpShellId;
+                if (ServerShellObjectCompatibilityAdapter.TryMapToCSharpShellId(
+                        shellObjectId, out rejectedCSharpShellId) &&
+                        rejectedCSharpShellId ==
+                            ServerShellObjectCompatibilityAdapter.CSharpRootShellId) {
+                    Program.MarkUefiAppRuntime(
+                        "SERVER_ROOT_FOLDER_REJECT=input=" +
+                        (shellObjectId ?? "") + ";path=" +
+                        (canonicalFolderPath ?? "") + ";code=" +
+                        (failure == null ? "UnsupportedTarget" :
+                            failure.ErrorCodeName));
+                }
+#endif
                 return failure ?? LaunchResult.Failed(
                     LaunchErrorCode.UnsupportedTarget,
                     "Typed folder target has no C# backend", null);

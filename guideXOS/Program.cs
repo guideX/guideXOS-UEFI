@@ -1184,6 +1184,10 @@ unsafe class Program {
                 ApplicationInstanceRegistry.RunApplicationServiceRuntimeDiagnostic();
             SerialBreadcrumb("APP_RUNTIME_NOTEPAD_SERVICE_DIAGNOSTIC=" +
                 (applicationServiceRuntime ? "PASS" : "FAIL"));
+            bool serverRootAliasRuntime =
+                ServerRootAliasGuestDiagnostic.Run();
+            SerialBreadcrumb("APP_RUNTIME_SERVER_ROOT_ALIAS_DIAGNOSTIC=" +
+                (serverRootAliasRuntime ? "PASS" : "FAIL"));
             bool lifecycleRuntime =
                 ApplicationInstanceRegistry.RunLifecycleRuntimeDiagnostic();
             SerialBreadcrumb("APP_RUNTIME_LIFECYCLE_DIAGNOSTIC=" +
