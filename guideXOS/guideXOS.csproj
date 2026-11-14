@@ -27,6 +27,9 @@
 		<!-- Allow skipping ISO build to avoid lock issues -->
 		<SkipISO Condition="'$(SkipISO)'==''">false</SkipISO>
 	</PropertyGroup>
+	<PropertyGroup Condition="'$(FontGuestQualification)' == 'true'">
+		<DefineConstants>$(DefineConstants);FONT_GUEST_QUALIFICATION</DefineConstants>
+	</PropertyGroup>
 	<PropertyGroup Condition="'$(UefiDiagnosticMode)' == 'BM1' or '$(UefiDiagnosticMode)' == 'BM1FaultTest'">
 		<DefineConstants>$(DefineConstants);UEFI_DIAGNOSTIC_BM1</DefineConstants>
 	</PropertyGroup>

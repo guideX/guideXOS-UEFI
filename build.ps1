@@ -43,6 +43,10 @@
     AppModel, AppRuntime, Ring3, Ring3Phase15, Ring3Phase24, Ring3Phase25, Ring3Phase26, Ring3Phase27, Ring3Phase28, Ring3Phase29, Ring3Phase30, Ring3Phase31, Ring3Phase32, Ring3Phase33, Ring3Phase34, Ring3Phase35, Ring3Phase35R2, Ring3Phase35R9, Ring3Phase35R12Suppressed, Ring3Phase35R13, Ring3Direct, Storage35Q, Storage35P2, Widget, WidgetStress, WidgetSoak, WidgetOnlyPerformance,
     WidgetOnlyClock, WidgetOnlyMonitor, or WidgetOnlyUptime
 
+.PARAMETER FontGuestQualification
+    Include the compile-time-only Calculator notification trigger used by
+    FONTS8R2 guest qualification. Omit for normal release builds.
+
 .EXAMPLE
     .\build.ps1
     Build everything
@@ -65,6 +69,7 @@ param(
     [switch]$CreateISO,
     [switch]$Clean,
     [switch]$BootloaderOnly,
+    [switch]$FontGuestQualification,
   [ValidateSet('', 'Tiny', 'FirstFrame', 'Frames', 'Input', 'InputStress', 'DesktopP3', 'ContextMenu', 'Png', 'Font', 'Background', 'BackgroundRotation', 'AppModel', 'AppRuntime', 'CleanupStress', 'StartMenuStress', 'ForegroundStress', 'FaultBytesProbe', 'BM1', 'BM1FaultTest', 'Ring3', 'Ring3Phase15', 'Ring3Phase24', 'Ring3Phase25', 'Ring3Phase26', 'Ring3Phase27', 'Ring3Phase28', 'Ring3Phase29', 'Ring3Phase30', 'Ring3Phase31', 'Ring3Phase32', 'Ring3Phase33', 'Ring3Phase34', 'Ring3Phase35', 'Ring3Phase35R2', 'Ring3Phase35R9', 'Ring3Phase35R12Suppressed', 'Ring3Phase35R13', 'TaskManagerMemoryR2Probe', 'TaskManagerMemoryR3Probe', 'TaskManagerMemoryR3ProbeNoEmit', 'Ring3Direct', 'Storage35Q', 'Storage35P2', 'Widget', 'WidgetStress', 'WidgetSoak', 'WidgetOnlyPerformance', 'WidgetOnlyClock', 'WidgetOnlyMonitor', 'WidgetOnlyUptime')]
     [string]$UefiDiagnosticMode = ''
 )
@@ -924,6 +929,11 @@ if (-not $SkipKernel) {
     # not part of the UEFI packaging path.
     $publishPropertyArgs = @('-p:SkipISO=true')
     $publishPropertySuffix = ' -p:SkipISO=true'
+    if ($FontGuestQualification) {
+        $publishPropertyArgs += '-p:FontGuestQualification=true'
+        $publishPropertySuffix += ' -p:FontGuestQualification=true'
+        Write-Info "Including compile-time-only font guest qualification trigger"
+    }
     if ($UefiDiagnosticMode) {
         $publishPropertyArgs += "-p:UefiDiagnosticMode=$UefiDiagnosticMode"
         $publishPropertySuffix += " -p:UefiDiagnosticMode=$UefiDiagnosticMode"

@@ -95,6 +95,10 @@ namespace guideXOS.DefaultApps {
             AddButton(270, 90, "<");
             //>
             AddButton(270, 120, ">");
+#if FONT_GUEST_QUALIFICATION
+            // This action exists only in explicitly opted-in guest builds.
+            AddButton(350, 120, "QA");
+#endif
         }
         /// <summary>
         /// On Draw
@@ -213,6 +217,10 @@ namespace guideXOS.DefaultApps {
                     Num2 = 0;
                 }
                 ValueToDisplay = Num1;
+#if FONT_GUEST_QUALIFICATION
+            } else if (btn.Name == "QA") {
+                PublishFontQualificationNotification();
+#endif
             }
         }
 
@@ -225,6 +233,19 @@ namespace guideXOS.DefaultApps {
                     error ? ApplicationNotificationSeverity.Error :
                         ApplicationNotificationSeverity.Info));
         }
+#if FONT_GUEST_QUALIFICATION
+        private void PublishFontQualificationNotification() {
+            if (_serviceContext == null || _services == null ||
+                    _services.Notifications == null) return;
+            ApplicationNotificationRequest request =
+                ApplicationNotificationRequest.Create(
+                    "Font Qualification 24 px",
+                    "TrueType 24 px qualification: verify title and body, natural wrapping, measured bounds, smooth entry animation, clean compositing, timed dismissal, and provider switching. Keep every line inside the toast with no clipping, overlap, or stale glyphs.",
+                    ApplicationNotificationSeverity.Info);
+            if (request.IsValid)
+                _services.Notifications.Publish(_serviceContext, request);
+        }
+#endif
         List<Button> Btns;
         /// <summary>
         /// Add Button
