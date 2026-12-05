@@ -495,6 +495,17 @@ internal static class Program {
               "64-bit firmware resource matches reconstructed BAR0/BAR1");
 
         resource = Valid32BitResource();
+        resource.AddressWidth = 64;
+        resource.BarConfigurationBase = 0xE1000000UL;
+        resource.MmioBase = 0xE1000000UL;
+        resource.ApertureLength = 0x1000UL;
+        resource.ResourceMaximum = 0xE1000FFFUL;
+        Check(XhciDiscovery.TryValidateFirmwareResource(resource,
+              0, 0, 20, 0, 0x8086, 0x1234, 0x0C, 0x03, 0x30,
+              0xE1000004U, 0, out failure),
+              "64-bit BAR assigned below 4 GiB remains a 64-bit BAR");
+
+        resource = Valid32BitResource();
         Check(!XhciDiscovery.TryValidateFirmwareResource(resource,
               0, 0, 21, 0, 0x8086, 0x1234, 0x0C, 0x03, 0x30,
               0xE0000000U, 0, out failure) &&

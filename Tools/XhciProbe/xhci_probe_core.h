@@ -34,6 +34,7 @@ struct BarResource {
     bool HasQwordFields;
     bool HasListTail;
     bool HasGetBarAttributesStatus;
+    bool HasSupportedAttributes;
     uint8_t AddressWidth;
     guideXOS::pci_resource::ResourceMaximumEncoding MaximumEncoding;
     uint8_t GeneralFlags;
@@ -54,6 +55,15 @@ struct BarResource {
     uint64_t RawMaximum;
     uint64_t RawTranslationOffset;
     uint64_t RawLength;
+};
+
+enum class PciBarEncoding : uint8_t {
+    Unknown,
+    Io,
+    Memory32,
+    ReservedMemory1,
+    Memory64,
+    ReservedMemory3
 };
 
 typedef uint64_t (*GetBarDescriptor)(void* context,
@@ -119,6 +129,7 @@ inline uint64_t TryGetBarResource(void* context,
         bytes, guideXOS::pci_resource::SINGLE_QWORD_RESOURCE_SIZE, &parsed);
 
     result->SupportedAttributes = attributes;
+    result->HasSupportedAttributes = true;
     uint64_t releaseStatus = releaseDescriptor(context, bytes);
     if (IsErrorStatus(releaseStatus)) return releaseStatus;
 
@@ -166,6 +177,10 @@ enum class FailureStage : uint8_t {
     ReadIdentity,
     ReadClass,
     InvalidBdf,
+    ReadPciCommand,
+    ReadPciHeaderType,
+    UnsupportedHeaderType,
+    PciMemoryDecodingDisabled,
     ReadBarConfiguration,
     InvalidBarConfiguration,
     GetBarAttributes,
@@ -178,6 +193,7 @@ enum class FailureStage : uint8_t {
     BarResourceWidthMismatch,
     MissingBarResourceBase,
     BarResourceBaseMismatch,
+    BarResourcePrefetchable,
     BarResourceBaseBelowMmio,
     InvalidBarResourceRange,
     BarResourceMaximumEncodingMismatch,
@@ -216,7 +232,35 @@ struct ProbeResult {
     uint8_t ClassCode;
     uint8_t Subclass;
     uint8_t ProgrammingInterface;
+    bool PciCommandReadAttempted;
+    bool HasPciCommand;
+    uint16_t PciCommand;
+    uint64_t PciCommandReadStatus;
+    bool PciHeaderTypeReadAttempted;
+    bool HasPciHeaderType;
+    uint8_t PciHeaderType;
+    uint64_t PciHeaderTypeReadStatus;
+    bool Bar0ConfigurationReadAttempted;
+    bool HasRawBar0;
+    uint32_t RawBar0;
+    uint64_t Bar0ConfigurationReadStatus;
+    bool Bar1ConfigurationReadAttempted;
+    bool HasRawBar1;
+    uint32_t RawBar1;
+    uint64_t Bar1ConfigurationReadStatus;
+    PciBarEncoding BarEncoding;
+    bool HasDecodedBarConfiguration;
+    bool HasBarWidthAgreement;
+    bool BarWidthAgreement;
+    bool HasBarBaseAgreement;
+    bool BarBaseAgreement;
+    bool HasBarAgreementResult;
+    bool BarAgreementResult;
+    bool HasResourceValidationResult;
+    bool CapabilityReadAttempted;
     bool HasBarInfo;
+    bool HasResourceQueryOutcomeStatus;
+    uint64_t ResourceQueryOutcomeStatus;
     bool BarUsable;
     BarResource Bar;
     uint64_t BarConfigurationBase;
@@ -290,6 +334,16 @@ inline bool ParseBarConfiguration(uint32_t low, uint32_t high,
     return *base != 0;
 }
 
+inline PciBarEncoding ClassifyBarConfiguration(uint32_t low) {
+    if ((low & 1U) != 0) return PciBarEncoding::Io;
+    switch ((low >> 1) & 3U) {
+    case 0: return PciBarEncoding::Memory32;
+    case 1: return PciBarEncoding::ReservedMemory1;
+    case 2: return PciBarEncoding::Memory64;
+    default: return PciBarEncoding::ReservedMemory3;
+    }
+}
+
 inline FailureStage ValidateBarResource(const ProbeResult& result) {
     const BarResource& bar = result.Bar;
     guideXOS::pci_resource::ResourceMaximumEncoding maximumEncoding;
@@ -302,11 +356,12 @@ inline FailureStage ValidateBarResource(const ProbeResult& result) {
         return FailureStage::ReservedBarGeneralFlags;
     if ((bar.SpecificFlags & 0xF8U) != 0)
         return FailureStage::ReservedBarSpecificFlags;
-    if (bar.AddressWidth != result.BarConfigurationWidth)
+    if (!result.HasBarWidthAgreement || !result.BarWidthAgreement)
         return FailureStage::BarResourceWidthMismatch;
     if (bar.Base == 0) return FailureStage::MissingBarResourceBase;
-    if (bar.Base != result.BarConfigurationBase)
+    if (!result.HasBarBaseAgreement || !result.BarBaseAgreement)
         return FailureStage::BarResourceBaseMismatch;
+    if (result.BarPrefetchable) return FailureStage::BarResourcePrefetchable;
     if (bar.Base < 0x100000ULL) return FailureStage::BarResourceBaseBelowMmio;
     if (!guideXOS::pci_resource::TryInterpretResourceMaximum(
             bar.Base, bar.Maximum, bar.Length, &maximumEncoding, &rangeEnd))
@@ -339,6 +394,7 @@ inline bool ReadCapabilityRegister(const ControllerOps& controller,
 
 inline bool ReadAndDecodeCapabilities(const ControllerOps& controller,
         ProbeResult* result) {
+    result->CapabilityReadAttempted = true;
     if (result->Bar.Length < MINIMUM_CAPABILITY_APERTURE) {
         SetFailure(result, FailureStage::UndersizedBarResource);
         return false;
@@ -436,43 +492,118 @@ inline bool ReadAndDecodeCapabilities(const ControllerOps& controller,
 
 inline bool ProbeXhciController(const ControllerOps& controller,
                                 ProbeResult* result) {
+    uint32_t commandAndStatus = 0;
+    result->PciCommandReadAttempted = true;
+    result->PciCommandReadStatus = controller.ReadConfig32(
+        controller.Context, 0x04, &commandAndStatus);
+    if (!IsErrorStatus(result->PciCommandReadStatus)) {
+        result->HasPciCommand = true;
+        result->PciCommand = (uint16_t)commandAndStatus;
+    }
+
+    uint32_t headerAndBist = 0;
+    result->PciHeaderTypeReadAttempted = true;
+    result->PciHeaderTypeReadStatus = controller.ReadConfig32(
+        controller.Context, 0x0C, &headerAndBist);
+    if (!IsErrorStatus(result->PciHeaderTypeReadStatus)) {
+        result->HasPciHeaderType = true;
+        result->PciHeaderType = (uint8_t)(headerAndBist >> 16);
+    }
+
     uint32_t barLow = 0;
     uint32_t barHigh = 0;
-    uint64_t status = controller.ReadConfig32(controller.Context, 0x10, &barLow);
-    if (IsErrorStatus(status)) {
-        SetFailure(result, FailureStage::ReadBarConfiguration, status);
-        return false;
+    result->Bar0ConfigurationReadAttempted = true;
+    result->Bar0ConfigurationReadStatus = controller.ReadConfig32(
+        controller.Context, 0x10, &barLow);
+    if (!IsErrorStatus(result->Bar0ConfigurationReadStatus)) {
+        result->HasRawBar0 = true;
+        result->RawBar0 = barLow;
+        result->BarEncoding = ClassifyBarConfiguration(barLow);
     }
+
+    if (result->HasRawBar0 && result->BarEncoding == PciBarEncoding::Memory64) {
+        result->Bar1ConfigurationReadAttempted = true;
+        result->Bar1ConfigurationReadStatus = controller.ReadConfig32(
+            controller.Context, 0x14, &barHigh);
+        if (!IsErrorStatus(result->Bar1ConfigurationReadStatus)) {
+            result->HasRawBar1 = true;
+            result->RawBar1 = barHigh;
+        }
+    }
+
     uint8_t width = 0;
     uint64_t base = 0;
     bool prefetchable = false;
-    uint32_t memoryType = (barLow >> 1) & 3U;
-    if (memoryType == 2) {
-        status = controller.ReadConfig32(controller.Context, 0x14, &barHigh);
-        if (IsErrorStatus(status)) {
-            SetFailure(result, FailureStage::ReadBarConfiguration, status);
-            return false;
+    if (result->HasRawBar0 &&
+        (result->BarEncoding != PciBarEncoding::Memory64 || result->HasRawBar1) &&
+        ParseBarConfiguration(barLow, barHigh, &base, &width, &prefetchable)) {
+        result->HasDecodedBarConfiguration = true;
+        result->BarConfigurationBase = base;
+        result->BarConfigurationWidth = width;
+        result->BarPrefetchable = prefetchable;
+    }
+
+    uint64_t barStatus = EFI_DEVICE_ERROR_VALUE;
+    if (controller.GetBar0 == nullptr) {
+        result->Bar.HasGetBarAttributesStatus = true;
+        result->Bar.GetBarAttributesStatus = EFI_DEVICE_ERROR_VALUE;
+    } else {
+        barStatus = controller.GetBar0(controller.Context, &result->Bar);
+        if (!result->Bar.HasGetBarAttributesStatus) {
+            result->Bar.HasGetBarAttributesStatus = true;
+            result->Bar.GetBarAttributesStatus = barStatus;
         }
     }
-    if (!ParseBarConfiguration(barLow, barHigh, &base, &width, &prefetchable)) {
+    result->HasResourceQueryOutcomeStatus = true;
+    result->ResourceQueryOutcomeStatus = barStatus;
+    result->HasBarInfo = true;
+
+    if (result->HasDecodedBarConfiguration && result->Bar.DescriptorValid) {
+        result->HasBarWidthAgreement = true;
+        result->BarWidthAgreement = result->Bar.AddressWidth == width;
+        result->HasBarBaseAgreement = true;
+        result->BarBaseAgreement = result->Bar.Base == base;
+        result->HasBarAgreementResult = true;
+        result->BarAgreementResult = result->BarWidthAgreement &&
+                                     result->BarBaseAgreement;
+    }
+
+    if (IsErrorStatus(result->PciCommandReadStatus)) {
+        SetFailure(result, FailureStage::ReadPciCommand,
+                   result->PciCommandReadStatus);
+        return false;
+    }
+    if (IsErrorStatus(result->PciHeaderTypeReadStatus)) {
+        SetFailure(result, FailureStage::ReadPciHeaderType,
+                   result->PciHeaderTypeReadStatus);
+        return false;
+    }
+    if ((result->PciHeaderType & 0x7FU) != 0) {
+        SetFailure(result, FailureStage::UnsupportedHeaderType);
+        return false;
+    }
+    if (!result->HasRawBar0) {
+        SetFailure(result, FailureStage::ReadBarConfiguration,
+                   result->Bar0ConfigurationReadStatus);
+        return false;
+    }
+    if (result->BarEncoding == PciBarEncoding::Memory64 &&
+        !result->HasRawBar1) {
+        SetFailure(result, FailureStage::ReadBarConfiguration,
+                   result->Bar1ConfigurationReadStatus);
+        return false;
+    }
+    if (!result->HasDecodedBarConfiguration) {
         SetFailure(result, FailureStage::InvalidBarConfiguration);
         return false;
     }
-    result->BarConfigurationBase = base;
-    result->BarConfigurationWidth = width;
-    result->BarPrefetchable = prefetchable;
-
-    if (controller.GetBar0 == nullptr) {
+    if (IsErrorStatus(barStatus) ||
+        IsErrorStatus(result->Bar.GetBarAttributesStatus)) {
         SetFailure(result, FailureStage::GetBarAttributes,
-                   EFI_DEVICE_ERROR_VALUE);
+                   IsErrorStatus(barStatus) ? barStatus :
+                       result->Bar.GetBarAttributesStatus);
         return false;
     }
-    status = controller.GetBar0(controller.Context, &result->Bar);
-    if (IsErrorStatus(status)) {
-        SetFailure(result, FailureStage::GetBarAttributes, status);
-        return false;
-    }
-    result->HasBarInfo = true;
     if (!result->Bar.DescriptorValid) {
         SetFailure(result,
             result->Bar.HasQwordFields && result->Bar.HasListTail &&
@@ -481,12 +612,17 @@ inline bool ProbeXhciController(const ControllerOps& controller,
                 FailureStage::MalformedBarDescriptor);
         return false;
     }
+    result->HasResourceValidationResult = true;
     FailureStage resourceFailure = ValidateBarResource(*result);
     if (resourceFailure != FailureStage::None) {
         SetFailure(result, resourceFailure);
         return false;
     }
     result->BarUsable = true;
+    if ((result->PciCommand & (1U << 1)) == 0) {
+        SetFailure(result, FailureStage::PciMemoryDecodingDisabled);
+        return false;
+    }
     return ReadAndDecodeCapabilities(controller, result);
 }
 

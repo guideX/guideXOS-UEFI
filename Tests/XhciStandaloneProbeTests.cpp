@@ -32,6 +32,8 @@ struct FakePci {
     Location LocationValue;
     uint32_t Identity;
     uint32_t ClassRegister;
+    uint32_t CommandAndStatus;
+    uint32_t HeaderAndBist;
     uint32_t BarLow;
     uint32_t BarHigh;
     uint32_t FailConfigOffset;
@@ -39,6 +41,8 @@ struct FakePci {
     uint64_t OpenStatus;
     uint64_t LocationStatus;
     uint64_t BarStatus;
+    bool OverrideBarOutcomeStatus;
+    uint64_t BarOutcomeStatus;
     BarResource Resource;
     uint32_t Registers[8];
     uint64_t FailMemOffset;
@@ -85,6 +89,8 @@ static FakePci MakeValidPci(uint32_t ordinal = 0, bool is64Bit = false) {
     pci.LocationValue.Function = 0;
     pci.Identity = 0x12348086U;
     pci.ClassRegister = XhciClassRegister();
+    pci.CommandAndStatus = 0x00000007U;
+    pci.HeaderAndBist = 0;
     uint64_t base = is64Bit ? 0x0000000180000000ULL : 0x80000000ULL;
     pci.BarLow = (uint32_t)(base & 0xFFFFFFF0ULL) | (is64Bit ? 4U : 0U);
     pci.BarHigh = (uint32_t)(base >> 32);
@@ -121,7 +127,9 @@ static uint64_t FakeOpen(void* context, uint32_t index, ControllerOps* controlle
             return device->ConfigFailureStatus;
         switch (offset) {
         case 0: *value = device->Identity; break;
+        case 4: *value = device->CommandAndStatus; break;
         case 8: *value = device->ClassRegister; break;
+        case 0x0C: *value = device->HeaderAndBist; break;
         case 0x10: *value = device->BarLow; break;
         case 0x14: *value = device->BarHigh; break;
         default: return kEfiUnsupported;
@@ -134,7 +142,10 @@ static uint64_t FakeOpen(void* context, uint32_t index, ControllerOps* controlle
         *resource = device->Resource;
         resource->HasGetBarAttributesStatus = true;
         resource->GetBarAttributesStatus = device->BarStatus;
-        return device->BarStatus;
+        if (!IsErrorStatus(device->BarStatus))
+            resource->HasSupportedAttributes = true;
+        return device->OverrideBarOutcomeStatus ?
+            device->BarOutcomeStatus : device->BarStatus;
     };
     controller->ReadMem32 = [](void* item, uint64_t offset,
                                uint32_t* value) -> uint64_t {
@@ -226,6 +237,15 @@ static void TestOneValidController() {
           "valid controller completes");
     Check(OnlyResult(&fixture).BarUsable && OnlyResult(&fixture).HasCapabilities,
           "usable BAR and capability data returned");
+    Check(OnlyResult(&fixture).HasRawBar0 &&
+          OnlyResult(&fixture).RawBar0 == 0x80000000U &&
+          OnlyResult(&fixture).Bar0ConfigurationReadStatus == 0,
+          "raw PCI BAR0 and its configuration-read status are retained");
+    Check(OnlyResult(&fixture).HasPciCommand &&
+          (OnlyResult(&fixture).PciCommand & 2U) != 0 &&
+          OnlyResult(&fixture).HasPciHeaderType &&
+          OnlyResult(&fixture).PciHeaderType == 0,
+          "PCI command and header type are captured read-only");
 }
 
 static void TestMultipleControllers() {
@@ -264,6 +284,9 @@ static void TestMissingBarResource() {
     Check(OnlyResult(&fixture).Bar.HasGetBarAttributesStatus &&
           OnlyResult(&fixture).Bar.GetBarAttributesStatus == kEfiNotFound,
           "GetBarAttributes status is available in the diagnostic record");
+    Check(OnlyResult(&fixture).HasResourceQueryOutcomeStatus &&
+          OnlyResult(&fixture).ResourceQueryOutcomeStatus == kEfiNotFound,
+          "resource-query outcome status is retained separately");
     Check(fixture.Devices[0].MemReadCount == 0, "no MMIO after missing resource");
 }
 
@@ -310,8 +333,24 @@ static void TestBar32And64Handling() {
     Check(fixture.Reporter.Results[0].Stage == FailureStage::None &&
           fixture.Reporter.Results[0].Bar.SpecificFlags == 0x07,
           "prefetchable cacheability flags pass without changing BAR validation");
-    Check(fixture.Devices[1].ConfigReadCount == 4,
-          "64-bit BAR reads BAR1 config dword while 32-bit does not");
+    Check(fixture.Devices[1].ConfigReadCount == 6 &&
+          fixture.Reporter.Results[1].HasRawBar1 &&
+          fixture.Reporter.Results[1].RawBar1 == 1,
+          "64-bit BAR reads and retains BAR1 while 32-bit BAR does not");
+
+    Fixture below4G = {};
+    below4G.Count = 1;
+    below4G.Devices[0] = MakeValidPci(0, true);
+    below4G.Devices[0].BarLow = 0xE1000004U;
+    below4G.Devices[0].BarHigh = 0;
+    below4G.Devices[0].Resource.Base = 0xE1000000ULL;
+    below4G.Devices[0].Resource.Maximum = 0xE1000FFFULL;
+    ProbeSummary below4GSummary = RunFixture(&below4G);
+    Check(below4GSummary.ControllersFound == 1 &&
+          OnlyResult(&below4G).BarConfigurationWidth == 64 &&
+          OnlyResult(&below4G).BarConfigurationBase == 0xE1000000ULL &&
+          OnlyResult(&below4G).Stage == FailureStage::None,
+          "64-bit BAR assigned below 4 GiB retains 64-bit type and base");
 }
 
 static void TestResourceArithmeticOverflow() {
@@ -343,6 +382,149 @@ static void TestInsufficientAperture() {
     Check(OnlyResult(&fixture).Stage == FailureStage::UndersizedBarResource,
           "aperture smaller than capability block rejected");
     Check(fixture.Devices[0].MemReadCount == 0, "small aperture causes no reads");
+}
+
+static void TestPciConfigurationFailureCapture() {
+    Fixture bar0Failure = {};
+    bar0Failure.Count = 1;
+    bar0Failure.Devices[0] = MakeValidPci();
+    bar0Failure.Devices[0].FailConfigOffset = 0x10;
+    bar0Failure.Devices[0].ConfigFailureStatus = kEfiDeviceError;
+    ProbeSummary summary = RunFixture(&bar0Failure);
+    ProbeResult& bar0 = OnlyResult(&bar0Failure);
+    Check(summary.ControllersFound == 1 &&
+          bar0.Stage == FailureStage::ReadBarConfiguration &&
+          bar0.FirmwareStatus == kEfiDeviceError,
+          "BAR0 configuration read failure stage and EFI status are exact");
+    Check(bar0.Bar0ConfigurationReadAttempted && !bar0.HasRawBar0 &&
+          bar0.Bar0ConfigurationReadStatus == kEfiDeviceError &&
+          bar0.HasBarInfo && bar0.Bar.DescriptorValid &&
+          bar0Failure.Devices[0].MemReadCount == 0,
+          "firmware resource is still collected without inventing a failed BAR value");
+
+    Fixture bar1Failure = {};
+    bar1Failure.Count = 1;
+    bar1Failure.Devices[0] = MakeValidPci(0, true);
+    bar1Failure.Devices[0].FailConfigOffset = 0x14;
+    bar1Failure.Devices[0].ConfigFailureStatus = kEfiUnsupported;
+    summary = RunFixture(&bar1Failure);
+    ProbeResult& bar1 = OnlyResult(&bar1Failure);
+    Check(summary.ControllersFound == 1 &&
+          bar1.Stage == FailureStage::ReadBarConfiguration &&
+          bar1.FirmwareStatus == kEfiUnsupported,
+          "BAR1 configuration read failure is distinguished by retained status");
+    Check(bar1.HasRawBar0 && !bar1.HasRawBar1 &&
+          bar1.Bar1ConfigurationReadAttempted &&
+          bar1.Bar1ConfigurationReadStatus == kEfiUnsupported &&
+          bar1.HasBarInfo && bar1Failure.Devices[0].MemReadCount == 0,
+          "64-bit BAR read failure preserves BAR0 and firmware descriptor observations");
+}
+
+static void TestPciHeaderAndCommandGates() {
+    Fixture commandFailure = {};
+    commandFailure.Count = 1;
+    commandFailure.Devices[0] = MakeValidPci();
+    commandFailure.Devices[0].FailConfigOffset = 4;
+    commandFailure.Devices[0].ConfigFailureStatus = kEfiDeviceError;
+    ProbeSummary summary = RunFixture(&commandFailure);
+    ProbeResult& command = OnlyResult(&commandFailure);
+    Check(summary.ControllersFound == 1 &&
+          command.Stage == FailureStage::ReadPciCommand &&
+          command.PciCommandReadAttempted && !command.HasPciCommand &&
+          command.PciCommandReadStatus == kEfiDeviceError,
+          "PCI command read error is explicit and raw command is unavailable");
+    Check(command.HasRawBar0 && command.HasBarInfo &&
+          commandFailure.Devices[0].MemReadCount == 0,
+          "BAR and firmware resource reads continue safely after command read failure");
+
+    Fixture headerFailure = {};
+    headerFailure.Count = 1;
+    headerFailure.Devices[0] = MakeValidPci();
+    headerFailure.Devices[0].FailConfigOffset = 0x0C;
+    headerFailure.Devices[0].ConfigFailureStatus = kEfiUnsupported;
+    summary = RunFixture(&headerFailure);
+    ProbeResult& headerRead = OnlyResult(&headerFailure);
+    Check(summary.ControllersFound == 1 &&
+          headerRead.Stage == FailureStage::ReadPciHeaderType &&
+          !headerRead.HasPciHeaderType &&
+          headerRead.PciHeaderTypeReadStatus == kEfiUnsupported,
+          "PCI header-type read error is preserved without a zero substitute");
+
+    Fixture unsupportedHeader = {};
+    unsupportedHeader.Count = 1;
+    unsupportedHeader.Devices[0] = MakeValidPci();
+    unsupportedHeader.Devices[0].HeaderAndBist = 0x00010000U;
+    summary = RunFixture(&unsupportedHeader);
+    ProbeResult& unsupported = OnlyResult(&unsupportedHeader);
+    Check(summary.ControllersFound == 1 &&
+          unsupported.Stage == FailureStage::UnsupportedHeaderType &&
+          unsupported.PciHeaderType == 1 && unsupported.HasRawBar0 &&
+          unsupported.HasBarInfo && unsupportedHeader.Devices[0].MemReadCount == 0,
+          "unsupported PCI header is diagnosed after safe BAR/resource collection");
+
+    Fixture memoryDisabled = {};
+    memoryDisabled.Count = 1;
+    memoryDisabled.Devices[0] = MakeValidPci();
+    memoryDisabled.Devices[0].CommandAndStatus = 1U;
+    summary = RunFixture(&memoryDisabled);
+    ProbeResult& disabled = OnlyResult(&memoryDisabled);
+    Check(summary.ControllersFound == 1 &&
+          disabled.Stage == FailureStage::PciMemoryDecodingDisabled &&
+          disabled.PciCommand == 1U && disabled.HasBarAgreementResult &&
+          disabled.BarAgreementResult && disabled.HasResourceValidationResult &&
+          disabled.BarUsable && memoryDisabled.Devices[0].MemReadCount == 0,
+          "memory decode disabled blocks MMIO while retaining successful BAR comparison");
+
+    Fixture queryFailure = {};
+    queryFailure.Count = 1;
+    queryFailure.Devices[0] = MakeValidPci();
+    queryFailure.Devices[0].OverrideBarOutcomeStatus = true;
+    queryFailure.Devices[0].BarOutcomeStatus = kEfiDeviceError;
+    summary = RunFixture(&queryFailure);
+    ProbeResult& query = OnlyResult(&queryFailure);
+    Check(summary.ControllersFound == 1 &&
+          query.Stage == FailureStage::GetBarAttributes &&
+          query.Bar.HasGetBarAttributesStatus &&
+          query.Bar.GetBarAttributesStatus == 0,
+          "EFI GetBarAttributes status is not overwritten by a later query failure");
+    Check(query.HasResourceQueryOutcomeStatus &&
+          query.ResourceQueryOutcomeStatus == kEfiDeviceError &&
+          queryFailure.Devices[0].MemReadCount == 0,
+          "query outcome error is reported separately and blocks capability reads");
+}
+
+static void TestInvalidBarEncodingsAndPrefetchablePolicy() {
+    const uint32_t invalidBars[] = { 0x80000001U, 0x80000002U, 0x80000006U };
+    const PciBarEncoding expectedKinds[] = {
+        PciBarEncoding::Io,
+        PciBarEncoding::ReservedMemory1,
+        PciBarEncoding::ReservedMemory3
+    };
+    for (uint32_t i = 0; i < 3; ++i) {
+        Fixture fixture = {};
+        fixture.Count = 1;
+        fixture.Devices[0] = MakeValidPci();
+        fixture.Devices[0].BarLow = invalidBars[i];
+        ProbeSummary summary = RunFixture(&fixture);
+        ProbeResult& result = OnlyResult(&fixture);
+        Check(summary.ControllersFound == 1 &&
+              result.Stage == FailureStage::InvalidBarConfiguration &&
+              result.HasRawBar0 && result.BarEncoding == expectedKinds[i],
+              "I/O and reserved memory BAR encodings are classified and rejected");
+        Check(result.HasBarInfo && fixture.Devices[0].MemReadCount == 0,
+              "invalid BAR encoding retains firmware metadata and blocks MMIO");
+    }
+
+    Fixture prefetchable = {};
+    prefetchable.Count = 1;
+    prefetchable.Devices[0] = MakeValidPci();
+    prefetchable.Devices[0].BarLow |= 0x8U;
+    ProbeSummary summary = RunFixture(&prefetchable);
+    Check(summary.ControllersFound == 1 &&
+          OnlyResult(&prefetchable).Stage == FailureStage::BarResourcePrefetchable &&
+          OnlyResult(&prefetchable).BarPrefetchable &&
+          prefetchable.Devices[0].MemReadCount == 0,
+          "standalone probe matches the kernel rejection of prefetchable BAR0");
 }
 
 static void TestFailedMemRead() {
@@ -436,8 +618,11 @@ static void TestReadOnlyEnforcement() {
     fixture.Devices[0] = MakeValidPci();
     ProbeSummary summary = RunFixture(&fixture);
     Check(summary.ControllersFound == 1, "read-only test controller found");
-    Check(fixture.Devices[0].ConfigReadCount == 3,
-          "only identity, class, and BAR0 PCI config reads used");
+    Check(fixture.Devices[0].ConfigReadCount == 5,
+          "only identity, class, command, header, and BAR0 config reads used");
+    Check(fixture.Devices[0].BarLow == 0x80000000U &&
+          fixture.Devices[0].CommandAndStatus == 0x00000007U,
+          "read-only probe leaves every PCI configuration value unchanged");
     Check(fixture.Devices[0].MemReadCount == 8,
           "only fixed capability dwords read");
     Check(fixture.Devices[0].BarReadCount == 1,
@@ -534,7 +719,7 @@ static void TestSarahDtDescriptorReadOnlyProbe() {
           OnlyResult(&fixture).VendorId == 0x8086 &&
           OnlyResult(&fixture).DeviceId == 0x06ED,
           "SARAH_DT PCI controller identity remains bound to descriptor validation");
-    Check(fixture.Devices[0].ConfigReadCount == 3 &&
+    Check(fixture.Devices[0].ConfigReadCount == 5 &&
           fixture.Devices[0].BarReadCount == 1 &&
           fixture.Devices[0].MemReadCount == 8,
           "accepted descriptor uses only bounded identity/config/MMIO reads");
@@ -556,7 +741,10 @@ static void TestSarahDtBarConfigurationMismatchStages() {
     Check(widthMismatch.Stage == FailureStage::BarResourceWidthMismatch,
           "same SARAH_DT base with a 64-bit PCI BAR reports width disagreement");
     Check(widthMismatch.BarConfigurationBase == 0xE1020000ULL &&
-          widthMismatch.BarConfigurationWidth == 64 && memReadCount == 0,
+          widthMismatch.BarConfigurationWidth == 64 && memReadCount == 0 &&
+          widthMismatch.HasBarWidthAgreement && !widthMismatch.BarWidthAgreement &&
+          widthMismatch.HasBarBaseAgreement && widthMismatch.BarBaseAgreement &&
+          widthMismatch.HasBarAgreementResult && !widthMismatch.BarAgreementResult,
           "width disagreement retains both values and blocks MMIO");
 
     ProbeResult baseMismatch = RunResourceValidationFixture(
@@ -564,7 +752,10 @@ static void TestSarahDtBarConfigurationMismatchStages() {
     Check(baseMismatch.Stage == FailureStage::BarResourceBaseMismatch,
           "SARAH_DT resource base differing from PCI BAR reports base disagreement");
     Check(baseMismatch.BarConfigurationBase == 0xE1000000ULL &&
-          baseMismatch.BarConfigurationWidth == 32 && memReadCount == 0,
+          baseMismatch.BarConfigurationWidth == 32 && memReadCount == 0 &&
+          baseMismatch.HasBarWidthAgreement && baseMismatch.BarWidthAgreement &&
+          baseMismatch.HasBarBaseAgreement && !baseMismatch.BarBaseAgreement &&
+          baseMismatch.HasBarAgreementResult && !baseMismatch.BarAgreementResult,
           "base disagreement retains both values and blocks MMIO");
 }
 
@@ -761,6 +952,9 @@ int main() {
     RunCase("32-bit and 64-bit BAR handling", TestBar32And64Handling);
     RunCase("resource arithmetic overflow", TestResourceArithmeticOverflow);
     RunCase("insufficient aperture", TestInsufficientAperture);
+    RunCase("PCI BAR configuration read failures", TestPciConfigurationFailureCapture);
+    RunCase("PCI command and header gates", TestPciHeaderAndCommandGates);
+    RunCase("invalid BAR encodings and prefetch policy", TestInvalidBarEncodingsAndPrefetchablePolicy);
     RunCase("failed Mem.Read", TestFailedMemRead);
     RunCase("valid capability decoding", TestValidCapabilityDecoding);
     RunCase("malformed capability header", TestMalformedCapabilityHeader);

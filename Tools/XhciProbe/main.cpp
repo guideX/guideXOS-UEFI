@@ -1,5 +1,6 @@
 #include <Uefi.h>
 #include <Protocol/PciIo.h>
+#include <Protocol/SimpleFileSystem.h>
 
 #include "xhci_probe_core.h"
 
@@ -15,15 +16,59 @@ struct UefiBarQueryContext {
     EFI_PCI_IO_PROTOCOL* Pci;
 };
 
+struct ShellParametersProtocol {
+    CHAR16** Argv;
+    UINTN Argc;
+    EFI_FILE_HANDLE StdIn;
+    EFI_FILE_HANDLE StdOut;
+    EFI_FILE_HANDLE StdErr;
+};
+static_assert(offsetof(ShellParametersProtocol, StdOut) == 24,
+              "UEFI x64 shell parameter protocol layout must match the spec");
+
 static EFI_SIMPLE_TEXT_OUTPUT_PROTOCOL* gConsole = nullptr;
 static EFI_BOOT_SERVICES* gBootServices = nullptr;
+static EFI_FILE_HANDLE gShellStdOut = nullptr;
+static bool gShellStdOutFailureReported = false;
+static EFI_GUID gShellParametersProtocolGuid = {
+    0x752F3136, 0x4E16, 0x4FDC,
+    { 0xA2, 0x2A, 0xE5, 0xF4, 0x68, 0x12, 0xF4, 0xCA }
+};
 
 static_assert(sizeof(wchar_t) == sizeof(CHAR16),
               "UEFI console string literals must use 16-bit Windows wchar_t");
 
-static void ConsoleWrite(const CHAR16* text) {
+static UINTN TextLength(const CHAR16* text) {
+    UINTN length = 0;
+    if (text == nullptr) return 0;
+    while (text[length] != 0) ++length;
+    return length;
+}
+
+static void ConsoleOnlyWrite(const CHAR16* text) {
     if (gConsole != nullptr && gConsole->OutputString != nullptr && text != nullptr)
         (void)gConsole->OutputString(gConsole, (CHAR16*)text);
+}
+
+static void ConsoleOnlyWrite(const wchar_t* text) {
+    ConsoleOnlyWrite((const CHAR16*)text);
+}
+
+static void ConsoleWrite(const CHAR16* text) {
+    if (text == nullptr) return;
+    if (gShellStdOut != nullptr && gShellStdOut->Write != nullptr) {
+        UINTN byteCount = TextLength(text) * sizeof(CHAR16);
+        UINTN written = byteCount;
+        EFI_STATUS status = gShellStdOut->Write(
+            gShellStdOut, &written, (VOID*)text);
+        if (!EFI_ERROR(status) && written == byteCount) return;
+        gShellStdOut = nullptr;
+        if (!gShellStdOutFailureReported) {
+            gShellStdOutFailureReported = true;
+            ConsoleOnlyWrite(L"Shell stdout capture failed; using firmware console.\r\n");
+        }
+    }
+    ConsoleOnlyWrite(text);
 }
 
 static void ConsoleWrite(const wchar_t* text) {
@@ -72,6 +117,10 @@ static const wchar_t* FailureStageName(guideXOS::xhci_probe::FailureStage stage)
     case FailureStage::ReadIdentity: return L"PCI identity read";
     case FailureStage::ReadClass: return L"PCI class read";
     case FailureStage::InvalidBdf: return L"invalid PCI location";
+    case FailureStage::ReadPciCommand: return L"PCI command-register read";
+    case FailureStage::ReadPciHeaderType: return L"PCI header-type read";
+    case FailureStage::UnsupportedHeaderType: return L"unsupported PCI header type";
+    case FailureStage::PciMemoryDecodingDisabled: return L"PCI memory decoding disabled";
     case FailureStage::ReadBarConfiguration: return L"BAR0 configuration read";
     case FailureStage::InvalidBarConfiguration: return L"unsupported BAR0 configuration";
     case FailureStage::GetBarAttributes: return L"GetBarAttributes";
@@ -84,6 +133,7 @@ static const wchar_t* FailureStageName(guideXOS::xhci_probe::FailureStage stage)
     case FailureStage::BarResourceWidthMismatch: return L"BAR0 resource width disagrees with PCI BAR0";
     case FailureStage::MissingBarResourceBase: return L"BAR0 resource base is zero";
     case FailureStage::BarResourceBaseMismatch: return L"BAR0 resource base disagrees with PCI BAR0";
+    case FailureStage::BarResourcePrefetchable: return L"prefetchable BAR0 is outside the kernel contract";
     case FailureStage::BarResourceBaseBelowMmio: return L"BAR0 resource base is below MMIO range";
     case FailureStage::InvalidBarResourceRange: return L"invalid BAR0 maximum or aperture range";
     case FailureStage::BarResourceMaximumEncodingMismatch: return L"BAR0 maximum encoding changed after parsing";
@@ -99,9 +149,48 @@ static const wchar_t* FailureStageName(guideXOS::xhci_probe::FailureStage stage)
     }
 }
 
+static void PrintReadStatus(bool attempted, uint64_t status) {
+    if (!attempted) ConsoleWrite(L"not attempted");
+    else if (status == 0) ConsoleWrite(L"EFI_SUCCESS");
+    else ConsoleWriteHex(status, 16);
+}
+
+static const wchar_t* BarEncodingName(
+        guideXOS::xhci_probe::PciBarEncoding encoding) {
+    using guideXOS::xhci_probe::PciBarEncoding;
+    switch (encoding) {
+    case PciBarEncoding::Io: return L"I/O";
+    case PciBarEncoding::Memory32: return L"MEM32";
+    case PciBarEncoding::Memory64: return L"MEM64";
+    case PciBarEncoding::ReservedMemory1: return L"reserved-mem-type-1";
+    case PciBarEncoding::ReservedMemory3: return L"reserved-mem-type-3";
+    default: return L"unknown";
+    }
+}
+
+static void PrintComparedValue(bool checked, bool equal,
+        const wchar_t* name, uint64_t pciValue, uint64_t firmwareValue,
+        uint32_t digits) {
+    ConsoleWrite(L"  BAR ");
+    ConsoleWrite(name);
+    ConsoleWrite(L" agreement=");
+    if (!checked) {
+        ConsoleWrite(L"NOT CHECKED\r\n");
+        return;
+    }
+    ConsoleWrite(equal ? L"PASS" : L"FAIL");
+    ConsoleWrite(L" PCI=");
+    if (digits == 0) ConsoleWriteDecimal((uint32_t)pciValue);
+    else ConsoleWriteHex(pciValue, digits);
+    ConsoleWrite(L" FW=");
+    if (digits == 0) ConsoleWriteDecimal((uint32_t)firmwareValue);
+    else ConsoleWriteHex(firmwareValue, digits);
+    ConsoleWrite(L"\r\n");
+}
+
 static void PrintController(const guideXOS::xhci_probe::ProbeResult* result) {
     using namespace guideXOS::xhci_probe;
-    ConsoleWrite(L"\r\nPCI controller: ");
+    ConsoleWrite(L"\r\nPCI ");
     ConsoleWriteHex(result->PciLocation.Segment, 4);
     ConsoleWrite(L":");
     ConsoleWriteHex(result->PciLocation.Bus, 2);
@@ -109,145 +198,197 @@ static void PrintController(const guideXOS::xhci_probe::ProbeResult* result) {
     ConsoleWriteHex(result->PciLocation.Device, 2);
     ConsoleWrite(L".");
     ConsoleWriteHex(result->PciLocation.Function, 1);
-    ConsoleWrite(L"\r\n  Vendor ID: ");
+    ConsoleWrite(L" id=");
     ConsoleWriteHex(result->VendorId, 4);
-    ConsoleWrite(L"  Device ID: ");
+    ConsoleWrite(L":");
     ConsoleWriteHex(result->DeviceId, 4);
-    ConsoleWrite(L"\r\n  PCI class/subclass/interface: ");
+    ConsoleWrite(L" class=");
     ConsoleWriteHex(result->ClassCode, 2);
     ConsoleWrite(L"/");
     ConsoleWriteHex(result->Subclass, 2);
     ConsoleWrite(L"/");
     ConsoleWriteHex(result->ProgrammingInterface, 2);
-    ConsoleWrite(L"\r\n  GetBarAttributes EFI_STATUS=");
-    if (result->Bar.HasGetBarAttributesStatus)
-        ConsoleWriteHex(result->Bar.GetBarAttributesStatus, 16);
-    else
-        ConsoleWrite(L"not called");
-    ConsoleWrite(L"\r\n  BAR0 firmware resource: ");
-    ConsoleWrite(result->BarUsable ? L"usable" : L"unusable");
     ConsoleWrite(L"\r\n");
-    if (result->Bar.HasDescriptorHeader) {
-        ConsoleWrite(L"  Descriptor type=");
-        ConsoleWriteHex(result->Bar.DescriptorType, 2);
-        ConsoleWrite(L"  payload length=");
-        ConsoleWriteHex(result->Bar.DescriptorLength, 4);
-        ConsoleWrite(L"\r\n");
+
+    ConsoleWrite(L"  Header=");
+    if (result->HasPciHeaderType) ConsoleWriteHex(result->PciHeaderType, 2);
+    else ConsoleWrite(L"unavailable");
+    ConsoleWrite(L" read=");
+    PrintReadStatus(result->PciHeaderTypeReadAttempted,
+                    result->PciHeaderTypeReadStatus);
+    ConsoleWrite(L"\r\n  Command=");
+    if (result->HasPciCommand) {
+        ConsoleWriteHex(result->PciCommand, 4);
+        ConsoleWrite(result->PciCommand & (1U << 1) ?
+            L" MEM-decode=ON" : L" MEM-decode=OFF");
     } else {
-        ConsoleWrite(L"  Descriptor header: unavailable\r\n");
+        ConsoleWrite(L"unavailable");
+    }
+    ConsoleWrite(L" read=");
+    PrintReadStatus(result->PciCommandReadAttempted,
+                    result->PciCommandReadStatus);
+    ConsoleWrite(L"\r\n");
+
+    ConsoleWrite(L"  BAR0 raw=");
+    if (result->HasRawBar0) ConsoleWriteHex(result->RawBar0, 8);
+    else ConsoleWrite(L"unavailable");
+    ConsoleWrite(L" kind=");
+    ConsoleWrite(BarEncodingName(result->BarEncoding));
+    ConsoleWrite(L" read=");
+    PrintReadStatus(result->Bar0ConfigurationReadAttempted,
+                    result->Bar0ConfigurationReadStatus);
+    ConsoleWrite(L"\r\n");
+    if (result->Bar1ConfigurationReadAttempted) {
+        ConsoleWrite(L"  BAR1 raw=");
+        if (result->HasRawBar1) ConsoleWriteHex(result->RawBar1, 8);
+        else ConsoleWrite(L"unavailable");
+        ConsoleWrite(L" read=");
+        PrintReadStatus(true, result->Bar1ConfigurationReadStatus);
+        ConsoleWrite(L"\r\n");
+    }
+    ConsoleWrite(L"  BAR0 decode=");
+    if (result->HasDecodedBarConfiguration) {
+        ConsoleWriteHex(result->BarConfigurationBase, 16);
+        ConsoleWrite(L" width=");
+        ConsoleWriteDecimal(result->BarConfigurationWidth);
+        ConsoleWrite(result->BarPrefetchable ? L" prefetch=yes" : L" prefetch=no");
+    } else {
+        ConsoleWrite(L"unavailable");
+    }
+    ConsoleWrite(L"\r\n");
+
+    ConsoleWrite(L"  GetBarAttributes=");
+    PrintReadStatus(result->Bar.HasGetBarAttributesStatus,
+                    result->Bar.GetBarAttributesStatus);
+    if (result->HasResourceQueryOutcomeStatus &&
+        result->ResourceQueryOutcomeStatus != result->Bar.GetBarAttributesStatus) {
+        ConsoleWrite(L" query-result=");
+        PrintReadStatus(true, result->ResourceQueryOutcomeStatus);
+    }
+    if (result->Bar.HasSupportedAttributes)
+        ConsoleWrite(L" supported=");
+    if (result->Bar.HasSupportedAttributes)
+        ConsoleWriteHex(result->Bar.SupportedAttributes, 16);
+    ConsoleWrite(L"\r\n");
+
+    if (result->Bar.HasDescriptorHeader) {
+        ConsoleWrite(L"  Descriptor=");
+        ConsoleWriteHex(result->Bar.DescriptorType, 2);
+        ConsoleWrite(L" len=");
+        ConsoleWriteHex(result->Bar.DescriptorLength, 4);
+    } else {
+        ConsoleWrite(L"  Descriptor=unavailable");
     }
     if (result->Bar.HasQwordFields) {
-        ConsoleWrite(L"  Raw resource type=");
+        ConsoleWrite(L" type=");
         ConsoleWriteHex(result->Bar.ResourceType, 2);
-        ConsoleWrite(L"  general flags=");
+        ConsoleWrite(L" flags=");
         ConsoleWriteHex(result->Bar.GeneralFlags, 2);
-        ConsoleWrite(L"  specific flags=");
+        ConsoleWrite(L"/");
         ConsoleWriteHex(result->Bar.SpecificFlags, 2);
-        ConsoleWrite(L"  granularity=");
+        ConsoleWrite(L" gran=");
         ConsoleWriteHex(result->Bar.RawGranularity, 16);
-        ConsoleWrite(L"\r\n  Raw base=");
+        if (result->Bar.DescriptorValid) {
+            ConsoleWrite(L" UEFI-width=");
+            ConsoleWriteDecimal(result->Bar.AddressWidth);
+        } else {
+            ConsoleWrite(L" UEFI-width=invalid");
+        }
+        ConsoleWrite(L"\r\n  FW min=");
         ConsoleWriteHex(result->Bar.RawBase, 16);
-        ConsoleWrite(L"  max=");
+        ConsoleWrite(L" max=");
         ConsoleWriteHex(result->Bar.RawMaximum, 16);
-        ConsoleWrite(L"  translation=");
-        ConsoleWriteHex(result->Bar.RawTranslationOffset, 16);
-        ConsoleWrite(L"  length=");
+        ConsoleWrite(L" len=");
         ConsoleWriteHex(result->Bar.RawLength, 16);
+        ConsoleWrite(L"\r\n  FW translation=");
+        ConsoleWriteHex(result->Bar.RawTranslationOffset, 16);
+        if (result->Bar.RawLength != 0 && result->Bar.RawBase <=
+                UINT64_MAX - (result->Bar.RawLength - 1)) {
+            ConsoleWrite(L" range-end=");
+            ConsoleWriteHex(result->Bar.RawBase + result->Bar.RawLength - 1, 16);
+        } else {
+            ConsoleWrite(L" range-end=unavailable");
+        }
+        ConsoleWrite(L"\r\n  Max interpretation=");
+        if (!result->Bar.DescriptorValid) ConsoleWrite(L"invalid/unavailable");
+        else if (result->Bar.MaximumEncoding ==
+                guideXOS::pci_resource::ResourceMaximumEncoding::EDK2AlignmentMask)
+            ConsoleWrite(L"EDK II alignment mask");
+        else ConsoleWrite(L"inclusive end");
         ConsoleWrite(L"\r\n");
     } else if (result->Bar.HasDescriptorHeader) {
-        ConsoleWrite(L"  QWORD fields: unavailable (type/length unsupported)\r\n");
-    }
-    if (result->Bar.HasListTail) {
-        ConsoleWrite(L"  Bytes after first descriptor=");
-        ConsoleWriteHex(result->Bar.ListTailByte0, 2);
-        ConsoleWrite(L" ");
-        ConsoleWriteHex(result->Bar.ListTailByte1, 2);
-        ConsoleWrite(result->Bar.ListTailByte0 == 0x79 ?
-            L"  (End Tag, second byte is checksum)" :
-            L"  (expected End Tag 0x79 for single-range form)");
+        ConsoleWrite(L"\r\n  Firmware resource fields=unavailable\r\n");
+    } else {
         ConsoleWrite(L"\r\n");
     }
-    if (result->HasBarInfo) {
-        ConsoleWrite(L"  PCI BAR0 configuration base=");
-        ConsoleWriteHex(result->BarConfigurationBase, 16);
-        ConsoleWrite(L"  width=");
-        ConsoleWriteDecimal(result->BarConfigurationWidth);
-        ConsoleWrite(L"\r\n  Parser: ");
-        ConsoleWrite(result->Bar.DescriptorValid ? L"accepted" : L"rejected");
-        ConsoleWrite(L"  BAR0 supported attributes=");
-        ConsoleWriteHex(result->Bar.SupportedAttributes, 16);
-        if (result->Bar.DescriptorValid) {
-            ConsoleWrite(L"\r\n  Validated width=");
-            ConsoleWriteDecimal(result->Bar.AddressWidth);
-            ConsoleWrite(L"  base=");
-            ConsoleWriteHex(result->Bar.Base, 16);
-            ConsoleWrite(L"  length=");
-            ConsoleWriteHex(result->Bar.Length, 16);
-            ConsoleWrite(L"  max=");
-            ConsoleWriteHex(result->Bar.Maximum, 16);
-            ConsoleWrite(L"  max interpretation=");
-            ConsoleWrite(result->Bar.MaximumEncoding ==
-                    guideXOS::pci_resource::ResourceMaximumEncoding::EDK2AlignmentMask ?
-                L"EDK2 alignment mask" : L"inclusive end");
-            ConsoleWrite(L"  checked range end=");
-            ConsoleWriteHex(result->Bar.Base + result->Bar.Length - 1, 16);
-            ConsoleWrite(L"  translation=");
-            ConsoleWriteHex(result->Bar.TranslationOffset, 16);
-        }
-        ConsoleWrite(result->BarPrefetchable ? L"  prefetchable=yes" :
-                                                  L"  prefetchable=no");
-    } else if (result->BarConfigurationBase != 0) {
-        ConsoleWrite(L"  config base=");
-        ConsoleWriteHex(result->BarConfigurationBase, 16);
-        ConsoleWrite(L"  config width=");
-        ConsoleWriteDecimal(result->BarConfigurationWidth);
-    }
+
+    PrintComparedValue(result->HasBarWidthAgreement, result->BarWidthAgreement,
+        L"width", result->BarConfigurationWidth,
+        result->Bar.AddressWidth, 0);
+    PrintComparedValue(result->HasBarBaseAgreement, result->BarBaseAgreement,
+        L"base", result->BarConfigurationBase, result->Bar.Base, 16);
+    ConsoleWrite(L"  Gates: PCI-MEM=");
+    if (!result->HasPciCommand) ConsoleWrite(L"NOT CHECKED");
+    else ConsoleWrite(result->PciCommand & (1U << 1) ? L"PASS" : L"FAIL");
+    ConsoleWrite(L" BAR-config=");
+    ConsoleWrite(result->HasDecodedBarConfiguration ? L"PASS" : L"FAIL");
+    ConsoleWrite(L" BAR-agree=");
+    if (!result->HasBarAgreementResult) ConsoleWrite(L"NOT CHECKED");
+    else ConsoleWrite(result->BarAgreementResult ? L"PASS" : L"FAIL");
+    ConsoleWrite(L" FW-resource=");
+    if (!result->HasResourceValidationResult) ConsoleWrite(L"NOT CHECKED");
+    else ConsoleWrite(result->BarUsable ? L"PASS" : L"FAIL");
     ConsoleWrite(L"\r\n");
+
+    if (result->Stage == FailureStage::None) {
+        ConsoleWrite(L"  Capability reads=PASS\r\n");
+    } else if (result->CapabilityReadAttempted) {
+        ConsoleWrite(L"  Capability reads=FAIL stage=");
+        ConsoleWrite(FailureStageName(result->Stage));
+        ConsoleWrite(L"\r\n");
+    } else {
+        ConsoleWrite(L"  Capability reads=NOT ATTEMPTED\r\n");
+    }
+    if (result->Stage != FailureStage::None) {
+        ConsoleWrite(L"  First failure=");
+        ConsoleWrite(FailureStageName(result->Stage));
+        if (IsErrorStatus(result->FirmwareStatus)) {
+            ConsoleWrite(L" status=");
+            ConsoleWriteHex(result->FirmwareStatus, 16);
+        }
+        ConsoleWrite(L"\r\n");
+    }
 
     if (result->HasCapabilities) {
         const Capabilities& caps = result->Capability;
-        ConsoleWrite(L"  Controller: xHCI ");
+        ConsoleWrite(L"  xHCI=");
         ConsoleWriteHex(caps.ControllerVersion, 4);
-        ConsoleWrite(L"  CAPLENGTH=");
+        ConsoleWrite(L" CAPLENGTH=");
         ConsoleWriteHex(caps.CapabilityLength, 2);
-        ConsoleWrite(L"\r\n  Slots=");
+        ConsoleWrite(L" slots=");
         ConsoleWriteDecimal(caps.MaximumDeviceSlots);
-        ConsoleWrite(L"  Root ports=");
+        ConsoleWrite(L" ports=");
         ConsoleWriteDecimal(caps.RootPortCount);
-        ConsoleWrite(L"  Interrupters=");
+        ConsoleWrite(L" interrupters=");
         ConsoleWriteDecimal(caps.AdvertisedInterrupters);
-        ConsoleWrite(L"  Scratchpads=");
+        ConsoleWrite(L"\r\n  Scratchpads=");
         ConsoleWriteDecimal(caps.ScratchpadBufferCount);
-        ConsoleWrite(L"\r\n  Context size: ");
-        ConsoleWrite(caps.Uses64ByteContexts ? L"64-byte" : L"32-byte");
-        ConsoleWrite(L"  64-bit addressing: ");
-        ConsoleWrite(caps.Supports64BitAddresses ? L"yes" : L"no");
-        ConsoleWrite(L"\r\n  DBOFF=");
+        ConsoleWrite(caps.Uses64ByteContexts ? L" context=64B" : L" context=32B");
+        ConsoleWrite(caps.Supports64BitAddresses ? L" addr64=yes" : L" addr64=no");
+        ConsoleWrite(L" DBOFF=");
         ConsoleWriteHex(caps.DoorbellOffset, 8);
-        ConsoleWrite(L"  RTSOFF=");
+        ConsoleWrite(L" RTSOFF=");
         ConsoleWriteHex(caps.RuntimeRegisterOffset, 8);
         ConsoleWrite(L"\r\n  HCSPARAMS2=");
         ConsoleWriteHex(caps.HcsParams2, 8);
-        ConsoleWrite(L"  HCSPARAMS3=");
+        ConsoleWrite(L" HCSPARAMS3=");
         ConsoleWriteHex(caps.HcsParams3, 8);
-        ConsoleWrite(L"  HCCPARAMS1=");
+        ConsoleWrite(L" HCCPARAMS1=");
         ConsoleWriteHex(caps.HccParams1, 8);
-        ConsoleWrite(L"\r\n");
         if (caps.HasHccParams2) {
-            ConsoleWrite(L"  HCCPARAMS2=");
+            ConsoleWrite(L" HCCPARAMS2=");
             ConsoleWriteHex(caps.HccParams2, 8);
-            ConsoleWrite(L"\r\n");
         }
-    }
-
-    ConsoleWrite(L"  Status: ");
-    if (result->Stage == FailureStage::None) {
-        ConsoleWrite(L"success; read-only capability inspection complete\r\n");
-    } else {
-        ConsoleWrite(L"failed at ");
-        ConsoleWrite(FailureStageName(result->Stage));
-        if (IsErrorStatus(result->FirmwareStatus))
-            ConsoleWriteStatus(result->FirmwareStatus);
         ConsoleWrite(L"\r\n");
     }
 }
@@ -375,12 +516,24 @@ static void UefiReportSummary(void*,
     PrintSummary(summary);
 }
 
-extern "C" EFI_STATUS EFIAPI efi_main(EFI_HANDLE, EFI_SYSTEM_TABLE* systemTable) {
+extern "C" EFI_STATUS EFIAPI efi_main(EFI_HANDLE imageHandle,
+                                       EFI_SYSTEM_TABLE* systemTable) {
     if (systemTable == nullptr || systemTable->BootServices == nullptr ||
         systemTable->ConOut == nullptr) return EFI_INVALID_PARAMETER;
 
     gConsole = systemTable->ConOut;
     gBootServices = systemTable->BootServices;
+    if (gBootServices->HandleProtocol != nullptr) {
+        ShellParametersProtocol* shellParameters = nullptr;
+        EFI_STATUS shellStatus = gBootServices->HandleProtocol(
+            imageHandle, &gShellParametersProtocolGuid,
+            (VOID**)&shellParameters);
+        if (!EFI_ERROR(shellStatus) && shellParameters != nullptr &&
+            shellParameters->StdOut != nullptr &&
+            shellParameters->StdOut->Write != nullptr) {
+            gShellStdOut = shellParameters->StdOut;
+        }
+    }
     if (gConsole->SetAttribute != nullptr)
         (void)gConsole->SetAttribute(gConsole, 0x07);
     if (gConsole->ClearScreen != nullptr)
@@ -388,6 +541,7 @@ extern "C" EFI_STATUS EFIAPI efi_main(EFI_HANDLE, EFI_SYSTEM_TABLE* systemTable)
 
     ConsoleWrite(L"guideXOS xHCI Diagnostic\r\n");
     ConsoleWrite(L"Read-only UEFI PCI probe; no controller initialization.\r\n");
+    ConsoleWrite(L"Optional UEFI Shell StdOut redirection is supported.\r\n");
     ConsoleWrite(L"Maximum scan: 256 PCI handles, 8 xHCI controllers.\r\n");
 
     EFI_HANDLE* handles = nullptr;
