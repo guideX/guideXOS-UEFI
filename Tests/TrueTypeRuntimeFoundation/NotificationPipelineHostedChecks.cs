@@ -24,6 +24,8 @@ namespace guideXOS.FontTests {
                   bitmap.Provider == SharedFontProviderKind.BitmapAtlas,
                   "notification pipeline uses the production Bitmap provider");
 
+            TimerInterruptDispatchChecks.Run(Check);
+
             CheckServiceRejections();
             ulong bitmapHash = RunProvider("Bitmap", bitmap, bitmapOwner);
 

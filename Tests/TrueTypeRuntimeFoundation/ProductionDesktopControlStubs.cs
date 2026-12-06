@@ -41,11 +41,24 @@ namespace guideXOS {
 namespace guideXOS.Kernel.Drivers {
     public static class Timer {
         public static ulong Ticks;
+        public static ulong InterruptCount;
+
+        public static void OnInterrupt() {
+            Ticks++;
+            InterruptCount++;
+        }
     }
 
     public static class HID {
         public static bool Mouse;
         public static bool Keyboard;
+    }
+}
+
+namespace guideXOS.Kernel.Drivers {
+    public static class PIC {
+        public static void ClearMask(byte irq) { }
+        public static void EndOfInterrupt(byte irq) { }
     }
 }
 

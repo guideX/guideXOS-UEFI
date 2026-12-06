@@ -1193,10 +1193,11 @@ public static class IDT {
                 BootConsole.WriteLine("IRQ0");
             }
             
-            // Update timer ticks
-            Timer.OnInterrupt();
+            // Update timer ticks and dispatch registered timer callbacks
+            // (including animation updates) before the IRQ0 path returns.
+            Interrupts.HandleTimerInterrupt();
             
-            // Debug: after Timer.OnInterrupt
+            // Debug: after timer ticks and registered handlers
             if (logIrq0) {
                 BootConsole.WriteLine("TOK");
             }
