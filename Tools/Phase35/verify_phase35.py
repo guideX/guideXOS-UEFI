@@ -15,12 +15,18 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "Tools" / "Phase24"))
 sys.path.insert(0, str(ROOT / "Tools" / "Phase27"))
 from verify_phase24 import Rejected, read_descriptor, validate  # noqa: E402
-from verify_phase27 import verify_map  # noqa: E402
+from verify_phase27 import BASE as KERNEL_BASE  # noqa: E402
 
 from phase35_flags import PHASE35_FLAGS  # noqa: E402
 
 BASE_FLAGS = 0x0F
 PHASE26 = 1 << 4
+PERSISTENT_READ_SYMBOL = "guidexos_pal_persistent_storage_read"
+FORBIDDEN_LINK_INPUTS = (
+    "kernel32.lib", "user32.lib", "advapi32.lib", "ole32.lib", "ntdll.lib",
+    "ws2_32.lib", "kernel32.dll", "user32.dll", "advapi32.dll", "ole32.dll",
+    "ntdll.dll", "ws2_32.dll",
+)
 
 
 def map_metrics(map_path: Path) -> dict:
@@ -91,6 +97,39 @@ def negative_matrix(image: bytes, descriptor_bytes: bytes,
     return cases
 
 
+def verify_phase35_map(map_path: Path, link_response: Path,
+                       mode: str) -> dict:
+    """Validate Phase 35's dedicated PAL contract for the selected proof."""
+    map_text = map_path.read_text(errors="replace")
+    symbol_pattern = re.compile(
+        rf"^\s*[0-9A-Fa-f]{{4}}:[0-9A-Fa-f]{{8}}\s+"
+        rf"{re.escape(PERSISTENT_READ_SYMBOL)}\s+([0-9A-Fa-f]{{16}})\s+f\s+",
+        re.MULTILINE,
+    )
+    match = symbol_pattern.search(map_text)
+    if mode == "no-read":
+        if match:
+            raise Rejected("PERSISTENT_READ_PAL_SYMBOL_UNEXPECTED")
+        symbol_address = None
+    else:
+        if not match:
+            raise Rejected("PERSISTENT_READ_PAL_SYMBOL_MISSING")
+        address = int(match.group(1), 16)
+        if address < KERNEL_BASE or address - KERNEL_BASE >= 0x10000000:
+            raise Rejected("PERSISTENT_READ_PAL_SYMBOL_RANGE")
+        symbol_address = f"0x{address:016x}"
+
+    response_text = link_response.read_text(errors="replace").lower()
+    foreign = [name for name in FORBIDDEN_LINK_INPUTS if name in response_text]
+    if foreign:
+        raise Rejected("WINDOWS_LINK_INPUT:" + ",".join(foreign))
+    return {
+        "persistentReadSymbolAddress": symbol_address,
+        "noReadMode": mode == "no-read",
+        "foreignLinkInputs": foreign,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("image", type=Path)
@@ -104,15 +143,8 @@ def main() -> int:
     image = args.image.read_bytes()
     descriptor_bytes = args.descriptor.read_bytes()
     descriptor = validate_mode(image, descriptor_bytes, args.mode)
-    map_text = args.map.read_text(errors="replace")
-    if "guidexos_pal_persistent_storage_read" not in map_text:
-        raise Rejected("PERSISTENT_READ_PAL_SYMBOL_MISSING")
-    link = verify_map(args.map, args.link_response)
+    link = verify_phase35_map(args.map, args.link_response, args.mode)
     metrics = map_metrics(args.map)
-    if any(name in args.link_response.read_text(errors="replace").lower()
-           for name in ("kernel32.lib", "user32.lib", "advapi32.lib",
-                        "ole32.lib", "ntdll.lib", "ws2_32.lib")):
-        raise Rejected("WINDOWS_LINK_INPUT")
     phase34_map = ROOT / "out" / "dotnet" / "phase34-managed-resource-read" / "payloads" / "success" / "guidexos.map"
     dependency_delta = None
     if phase34_map.is_file():
@@ -136,7 +168,9 @@ def main() -> int:
         "tlsDirectory": False,
         "rwxSections": 0,
         "pal": link,
-        "persistentReadPalSymbol": "guidexos_pal_persistent_storage_read",
+        "persistentReadPalSymbol": (
+            PERSISTENT_READ_SYMBOL if args.mode != "no-read" else None
+        ),
         "mapMetrics": metrics,
         "phase34DependencyDelta": dependency_delta,
         "negativeCases": negative_matrix(image, descriptor_bytes, args.mode),
