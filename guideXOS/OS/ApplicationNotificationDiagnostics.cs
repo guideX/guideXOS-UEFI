@@ -13,7 +13,9 @@ namespace guideXOS.OS {
 
         internal static uint NextRequestId() {
 #if FONT_GUEST_QUALIFICATION
-            if (_nextRequestId == uint.MaxValue) _nextRequestId = 0;
+            // The freestanding kernel core library has no UInt32.MaxValue
+            // member; keep this compile-time bound compatible with its API.
+            if (_nextRequestId == 0xFFFFFFFFU) _nextRequestId = 0;
             _nextRequestId++;
             if (_nextRequestId == 0) _nextRequestId = 1;
             return _nextRequestId;
