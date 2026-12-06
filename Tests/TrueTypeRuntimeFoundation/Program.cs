@@ -572,5 +572,9 @@ namespace guideXOS.Graph {
             if (x < 0 || y < 0 || x >= Width || y >= Height) return 0;
             return _pixels[y * Width + x];
         }
+
+        public uint GetPoint(int x, int y) {
+            return GetPixel(x, y);
+        }
     }
 }

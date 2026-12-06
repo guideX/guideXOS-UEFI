@@ -26,6 +26,7 @@ namespace guideXOS.FontTests {
             CheckFittedControlLabels(bitmapFont, fontBytes);
             CheckProductionMessageBox(bitmapFont, fontBytes);
             CheckProductionNotificationLifecycle(bitmapFont, fontBytes);
+            _failures += NotificationPipelineHostedChecks.Run(fontBytes);
 
             Console.WriteLine("FONTS4 hosted layout and UI checks: " +
                               _checks + ", failures: " + _failures);

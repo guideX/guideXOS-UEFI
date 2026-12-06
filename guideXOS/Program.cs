@@ -1933,6 +1933,13 @@ unsafe class Program {
         SetUefiFrameBreadcrumb(6, 0, 600);
         _uefiMultiFrameLastCodeAddress = Native.ReadCallSite();
         Framebuffer.Update();
+#if FONT_GUEST_QUALIFICATION
+        unsafe {
+            NotificationManager.RecordPresentationSample(
+                Framebuffer.VideoMemory, Framebuffer.Width,
+                Framebuffer.Height);
+        }
+#endif
 #if UEFI_DIAGNOSTIC_BM1
         BareMetalMilestones.DesktopFrame();
 #endif

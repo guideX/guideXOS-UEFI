@@ -19,7 +19,19 @@ namespace guideXOS {
     }
 
     public static class Animator {
-        public static void AddAnimation(Animation animation) { }
+        private static readonly List<Animation> _animations =
+            new List<Animation>();
+
+        public static void AddAnimation(Animation animation) {
+            if (animation != null) _animations.Add(animation);
+        }
+
+        internal static void AdvanceMostRecentAnimationToEnd() {
+            if (_animations.Count == 0) return;
+            Animation animation = _animations[_animations.Count - 1];
+            animation.Value = animation.MaximumValue;
+        }
+
         public static void DisposeAnimation(Animation animation) {
             if (animation != null) animation.Dispose();
         }
