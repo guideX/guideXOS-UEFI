@@ -583,20 +583,130 @@ static void TestMalformedCapabilityHeader() {
           "zero CAPLENGTH rejected");
     Check(fixture.Devices[0].MemReadCount == 1,
           "malformed initial header stops subsequent reads");
+
+    Fixture malformedBcd = {};
+    malformedBcd.Count = 1;
+    malformedBcd.Devices[0] = MakeValidPci();
+    malformedBcd.Devices[0].Registers[0] = (0x01A0U << 16) | 0x20U;
+    summary = RunFixture(&malformedBcd);
+    Check(summary.ControllersFound == 1 &&
+          OnlyResult(&malformedBcd).Stage == FailureStage::MalformedCapabilityHeader,
+          "non-BCD HCIVERSION rejected");
 }
 
-static void TestScratchpadDecoding() {
+static bool DecodeScratchpadWord(uint32_t raw, Capabilities* capabilities,
+                                 uint32_t hcs1 = 32U | (8U << 8) | (4U << 24)) {
     Fixture fixture = {};
     fixture.Count = 1;
     fixture.Devices[0] = MakeValidPci();
+    fixture.Devices[0].Registers[1] = hcs1;
+    fixture.Devices[0].Registers[2] = raw;
     ProbeSummary summary = RunFixture(&fixture);
-    Check(summary.ControllersFound == 1, "scratchpad controller found");
-    Check(OnlyResult(&fixture).Capability.ScratchpadBufferCount == 67,
-          "Hi and Lo scratchpad fields combined");
-    Check(OnlyResult(&fixture).Capability.Uses64ByteContexts,
+    if (summary.ControllersFound != 1 || !OnlyResult(&fixture).HasCapabilities)
+        return false;
+    *capabilities = OnlyResult(&fixture).Capability;
+    return true;
+}
+
+static void TestScratchpadDecoding() {
+    Capabilities caps = {};
+    Check(DecodeScratchpadWord(0x84000054U, &caps),
+          "SPARE_CAR_PC HCSPARAMS2 is accepted");
+    Check(caps.HcsParams2 == 0x84000054U &&
+          caps.ScratchpadBuffersHigh == 0 && caps.ScratchpadBuffersLow == 16 &&
+          caps.ScratchpadBufferCount == 16 && caps.SupportsScratchpadRestore,
+          "physical HCSPARAMS2 decodes as high 0, low 16, count 16, SPR set");
+
+    Check(DecodeScratchpadWord(0, &caps) && caps.ScratchpadBufferCount == 0,
+          "zero scratchpad fields decode to zero");
+    Check(DecodeScratchpadWord(31U << 27, &caps) &&
+          caps.ScratchpadBuffersHigh == 0 && caps.ScratchpadBuffersLow == 31 &&
+          caps.ScratchpadBufferCount == 31,
+          "low-field-only scratchpad value decodes");
+    Check(DecodeScratchpadWord(31U << 21, &caps) &&
+          caps.ScratchpadBuffersHigh == 31 && caps.ScratchpadBuffersLow == 0 &&
+          caps.ScratchpadBufferCount == 992,
+          "high-field-only scratchpad value decodes");
+    Check(DecodeScratchpadWord((5U << 21) | (13U << 27), &caps) &&
+          caps.ScratchpadBuffersHigh == 5 && caps.ScratchpadBuffersLow == 13 &&
+          caps.ScratchpadBufferCount == 173,
+          "mixed scratchpad fields decode in high-then-low order");
+    Check(DecodeScratchpadWord(0xFBE00000U, &caps) &&
+          caps.ScratchpadBuffersHigh == 31 && caps.ScratchpadBuffersLow == 31 &&
+          caps.ScratchpadBufferCount == 1023,
+          "maximum 10-bit scratchpad count decodes");
+
+    uint32_t reservedVariant = (3U << 21) | (2U << 27) | 0x001FFF00U |
+                              0x000000FFU | (1U << 26);
+    Check(DecodeScratchpadWord(reservedVariant, &caps,
+          (32U | (8U << 8) | 0x00F80000U | (4U << 24))) &&
+          caps.ScratchpadBuffersHigh == 3 && caps.ScratchpadBuffersLow == 2 &&
+          caps.ScratchpadBufferCount == 98,
+          "reserved HCSPARAMS1/2 bits do not alter scratchpad decoding");
+
+    Fixture invalidRestore = {};
+    invalidRestore.Count = 1;
+    invalidRestore.Devices[0] = MakeValidPci();
+    invalidRestore.Devices[0].Registers[2] = 1U << 26;
+    ProbeSummary summary = RunFixture(&invalidRestore);
+    Check(summary.ControllersFound == 1 &&
+          OnlyResult(&invalidRestore).Stage == FailureStage::InvalidCapabilities,
+          "SPR set with zero scratchpads is rejected");
+
+    Check(caps.Uses64ByteContexts,
           "context-size capability decoded");
-    Check(OnlyResult(&fixture).Capability.Supports64BitAddresses,
+    Check(caps.Supports64BitAddresses,
           "64-bit addressing capability decoded");
+}
+
+static void TestInterrupterBoundaries() {
+    Fixture maximum = {};
+    maximum.Count = 1;
+    maximum.Devices[0] = MakeValidPci();
+    maximum.Devices[0].Resource.Length = 0x10000;
+    maximum.Devices[0].Resource.Maximum =
+        maximum.Devices[0].Resource.Base + 0xFFFFU;
+    maximum.Devices[0].Registers[1] = 32U | (1024U << 8) | (4U << 24);
+    ProbeSummary summary = RunFixture(&maximum);
+    Check(summary.ControllersFound == 1 && OnlyResult(&maximum).HasCapabilities &&
+          OnlyResult(&maximum).Capability.AdvertisedInterrupters == 1024,
+          "maximum specification interrupter count 1024 is accepted");
+
+    Fixture aboveMaximum = {};
+    aboveMaximum.Count = 1;
+    aboveMaximum.Devices[0] = MakeValidPci();
+    aboveMaximum.Devices[0].Resource.Length = 0x10000;
+    aboveMaximum.Devices[0].Resource.Maximum =
+        aboveMaximum.Devices[0].Resource.Base + 0xFFFFU;
+    aboveMaximum.Devices[0].Registers[1] = 32U | (1025U << 8) | (4U << 24);
+    summary = RunFixture(&aboveMaximum);
+    Check(summary.ControllersFound == 1 &&
+          OnlyResult(&aboveMaximum).Stage == FailureStage::InvalidCapabilities,
+          "interrupter count above 1024 is rejected even with a large BAR");
+}
+
+static void TestExtendedCapabilitiesPointerBounds() {
+    Fixture inRange = {};
+    inRange.Count = 1;
+    inRange.Devices[0] = MakeValidPci();
+    inRange.Devices[0].Resource.Length = 0x10000;
+    inRange.Devices[0].Resource.Maximum = inRange.Devices[0].Resource.Base + 0xFFFFU;
+    inRange.Devices[0].Registers[4] = 5U | (0x1000U << 16);
+    ProbeSummary summary = RunFixture(&inRange);
+    Check(summary.ControllersFound == 1 && OnlyResult(&inRange).HasCapabilities &&
+          OnlyResult(&inRange).Capability.ExtendedCapabilitiesOffset == 0x4000U,
+          "HCCPARAMS1 xECP is converted from dwords to bounded byte offset");
+
+    Fixture onePastEnd = {};
+    onePastEnd.Count = 1;
+    onePastEnd.Devices[0] = MakeValidPci();
+    onePastEnd.Devices[0].Resource.Length = 0x10000;
+    onePastEnd.Devices[0].Resource.Maximum = onePastEnd.Devices[0].Resource.Base + 0xFFFFU;
+    onePastEnd.Devices[0].Registers[4] = 5U | (0x4000U << 16);
+    summary = RunFixture(&onePastEnd);
+    Check(summary.ControllersFound == 1 &&
+          OnlyResult(&onePastEnd).Stage == FailureStage::InvalidCapabilities,
+          "xECP dword at the BAR one-past-end boundary is rejected");
 }
 
 static void TestUnsupportedCapabilityOffset() {
@@ -959,6 +1069,8 @@ int main() {
     RunCase("valid capability decoding", TestValidCapabilityDecoding);
     RunCase("malformed capability header", TestMalformedCapabilityHeader);
     RunCase("scratchpad and capability bits", TestScratchpadDecoding);
+    RunCase("interrupter count boundaries", TestInterrupterBoundaries);
+    RunCase("extended capability pointer bounds", TestExtendedCapabilitiesPointerBounds);
     RunCase("unsupported capability offset", TestUnsupportedCapabilityOffset);
     RunCase("read-only enforcement", TestReadOnlyEnforcement);
     RunCase("SARAH_DT EDK II alignment-mask descriptor", TestSarahDtDescriptorReadOnlyProbe);

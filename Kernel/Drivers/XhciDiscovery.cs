@@ -30,6 +30,8 @@ namespace guideXOS.Kernel.Drivers {
             InvalidCapabilityLength,
             InvalidControllerVersion,
             InvalidControllerLimits,
+            InvalidScratchpadParameters,
+            InvalidExtendedCapabilitiesPointer,
             InvalidDoorbellOffset,
             InvalidRuntimeOffset,
             RegisterRangeOutOfBounds
@@ -126,17 +128,25 @@ namespace guideXOS.Kernel.Drivers {
         }
 
         public struct Capabilities {
+            public uint CapabilityHeader;
             public byte CapabilityLength;
             public ushort ControllerVersion;
+            public uint HcsParams1;
             public byte MaximumDeviceSlots;
             public ushort AdvertisedInterruptResources;
             public byte RootPortCount;
             public uint HcsParams2;
             public uint HcsParams3;
             public uint HccParams1;
+            public byte ScratchpadBuffersHigh;
+            public byte ScratchpadBuffersLow;
             public ushort ScratchpadBufferCount;
+            public bool SupportsScratchpadRestore;
             public bool Uses64ByteContexts;
             public bool Supports64BitAddresses;
+            public uint ExtendedCapabilitiesOffset;
+            public uint RawDoorbellOffset;
+            public uint RawRuntimeRegisterOffset;
             public uint DoorbellOffset;
             public uint RuntimeRegisterOffset;
             public byte U1DeviceExitLatency;
@@ -156,6 +166,13 @@ namespace guideXOS.Kernel.Drivers {
 
         public static bool IsCapabilityProbeEnabled(uint bootFlags) =>
             (bootFlags & XhciCapabilityProbeBootFlag) != 0;
+
+        private static bool IsBcdVersion(ushort version) {
+            for (int shift = 0; shift < 16; shift += 4) {
+                if (((version >> shift) & 0x0FU) > 9U) return false;
+            }
+            return version != 0;
+        }
 
         /// <summary>Require a one-to-one BDF and device identity match.</summary>
         public static bool MatchFirmwareResourcesToControllers(
@@ -510,7 +527,7 @@ namespace guideXOS.Kernel.Drivers {
                 failure = CapabilityFailure.InvalidCapabilityLength;
                 return false;
             }
-            if (version == 0) {
+            if (!IsBcdVersion(version)) {
                 failure = CapabilityFailure.InvalidControllerVersion;
                 return false;
             }
@@ -519,8 +536,27 @@ namespace guideXOS.Kernel.Drivers {
             byte maximumSlots = (byte)(hcs1 & 0xFFU);
             ushort maximumInterrupters = (ushort)((hcs1 >> 8) & 0x7FFU);
             byte rootPorts = (byte)(hcs1 >> 24);
-            if (maximumSlots == 0 || maximumInterrupters == 0 || rootPorts == 0) {
+            if (maximumSlots == 0 || maximumInterrupters == 0 ||
+                maximumInterrupters > 1024 || rootPorts == 0) {
                 failure = CapabilityFailure.InvalidControllerLimits;
+                return false;
+            }
+
+            uint hcs2 = registers[2];
+            uint hcc1 = registers[4];
+            byte scratchpadHigh = (byte)((hcs2 >> 21) & 0x1FU);
+            byte scratchpadLow = (byte)((hcs2 >> 27) & 0x1FU);
+            ushort scratchpadCount = (ushort)((scratchpadHigh << 5) | scratchpadLow);
+            bool scratchpadRestore = (hcs2 & (1U << 26)) != 0;
+            uint extendedCapabilitiesOffset = ((hcc1 >> 16) & 0xFFFFU) << 2;
+            if (scratchpadCount == 0 && scratchpadRestore) {
+                failure = CapabilityFailure.InvalidScratchpadParameters;
+                return false;
+            }
+            if (extendedCapabilitiesOffset != 0 &&
+                !IsSubrangeWithinResource(resourceLength,
+                                          extendedCapabilitiesOffset, 4)) {
+                failure = CapabilityFailure.InvalidExtendedCapabilitiesPointer;
                 return false;
             }
 
@@ -557,21 +593,25 @@ namespace guideXOS.Kernel.Drivers {
                 return false;
             }
 
-            uint hcs2 = registers[2];
-            uint hcc1 = registers[4];
+            capabilities.CapabilityHeader = registers[0];
             capabilities.CapabilityLength = capabilityLength;
             capabilities.ControllerVersion = version;
+            capabilities.HcsParams1 = hcs1;
             capabilities.MaximumDeviceSlots = maximumSlots;
             capabilities.AdvertisedInterruptResources = maximumInterrupters;
             capabilities.RootPortCount = rootPorts;
             capabilities.HcsParams2 = hcs2;
             capabilities.HcsParams3 = registers[3];
             capabilities.HccParams1 = hcc1;
-            capabilities.ScratchpadBufferCount = (ushort)(
-                (((hcs2 >> 27) & 0x1FU) << 5) |
-                ((hcs2 >> 21) & 0x1FU));
+            capabilities.ScratchpadBuffersHigh = scratchpadHigh;
+            capabilities.ScratchpadBuffersLow = scratchpadLow;
+            capabilities.ScratchpadBufferCount = scratchpadCount;
+            capabilities.SupportsScratchpadRestore = scratchpadRestore;
             capabilities.Uses64ByteContexts = (hcc1 & (1U << 2)) != 0;
             capabilities.Supports64BitAddresses = (hcc1 & 1U) != 0;
+            capabilities.ExtendedCapabilitiesOffset = extendedCapabilitiesOffset;
+            capabilities.RawDoorbellOffset = rawDoorbellOffset;
+            capabilities.RawRuntimeRegisterOffset = rawRuntimeOffset;
             capabilities.DoorbellOffset = doorbellOffset;
             capabilities.RuntimeRegisterOffset = runtimeOffset;
             capabilities.U1DeviceExitLatency = (byte)(registers[3] & 0xFFU);

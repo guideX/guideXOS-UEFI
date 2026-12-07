@@ -208,8 +208,10 @@ enum class FailureStage : uint8_t {
 };
 
 struct Capabilities {
+    uint32_t CapabilityHeader;
     uint8_t CapabilityLength;
     uint16_t ControllerVersion;
+    uint32_t HcsParams1;
     uint8_t MaximumDeviceSlots;
     uint16_t AdvertisedInterrupters;
     uint8_t RootPortCount;
@@ -218,11 +220,19 @@ struct Capabilities {
     uint32_t HccParams1;
     uint32_t HccParams2;
     bool HasHccParams2;
+    uint8_t ScratchpadBuffersHigh;
+    uint8_t ScratchpadBuffersLow;
     uint16_t ScratchpadBufferCount;
+    bool SupportsScratchpadRestore;
     bool Uses64ByteContexts;
     bool Supports64BitAddresses;
+    uint32_t ExtendedCapabilitiesOffset;
+    uint32_t RawDoorbellOffset;
+    uint32_t RawRuntimeRegisterOffset;
     uint32_t DoorbellOffset;
     uint32_t RuntimeRegisterOffset;
+    uint8_t U1DeviceExitLatency;
+    uint16_t U2DeviceExitLatency;
 };
 
 struct ProbeResult {
@@ -392,6 +402,13 @@ inline bool ReadCapabilityRegister(const ControllerOps& controller,
     return true;
 }
 
+inline bool IsBcdVersion(uint16_t version) {
+    for (uint32_t shift = 0; shift < 16; shift += 4) {
+        if (((version >> shift) & 0x0FU) > 9U) return false;
+    }
+    return version != 0;
+}
+
 inline bool ReadAndDecodeCapabilities(const ControllerOps& controller,
         ProbeResult* result) {
     result->CapabilityReadAttempted = true;
@@ -416,7 +433,7 @@ inline bool ReadAndDecodeCapabilities(const ControllerOps& controller,
     uint8_t capLength = (uint8_t)(registers[0] & 0xFFU);
     uint16_t version = (uint16_t)(registers[0] >> 16);
     if (capLength < MINIMUM_CAPABILITY_APERTURE || (capLength & 3U) != 0 ||
-        version == 0 || !RangeFits(result->Bar.Length, capLength, 4)) {
+        !IsBcdVersion(version) || !RangeFits(result->Bar.Length, capLength, 4)) {
         SetFailure(result, FailureStage::MalformedCapabilityHeader);
         return false;
     }
@@ -449,11 +466,22 @@ inline bool ReadAndDecodeCapabilities(const ControllerOps& controller,
     uint8_t slots = (uint8_t)(hcs1 & 0xFFU);
     uint16_t interrupters = (uint16_t)((hcs1 >> 8) & 0x7FFU);
     uint8_t ports = (uint8_t)(hcs1 >> 24);
+    uint32_t hcs2 = registers[2];
+    uint8_t scratchpadHigh = (uint8_t)((hcs2 >> 21) & 0x1FU);
+    uint8_t scratchpadLow = (uint8_t)((hcs2 >> 27) & 0x1FU);
+    uint16_t scratchpadCount = (uint16_t)(((uint16_t)scratchpadHigh << 5) |
+                                           scratchpadLow);
+    bool scratchpadRestore = (hcs2 & (1U << 26)) != 0;
+    uint32_t hcc1 = registers[4];
+    uint32_t extendedCapabilitiesOffset = ((hcc1 >> 16) & 0xFFFFU) << 2;
     uint32_t rawDoorbell = registers[5];
     uint32_t rawRuntime = registers[6];
     uint32_t doorbell = rawDoorbell & 0xFFFFFFFCU;
     uint32_t runtime = rawRuntime & 0xFFFFFFE0U;
-    if (slots == 0 || interrupters == 0 || ports == 0 ||
+    if (slots == 0 || interrupters == 0 || interrupters > 1024 || ports == 0 ||
+        (scratchpadCount == 0 && scratchpadRestore) ||
+        (extendedCapabilitiesOffset != 0 &&
+         !RangeFits(result->Bar.Length, extendedCapabilitiesOffset, 4)) ||
         (rawDoorbell & 3U) != 0 || (rawRuntime & 0x1FU) != 0 ||
         doorbell < capLength || runtime < capLength) {
         SetFailure(result, FailureStage::InvalidCapabilities);
@@ -468,8 +496,10 @@ inline bool ReadAndDecodeCapabilities(const ControllerOps& controller,
         return false;
     }
 
+    result->Capability.CapabilityHeader = registers[0];
     result->Capability.CapabilityLength = capLength;
     result->Capability.ControllerVersion = version;
+    result->Capability.HcsParams1 = hcs1;
     result->Capability.MaximumDeviceSlots = slots;
     result->Capability.AdvertisedInterrupters = interrupters;
     result->Capability.RootPortCount = ports;
@@ -478,13 +508,19 @@ inline bool ReadAndDecodeCapabilities(const ControllerOps& controller,
     result->Capability.HccParams1 = registers[4];
     result->Capability.HccParams2 = registers[7];
     result->Capability.HasHccParams2 = hasHccParams2;
-    result->Capability.ScratchpadBufferCount = (uint16_t)(
-        ((((registers[2] >> 27) & 0x1FU) << 5) |
-         ((registers[2] >> 21) & 0x1FU)));
+    result->Capability.ScratchpadBuffersHigh = scratchpadHigh;
+    result->Capability.ScratchpadBuffersLow = scratchpadLow;
+    result->Capability.ScratchpadBufferCount = scratchpadCount;
+    result->Capability.SupportsScratchpadRestore = scratchpadRestore;
     result->Capability.Uses64ByteContexts = (registers[4] & (1U << 2)) != 0;
     result->Capability.Supports64BitAddresses = (registers[4] & 1U) != 0;
+    result->Capability.ExtendedCapabilitiesOffset = extendedCapabilitiesOffset;
+    result->Capability.RawDoorbellOffset = rawDoorbell;
+    result->Capability.RawRuntimeRegisterOffset = rawRuntime;
     result->Capability.DoorbellOffset = doorbell;
     result->Capability.RuntimeRegisterOffset = runtime;
+    result->Capability.U1DeviceExitLatency = (uint8_t)(registers[3] & 0xFFU);
+    result->Capability.U2DeviceExitLatency = (uint16_t)(registers[3] >> 16);
     result->HasCapabilities = true;
     SetFailure(result, FailureStage::None);
     return true;

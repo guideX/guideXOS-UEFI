@@ -300,16 +300,32 @@ namespace guideXOS.Misc {
                     $"[USB][XHCI] capability-read=hardware-mmio source=efi-pci-io " +
                     $"base=0x{entry.MmioBase:x} aperture=0x{entry.ApertureLength:x} {address}");
                 BootConsole.WriteLine(
-                    $"[USB][XHCI] capabilities version=0x{capabilities.ControllerVersion:x4} " +
+                    $"[USB][XHCI] capabilities raw-cap=0x{capabilities.CapabilityHeader:x8} " +
+                    $"version=0x{capabilities.ControllerVersion:x4} " +
                     $"caplength=0x{capabilities.CapabilityLength:x2} " +
+                    $"raw-hcs1=0x{capabilities.HcsParams1:x8} " +
                     $"slots={capabilities.MaximumDeviceSlots} " +
                     $"interrupters={capabilities.AdvertisedInterruptResources} " +
-                    $"ports={capabilities.RootPortCount} " +
+                    $"ports={capabilities.RootPortCount}");
+                BootConsole.WriteLine(
+                    $"[USB][XHCI] hcs2=0x{capabilities.HcsParams2:x8} " +
+                    $"scratchpad-hi={capabilities.ScratchpadBuffersHigh} " +
+                    $"scratchpad-lo={capabilities.ScratchpadBuffersLow} " +
                     $"scratchpads={capabilities.ScratchpadBufferCount} " +
+                    $"spr={capabilities.SupportsScratchpadRestore}");
+                BootConsole.WriteLine(
+                    $"[USB][XHCI] hcs3=0x{capabilities.HcsParams3:x8} " +
+                    $"u1-exit={capabilities.U1DeviceExitLatency} " +
+                    $"u2-exit={capabilities.U2DeviceExitLatency} " +
                     $"ctx64={capabilities.Uses64ByteContexts} " +
                     $"addr64={capabilities.Supports64BitAddresses} " +
-                    $"dboff=0x{capabilities.DoorbellOffset:x} " +
-                    $"rtsoff=0x{capabilities.RuntimeRegisterOffset:x}");
+                    $"hcc1=0x{capabilities.HccParams1:x8} " +
+                    $"xecp=0x{capabilities.ExtendedCapabilitiesOffset:x}");
+                BootConsole.WriteLine(
+                    $"[USB][XHCI] dboff raw=0x{capabilities.RawDoorbellOffset:x8} " +
+                    $"decoded=0x{capabilities.DoorbellOffset:x} bounds=PASS " +
+                    $"rtsoff raw=0x{capabilities.RawRuntimeRegisterOffset:x8} " +
+                    $"decoded=0x{capabilities.RuntimeRegisterOffset:x} bounds=PASS");
             }
         }
 

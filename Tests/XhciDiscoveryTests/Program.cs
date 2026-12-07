@@ -20,7 +20,9 @@ internal static class Program {
         RejectsInvalidBars();
         ValidatesMappingAndResourceBounds();
         DecodesCapabilities();
+        DecodesScratchpadVectors();
         RejectsMalformedCapabilities();
+        AuditsCapabilityBoundaries();
         RejectsUnavailableMmioWithoutReading();
         ReadsOnlyCapabilityWords();
         ValidatesFirmwareResourceHandoff();
@@ -142,11 +144,14 @@ internal static class Program {
         Check(capabilities.AdvertisedInterruptResources == 8,
               "advertised interrupter count decoded");
         Check(capabilities.RootPortCount == 4, "root-port count decoded");
+        Check(capabilities.HcsParams1 == ValidRegisters()[1], "HCSPARAMS1 captured");
         Check(capabilities.HcsParams2 == ValidRegisters()[2], "HCSPARAMS2 captured");
         Check(capabilities.HcsParams3 == ValidRegisters()[3], "HCSPARAMS3 captured");
         Check(capabilities.HccParams1 == 5, "HCCPARAMS1 captured");
-        Check(capabilities.ScratchpadBufferCount == 101,
-              "scratchpad buffer count combines high and low fields");
+        Check(capabilities.ScratchpadBuffersHigh == 5 &&
+              capabilities.ScratchpadBuffersLow == 3 &&
+              capabilities.ScratchpadBufferCount == 163,
+              "scratchpad high and low fields combine in specification order");
         Check(capabilities.Uses64ByteContexts, "64-byte context capability decoded");
         Check(capabilities.Supports64BitAddresses,
               "64-bit address capability decoded");
@@ -154,10 +159,50 @@ internal static class Program {
               "doorbell offset decoded and aligned");
         Check(capabilities.RuntimeRegisterOffset == 0x2000,
               "runtime offset decoded and aligned");
+        Check(capabilities.RawDoorbellOffset == 0x1000 &&
+              capabilities.RawRuntimeRegisterOffset == 0x2000,
+              "raw doorbell and runtime offsets retained");
+        Check(capabilities.ExtendedCapabilitiesOffset == 0,
+              "zero xECP reports no extended capabilities");
         Check(capabilities.U1DeviceExitLatency == 10,
               "HCSPARAMS3 U1 latency decoded");
         Check(capabilities.U2DeviceExitLatency == 200,
               "HCSPARAMS3 U2 latency decoded");
+    }
+
+    private static void DecodesScratchpadVectors() {
+        CheckScratchpadVector(0x84000054U, 0, 16, 16,
+                              "SPARE_CAR_PC HCSPARAMS2");
+        CheckScratchpadVector(0, 0, 0, 0, "zero scratchpads");
+        CheckScratchpadVector(31U << 27, 0, 31, 31,
+                              "low-field-only scratchpad count");
+        CheckScratchpadVector(31U << 21, 31, 0, 992,
+                              "high-field-only scratchpad count");
+        CheckScratchpadVector((5U << 21) | (13U << 27), 5, 13, 173,
+                              "mixed scratchpad fields");
+        CheckScratchpadVector(0xFBE00000U, 31, 31, 1023,
+                              "maximum scratchpad count");
+        CheckScratchpadVector((3U << 21) | (2U << 27) | 0x001FFF00U |
+                              0x000000FFU | (1U << 26), 3, 2, 98,
+                              "reserved-bit variations");
+    }
+
+    private static void CheckScratchpadVector(uint raw, byte high, byte low,
+                                               ushort count, string name) {
+        uint[] registers = ValidRegisters();
+        registers[2] = raw;
+        XhciDiscovery.Capabilities capabilities;
+        XhciDiscovery.CapabilityFailure failure;
+        bool decoded = XhciDiscovery.TryDecodeCapabilities(registers, 0x10000UL,
+            out capabilities, out failure);
+        Check(decoded, name + " accepted");
+        Check(decoded && capabilities.HcsParams2 == raw &&
+              capabilities.ScratchpadBuffersHigh == high &&
+              capabilities.ScratchpadBuffersLow == low &&
+              capabilities.ScratchpadBufferCount == count &&
+              capabilities.SupportsScratchpadRestore ==
+                  ((raw & (1U << 26)) != 0),
+              name + " raw/high/low/count/SPR values match");
     }
 
     private static void RejectsMalformedCapabilities() {
@@ -183,6 +228,13 @@ internal static class Program {
               out capabilities, out failure) &&
               failure == XhciDiscovery.CapabilityFailure.InvalidControllerVersion,
               "zero HCIVERSION rejected");
+
+        registers = ValidRegisters();
+        registers[0] = (0x01A0U << 16) | (registers[0] & 0xFFFFU);
+        Check(!XhciDiscovery.TryDecodeCapabilities(registers, 0x10000,
+              out capabilities, out failure) &&
+              failure == XhciDiscovery.CapabilityFailure.InvalidControllerVersion,
+              "non-BCD HCIVERSION rejected");
 
         registers = ValidRegisters();
         registers[1] &= ~0xFFU;
@@ -257,6 +309,60 @@ internal static class Program {
               out capabilities, out failure) &&
               failure == XhciDiscovery.CapabilityFailure.RegisterBlockMalformed,
               "short capability register block rejected");
+
+        registers = ValidRegisters();
+        registers[2] = 1U << 26;
+        Check(!XhciDiscovery.TryDecodeCapabilities(registers, 0x10000,
+              out capabilities, out failure) &&
+              failure == XhciDiscovery.CapabilityFailure.InvalidScratchpadParameters,
+              "SPR set with zero scratchpads rejected");
+    }
+
+    private static void AuditsCapabilityBoundaries() {
+        XhciDiscovery.Capabilities capabilities;
+        XhciDiscovery.CapabilityFailure failure;
+        uint[] registers = ValidRegisters();
+        registers[1] = (registers[1] & ~(0x7FFU << 8)) | (1024U << 8);
+        Check(XhciDiscovery.TryDecodeCapabilities(registers, 0x10000UL,
+              out capabilities, out failure) &&
+              capabilities.AdvertisedInterruptResources == 1024,
+              "maximum specification interrupter count 1024 accepted");
+
+        registers = ValidRegisters();
+        registers[1] = (registers[1] & ~(0x7FFU << 8)) | (1025U << 8);
+        Check(!XhciDiscovery.TryDecodeCapabilities(registers, 0x10000UL,
+              out capabilities, out failure) &&
+              failure == XhciDiscovery.CapabilityFailure.InvalidControllerLimits,
+              "interrupter count above 1024 rejected");
+
+        registers = ValidRegisters();
+        registers[4] = 5U | (0x1000U << 16);
+        Check(XhciDiscovery.TryDecodeCapabilities(registers, 0x10000UL,
+              out capabilities, out failure) &&
+              capabilities.ExtendedCapabilitiesOffset == 0x4000U,
+              "HCCPARAMS1 xECP dword offset converted to a bounded byte offset");
+
+        registers = ValidRegisters();
+        registers[4] = 5U | (0x4000U << 16);
+        Check(!XhciDiscovery.TryDecodeCapabilities(registers, 0x10000UL,
+              out capabilities, out failure) &&
+              failure == XhciDiscovery.CapabilityFailure.InvalidExtendedCapabilitiesPointer,
+              "xECP pointer at the BAR one-past-end boundary rejected");
+
+        registers = ValidRegisters();
+        registers[0] |= 0x0000A500U;
+        registers[1] |= 0x00F80000U;
+        registers[2] |= 0x001FFF00U;
+        registers[3] |= 0x0000FF00U;
+        Check(XhciDiscovery.TryDecodeCapabilities(registers, 0x10000UL,
+              out capabilities, out failure),
+              "reserved capability bits do not cause rejection");
+        Check(capabilities.CapabilityHeader == registers[0] &&
+              capabilities.HcsParams1 == registers[1] &&
+              capabilities.ScratchpadBufferCount == 163 &&
+              capabilities.U1DeviceExitLatency == 10 &&
+              capabilities.U2DeviceExitLatency == 200,
+              "reserved bits are retained raw and excluded from decoded fields");
     }
 
     private static void RejectsUnavailableMmioWithoutReading() {
