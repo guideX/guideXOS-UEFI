@@ -1,14 +1,14 @@
 [CmdletBinding()]
 param(
-    [string]$SourceCheckout = 'D:\dev\guideXOSUEFI_OPUS_XHCI_DIAGNOSTIC',
-    [string]$ProbePath = (Join-Path $PSScriptRoot '..\..\out\iso1\input\guideXOS-XhciProbe.efi'),
-    [string]$LauncherPath = (Join-Path $PSScriptRoot '..\..\out\iso1\input\BOOTX64-ISO1-v1.1.EFI'),
-    [string]$GeneratedSourcePath = (Join-Path $PSScriptRoot '..\..\out\iso1\input\iso1_probe_embedded-v1.1.c'),
-    [string]$MetadataPath = (Join-Path $PSScriptRoot '..\..\out\iso1\input\BOOTX64-ISO1-v1.1.EFI.build.json'),
+    [string]$SourceCheckout = 'D:\dev\guideXOSUEFI_OPUS_XHCI_ISO1_MI8_SOURCE',
+    [string]$ProbePath = (Join-Path $PSScriptRoot '..\..\out\iso1\input-v1.2\guideXOS-XhciProbe.efi'),
+    [string]$LauncherPath = (Join-Path $PSScriptRoot '..\..\out\iso1\input-v1.2\BOOTX64-ISO1-v1.2.EFI'),
+    [string]$GeneratedSourcePath = (Join-Path $PSScriptRoot '..\..\out\iso1\input-v1.2\iso1_probe_embedded-v1.2.c'),
+    [string]$MetadataPath = (Join-Path $PSScriptRoot '..\..\out\iso1\input-v1.2\BOOTX64-ISO1-v1.2.EFI.build.json'),
     [string]$Compiler = 'C:\mingw64\bin\x86_64-w64-mingw32-gcc.exe',
-    [string]$ExpectedSourceCommit = '97fa0f1be330d8d24c83f19be6884b8e28ca710c',
-    [string]$ExpectedSourceBranch = 'OPUS_XHCI_DIAGNOSTIC',
-    [string]$ExpectedProbeSha256 = '199075FEF7B2154DA985D1C1750474AD3D29556B2379CA86D7F2C72DFDE10AB6'
+    [string]$ExpectedSourceCommit = 'ff9b29bd42f50221c80157e914236e1dd22f4004',
+    [string]$ExpectedSourceBranch = 'codex/mi8-xhci-source',
+    [string]$ExpectedProbeSha256 = 'D5A3CA47FB250F4839B80CC01A559E7B29378082A3F058BC270C3863600D92E0'
 )
 
 $ErrorActionPreference = 'Stop'

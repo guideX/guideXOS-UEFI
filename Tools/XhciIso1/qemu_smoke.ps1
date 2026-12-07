@@ -1,10 +1,10 @@
 [CmdletBinding()]
 param(
-    [string]$IsoPath = (Join-Path $PSScriptRoot '..\..\out\iso1\guideXOS-UEFI-XHCI-Diagnostic-ISO1-v1.1.iso'),
+    [string]$IsoPath = (Join-Path $PSScriptRoot '..\..\out\iso1\guideXOS-UEFI-XHCI-Diagnostic-ISO1-v1.2.iso'),
     [string]$QemuPath = 'C:\Program Files\qemu\qemu-system-x86_64.exe',
     [string]$FirmwarePath = 'C:\Program Files\qemu\share\edk2-x86_64-code.fd',
     [string]$VarsTemplatePath = 'C:\Program Files\qemu\share\edk2-i386-vars.fd',
-    [string]$OutputDirectory = (Join-Path $PSScriptRoot '..\..\out\iso1\qualification-v1.1-final'),
+    [string]$OutputDirectory = (Join-Path $PSScriptRoot '..\..\out\iso1\qualification-v1.2'),
     [int]$CaptureCount = 12,
     [int]$CaptureIntervalMilliseconds = 1000
 )

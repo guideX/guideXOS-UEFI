@@ -1,15 +1,20 @@
-# UEFI xHCI Diagnostic ISO1
+# UEFI xHCI Diagnostic ISO1 v1.2
 
-ISO1 packages the standalone xHCI probe from verified source branch
-OPUS_XHCI_DIAGNOSTIC, commit 97fa0f1be330d8d24c83f19be6884b8e28ca710c.
+ISO1 v1.2 packages the standalone xHCI probe from source branch
+`codex/mi8-xhci-source`, commit `ff9b29bd42f50221c80157e914236e1dd22f4004`.
+This source commit is pinned in an isolated worktree so later documentation
+commits do not change artifact provenance.
 It is a hardware diagnostic distribution, not a guideXOS UEFI operating
-system release. The probe application and its validation behavior remain
-unchanged, including distinct PCI BAR base and BAR width mismatch failures.
+system release. v1.2 fixes the HCSPARAMS2 scratchpad Hi/Lo field order,
+validates BCD HCIVERSION, the 1024-interrupter limit, and the xECP pointer
+against the trusted BAR aperture, and reports raw and decoded capabilities.
+The PCI BAR base and width mismatch failures remain separately reported.
+Hardware access remains read-only.
 
 ## Inputs and build dependencies
 
-The verified input is out/iso1/input/guideXOS-XhciProbe.efi, SHA-256
-199075FEF7B2154DA985D1C1750474AD3D29556B2379CA86D7F2C72DFDE10AB6.
+The verified input is `out/iso1/input-v1.2/guideXOS-XhciProbe.efi`, SHA-256
+`D5A3CA47FB250F4839B80CC01A559E7B29378082A3F058BC270C3863600D92E0`.
 The launcher embeds the exact bytes and starts the probe from memory. Its
 source is Tools/XhciIso1/launcher.c.
 
@@ -32,9 +37,11 @@ dpkg tools:
 Example from WSL, after building the launcher:
 
     python3 Tools/XhciIso1/build_iso1.py \
-      --source-checkout /mnt/d/dev/guideXOSUEFI_OPUS_XHCI_DIAGNOSTIC \
-      --boot-efi out/iso1/input/BOOTX64-ISO1-v1.1.EFI \
-      --boot-metadata out/iso1/input/BOOTX64-ISO1-v1.1.EFI.build.json
+      --source-checkout /mnt/d/dev/guideXOSUEFI_OPUS_XHCI_ISO1_MI8_SOURCE \
+      --probe-efi out/iso1/input-v1.2/guideXOS-XhciProbe.efi \
+      --boot-efi out/iso1/input-v1.2/BOOTX64-ISO1-v1.2.EFI \
+      --boot-metadata out/iso1/input-v1.2/BOOTX64-ISO1-v1.2.EFI.build.json \
+      --version-tag 1.2
 
 The script fails if a required tool, source artifact, launcher, or sidecar is
 missing or has a different recorded hash. It refuses to overwrite a versioned
@@ -56,8 +63,8 @@ After the diagnostic exits, the launcher waits indefinitely for a key. The
 result remains visible for inspection and photography until that key is
 pressed, after which the launcher returns to firmware. The launcher does not
 access or modify internal storage, PCI configuration, controller registers,
-or firmware variables. The unchanged diagnostic retains its read-only
-hardware access contract.
+or firmware variables. The v1.2 diagnostic retains the read-only hardware
+access contract while showing raw and decoded capability fields.
 
 The USB preparation package is a directory tree for an already FAT32-formatted
 removable volume. Copy its EFI directory to the root of a dedicated blank
@@ -74,11 +81,13 @@ read-only and enable QEMU snapshot mode. Example:
 
     .\Tools\XhciIso1\qemu_smoke.ps1
 
-The script starts QEMU with a virtual qemu-xhci controller, read-only ISO
-CD-ROM, read-only OVMF code, and a copied variable-store file in its own
-qualification directory. It captures the display without sending keyboard
-input and records firmware, QEMU, and image hashes. The expected probe output
-should remain on screen in later captures.
+The v1.2 run passed with QEMU 11.0.0 and OVMF. The script starts QEMU with a
+virtual qemu-xhci controller, read-only ISO CD-ROM, read-only OVMF code, and
+a copied variable-store file in its own qualification directory. It captures
+the display without sending keyboard input and records firmware, QEMU, and
+image hashes. Manual inspection confirmed the corrected output remained on
+screen at the launcher's key prompt. The report and captures are in
+`out/iso1/qualification-v1.2/`.
 
 The script's default paths use the QEMU 11 package layout on this development
 machine. Override QemuPath, FirmwarePath, and VarsTemplatePath for other
@@ -108,7 +117,12 @@ reported. No QAC is run by this workstream.
 
 The launcher and diagnostic are unsigned. Firmware with Secure Boot enabled
 may refuse them. ISO1 does not make a Secure Boot compatibility claim.
-Physical boot qualification is pending. The next test is a one-time boot from
+The v1.1 package completed read-only capability discovery on SPARE_CAR_PC;
+see `docs/modern-input/MI8_PHYSICAL_CAPABILITY_DECODER_VALIDATION.md` for the
+captured values and limits. The v1.2 ISO SHA-256 is
+`24DCC93A345B42D94D857EBD252A6DBF38386F1F452BA21AE67032593F208AE7`.
+Physical boot qualification of v1.2 is pending.
+The next test is a one-time boot from
 optical media or a dedicated prepared FAT32 removable volume on each target
 machine, recording firmware mode, Secure Boot state, visible diagnostic
 result, and returned key behavior. Do not automatically write or flash any

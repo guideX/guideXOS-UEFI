@@ -13,9 +13,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-SOURCE_COMMIT = "97fa0f1be330d8d24c83f19be6884b8e28ca710c"
-SOURCE_BRANCH = "OPUS_XHCI_DIAGNOSTIC"
-PROBE_SHA256 = "199075FEF7B2154DA985D1C1750474AD3D29556B2379CA86D7F2C72DFDE10AB6"
+SOURCE_COMMIT = "ff9b29bd42f50221c80157e914236e1dd22f4004"
+SOURCE_BRANCH = "codex/mi8-xhci-source"
+PROBE_SHA256 = "D5A3CA47FB250F4839B80CC01A559E7B29378082A3F058BC270C3863600D92E0"
 BOOT_IMAGE_BYTES = 31 * 1024 * 1024
 
 
@@ -87,13 +87,19 @@ def package_versions(out_dir: Path) -> list[dict[str, str]]:
 
 
 def readme_text(version: str) -> str:
+    decoder_note = """Version 1.2 reports both raw and decoded capability words. It fixes the
+HCSPARAMS2 scratchpad Hi/Lo field order, and rejects invalid BCD versions,
+interrupter counts above 1024, invalid zero-count SPR, and out-of-range xECP.
+The capability inspection remains read-only.
+
+""" if version == "1.2" else ""
     return f"""guideXOS UEFI xHCI Hardware Diagnostic ISO1 v{version}
 
 This is a standalone hardware diagnostic distribution, not a guideXOS UEFI
 operating system release. It boots the verified guideXOS xHCI diagnostic from
 the source commit recorded in BUILD-MANIFEST-ISO1-v{version}.json.
 
-The UEFI fallback launcher embeds the unchanged diagnostic, starts it from
+{decoder_note}The UEFI fallback launcher embeds the exact verified diagnostic and starts it from
 memory, then waits indefinitely for a key after the diagnostic returns. This
 keeps the result screen visible for inspection and photography. The USB
 package also includes PROBE.EFI so the original diagnostic can be audited by
@@ -132,24 +138,28 @@ def main() -> int:
         fail("Run this build script under Linux or WSL2; native Windows PowerShell is not supported.")
     repo_root = Path(__file__).resolve().parents[2]
     parser = argparse.ArgumentParser(description=__doc__)
+    default_source_checkout = repo_root.parent / (repo_root.name + "_MI8_SOURCE")
     parser.add_argument("--source-checkout", type=Path,
-                        default=Path(os.environ.get("GUIDEXOS_XHCI_SOURCE_CHECKOUT", repo_root)))
+                        default=Path(os.environ.get(
+                            "GUIDEXOS_XHCI_SOURCE_CHECKOUT", default_source_checkout)))
     parser.add_argument("--source-commit", default=SOURCE_COMMIT)
     parser.add_argument("--source-branch", default=SOURCE_BRANCH)
     parser.add_argument("--probe-efi", type=Path,
-                        default=repo_root / "out" / "iso1" / "input" / "guideXOS-XhciProbe.efi")
+                        default=repo_root / "out" / "iso1" / "input-v1.2" /
+                        "guideXOS-XhciProbe.efi")
     parser.add_argument("--boot-efi", type=Path,
-                        default=repo_root / "out" / "iso1" / "input" / "BOOTX64-ISO1-v1.1.EFI")
+                        default=repo_root / "out" / "iso1" / "input-v1.2" /
+                        "BOOTX64-ISO1-v1.2.EFI")
     parser.add_argument("--boot-metadata", type=Path,
-                        default=repo_root / "out" / "iso1" / "input" /
-                        "BOOTX64-ISO1-v1.1.EFI.build.json")
+                        default=repo_root / "out" / "iso1" / "input-v1.2" /
+                        "BOOTX64-ISO1-v1.2.EFI.build.json")
     parser.add_argument("--out-dir", type=Path, default=repo_root / "out" / "iso1")
-    parser.add_argument("--version-tag", default="1.1",
-                        help="new output version, for example 1.1 or 1.2")
+    parser.add_argument("--version-tag", default="1.2",
+                        help="new output version, for example 1.2")
     parser.add_argument("--expected-sha256", default=PROBE_SHA256)
     args = parser.parse_args()
     if not re.fullmatch(r"[0-9]+\.[0-9]+", args.version_tag):
-        fail("--version-tag must have the form MAJOR.MINOR (for example 1.1)")
+        fail("--version-tag must have the form MAJOR.MINOR (for example 1.2)")
 
     source_checkout, probe = args.source_checkout.resolve(), args.probe_efi.resolve()
     boot_efi, boot_metadata = args.boot_efi.resolve(), args.boot_metadata.resolve()
