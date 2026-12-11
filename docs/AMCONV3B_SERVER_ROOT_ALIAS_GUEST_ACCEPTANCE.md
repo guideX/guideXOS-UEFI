@@ -1,5 +1,118 @@
 # AMCONV3B — Server Root Alias Guest Acceptance
 
+## Resumed qualification — 2026-12-11
+
+**Current outcome:** `AMCONV3B_BLOCKED`
+
+**Guest status:** `QAC_GUEST_PENDING`
+
+The user explicitly authorized Candidate A and Candidate B guest runs on
+2026-12-11. The guest run remains blocked by package identity and provenance:
+the previously reported AMCONV3B candidate directory is absent, and the
+available rebuilt candidates fail the production package validator. No QAC
+reservation or QEMU child was requested. This entry supersedes the
+authorization and admission status below; the dated 2026-11-14 results remain
+historical evidence for that run.
+
+### Checkout and current QAC state
+
+| Item | Result |
+| --- | --- |
+| Checkout | `D:\dev\guideXOSUEFI_APP_MODEL` |
+| Branch | `APP_MODEL`, tracking `origin/APP_MODEL` |
+| Expected baseline | `d4864f799d1461aa93efecfba72f7843436c3b8d` is an ancestor of the current checkout |
+| Starting HEAD for this resumption | `4827973661fa39b249fe858cb9599eb15ded2c60` |
+| Starting worktree | Clean |
+| Ending source HEAD | `4827973661fa39b249fe858cb9599eb15ded2c60` (no source changes; this closeout changes documentation only) |
+| User authorization | Candidate A and Candidate B, if needed |
+| QAC | Online, guideXOS QAC 2.0.0, PID `6916` |
+| QAC status/list | 0 QEMU processes (0 foreign), 0 reservations, 0 sessions, 0 queued, 0 blocked |
+| Reservation / guest | None requested or launched |
+
+QAC was queried using its existing read-only `status` and `list` CLI commands.
+The lane was clear, but no reservation was appropriate without a candidate
+that passed the production package gate. No other project reservation or
+process was touched.
+
+### Candidate identity gate
+
+The historical path `out/amconv3b-20261114/packages-final2/` and both
+Candidate A/B manifests are absent in this checkout. The accepted R4R5
+package manifests are also absent at their previously recorded path. The
+current recovery packages remain under `out/recovery2/packages/`; they are
+not substitutes for the accepted AMCONV3B inputs:
+
+| Artifact | Candidate A, RDSK v1 | Candidate B, RDSK v2 | Recorded reference |
+| --- | --- | --- | --- |
+| Loader SHA-256 | `61109AEEBC68853D7EC196984D412AF4DF04D59697AB79752CD9678C0BC90628` | same | `C185B725E46D5D2E0E6F441D69B3578AD987FEC238152F60FD59657069DE78C9` |
+| Kernel SHA-256 | `E929BBCDD9CA8D38AFEE59023108F82C223563575590CAAA15C8FF46C1F02D84` | same | Historical AMCONV3B: `F0DB1AE06F85AA271C5575E3CF9C9CA76E22840EAA4D17B7C8AB408A4A3BC9CD` |
+| Ramdisk SHA-256 | `52B504E591D76B51FCE1164B7DBD6C0660F2130EAAC331F0BEED7E54BD1E321A` | `0064D2B4BD3FA76581482F3D5E473CA4212A24D8780C9DD2F2EC42ECB6BEF714` | A: `B11822A04AE5BE3A0C858851ECD3BC3C2C8EDCA7C9A4157A1753E0E8C080785E`; B: `18AC75ABEA193CD2F80E08D13A0558646303580131EC6847000E9CEAD7D15BD4` |
+
+The kernel hash in the recorded-reference column is the historical AMCONV3B
+manifest value, not a kernel allowlist pin in the production validator. The
+recovered kernel has a different hash, and the provenance report does not
+establish binary equivalence with that historical kernel.
+
+The recovery candidate audit records valid AMD64 EFI and ELF structures and
+41/41 managed-artifact agreement for each candidate. However,
+`validate_candidate_packages.py --check-only` was run against those exact
+staged files and rejected Candidate A with `EFI loader differs from accepted
+loader`; the recorded Candidate B result is the same. The ramdisk hashes also
+do not match the validator's pinned v1/v2 identities. These outputs therefore
+are not guest-admissible packages. The production validator and its historical
+pins were not modified, and no new trust identities or manifests were
+invented.
+
+### Reusable source and hosted evidence
+
+No C# application source or build configuration changed after
+`6a5106f838621e7c9b00d9f4ba592cb6df10bdcc`; the current-source diff from that
+revision is empty for `guideXOS/`, `Tests/`, and the relevant AMCONV tools.
+The following preserved checks were produced from that same source state in
+`out/recovery3/regression/` and the 2026-11-14 AMCONV3B closeout, and remain
+applicable. They are source or hosted evidence, not guest execution:
+
+| Check | Result |
+| --- | --- |
+| AMCONV3A source contract | 11/11 |
+| Production Server root adapter | 18 passed, 0 failed |
+| Folder binding and mount lifetime | 71 assertions, 0 failures |
+| FAT inspection | 11 assertions, 0 failures |
+| RDSK v1 inspection and Root binding | 32 assertions, 0 failures |
+| RDSK v2 generator and hosted reader | 12 generator assertions; 58 assertions, 0 failures |
+| AppRuntime services diagnostic contract | 11 assertions, 0 failures |
+| Root UI routing source checks | 21/21 |
+| UEFI desktop interaction | 42 assertions |
+| Managed package audit tests | 4/4 |
+| Phase 35 map unit checks | 6/6 |
+
+The AMCONV3B diagnostic source checker was also run during this resumption:
+three aliases present, AppRuntime compile route present, and kernel-map
+diagnostic symbol present. It explicitly reports `GUEST_EXECUTION=NOT_RUN`.
+The source-matched build evidence remains Release/AppModel and Release/AppRuntime
+with 0 errors and the previously recorded 135/139 warnings, plus an AppRuntime
+NativeAOT publish without forced unresolved-symbol linking and an ELF structure
+check. These builds and checks do not qualify the unavailable candidate
+packages. RDSK tests do not assert matching C# and Server filesystem contents.
+
+The accepted AMCONV2G R4R6 guest result remains separate historical evidence
+for the C# Root and v1/v2 mount lifecycle. None of the three Server aliases
+has been observed in a guest in this resumption. Their service, factory,
+window/instance, enumeration, lease-release, and guest negative-case results
+remain unverified.
+
+### Next prerequisite
+
+Resume guest execution only after either (a) the authentic accepted loader,
+kernel, and v1/v2 ramdisk artifacts with their verified manifests are
+restored, or (b) a release/security authority approves a separate,
+versioned trust-identity and manifest workflow for the rebuilt binaries. Then
+validate the complete candidate manifests and hashes before requesting the
+authorized default single-child Candidate A reservation. Request a separate
+Candidate B reservation only after Candidate A cleanup and only if still
+needed. Keep the current historical package allowlist unchanged until that
+prerequisite is resolved.
+
 **Outcome:** `AMCONV3B_BLOCKED`
 
 **Guest status:** `QAC_GUEST_PENDING`
