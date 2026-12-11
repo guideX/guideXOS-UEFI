@@ -13,6 +13,11 @@ $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 if ([string]::IsNullOrWhiteSpace($SourceRoot)) { $SourceRoot = Join-Path $root 'out\rt' }
 if ([string]::IsNullOrWhiteSpace($OutputRoot)) { $OutputRoot = Join-Path $root 'out\dotnet\phase22-native-runtime' }
 $lock = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'runtime-source.lock.json') -Raw | ConvertFrom-Json
+$phase20LockPath = Join-Path $root 'Tools\Phase20\runtime-source.lock.json'
+$phase20Lock = Get-Content -LiteralPath $phase20LockPath -Raw | ConvertFrom-Json
+if ([string]$lock.runtimeCommit -ne [string]$phase20Lock.source.commit) {
+    throw "Phase 22 runtime commit $($lock.runtimeCommit) does not match Phase 20 source lock $($phase20Lock.source.commit)."
+}
 $patchRecordPath = Join-Path $root 'out\dotnet\phase22-source-patch\phase22-source-patch-record.json'
 if (-not (Test-Path -LiteralPath $patchRecordPath -PathType Leaf)) { throw "Phase 22 patch record is absent: $patchRecordPath" }
 if (-not (Test-Path -LiteralPath (Join-Path $SourceRoot 'src\coreclr\build-runtime.cmd') -PathType Leaf)) { throw "Runtime source is absent: $SourceRoot" }
@@ -35,7 +40,7 @@ if ($compilerVersionLine.Count -eq 0) { throw "MSVC cl /Bv did not report its co
 $compilerVersionMatch = [regex]::Match([string]$compilerVersionLine[0], 'Optimizing Compiler Version\s+([0-9]+\.[0-9]+\.[0-9]+)')
 if (-not $compilerVersionMatch.Success) { throw "Unable to parse the MSVC version: $($compilerVersionLine[0])" }
 $actualCompilerVersion = $compilerVersionMatch.Groups[1].Value
-$expectedCompilerVersion = [string]$lock.toolchain.nativeCompilerVersion
+$expectedCompilerVersion = [string]$phase20Lock.toolchain.nativeCompilerVersion
 if ($actualCompilerVersion -ne $expectedCompilerVersion) {
     throw "MSVC toolchain mismatch. Expected $expectedCompilerVersion, found $actualCompilerVersion."
 }

@@ -26,6 +26,11 @@ The build records the exact CMake invocation, target identity, compile-command
 inventory, installed target-native objects, and unresolved-link evidence under
 `out/dotnet/phase22-native-runtime`.
 
+The builder checks that Phase 22 and Phase 20 pin the same runtime commit. It
+reads the required MSVC version from the canonical Phase 20 toolchain lock;
+Phase 22's lock binds the target source and patch contract, not a duplicate
+compiler version.
+
 The smallest proven native subset is `Runtime.WorkstationGC`. It builds the
 NativeAOT runtime support, workstation GC, startup object dependencies, the
 host-Windows MASM helper set, and the GUIDEXOS GC environment. It deliberately
