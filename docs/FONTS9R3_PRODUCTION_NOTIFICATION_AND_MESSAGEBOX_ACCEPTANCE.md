@@ -1,8 +1,11 @@
 # FONTS9R3 Production Notification and MessageBox Acceptance
 
-**Outcome: FONTS9R3_ACCEPTED**  
-**Qualification date:** 2026-12-10 Pacific (guest logs are dated 2026-12-11 UTC)  
-**Branch:** `FONT_SUPPORT`  
+**Outcome: FONTS9R3_ACCEPTED**
+
+**Qualification date:** 2026-12-10 Pacific (guest logs are dated 2026-12-11 UTC)
+
+**Branch:** `FONT_SUPPORT`
+
 **Source revision used for the ordinary production candidate:** `90492f1084b7cc923a14281d685785150e83b80c`
 
 Gates N, G, M and I passed with the evidence and scope limits below. Gate P remains unverified. This result qualifies the FONTS9R3 work for a separate integration-candidate review; it does not perform or authorize mainline integration.
