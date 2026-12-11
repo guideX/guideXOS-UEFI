@@ -40,6 +40,12 @@ namespace guideXOS.OS {
         public string ApplicationId { get; private set; }
         public bool IsEligible { get; private set; }
 
+        public static bool IsBoundedText(string value, int maximumLength,
+                bool allowEmpty) {
+            return value != null && value.Length <= maximumLength &&
+                (allowEmpty || value.Length > 0);
+        }
+
         public ApplicationServiceContext(string applicationId,
                                           bool isEligible = true) {
             ApplicationId = applicationId;
@@ -72,6 +78,12 @@ namespace guideXOS.OS {
                 ApplicationServiceResultCode.InvalidRequest);
         }
     }
+
+    public struct ApplicationServiceRequestHandle { }
+    public sealed class ApplicationServiceResult<T> { }
+    public sealed class ApplicationServiceRequestStatus<T> { }
+    public sealed class OpenFileRequest { }
+    public sealed class SaveFileRequest { }
 
     public sealed class ApplicationInstance { }
 

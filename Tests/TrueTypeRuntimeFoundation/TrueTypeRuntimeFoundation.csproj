@@ -18,6 +18,7 @@
     <Compile Include="NotificationPipelineHostedChecks.cs" />
     <Compile Include="NotificationPipelineTestTypes.cs" />
     <Compile Include="TimerInterruptDispatchChecks.cs" />
+    <Compile Include="FileDialogPathOwnershipChecks.cs" />
     <Compile Include="../../guideXOS/Kernel/Misc/TrueTypeFont.cs" Link="TrueTypeFont.cs" />
     <Compile Include="../../Kernel/Misc/IFont.cs" Link="IFont.cs" />
     <Compile Include="../../Kernel/Misc/SharedTextFont.cs" Link="SharedTextFont.cs" />
@@ -30,6 +31,7 @@
     <Compile Include="../../guideXOS/GUI/NotificationManager.cs" Link="NotificationManager.cs" />
     <Compile Include="../../guideXOS/OS/ApplicationNotificationDiagnostics.cs" Link="ApplicationNotificationDiagnostics.cs" />
     <Compile Include="../../guideXOS/OS/CSharpApplicationNotificationService.cs" Link="CSharpApplicationNotificationService.cs" />
+    <Compile Include="../../guideXOS/OS/ApplicationFileDialogServices.cs" Link="ApplicationFileDialogServices.cs" />
     <Compile Include="../../Kernel/Misc/Interrupts.cs" Link="Interrupts.cs" />
     <None Include="../../Kernel/Misc/IDT.cs" Link="IDT.cs" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
