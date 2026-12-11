@@ -36,6 +36,12 @@ namespace guideXOS.GUI {
         private const int ServiceButtonWidth = 72;
         private const int ServiceButtonHeight = 28;
         private const int ServiceFooterGap = 8;
+        // The Cosmos ConsoleKey enum names these Up/Down/Space; their byte
+        // values match the standard .NET UpArrow/DownArrow/Spacebar keys used
+        // by the hosted regression build.
+        private const ConsoleKey ServiceScrollUpKey = (ConsoleKey)38;
+        private const ConsoleKey ServiceScrollDownKey = (ConsoleKey)40;
+        private const ConsoleKey ServiceAcknowledgeKey = (ConsoleKey)32;
         /// <summary>
         /// Constructor
         /// </summary>
@@ -292,10 +298,10 @@ namespace guideXOS.GUI {
                 case ConsoleKey.PageDown:
                     ScrollServiceBody(PageStep());
                     break;
-                case ConsoleKey.UpArrow:
+                case ServiceScrollUpKey:
                     ScrollServiceBody(-1);
                     break;
-                case ConsoleKey.DownArrow:
+                case ServiceScrollDownKey:
                     ScrollServiceBody(1);
                     break;
                 case ConsoleKey.Home:
@@ -305,7 +311,7 @@ namespace guideXOS.GUI {
                     _serviceScrollLine = _serviceMaximumScrollLine;
                     break;
                 case ConsoleKey.Enter:
-                case ConsoleKey.Spacebar:
+                case ServiceAcknowledgeKey:
                     Visible = false;
                     break;
                 default:
