@@ -1,7 +1,9 @@
 using guideXOS.GUI;
 using guideXOS.Kernel.Drivers;
+using guideXOS.Kernel.Drivers.Input;
 using guideXOS.Misc;
 using System;
+using System.Windows.Forms;
 namespace guideXOS.GUI {
     /// <summary>
     /// Message Box
@@ -20,6 +22,20 @@ namespace guideXOS.GUI {
         private bool _serviceCallbackRaised;
         private IFont _bitmapFallbackSource;
         private SharedTextFont _bitmapFallbackFont;
+        private bool _serviceDialog;
+        private Window _servicePreviousForeground;
+        private bool _serviceAcknowledgePressed;
+        private int _serviceButtonX;
+        private int _serviceButtonY;
+        private int _serviceButtonWidth;
+        private int _serviceButtonHeight;
+        private int _serviceMaximumScrollLine;
+        private int _serviceVisibleLineCount;
+        private int _serviceScrollLine;
+
+        private const int ServiceButtonWidth = 72;
+        private const int ServiceButtonHeight = 28;
+        private const int ServiceFooterGap = 8;
         /// <summary>
         /// Constructor
         /// </summary>
@@ -66,6 +82,8 @@ namespace guideXOS.GUI {
 
             int desiredWidth = preferred.Width + HorizontalPadding * 2;
             int minimumWidth = maximumWidth < 200 ? maximumWidth : 200;
+            if (_serviceDialog && minimumWidth < 240)
+                minimumWidth = maximumWidth < 240 ? maximumWidth : 240;
             if (desiredWidth < minimumWidth) desiredWidth = minimumWidth;
             if (desiredWidth > maximumWidth) desiredWidth = maximumWidth;
             if (desiredWidth <= 0) desiredWidth = screenWidth;
@@ -80,14 +98,16 @@ namespace guideXOS.GUI {
                     bodyWidth, 0, out bodyMeasurement, out _);
             if (!bodyMeasured) bodyMeasurement = preferred;
 
+            int serviceFooterHeight = _serviceDialog
+                ? ServiceFooterGap + ServiceButtonHeight : 0;
             int maximumBodyHeight = screenHeight - TaskbarHeight - BarHeight -
-                VerticalPadding * 2;
+                VerticalPadding * 2 - serviceFooterHeight;
             if (maximumBodyHeight < 0) maximumBodyHeight = 0;
             int bodyHeight = bodyMeasurement.Height;
             if (bodyHeight > maximumBodyHeight)
                 bodyHeight = maximumBodyHeight;
             if (bodyHeight < 0) bodyHeight = 0;
-            Height = bodyHeight + VerticalPadding * 2;
+            Height = bodyHeight + VerticalPadding * 2 + serviceFooterHeight;
 
             X = (screenWidth - Width) / 2;
             if (X < 0) X = 0;
@@ -100,18 +120,197 @@ namespace guideXOS.GUI {
             base.OnDraw();
 
             int textX = X + HorizontalPadding;
-            int textY = Y + VerticalPadding;
+            int clipY = Y + VerticalPadding;
+            int textY = clipY;
             int clipHeight = Height - VerticalPadding * 2;
+            if (_serviceDialog) clipHeight -= serviceFooterHeight;
             if (clipHeight < 0) clipHeight = 0;
+            int lineHeight = 0;
+            bool hasLineHeight = selected != null &&
+                selected.GetLineHeight(out lineHeight);
+            if (!hasLineHeight)
+                lineHeight = WindowManager.font == null ? 1 :
+                    WindowManager.font.FontSize;
+            if (lineHeight < 1) lineHeight = 1;
+            int visibleLines = clipHeight / lineHeight;
+            if (visibleLines < 1 && clipHeight > 0) visibleLines = 1;
+            _serviceVisibleLineCount = visibleLines;
+            _serviceMaximumScrollLine = bodyMeasurement.LineCount - visibleLines;
+            if (_serviceMaximumScrollLine < 0) _serviceMaximumScrollLine = 0;
+            if (_serviceScrollLine > _serviceMaximumScrollLine)
+                _serviceScrollLine = _serviceMaximumScrollLine;
+            if (_serviceScrollLine < 0) _serviceScrollLine = 0;
+            if (_serviceDialog) textY -= _serviceScrollLine * lineHeight;
             if (selected != null && selected.IsAvailable) {
                 ShellTextSurfaceRenderer.DrawWrappedText(
                     Framebuffer.Graphics, selected, _message, textX, textY,
-                    bodyWidth, 0, 0xFFFFFFFFu, textX, textY, bodyWidth,
+                    bodyWidth, 0, 0xFFFFFFFFu, textX, clipY, bodyWidth,
                     clipHeight, SharedTextAlignment.Left);
             } else if (WindowManager.font != null) {
                 WindowManager.font.DrawStringClipped(textX, textY, _message,
-                    Framebuffer.Graphics, textX, textY, bodyWidth,
+                    Framebuffer.Graphics, textX, clipY, bodyWidth,
                     clipHeight);
+            }
+
+            if (_serviceDialog) DrawServiceFooter(selected);
+        }
+
+        private void DrawServiceFooter(SharedTextFont selected) {
+            if (Framebuffer.Graphics == null || WindowManager.font == null)
+                return;
+            int footerBottom = Y + Height - VerticalPadding;
+            _serviceButtonX = X + Width - HorizontalPadding - ServiceButtonWidth;
+            _serviceButtonY = footerBottom - ServiceButtonHeight;
+            _serviceButtonWidth = ServiceButtonWidth;
+            _serviceButtonHeight = ServiceButtonHeight;
+            Framebuffer.Graphics.FillRectangle(_serviceButtonX,
+                _serviceButtonY, _serviceButtonWidth, _serviceButtonHeight,
+                0xFF35699Au);
+            Framebuffer.Graphics.DrawRectangle(_serviceButtonX,
+                _serviceButtonY, _serviceButtonWidth, _serviceButtonHeight,
+                0xFF8BB8E8u, 1);
+            if (selected != null && selected.IsAvailable) {
+                ShellTextSurfaceRenderer.DrawFittedText(
+                    Framebuffer.Graphics, selected, "OK",
+                    _serviceButtonX, _serviceButtonY +
+                        (_serviceButtonHeight - selected.FontSize) / 2,
+                    _serviceButtonWidth, _serviceButtonX, _serviceButtonY,
+                    _serviceButtonWidth, _serviceButtonHeight,
+                    0xFFFFFFFFu, SharedTextAlignment.Center);
+            } else {
+                int labelWidth = WindowManager.font.MeasureString("OK");
+                WindowManager.font.DrawStringClipped(
+                    _serviceButtonX + (_serviceButtonWidth - labelWidth) / 2,
+                    _serviceButtonY + (_serviceButtonHeight -
+                        WindowManager.font.FontSize) / 2, "OK",
+                    Framebuffer.Graphics, _serviceButtonX, _serviceButtonY,
+                    _serviceButtonWidth, _serviceButtonHeight);
+            }
+
+            if (_serviceMaximumScrollLine > 0) {
+                int statusWidth = _serviceButtonX - HorizontalPadding -
+                    (X + HorizontalPadding);
+                if (statusWidth > 0) {
+                    int pageCount = _serviceMaximumScrollLine / PageStep() + 1;
+                    int page = _serviceScrollLine / PageStep() + 1;
+                    if (page > pageCount) page = pageCount;
+                    string status = "PgUp/PgDn " + page.ToString() +
+                        "/" + pageCount.ToString();
+                    if (selected != null && selected.IsAvailable) {
+                        ShellTextSurfaceRenderer.DrawFittedText(
+                            Framebuffer.Graphics, selected, status,
+                            X + HorizontalPadding,
+                            _serviceButtonY +
+                                (_serviceButtonHeight - selected.FontSize) / 2,
+                            statusWidth, X + HorizontalPadding,
+                            _serviceButtonY, statusWidth,
+                            _serviceButtonHeight, 0xFFD8D8D8u,
+                            SharedTextAlignment.Left);
+                    } else {
+                        WindowManager.font.DrawStringClipped(
+                            X + HorizontalPadding, _serviceButtonY +
+                                (_serviceButtonHeight -
+                                    WindowManager.font.FontSize) / 2,
+                            status, Framebuffer.Graphics,
+                            X + HorizontalPadding, _serviceButtonY,
+                            statusWidth, _serviceButtonHeight);
+                    }
+                }
+            }
+        }
+
+        private int PageStep() {
+            int step = _serviceVisibleLineCount - 1;
+            return step < 1 ? 1 : step;
+        }
+
+        internal bool IsModalServiceDialog {
+            get { return _serviceDialog && Visible; }
+        }
+
+        internal int ServiceScrollLine { get { return _serviceScrollLine; } }
+        internal int ServiceMaximumScrollLine {
+            get { return _serviceMaximumScrollLine; }
+        }
+        internal bool ServiceAcknowledgeButtonVisible {
+            get { return _serviceDialog && _serviceButtonWidth > 0; }
+        }
+        internal int ServiceAcknowledgeButtonCenterX {
+            get { return _serviceButtonX + _serviceButtonWidth / 2; }
+        }
+        internal int ServiceAcknowledgeButtonCenterY {
+            get { return _serviceButtonY + _serviceButtonHeight / 2; }
+        }
+
+        internal void ScrollServiceBody(int lines) {
+            if (!_serviceDialog) return;
+            int next = _serviceScrollLine + lines;
+            if (next < 0) next = 0;
+            if (next > _serviceMaximumScrollLine)
+                next = _serviceMaximumScrollLine;
+            _serviceScrollLine = next;
+        }
+
+        internal void HandleServiceAcknowledgeInput(bool pressed,
+                bool released, int mouseX, int mouseY) {
+            if (!_serviceDialog || !Visible) return;
+            if (pressed) {
+                _serviceAcknowledgePressed =
+                    mouseX >= _serviceButtonX &&
+                    mouseX < _serviceButtonX + _serviceButtonWidth &&
+                    mouseY >= _serviceButtonY &&
+                    mouseY < _serviceButtonY + _serviceButtonHeight;
+            }
+            if (!released) return;
+            bool activate = _serviceAcknowledgePressed &&
+                mouseX >= _serviceButtonX &&
+                mouseX < _serviceButtonX + _serviceButtonWidth &&
+                mouseY >= _serviceButtonY &&
+                mouseY < _serviceButtonY + _serviceButtonHeight;
+            _serviceAcknowledgePressed = false;
+            if (activate) Visible = false;
+        }
+
+        public override void OnInput() {
+            base.OnInput();
+            if (!_serviceDialog || !Visible) return;
+            HandleServiceAcknowledgeInput(
+                MouseEventDispatcher.WasPressedThisFrame(MouseButtons.Left),
+                MouseEventDispatcher.WasReleasedThisFrame(MouseButtons.Left),
+                Control.MousePosition.X, Control.MousePosition.Y);
+        }
+
+        public override void OnGlobalKey(ConsoleKeyInfo key) {
+            if (!_serviceDialog || !Visible) {
+                base.OnGlobalKey(key);
+                return;
+            }
+            switch (key.Key) {
+                case ConsoleKey.PageUp:
+                    ScrollServiceBody(-PageStep());
+                    break;
+                case ConsoleKey.PageDown:
+                    ScrollServiceBody(PageStep());
+                    break;
+                case ConsoleKey.UpArrow:
+                    ScrollServiceBody(-1);
+                    break;
+                case ConsoleKey.DownArrow:
+                    ScrollServiceBody(1);
+                    break;
+                case ConsoleKey.Home:
+                    _serviceScrollLine = 0;
+                    break;
+                case ConsoleKey.End:
+                    _serviceScrollLine = _serviceMaximumScrollLine;
+                    break;
+                case ConsoleKey.Enter:
+                case ConsoleKey.Spacebar:
+                    Visible = false;
+                    break;
+                default:
+                    base.OnGlobalKey(key);
+                    break;
             }
         }
 
@@ -137,6 +336,20 @@ namespace guideXOS.GUI {
 
         internal void ConfigureService(string title, string text,
                 System.Action onClose) {
+            _serviceDialog = true;
+            _serviceAcknowledgePressed = false;
+            _serviceScrollLine = 0;
+            _servicePreviousForeground = null;
+            if (WindowManager.Windows != null) {
+                for (int i = WindowManager.Windows.Count - 1; i >= 0; i--) {
+                    Window candidate = WindowManager.Windows[i];
+                    if (candidate != null && candidate != this &&
+                            candidate.Visible) {
+                        _servicePreviousForeground = candidate;
+                        break;
+                    }
+                }
+            }
             Title = title;
             SetText(text);
             _serviceCloseCallback = onClose;
@@ -145,6 +358,15 @@ namespace guideXOS.GUI {
 
         public override void OnSetVisible(bool value) {
             base.OnSetVisible(value);
+            if (!value && _serviceDialog &&
+                    _servicePreviousForeground != null &&
+                    _servicePreviousForeground.Visible &&
+                    WindowManager.Windows != null &&
+                    WindowManager.Windows.IndexOf(
+                        _servicePreviousForeground) >= 0) {
+                WindowManager.MoveToEnd(_servicePreviousForeground);
+                _servicePreviousForeground = null;
+            }
             if (!value && _serviceCloseCallback != null &&
                     !_serviceCallbackRaised) {
                 _serviceCallbackRaised = true;

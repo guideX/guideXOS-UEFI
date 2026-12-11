@@ -3,7 +3,9 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using guideXOS.Graph;
+using guideXOS.GUI;
 using guideXOS.Misc;
+using guideXOS.OS;
 
 namespace guideXOS.FontTests {
     internal static class Program {
@@ -20,11 +22,64 @@ namespace guideXOS.FontTests {
             CheckCompositeCycle(fontBytes);
             CheckBoundsAndCache(fontBytes);
             CheckHostedRendering(fontBytes);
+            CheckNotificationTrailingGlyph(fontBytes);
             int fonts2Failures = SharedTextFontChecks.Run(fontBytes);
 
             Console.WriteLine("FONTS1 hosted checks: " + _checks +
                               ", failures: " + _failures);
             return _failures == 0 && fonts2Failures == 0 ? 0 : 1;
+        }
+
+        private static void CheckNotificationTrailingGlyph(byte[] fontBytes) {
+            ApplicationNotificationRequest request =
+                ApplicationNotificationRequest.Create("Calculator",
+                    "Add 5 to 3", ApplicationNotificationSeverity.Info);
+            const string expected = "Calculator: Add 5 to 3";
+            Check(request.IsValid && request.RenderedMessage == expected &&
+                  request.RenderedMessage[request.RenderedMessage.Length - 1] == '3',
+                  "notification request preserves its final rendered digit");
+
+            TrueTypeFont renderer = null;
+            SharedTextFont selected = null;
+            bool loaded = TrueTypeFont.TryCreate(fontBytes, 24,
+                out renderer) && SharedTextFont.TrySelectTrueType(renderer,
+                    null, out selected);
+            Check(loaded && selected != null,
+                  "TrueType 24 px provider loads for notification tail regression");
+            if (!loaded || selected == null) return;
+
+            TrueTypeGlyph tail = renderer.GetGlyph('3');
+            bool tailHasInk = false;
+            for (int y = 0; y < tail.Height; y++) {
+                for (int x = 0; x < tail.Width; x++) {
+                    if (tail.GetCoverage(x, y) != 0) tailHasInk = true;
+                }
+            }
+            Check(tail.GlyphIndex != 0 && tailHasInk,
+                  "Roboto digit 3 maps to a nonempty TrueType outline");
+
+            SharedTextMeasurement measurement;
+            bool truncated;
+            bool measured = ShellTextSurfaceRenderer.MeasureWrappedText(
+                selected, request.RenderedMessage, 320, 0,
+                out measurement, out truncated);
+            Graphics full = new Graphics(400, 48, 0xFF101820u);
+            Graphics measuredClip = new Graphics(400, 48, 0xFF101820u);
+            bool fullDrawn = ShellTextSurfaceRenderer.DrawWrappedText(
+                full, selected, request.RenderedMessage, 8, 4, 320, 0,
+                0xFFFFFFFFu, 8, 4, 320, renderer.LineHeight,
+                SharedTextAlignment.Left);
+            bool clippedDrawn = measured && ShellTextSurfaceRenderer
+                .DrawWrappedText(measuredClip, selected,
+                    request.RenderedMessage, 8, 4, 320, 0, 0xFFFFFFFFu,
+                    8, 4, measurement.Width, renderer.LineHeight,
+                    SharedTextAlignment.Left);
+            Check(measured && !truncated && measurement.LineCount == 1 &&
+                  fullDrawn && clippedDrawn &&
+                  full.PixelHash() == measuredClip.PixelHash() &&
+                  full.InvalidDrawAttempts == 0 &&
+                  measuredClip.InvalidDrawAttempts == 0,
+                  "production TrueType notification clipping retains the final digit");
         }
 
         private static void CheckValidSizeMatrix(byte[] fontBytes) {

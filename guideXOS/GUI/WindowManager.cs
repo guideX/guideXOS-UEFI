@@ -445,10 +445,28 @@ namespace guideXOS.GUI {
                     }
                 }
 
-                // Add once at the end. Graphical z-order remains independent
-                // from semantic application lifecycle ownership.
-                Windows.Add(window);
+                // Service MessageBoxes own a modal input scope. Keep them
+                // above ordinary focus changes so activating an underlying
+                // app cannot obscure or bypass the acknowledgement dialog.
+                MessageBox modal = GetActiveServiceModalDialog();
+                if (modal != null && modal != window) {
+                    int modalIndex = Windows.IndexOf(modal);
+                    if (modalIndex < 0) modalIndex = Windows.Count;
+                    Windows.Insert(modalIndex, window);
+                } else {
+                    Windows.Add(window);
+                }
             }
+        }
+
+        internal static MessageBox GetActiveServiceModalDialog() {
+            if (Windows == null) return null;
+            for (int i = Windows.Count - 1; i >= 0; i--) {
+                MessageBox message = Windows[i] as MessageBox;
+                if (message != null && message.IsModalServiceDialog)
+                    return message;
+            }
+            return null;
         }
 
         /// <summary>
@@ -463,7 +481,14 @@ namespace guideXOS.GUI {
                     _nextWindowOwnerId++;
                     if (_nextWindowOwnerId <= 0) _nextWindowOwnerId = 1;
                 }
-                Windows.Add(window);
+                MessageBox modal = GetActiveServiceModalDialog();
+                if (modal != null) {
+                    int modalIndex = Windows.IndexOf(modal);
+                    if (modalIndex < 0) modalIndex = Windows.Count;
+                    Windows.Insert(modalIndex, window);
+                } else {
+                    Windows.Add(window);
+                }
                 return _nextWindowOwnerId;
             }
         }
@@ -594,6 +619,7 @@ namespace guideXOS.GUI {
         /// Draw only Task Manager (always on top)
         /// </summary>
         public static void DrawTaskManager() {
+            if (GetActiveServiceModalDialog() != null) return;
             lock (_cleanupClosedWindowsSync) {
                 for (int i = 0; i < Windows.Count; i++) {
                     var w = Windows[i];
@@ -624,9 +650,18 @@ namespace guideXOS.GUI {
         /// Input All
         /// </summary>
         public static void InputAll() {
+            lock (_cleanupClosedWindowsSync) {
+            MessageBox modal = GetActiveServiceModalDialog();
+            if (modal != null) {
+                // A modal service request consumes every pointer frame. Only
+                // its own window receives the click, including clicks outside
+                // its bounds, so desktop and taskbar controls cannot activate.
+                MouseHandled = true;
+                modal.OnInput();
+                return;
+            }
             if (MouseHandled) return;
 
-            lock (_cleanupClosedWindowsSync) {
             // First pass: Handle "always on top" windows like Task Manager
             // Task Manager should get input priority even if not at the end of the list
             for (int i = Windows.Count - 1; i >= 0; i--) {

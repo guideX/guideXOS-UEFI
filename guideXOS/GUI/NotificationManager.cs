@@ -26,6 +26,7 @@ namespace guideXOS.GUI {
         internal string LayoutMessage;
 #if FONT_GUEST_QUALIFICATION
         internal uint DiagnosticId;
+        internal bool DiagnosticTextTailLogged;
         internal bool DiagnosticActivationLogged;
         internal bool DiagnosticLifetimeLogged;
         internal bool DiagnosticExpirationLogged;
@@ -332,6 +333,18 @@ namespace guideXOS.GUI {
                 if (v.DiagnosticId != 0) {
                     int textX = boxX + (Devide / 2);
                     int textY = boxY + (Devide / 2);
+                    if (!v.DiagnosticTextTailLogged) {
+                        int messageLength = v.Message == null ? 0 :
+                            v.Message.Length;
+                        int tailCodeUnit = messageLength == 0 ? 0 :
+                            v.Message[messageLength - 1];
+                        ApplicationNotificationDiagnostics.Record(
+                            v.DiagnosticId, "text-tail",
+                            "stage=draw utf16_length=" +
+                            messageLength.ToString() +
+                            " tail_codeunit=" + tailCodeUnit.ToString());
+                        v.DiagnosticTextTailLogged = true;
+                    }
                     v.DiagnosticDrawFrame = _diagnosticFrame;
                     v.DiagnosticDrawX = boxX;
                     v.DiagnosticDrawY = boxY;

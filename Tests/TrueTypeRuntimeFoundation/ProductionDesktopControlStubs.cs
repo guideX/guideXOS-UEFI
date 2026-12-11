@@ -7,6 +7,40 @@ namespace System {
     }
 }
 
+namespace System.Windows.Forms {
+    [System.Flags]
+    public enum MouseButtons {
+        None = 0,
+        Left = 1,
+        Right = 2,
+        Middle = 4
+    }
+
+    public static class Control {
+        public static System.Drawing.Point MousePosition;
+        public static MouseButtons MouseButtons;
+    }
+}
+
+namespace guideXOS.Kernel.Drivers.Input {
+    internal static class MouseEventDispatcher {
+        internal static System.Windows.Forms.MouseButtons Pressed =
+            System.Windows.Forms.MouseButtons.None;
+        internal static System.Windows.Forms.MouseButtons Released =
+            System.Windows.Forms.MouseButtons.None;
+
+        internal static bool WasPressedThisFrame(
+                System.Windows.Forms.MouseButtons button) {
+            return (Pressed & button) != 0;
+        }
+
+        internal static bool WasReleasedThisFrame(
+                System.Windows.Forms.MouseButtons button) {
+            return (Released & button) != 0;
+        }
+    }
+}
+
 namespace guideXOS {
     public sealed class Animation {
         public int Value;
@@ -89,6 +123,8 @@ namespace guideXOS.GUI {
         }
 
         public virtual void OnDraw() { BaseDrawCount++; }
+        public virtual void OnInput() { }
+        public virtual void OnGlobalKey(System.ConsoleKeyInfo key) { }
         public virtual void OnSetVisible(bool value) { }
     }
 

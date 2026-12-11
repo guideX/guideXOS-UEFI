@@ -719,6 +719,82 @@ namespace guideXOS.FontTests {
             Desktop.msgbox.Visible = false;
             Check(!Desktop.msgbox.Visible,
                   "production MessageBox can be dismissed through its window visibility path");
+
+            CheckServiceMessageBox(bitmapOwner, fontBytes);
+        }
+
+        private static void CheckServiceMessageBox(IFont bitmapOwner,
+                                                    byte[] fontBytes) {
+            TrueTypeFont renderer;
+            SharedTextFont selected = null;
+            bool loaded = TrueTypeFont.TryCreate(fontBytes, 24,
+                out renderer) && SharedTextFont.TrySelectTrueType(renderer,
+                    bitmapOwner, out selected);
+            Check(loaded && selected != null,
+                  "service MessageBox loads the TrueType provider");
+            if (!loaded || selected == null) return;
+
+            string body = "Readable dialog content wraps and remains available " +
+                "on later pages. ";
+            while (body.Length < 256)
+                body += "Readable dialog content wraps and remains available " +
+                    "on later pages. ";
+            body = body.Substring(0, 256);
+
+            const uint background = 0xFF102030u;
+            Framebuffer.Graphics = new Graphics(320, 240, background);
+            WindowManager.font = bitmapOwner;
+            WindowManager.ShellTextFont = selected;
+            WindowManager.ShellTextFontGeneration++;
+            WindowManager.Windows.Clear();
+            Desktop.msgbox = null;
+            Window owner = new Window(18, 44, 110, 80);
+            owner.Visible = true;
+            WindowManager.Windows.Add(owner);
+            MessageBox service = new MessageBox(40, 60);
+            int callbackCount = 0;
+            service.ConfigureService("Save", body, () => callbackCount++);
+            WindowManager.Windows.Add(service);
+            service.Visible = true;
+            WindowManager.MoveToEnd(service);
+            service.OnDraw();
+            ulong firstPage = Framebuffer.Graphics.PixelHash();
+
+            Check(service.Visible && service.IsModalServiceDialog &&
+                  service.ServiceAcknowledgeButtonVisible &&
+                  service.ServiceMaximumScrollLine > 0 &&
+                  service.Width <= 296 && service.Height <= 160 &&
+                  Framebuffer.Graphics.InvalidDrawAttempts == 0,
+                  "service MessageBox draws its acknowledgement and bounded overflow controls");
+
+            service.ScrollServiceBody(2);
+            Framebuffer.Graphics = new Graphics(320, 240, background);
+            service.OnDraw();
+            Check(service.ServiceScrollLine == 2 &&
+                  Framebuffer.Graphics.PixelHash() != firstPage &&
+                  Framebuffer.Graphics.InvalidDrawAttempts == 0,
+                  "service MessageBox advances clipped body text to the next page");
+
+            service.OnGlobalKey(new ConsoleKeyInfo('\0', ConsoleKey.PageDown,
+                false, false, false));
+            bool keyboardPaged = service.ServiceScrollLine > 2;
+            service.OnGlobalKey(new ConsoleKeyInfo('\0', ConsoleKey.Home,
+                false, false, false));
+            Check(keyboardPaged && service.ServiceScrollLine == 0,
+                  "service MessageBox supports keyboard page navigation and Home");
+
+            int buttonX = service.ServiceAcknowledgeButtonCenterX;
+            int buttonY = service.ServiceAcknowledgeButtonCenterY;
+            service.HandleServiceAcknowledgeInput(true, false,
+                buttonX, buttonY);
+            service.HandleServiceAcknowledgeInput(false, true,
+                buttonX, buttonY);
+            Check(!service.Visible && callbackCount == 1 &&
+                  WindowManager.Windows[WindowManager.Windows.Count - 1] == owner,
+                  "service acknowledgement dismisses once and restores foreground ownership");
+            service.Visible = false;
+            Check(callbackCount == 1,
+                  "service MessageBox completion callback remains one-shot");
         }
 
         private static void CheckMessageBoxProvider(SharedTextFont selected,

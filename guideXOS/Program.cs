@@ -1557,6 +1557,14 @@ unsafe class Program {
         var escapeKey = System.ConsoleKey.Escape;
         Keyboard.OnKeyChanged += (sender, key) => {
             try {
+                if (key.KeyState == System.ConsoleKeyState.Pressed) {
+                    guideXOS.GUI.MessageBox modal =
+                        WindowManager.GetActiveServiceModalDialog();
+                    if (modal != null) {
+                        modal.OnGlobalKey(key);
+                        return;
+                    }
+                }
                 if (key.Key == escapeKey && key.KeyState == System.ConsoleKeyState.Pressed) {
                     if (Desktop.Taskbar != null && Desktop.Taskbar.IsWorkspaceSwitcherVisible) {
                         Desktop.Taskbar.CloseWorkspaceSwitcher();
@@ -1651,6 +1659,10 @@ unsafe class Program {
     private static void HandleContextMenuOpening() {
         try {
             bool rightDown = (Control.MouseButtons & MouseButtons.Right) == MouseButtons.Right;
+            if (WindowManager.GetActiveServiceModalDialog() != null) {
+                RightClicked = rightDown;
+                return;
+            }
             bool rightPressed = MouseEventDispatcher.WasPressedThisFrame(MouseButtons.Right);
             if ((rightPressed || (rightDown && !RightClicked)) &&
                 !WindowManager.MouseHandled) {

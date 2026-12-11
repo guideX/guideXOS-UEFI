@@ -506,6 +506,7 @@ namespace guideXOS.GUI {
 
         public void HandleUefiInput() {
             if (BootConsole.CurrentMode != BootMode.UEFI) return;
+            if (WindowManager.GetActiveServiceModalDialog() != null) return;
 
             bool leftDown = (Control.MouseButtons & MouseButtons.Left) ==
                 MouseButtons.Left;
