@@ -603,6 +603,61 @@ if ((-not $SkipRamdisk) -and (-not $SkipManagedProofs)) {
         }
     }
 
+    # Phase 22's native builder consumes the runtime checkout's pinned SDK host.
+    # Phase 20 also produces the stock aotsdk later used by Phase 26 CoreLib.
+    # Bootstrap it here so a fresh runtime checkout has these prerequisites
+    # before any Phase 22 native configuration or compilation begins.
+    $phase20SourceBuildRoot = Join-Path $RootDir 'out\dotnet\phase20-source-build'
+    $phase20SourceBuildRecord = Join-Path $phase20SourceBuildRoot 'source-build-record.json'
+    $phase20CompatibilityRecord = Join-Path $phase20SourceBuildRoot 'native-compiler-compatibility-record.json'
+    $phase20Dotnet = Join-Path $runtimeSourceRoot '.dotnet\dotnet.exe'
+    $phase20AotSdk = Join-Path $runtimeSourceRoot 'artifacts\bin\coreclr\windows.x64.Release\aotsdk'
+    $phase20SourceBuildReady = (Test-Path -LiteralPath $phase20Dotnet -PathType Leaf) -and
+        (Test-Path -LiteralPath $phase20AotSdk -PathType Container) -and
+        (Test-Path -LiteralPath $phase20SourceBuildRecord -PathType Leaf) -and
+        (Test-Path -LiteralPath $phase20CompatibilityRecord -PathType Leaf)
+    if ($phase20SourceBuildReady) {
+        try {
+            $phase20RecordData = Get-Content -LiteralPath $phase20SourceBuildRecord -Raw | ConvertFrom-Json
+            $phase20CompatibilityData = Get-Content -LiteralPath $phase20CompatibilityRecord -Raw | ConvertFrom-Json
+            $phase20CompatibilitySource = Join-Path $runtimeSourceRoot 'src\native\containers\dn-umap.c'
+            $phase20CompatibilityHash = (Get-FileHash -LiteralPath $phase20CompatibilitySource -Algorithm SHA256).Hash.ToUpperInvariant()
+            $phase20SourceBuildReady = $phase20RecordData.source.commit -eq $runtimeCommit -and
+                $phase20RecordData.customRuntimePack -eq $false -and
+                $phase20RecordData.customTarget -eq $false -and
+                $phase20RecordData.toolchain.nativeCompilerVersion -eq [string]$runtimeSourceLock.toolchain.nativeCompilerVersion -and
+                $phase20RecordData.nativeCompatibilityPatch.identity -eq [string]$runtimeSourceLock.hostCompilerCompatibilityPatch.identity -and
+                $phase20RecordData.nativeCompatibilityPatch.sourceSha256 -eq $phase20CompatibilityHash -and
+                $phase20CompatibilityData.status -eq 'verified' -and
+                $phase20CompatibilityData.patchIdentity -eq [string]$runtimeSourceLock.hostCompilerCompatibilityPatch.identity -and
+                $phase20CompatibilityData.source.sha256After -eq $phase20CompatibilityHash
+            if ($phase20SourceBuildReady) {
+                Push-Location -LiteralPath $runtimeSourceRoot
+                try {
+                    $phase20SdkVersion = @(& $phase20Dotnet --version 2>$null)
+                    $phase20SdkExitCode = $LASTEXITCODE
+                } finally { Pop-Location }
+                $phase20SourceBuildReady = $phase20SdkExitCode -eq 0 -and $phase20SdkVersion.Count -gt 0
+            }
+        } catch {
+            $phase20SourceBuildReady = $false
+        }
+    }
+    if (-not $phase20SourceBuildReady) {
+        $phase20SourceBuilder = Join-Path $RootDir 'Tools\Phase20\build_pinned_runtime_source.ps1'
+        if (-not (Test-Path -LiteralPath $phase20SourceBuilder -PathType Leaf)) {
+            throw "Phase 20 pinned runtime source builder is missing: $phase20SourceBuilder"
+        }
+        Write-Info 'Building the pinned NativeAOT source baseline before Phase 22 native configuration...'
+        & $phase20SourceBuilder -SourceRoot $runtimeSourceRoot -OutputRoot $phase20SourceBuildRoot
+        if ($LASTEXITCODE -ne 0) { throw "Phase 20 pinned source build failed: $LASTEXITCODE" }
+        foreach ($requiredPath in @($phase20Dotnet, $phase20AotSdk, $phase20SourceBuildRecord, $phase20CompatibilityRecord)) {
+            if (-not (Test-Path -LiteralPath $requiredPath)) {
+                throw "Phase 20 source build did not produce a required bootstrap input: $requiredPath"
+            }
+        }
+    }
+
     $phase22NativeRoot = Join-Path $RootDir "out\dotnet\phase22-native-runtime"
     $phase22NativeRecord = Join-Path $phase22NativeRoot "native-build-record.json"
     $phase22NativeBuild = Join-Path $RootDir "Tools\Phase22\build_guidexos_native_runtime.ps1"
@@ -624,6 +679,7 @@ if ((-not $SkipRamdisk) -and (-not $SkipManagedProofs)) {
             $phase22NativeReady =
                 $phase22NativeRecordData.status -eq 'completed' -and
                 $phase22NativeRecordData.sourceCommit -eq '9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3' -and
+                $phase22NativeRecordData.host.compilerVersion -eq [string]$runtimeSourceLock.toolchain.nativeCompilerVersion -and
                 $phase22NativeRecordData.buildTarget -eq $phase22NativeTarget -and
                 $phase22NativeRecordData.archive.sha256 -eq $phase22ArchiveHash
             foreach ($requiredObject in $phase22RequiredObjects) {
@@ -709,6 +765,7 @@ if ((-not $SkipRamdisk) -and (-not $SkipManagedProofs)) {
             $requiredPhase22Targets = @($phase22NativeTargets -split '\s+')
             $recordedPhase22Targets = @([string]$phase22RecordData.buildTarget -split '\s+')
             $phase22NativeRuntimeReady = $phase22RecordData.sourceCommit -eq $runtimeCommit -and
+                $phase22RecordData.host.compilerVersion -eq [string]$runtimeSourceLock.toolchain.nativeCompilerVersion -and
                 $phase22RecordData.exitCode -eq 0 -and
                 @($requiredPhase22Targets | Where-Object { $_ -notin $recordedPhase22Targets }).Count -eq 0
         } catch {
@@ -775,53 +832,6 @@ if ((-not $SkipRamdisk) -and (-not $SkipManagedProofs)) {
             if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) {
                 throw "Phase 23 runtime pack staging did not produce a required file: $requiredPath"
             }
-        }
-    }
-
-    # Phase 26's target CoreLib build uses the runtime checkout's bootstrapped
-    # .NET SDK. A normal checkout has no ignored out/rt state, so reproduce the
-    # pinned Phase 20 source build when that host toolchain is unavailable.
-    $phase20SourceBuildRoot = Join-Path $RootDir 'out\dotnet\phase20-source-build'
-    $phase20SourceBuildRecord = Join-Path $phase20SourceBuildRoot 'source-build-record.json'
-    $phase20Dotnet = Join-Path $runtimeSourceRoot '.dotnet\dotnet.exe'
-    $phase20AotSdk = Join-Path $runtimeSourceRoot 'artifacts\bin\coreclr\windows.x64.Release\aotsdk'
-    $phase20SourceBuildReady = (Test-Path -LiteralPath $phase20Dotnet -PathType Leaf) -and
-        (Test-Path -LiteralPath $phase20AotSdk -PathType Container) -and
-        (Test-Path -LiteralPath $phase20SourceBuildRecord -PathType Leaf)
-    if ($phase20SourceBuildReady) {
-        try {
-            $phase20RecordData = Get-Content -LiteralPath $phase20SourceBuildRecord -Raw | ConvertFrom-Json
-            $phase20SourceBuildReady = $phase20RecordData.source.commit -eq $runtimeCommit -and
-                $phase20RecordData.customRuntimePack -eq $false -and
-                $phase20RecordData.customTarget -eq $false
-            if ($phase20SourceBuildReady) {
-                Push-Location -LiteralPath $runtimeSourceRoot
-                try {
-                    $phase20SdkVersion = @(& $phase20Dotnet --version 2>$null)
-                    $phase20SdkExitCode = $LASTEXITCODE
-                } finally { Pop-Location }
-                $phase20SourceBuildReady = $phase20SdkExitCode -eq 0 -and
-                    $phase20SdkVersion.Count -gt 0
-            }
-        } catch {
-            $phase20SourceBuildReady = $false
-        }
-    }
-    if (-not $phase20SourceBuildReady) {
-        $phase20SourceBuilder = Join-Path $RootDir 'Tools\Phase20\build_pinned_runtime_source.ps1'
-        if (-not (Test-Path -LiteralPath $phase20SourceBuilder -PathType Leaf)) {
-            throw "Phase 20 pinned runtime source builder is missing: $phase20SourceBuilder"
-        }
-        Write-Info 'Building the pinned NativeAOT source baseline to provision Phase 26 CoreLib inputs...'
-        & $phase20SourceBuilder -SourceRoot $runtimeSourceRoot -OutputRoot $phase20SourceBuildRoot
-        if ($LASTEXITCODE -ne 0) { throw "Phase 20 pinned source build failed: $LASTEXITCODE" }
-        foreach ($requiredPath in @($phase20Dotnet, $phase20SourceBuildRecord)) {
-            if (-not (Test-Path -LiteralPath $requiredPath -PathType Leaf)) {
-                throw "Phase 20 source build did not produce required bootstrap input: $requiredPath"
-            }
-        }
-        if (-not (Test-Path -LiteralPath $phase20AotSdk -PathType Container)) {
-            throw "Phase 20 source build did not produce the NativeAOT SDK directory: $phase20AotSdk"
         }
     }
 

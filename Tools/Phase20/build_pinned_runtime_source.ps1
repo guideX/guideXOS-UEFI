@@ -30,6 +30,35 @@ if (-not (Test-Path -LiteralPath $vcvars -PathType Leaf)) {
     throw "The required native x64 compiler environment was not found: $vcvars"
 }
 
+$compilerProbe = 'call "' + $vcvars + '" >nul && cl /Bv'
+$compilerOutput = @(& cmd.exe /d /s /c $compilerProbe 2>&1)
+if ($LASTEXITCODE -ne 0) { throw "Unable to identify the selected MSVC compiler: $compilerOutput" }
+$compilerVersionLine = @($compilerOutput | Where-Object { $_ -match 'Optimizing Compiler Version' } | Select-Object -First 1)
+if ($compilerVersionLine.Count -eq 0) { throw 'MSVC cl /Bv did not report its compiler version.' }
+$compilerVersionMatch = [regex]::Match([string]$compilerVersionLine[0], 'Optimizing Compiler Version\s+([0-9]+\.[0-9]+\.[0-9]+)')
+if (-not $compilerVersionMatch.Success) { throw "Unable to parse the MSVC version: $($compilerVersionLine[0])" }
+$actualCompilerVersion = $compilerVersionMatch.Groups[1].Value
+$expectedCompilerVersion = [string]$lock.toolchain.nativeCompilerVersion
+if ($actualCompilerVersion -ne $expectedCompilerVersion) {
+    throw "MSVC toolchain mismatch. Expected $expectedCompilerVersion, found $actualCompilerVersion."
+}
+
+$compatibilityPatch = Join-Path $PSScriptRoot 'apply_native_compiler_compatibility_patch.ps1'
+if (-not (Test-Path -LiteralPath $compatibilityPatch -PathType Leaf)) {
+    throw "The reviewed MSVC compatibility patch script is missing: $compatibilityPatch"
+}
+& $compatibilityPatch -SourceRoot $SourceRoot -OutputRoot $OutputRoot
+$compatibilityRecordPath = Join-Path $OutputRoot 'native-compiler-compatibility-record.json'
+if (-not (Test-Path -LiteralPath $compatibilityRecordPath -PathType Leaf)) {
+    throw "The MSVC compatibility patch did not produce its evidence record: $compatibilityRecordPath"
+}
+$compatibilityRecord = Get-Content -LiteralPath $compatibilityRecordPath -Raw | ConvertFrom-Json
+if ($compatibilityRecord.status -ne 'verified' -or
+    $compatibilityRecord.patchIdentity -ne [string]$lock.hostCompilerCompatibilityPatch.identity -or
+    $compatibilityRecord.sourceCommit -ne $actualCommit) {
+    throw 'The MSVC compatibility patch evidence does not match the pinned runtime source and patch identity.'
+}
+
 $buildCommand = 'call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" >nul && set "VisualStudioVersion=17.0" && set "SkipVCEnvInit=1" && build.cmd -subset Clr.NativeAOTRuntime -arch x64 -c Release -rc Release -lc Release -os windows -ninja /p:IlcUseEnvironmentalTools=true'
 Push-Location $SourceRoot
 try {
@@ -52,6 +81,18 @@ $record = [ordered]@{
         checkout = (Resolve-Path $SourceRoot).Path
         commit = $actualCommit
         canonicalRepository = $lock.source.repository
+    }
+    toolchain = [ordered]@{
+        nativeCompiler = [string]$lock.toolchain.nativeCompiler
+        nativeCompilerVersion = $actualCompilerVersion
+        runtimeSdkVersion = (& (Join-Path $SourceRoot '.dotnet\dotnet.exe') --version).Trim()
+        runtimeSdkPolicy = 'Pinned by the upstream runtime commit global.json; separate from the product SDK pin 10.0.401.'
+    }
+    nativeCompatibilityPatch = [ordered]@{
+        identity = [string]$compatibilityRecord.patchIdentity
+        sourceFile = [string]$compatibilityRecord.source.path
+        sourceSha256 = [string]$compatibilityRecord.source.sha256After
+        record = (Resolve-Path $compatibilityRecordPath).Path
     }
     command = $buildCommand
     subset = $lock.toolchain.runtimeBuildSubset
