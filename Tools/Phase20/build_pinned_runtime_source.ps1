@@ -75,6 +75,20 @@ finally {
     Pop-Location
 }
 
+$runtimeDotnet = Join-Path $SourceRoot '.dotnet\dotnet.exe'
+Push-Location $SourceRoot
+try {
+    $runtimeSdkVersionOutput = @(& $runtimeDotnet --version)
+    $runtimeSdkVersionExitCode = $LASTEXITCODE
+}
+finally {
+    Pop-Location
+}
+if ($runtimeSdkVersionExitCode -ne 0 -or $runtimeSdkVersionOutput.Count -eq 0) {
+    throw "Unable to verify the upstream-pinned runtime SDK from $SourceRoot. Exit code: $runtimeSdkVersionExitCode"
+}
+$runtimeSdkVersion = ([string]$runtimeSdkVersionOutput[0]).Trim()
+
 New-Item -ItemType Directory -Force -Path $OutputRoot | Out-Null
 $record = [ordered]@{
     schema = 1
@@ -89,7 +103,7 @@ $record = [ordered]@{
     toolchain = [ordered]@{
         nativeCompiler = [string]$lock.toolchain.nativeCompiler
         nativeCompilerVersion = $actualCompilerVersion
-        runtimeSdkVersion = (& (Join-Path $SourceRoot '.dotnet\dotnet.exe') --version).Trim()
+        runtimeSdkVersion = $runtimeSdkVersion
         runtimeSdkPolicy = 'Pinned by the upstream runtime commit global.json; separate from the product SDK pin 10.0.401.'
     }
     nativeCompatibilityPatch = [ordered]@{
