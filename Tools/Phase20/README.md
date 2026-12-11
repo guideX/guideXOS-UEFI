@@ -15,9 +15,10 @@ powershell -ExecutionPolicy Bypass -File .\Tools\Phase20\phase20_source_audit.ps
 
 The source build uses the locked MSVC `19.52.37029`, CMake `4.3.1`, and
 Ninja `1.13.2` toolchain. It verifies the selected compiler version before
-building and runs native CMake compilation with one worker. Concurrent Brotli
-objects produced MSVC C1083 on this host, while compiling the same object alone
-succeeded. The upstream runtime checkout uses the SDK in its own `global.json`
+building. Keep the checkout path short enough that generated NativeAOT object
+paths stay below Windows' path limit: the Brotli GuardCF object failed with a
+262-character output path and succeeded when the exact compile command used a
+249-character path. The upstream runtime checkout uses the SDK in its own `global.json`
 (`9.0.100-rc.2.24474.11` at this source commit); this is separate from the
 product's pinned SDK `10.0.401`.
 

@@ -63,7 +63,7 @@ if ($compatibilityRecord.status -ne 'verified' -or
     throw 'The MSVC compatibility patch evidence does not match the pinned runtime source and patch identity.'
 }
 
-$buildCommand = 'call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" >nul && set "VisualStudioVersion=17.0" && set "SkipVCEnvInit=1" && set "NumberOfCores=1" && set "CMAKE_BUILD_PARALLEL_LEVEL=1" && build.cmd -subset Clr.NativeAOTRuntime -arch x64 -c Release -rc Release -lc Release -os windows -ninja /p:IlcUseEnvironmentalTools=true'
+$buildCommand = 'call "C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat" >nul && set "VisualStudioVersion=17.0" && set "SkipVCEnvInit=1" && build.cmd -subset Clr.NativeAOTRuntime -arch x64 -c Release -rc Release -lc Release -os windows -ninja /p:IlcUseEnvironmentalTools=true'
 Push-Location $SourceRoot
 try {
     & cmd.exe /d /s /c $buildCommand
@@ -89,7 +89,6 @@ $record = [ordered]@{
     toolchain = [ordered]@{
         nativeCompiler = [string]$lock.toolchain.nativeCompiler
         nativeCompilerVersion = $actualCompilerVersion
-        nativeBuildParallelism = 1
         runtimeSdkVersion = (& (Join-Path $SourceRoot '.dotnet\dotnet.exe') --version).Trim()
         runtimeSdkPolicy = 'Pinned by the upstream runtime commit global.json; separate from the product SDK pin 10.0.401.'
     }

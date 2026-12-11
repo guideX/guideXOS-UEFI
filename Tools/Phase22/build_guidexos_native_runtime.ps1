@@ -44,7 +44,7 @@ if (-not (Test-Path -LiteralPath $cmake -PathType Leaf)) { throw "The required C
 New-Item -ItemType Directory -Force -Path $OutputRoot | Out-Null
 $logPath = Join-Path $OutputRoot 'native-build.log'
 $buildDirectory = Join-Path $SourceRoot 'artifacts\obj\coreclr\guidexos.x64.Release'
-$configureCommand = 'call "' + $vcvars + '" >nul && set "VisualStudioVersion=17.0" && set "SkipVCEnvInit=1" && set "NumberOfCores=1" && set "CMAKE_BUILD_PARALLEL_LEVEL=1" && build-runtime.cmd -x64 -Release -component nativeaot -os guidexos -outputrid guidexos-x64 -configureonly'
+$configureCommand = 'call "' + $vcvars + '" >nul && set "VisualStudioVersion=17.0" && set "SkipVCEnvInit=1" && set "NumberOfCores=1" && build-runtime.cmd -x64 -Release -component nativeaot -os guidexos -outputrid guidexos-x64 -configureonly'
 $buildCommand = $configureCommand
 if (-not $ConfigureOnly) {
     if ([string]::IsNullOrWhiteSpace($BuildTarget)) { throw 'BuildTarget cannot be empty unless ConfigureOnly is specified.' }
@@ -80,7 +80,7 @@ $record = [ordered]@{
     targetOs = [string]$lock.targetOsValue
     sourceCommit = $actualCommit
     sourcePatchRecord = (Resolve-Path $patchRecordPath).Path
-    host = [ordered]@{ os = 'windows'; compiler = 'MSVC x64'; compilerVersion = $actualCompilerVersion; buildParallelism = 1; vcvars = $vcvars }
+    host = [ordered]@{ os = 'windows'; compiler = 'MSVC x64'; compilerVersion = $actualCompilerVersion; vcvars = $vcvars }
     command = $buildCommand
     buildTarget = if ($ConfigureOnly) { 'configure-only' } else { $BuildTarget }
     exitCode = $exitCode

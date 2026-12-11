@@ -626,7 +626,6 @@ if ((-not $SkipRamdisk) -and (-not $SkipManagedProofs)) {
                 $phase20RecordData.customRuntimePack -eq $false -and
                 $phase20RecordData.customTarget -eq $false -and
                 $phase20RecordData.toolchain.nativeCompilerVersion -eq [string]$runtimeSourceLock.toolchain.nativeCompilerVersion -and
-                $phase20RecordData.toolchain.nativeBuildParallelism -eq [int]$runtimeSourceLock.toolchain.nativeBuildParallelism -and
                 $phase20RecordData.nativeCompatibilityPatch.identity -eq [string]$runtimeSourceLock.hostCompilerCompatibilityPatch.identity -and
                 $phase20RecordData.nativeCompatibilityPatch.sourceSha256 -eq $phase20CompatibilityHash -and
                 $phase20CompatibilityData.status -eq 'verified' -and
@@ -681,7 +680,6 @@ if ((-not $SkipRamdisk) -and (-not $SkipManagedProofs)) {
                 $phase22NativeRecordData.status -eq 'completed' -and
                 $phase22NativeRecordData.sourceCommit -eq '9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3' -and
                 $phase22NativeRecordData.host.compilerVersion -eq [string]$runtimeSourceLock.toolchain.nativeCompilerVersion -and
-                $phase22NativeRecordData.host.buildParallelism -eq [int]$runtimeSourceLock.toolchain.nativeBuildParallelism -and
                 $phase22NativeRecordData.buildTarget -eq $phase22NativeTarget -and
                 $phase22NativeRecordData.archive.sha256 -eq $phase22ArchiveHash
             foreach ($requiredObject in $phase22RequiredObjects) {
@@ -768,7 +766,6 @@ if ((-not $SkipRamdisk) -and (-not $SkipManagedProofs)) {
             $recordedPhase22Targets = @([string]$phase22RecordData.buildTarget -split '\s+')
             $phase22NativeRuntimeReady = $phase22RecordData.sourceCommit -eq $runtimeCommit -and
                 $phase22RecordData.host.compilerVersion -eq [string]$runtimeSourceLock.toolchain.nativeCompilerVersion -and
-                $phase22RecordData.host.buildParallelism -eq [int]$runtimeSourceLock.toolchain.nativeBuildParallelism -and
                 $phase22RecordData.exitCode -eq 0 -and
                 @($requiredPhase22Targets | Where-Object { $_ -notin $recordedPhase22Targets }).Count -eq 0
         } catch {
