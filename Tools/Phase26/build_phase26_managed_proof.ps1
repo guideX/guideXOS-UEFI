@@ -348,10 +348,20 @@ $coreLibProperties = @(
     "-p:RuntimeBinDir=$coreLibOutputRoot\",
     "-p:IntermediatesDir=$coreLibIntermediate"
 )
-& $runtimeDotnet restore $coreLibProject '--ignore-failed-sources' @coreLibProperties '-v:minimal' 2>&1
-if ($LASTEXITCODE -ne 0) { throw "The Phase 26 CoreLib restore failed with exit code $LASTEXITCODE." }
-& $runtimeDotnet build $coreLibProject '-c' 'Release' '--no-restore' @coreLibProperties '-v:minimal' 2>&1
-if ($LASTEXITCODE -ne 0) { throw "The Phase 26 CoreLib build failed with exit code $LASTEXITCODE." }
+# The runtime checkout has its own pinned SDK in global.json. Resolve it from
+# that checkout instead of the product root, which pins SDK 10.0.401.
+Push-Location -LiteralPath $runtimeSourceRoot
+try {
+    & $runtimeDotnet restore $coreLibProject '--ignore-failed-sources' @coreLibProperties '-v:minimal' 2>&1
+    $coreLibRestoreExitCode = $LASTEXITCODE
+} finally { Pop-Location }
+if ($coreLibRestoreExitCode -ne 0) { throw "The Phase 26 CoreLib restore failed with exit code $coreLibRestoreExitCode." }
+Push-Location -LiteralPath $runtimeSourceRoot
+try {
+    & $runtimeDotnet build $coreLibProject '-c' 'Release' '--no-restore' @coreLibProperties '-v:minimal' 2>&1
+    $coreLibBuildExitCode = $LASTEXITCODE
+} finally { Pop-Location }
+if ($coreLibBuildExitCode -ne 0) { throw "The Phase 26 CoreLib build failed with exit code $coreLibBuildExitCode." }
 $coreLibOutputDirectory = Join-Path $coreLibOutputRoot 'aotsdk'
 $coreLibArtifact = Join-Path $coreLibOutputDirectory 'System.Private.CoreLib.dll'
 if (-not (Test-Path -LiteralPath $coreLibArtifact -PathType Leaf)) {
