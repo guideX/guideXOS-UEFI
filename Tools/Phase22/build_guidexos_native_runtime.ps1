@@ -24,10 +24,14 @@ if (-not (Test-Path -LiteralPath $runtimeDotnet -PathType Leaf)) { throw "The pi
 $vcvars = 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat'
 if (-not (Test-Path -LiteralPath $vcvars -PathType Leaf)) { throw "The required native x64 compiler environment was not found: $vcvars" }
 $compilerProbe = 'call "' + $vcvars + '" >nul && cl /Bv'
-$compilerOutput = @(& cmd.exe /d /s /c $compilerProbe 2>&1)
-if ($LASTEXITCODE -ne 0) { throw "Unable to identify the selected MSVC compiler: $compilerOutput" }
+$previousErrorActionPreference = $ErrorActionPreference
+$ErrorActionPreference = 'Continue'
+try {
+    $compilerOutput = @(& cmd.exe /d /s /c $compilerProbe 2>&1)
+    $compilerProbeExitCode = $LASTEXITCODE
+} finally { $ErrorActionPreference = $previousErrorActionPreference }
 $compilerVersionLine = @($compilerOutput | Where-Object { $_ -match 'Optimizing Compiler Version' } | Select-Object -First 1)
-if ($compilerVersionLine.Count -eq 0) { throw 'MSVC cl /Bv did not report its compiler version.' }
+if ($compilerVersionLine.Count -eq 0) { throw "MSVC cl /Bv did not report its compiler version (exit $compilerProbeExitCode): $compilerOutput" }
 $compilerVersionMatch = [regex]::Match([string]$compilerVersionLine[0], 'Optimizing Compiler Version\s+([0-9]+\.[0-9]+\.[0-9]+)')
 if (-not $compilerVersionMatch.Success) { throw "Unable to parse the MSVC version: $($compilerVersionLine[0])" }
 $actualCompilerVersion = $compilerVersionMatch.Groups[1].Value
