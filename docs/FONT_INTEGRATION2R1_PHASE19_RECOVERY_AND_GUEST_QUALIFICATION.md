@@ -13,6 +13,8 @@ The strict Phase19 comparison now matches its exact import inventory. The authen
 
 Preflight began on local FONT_INTEGRATION at the expected full revision f4a731362276d725e7ad099a83ce4484c282c598. The accepted integration commit is c990f34b98ddc74c5f21e2154b840788b262d787, a two-parent merge preserving mainline and FONT_SUPPORT history. The earlier qualification report, docs/FONT_INTEGRATION2_CANDIDATE_QUALIFICATION.md, and its conflict-resolution record were reviewed. No merge was restarted; no reset, rebase, clean, or history rewrite was performed.
 
+At preflight, git status reported a clean source checkout at that revision. Existing ignored and partial evidence artifacts were reviewed and preserved. The separate short-path build worktree now retains generated binaries, ramdisk, and test outputs; it was not cleaned. After the report commit, the original FONT_INTEGRATION checkout is clean.
+
 The candidate was advanced through local commits only. The source SHA used for the production build and guest qualification is 28b3f7da215e38c7bf13319684d4ddb863b0c310. It includes the Phase19 contract correction and the narrowly scoped pinned-toolchain/build fixes listed below. Build outputs were written under out/integration2r1 in an isolated short-path worktree. The original FONT_INTEGRATION checkout was fast-forwarded locally; main, FONT_SUPPORT, and other development branches were not modified, pushed, merged, or tagged.
 
 Before launching the production build, existing parent-history Phase19 evidence and the partial build artifacts were reviewed. The original 131-import expectation came from the stock comparison contract; a fresh no-op NativeAOT proof was then built and inspected independently before changing that contract.
