@@ -575,6 +575,9 @@ namespace guideXOS.OS {
         public string Body { get; private set; }
         public ApplicationNotificationSeverity Severity { get; private set; }
         public bool IsValid { get; private set; }
+#if FONT_GUEST_QUALIFICATION
+        internal uint DiagnosticId { get; private set; }
+#endif
         public string RenderedMessage {
             get {
                 if (string.IsNullOrEmpty(Body)) return Title ?? string.Empty;
@@ -592,6 +595,14 @@ namespace guideXOS.OS {
                       IsBoundedText(Body, MaxBodyLength, true) &&
                       (severity == ApplicationNotificationSeverity.Info ||
                        severity == ApplicationNotificationSeverity.Error);
+#if FONT_GUEST_QUALIFICATION
+            DiagnosticId = ApplicationNotificationDiagnostics.NextRequestId();
+            ApplicationNotificationDiagnostics.Record(DiagnosticId, "request",
+                "generated title_length=" + Title.Length.ToString() +
+                " body_length=" + Body.Length.ToString() +
+                " severity=" + severity.ToString() +
+                " valid=" + (IsValid ? "yes" : "no"));
+#endif
         }
 
         public static ApplicationNotificationRequest Create(

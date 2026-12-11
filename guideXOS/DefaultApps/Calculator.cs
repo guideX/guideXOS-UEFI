@@ -95,6 +95,10 @@ namespace guideXOS.DefaultApps {
             AddButton(270, 90, "<");
             //>
             AddButton(270, 120, ">");
+#if FONT_GUEST_QUALIFICATION
+            // This action exists only in explicitly opted-in guest builds.
+            AddButton(350, 120, "QA");
+#endif
         }
         /// <summary>
         /// On Draw
@@ -213,18 +217,66 @@ namespace guideXOS.DefaultApps {
                     Num2 = 0;
                 }
                 ValueToDisplay = Num1;
+#if FONT_GUEST_QUALIFICATION
+            } else if (btn.Name == "QA") {
+                PublishFontQualificationNotification();
+#endif
             }
         }
 
         private void NotifyApplication(string message, bool error) {
             if (_serviceContext == null || _services == null ||
-                    _services.Notifications == null) return;
-            _services.Notifications.Publish(_serviceContext,
+                    _services.Notifications == null) {
+#if FONT_GUEST_QUALIFICATION
+                ApplicationNotificationDiagnostics.Record(0, "caller",
+                    "request_skipped reason=service-context-unavailable");
+#endif
+                return;
+            }
+            ApplicationNotificationRequest request =
                 ApplicationNotificationRequest.Create(
                     "Calculator", message,
                     error ? ApplicationNotificationSeverity.Error :
-                        ApplicationNotificationSeverity.Info));
+                        ApplicationNotificationSeverity.Info);
+#if FONT_GUEST_QUALIFICATION
+            ApplicationNotificationDiagnostics.Record(request.DiagnosticId,
+                "caller", "publish_invoked");
+#endif
+            ApplicationServiceResult result =
+                _services.Notifications.Publish(_serviceContext, request);
+#if FONT_GUEST_QUALIFICATION
+            ApplicationNotificationDiagnostics.Record(request.DiagnosticId,
+                "caller", "publish_returned code=" +
+                (result == null ? "unknown" : result.Code.ToString()));
+#endif
         }
+#if FONT_GUEST_QUALIFICATION
+        private void PublishFontQualificationNotification() {
+            if (_serviceContext == null || _services == null ||
+                    _services.Notifications == null) {
+                ApplicationNotificationDiagnostics.Record(0, "caller",
+                    "request_skipped reason=service-context-unavailable");
+                return;
+            }
+            ApplicationNotificationRequest request =
+                ApplicationNotificationRequest.Create(
+                    "Font Qualification 24 px",
+                    "TrueType 24 px qualification: verify title and body, natural wrapping, measured bounds, smooth entry animation, clean compositing, timed dismissal, and provider switching. Keep every line inside the toast with no clipping, overlap, or stale glyphs.",
+                    ApplicationNotificationSeverity.Info);
+            if (!request.IsValid) {
+                ApplicationNotificationDiagnostics.Record(request.DiagnosticId,
+                    "caller", "publish_skipped reason=invalid-request");
+                return;
+            }
+            ApplicationNotificationDiagnostics.Record(request.DiagnosticId,
+                "caller", "publish_invoked");
+            ApplicationServiceResult result =
+                _services.Notifications.Publish(_serviceContext, request);
+            ApplicationNotificationDiagnostics.Record(request.DiagnosticId,
+                "caller", "publish_returned code=" +
+                (result == null ? "unknown" : result.Code.ToString()));
+        }
+#endif
         List<Button> Btns;
         /// <summary>
         /// Add Button

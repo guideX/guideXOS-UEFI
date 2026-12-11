@@ -90,5 +90,16 @@ namespace guideXOS.Misc {
                 if (INTs[i].IRQ == irq) INTs[i].Handler();
             }
         }
+
+        /// <summary>
+        /// Advances the system timer and dispatches callbacks registered for
+        /// timer vector 0x20. The IDT has a dedicated IRQ0 scheduling path, so
+        /// it must call this method explicitly instead of the generic dispatch
+        /// below that path.
+        /// </summary>
+        public static unsafe void HandleTimerInterrupt() {
+            Timer.OnInterrupt();
+            HandleInterrupt(0x20);
+        }
     }
 }

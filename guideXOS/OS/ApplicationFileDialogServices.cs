@@ -16,11 +16,15 @@ namespace guideXOS.OS {
         private ApplicationFileDialogResult(
                 ApplicationFileDialogOutcome outcome, string selectedPath) {
             Outcome = outcome;
-            SelectedPath = selectedPath ?? string.Empty;
+            string borrowedPath = selectedPath ?? string.Empty;
             IsValid = IsValidOutcome(outcome) &&
                 ApplicationServiceContext.IsBoundedText(
-                    SelectedPath, MaxSelectedPathLength, outcome !=
+                    borrowedPath, MaxSelectedPathLength, outcome !=
                         ApplicationFileDialogOutcome.Selected);
+            // The UI dialog disposes its temporary path immediately after the
+            // completion callback returns. Keep an owned copy in the service
+            // result so the observing application receives a live value.
+            SelectedPath = IsValid ? CopyPath(borrowedPath) : string.Empty;
         }
 
         public ApplicationFileDialogOutcome Outcome { get; private set; }
@@ -30,6 +34,14 @@ namespace guideXOS.OS {
         internal static ApplicationFileDialogResult From(
                 ApplicationFileDialogOutcome outcome, string selectedPath) {
             return new ApplicationFileDialogResult(outcome, selectedPath);
+        }
+
+        private static string CopyPath(string source) {
+            if (string.IsNullOrEmpty(source)) return string.Empty;
+            char[] characters = new char[source.Length];
+            for (int i = 0; i < characters.Length; i++)
+                characters[i] = source[i];
+            return new string(characters);
         }
 
         private static bool IsValidOutcome(ApplicationFileDialogOutcome outcome) {

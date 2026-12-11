@@ -20,12 +20,150 @@ namespace guideXOS.GUI {
         /// Font
         /// </summary>
         public static IFont font;
+        private static SharedTextFontSelection _shellTextFontSelection;
+        private static int _shellFontUsageReportedGeneration = -1;
+
+        /// <summary>
+        /// Shared provider for migrated shell text surfaces. Bitmap is the
+        /// default; callers can opt in through the existing validated
+        /// SharedTextFont TrueType selector.
+        /// </summary>
+        internal static SharedTextFont ShellTextFont {
+            get {
+                if (_shellTextFontSelection == null)
+                    _shellTextFontSelection = new SharedTextFontSelection();
+                return _shellTextFontSelection.Resolve(font);
+            }
+        }
+
+        internal static int ShellTextFontGeneration {
+            get {
+                if (_shellTextFontSelection == null)
+                    _shellTextFontSelection = new SharedTextFontSelection();
+                _shellTextFontSelection.Resolve(font);
+                return _shellTextFontSelection.Generation;
+            }
+        }
+
+        internal static SharedFontProviderKind RequestedShellTextFontProvider {
+            get {
+                if (_shellTextFontSelection == null)
+                    _shellTextFontSelection = new SharedTextFontSelection();
+                _shellTextFontSelection.Resolve(font);
+                return _shellTextFontSelection.RequestedProvider;
+            }
+        }
+
+        internal static string ShellTextFontFallbackReason {
+            get {
+                if (_shellTextFontSelection == null)
+                    _shellTextFontSelection = new SharedTextFontSelection();
+                _shellTextFontSelection.Resolve(font);
+                return _shellTextFontSelection.FallbackReason;
+            }
+        }
+
+        internal static bool TrySelectShellTrueType(byte[] fontData,
+                                                     int fontSize) {
+            if (_shellTextFontSelection == null)
+                _shellTextFontSelection = new SharedTextFontSelection();
+            SharedTextFont selected;
+            bool success = _shellTextFontSelection.TrySelectTrueType(
+                fontData, fontSize, font, out selected);
+            LogShellTextFontSelection();
+            return success;
+        }
+
+        internal static bool TrySelectShellTrueTypeFromResource(int fontSize) {
+            byte[] fontData = null;
+            try {
+                fontData = File.ReadAllBytes(SharedTrueTypeFontPath);
+                return TrySelectShellTrueType(fontData, fontSize);
+            } catch {
+                return TrySelectShellTrueType(null, fontSize);
+            } finally {
+                if (fontData != null) fontData.Dispose();
+            }
+        }
+
+        internal static void SelectBitmapShellTextFont() {
+            if (_shellTextFontSelection == null)
+                _shellTextFontSelection = new SharedTextFontSelection();
+            _shellTextFontSelection.SelectBitmap(font);
+            LogShellTextFontSelection();
+        }
+
+        internal static void ReportShellTextFontUsage() {
+            SharedTextFont selected = ShellTextFont;
+            if (selected == null || selected.DrawCalls <= 0) return;
+            if (selected.Provider == SharedFontProviderKind.TrueType &&
+                    (selected.TrueTypeRasterizations <= 0 ||
+                     selected.TrueTypeCacheHits <= 0)) return;
+
+            int generation = ShellTextFontGeneration;
+            if (_shellFontUsageReportedGeneration == generation) return;
+            _shellFontUsageReportedGeneration = generation;
+            string diagnostic = "[FONT_PROVIDER] used=" +
+                ProviderName(selected.Provider) + " drawCalls=" +
+                selected.DrawCalls.ToString();
+            if (selected.Provider == SharedFontProviderKind.TrueType) {
+                diagnostic += " rasterizations=" +
+                    selected.TrueTypeRasterizations.ToString() +
+                    " cacheHits=" + selected.TrueTypeCacheHits.ToString() +
+                    " cacheMisses=" + selected.TrueTypeCacheMisses.ToString() +
+                    " cacheEntries=" +
+                    selected.TrueTypeCacheEntryCount.ToString() +
+                    " cacheBytes=" + selected.TrueTypeCacheBytes.ToString();
+            }
+            BootConsole.WriteLine(diagnostic + " generation=" +
+                                  generation.ToString());
+        }
+
+        private static void LogShellTextFontSelection() {
+            if (_shellTextFontSelection == null) return;
+            SharedTextFont selected = _shellTextFontSelection.Selected;
+            string requested = ProviderName(
+                _shellTextFontSelection.RequestedProvider);
+            string initialized = _shellTextFontSelection.HasInitializedProvider
+                ? ProviderName(_shellTextFontSelection.InitializedProvider)
+                : "None";
+            string fallback = _shellTextFontSelection.FallbackReason ?? "none";
+            BootConsole.WriteLine("[FONT_PROVIDER] requested=" + requested +
+                " initialized=" + initialized + " active=" +
+                (selected == null ? "None" : ProviderName(selected.Provider)) +
+                " used=" + (_shellTextFontSelection.HasProviderBeenUsed
+                    ? ProviderName(_shellTextFontSelection.ProviderActuallyUsed)
+                    : "not-yet") + " fallback=" + fallback + " generation=" +
+                _shellTextFontSelection.Generation.ToString());
+        }
+
+        private static string ProviderName(SharedFontProviderKind provider) {
+            return provider == SharedFontProviderKind.TrueType
+                ? "TrueType" : "Bitmap";
+        }
+
+        internal static bool DrawShellText(int x, int y, string text) {
+            guideXOS.Graph.Graphics graphics = Framebuffer.Graphics;
+            return ShellTextSurfaceRenderer.DrawStartMenuText(graphics,
+                ShellTextFont, font, x, y, text, 0, 0,
+                graphics == null ? 0 : graphics.Width,
+                graphics == null ? 0 : graphics.Height, false);
+        }
+
+        internal static bool DrawShellText(int x, int y, string text,
+                                           int width, int height) {
+            return ShellTextSurfaceRenderer.DrawStartMenuText(
+                Framebuffer.Graphics, ShellTextFont, font, x, y, text,
+                x, y, width, height, true);
+        }
 
         // The normal guideXOS text system is an IFont bitmap atlas. UEFI
         // selects the same atlas and object model; only the byte-to-Image
         // decode path changes to the post-EBS-safe PngLoader.
         internal const string FontResourcePath = "Fonts/roboto/roboto_12pt_regular.png";
         internal const string FontCharset = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~";
+        internal const string SharedTrueTypeFontPath =
+            "Fonts/roboto/Roboto-Regular.ttf";
         internal static bool RealFontEnabled { get; private set; }
         internal static bool FontUsingFallback { get; private set; }
         internal static int FontResourceBytes { get; private set; }
@@ -90,6 +228,7 @@ namespace guideXOS.GUI {
         /// </summary>
         public static void Initialize() {
             Windows = new List<Window>();
+            _shellTextFontSelection = null;
             if (BootConsole.CurrentMode == guideXOS.BootMode.UEFI) {
                 CloseButton = new Image(16, 16);
                 MinimizeButton = new Image(16, 16);
@@ -102,6 +241,9 @@ namespace guideXOS.GUI {
             }
 
             InitializeFont();
+            _shellFontUsageReportedGeneration = -1;
+            SelectBitmapShellTextFont();
+            Configuration.ApplyLoadedFontPreferences();
             MouseHandled = false;
             _pending = new List<PendingWindow>();
             _cpuEpochTick = 0;
@@ -303,10 +445,28 @@ namespace guideXOS.GUI {
                     }
                 }
 
-                // Add once at the end. Graphical z-order remains independent
-                // from semantic application lifecycle ownership.
-                Windows.Add(window);
+                // Service MessageBoxes own a modal input scope. Keep them
+                // above ordinary focus changes so activating an underlying
+                // app cannot obscure or bypass the acknowledgement dialog.
+                MessageBox modal = GetActiveServiceModalDialog();
+                if (modal != null && modal != window) {
+                    int modalIndex = Windows.IndexOf(modal);
+                    if (modalIndex < 0) modalIndex = Windows.Count;
+                    Windows.Insert(modalIndex, window);
+                } else {
+                    Windows.Add(window);
+                }
             }
+        }
+
+        internal static MessageBox GetActiveServiceModalDialog() {
+            if (Windows == null) return null;
+            for (int i = Windows.Count - 1; i >= 0; i--) {
+                MessageBox message = Windows[i] as MessageBox;
+                if (message != null && message.IsModalServiceDialog)
+                    return message;
+            }
+            return null;
         }
 
         /// <summary>
@@ -321,7 +481,14 @@ namespace guideXOS.GUI {
                     _nextWindowOwnerId++;
                     if (_nextWindowOwnerId <= 0) _nextWindowOwnerId = 1;
                 }
-                Windows.Add(window);
+                MessageBox modal = GetActiveServiceModalDialog();
+                if (modal != null) {
+                    int modalIndex = Windows.IndexOf(modal);
+                    if (modalIndex < 0) modalIndex = Windows.Count;
+                    Windows.Insert(modalIndex, window);
+                } else {
+                    Windows.Add(window);
+                }
                 return _nextWindowOwnerId;
             }
         }
@@ -452,6 +619,7 @@ namespace guideXOS.GUI {
         /// Draw only Task Manager (always on top)
         /// </summary>
         public static void DrawTaskManager() {
+            if (GetActiveServiceModalDialog() != null) return;
             lock (_cleanupClosedWindowsSync) {
                 for (int i = 0; i < Windows.Count; i++) {
                     var w = Windows[i];
@@ -482,9 +650,18 @@ namespace guideXOS.GUI {
         /// Input All
         /// </summary>
         public static void InputAll() {
+            lock (_cleanupClosedWindowsSync) {
+            MessageBox modal = GetActiveServiceModalDialog();
+            if (modal != null) {
+                // A modal service request consumes every pointer frame. Only
+                // its own window receives the click, including clicks outside
+                // its bounds, so desktop and taskbar controls cannot activate.
+                MouseHandled = true;
+                modal.OnInput();
+                return;
+            }
             if (MouseHandled) return;
 
-            lock (_cleanupClosedWindowsSync) {
             // First pass: Handle "always on top" windows like Task Manager
             // Task Manager should get input priority even if not at the end of the list
             for (int i = Windows.Count - 1; i >= 0; i--) {

@@ -1557,6 +1557,14 @@ unsafe class Program {
         var escapeKey = System.ConsoleKey.Escape;
         Keyboard.OnKeyChanged += (sender, key) => {
             try {
+                if (key.KeyState == System.ConsoleKeyState.Pressed) {
+                    guideXOS.GUI.MessageBox modal =
+                        WindowManager.GetActiveServiceModalDialog();
+                    if (modal != null) {
+                        modal.OnGlobalKey(key);
+                        return;
+                    }
+                }
                 if (key.Key == escapeKey && key.KeyState == System.ConsoleKeyState.Pressed) {
                     if (Desktop.Taskbar != null && Desktop.Taskbar.IsWorkspaceSwitcherVisible) {
                         Desktop.Taskbar.CloseWorkspaceSwitcher();
@@ -1651,6 +1659,10 @@ unsafe class Program {
     private static void HandleContextMenuOpening() {
         try {
             bool rightDown = (Control.MouseButtons & MouseButtons.Right) == MouseButtons.Right;
+            if (WindowManager.GetActiveServiceModalDialog() != null) {
+                RightClicked = rightDown;
+                return;
+            }
             bool rightPressed = MouseEventDispatcher.WasPressedThisFrame(MouseButtons.Right);
             if ((rightPressed || (rightDown && !RightClicked)) &&
                 !WindowManager.MouseHandled) {
@@ -1787,6 +1799,7 @@ unsafe class Program {
                 try {
                     if (Desktop.Taskbar != null) Desktop.Taskbar.Draw();
                 } catch { }
+                try { NotificationManager.Update(); } catch { }
 
                 DrawUefiCursor();
 
@@ -1915,9 +1928,11 @@ unsafe class Program {
             } finally { r3TaskbarScope.Dispose(); }
 #endif
         }
+        NotificationManager.Update();
 #if UEFI_TASKMANAGER_MEMORY_R3_PROBE
         TaskManagerMemoryR3Probe.TraceAfterTaskbarDraw();
 #endif
+        WindowManager.ReportShellTextFontUsage();
 
         SetUefiFrameBreadcrumb(4, 1, 401);
         _uefiMultiFrameLastCodeAddress = Native.ReadCallSite();
@@ -1930,6 +1945,13 @@ unsafe class Program {
         SetUefiFrameBreadcrumb(6, 0, 600);
         _uefiMultiFrameLastCodeAddress = Native.ReadCallSite();
         Framebuffer.Update();
+#if FONT_GUEST_QUALIFICATION
+        unsafe {
+            NotificationManager.RecordPresentationSample(
+                Framebuffer.VideoMemory, Framebuffer.Width,
+                Framebuffer.Height);
+        }
+#endif
 #if UEFI_DIAGNOSTIC_BM1
         BareMetalMilestones.DesktopFrame();
 #endif

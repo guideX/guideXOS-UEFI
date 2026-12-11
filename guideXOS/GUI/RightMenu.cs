@@ -1,6 +1,7 @@
 using guideXOS.Kernel.Drivers;
 using guideXOS.Kernel.Drivers.Input;
 using System.Windows.Forms;
+using guideXOS.Misc;
 
 namespace guideXOS.GUI {
     /// <summary>
@@ -236,17 +237,23 @@ namespace guideXOS.GUI {
             int width = MinimumMenuW;
             if (WindowManager.font == null) return width;
 
-            int measured = WindowManager.font.MeasureString("Display Options");
-            int candidate = WindowManager.font.MeasureString("Performance Widget");
+            SharedTextFont selected = WindowManager.ShellTextFont;
+            int measured = ShellTextSurfaceRenderer.MeasureTextWidth(selected,
+                WindowManager.font, "Display Options");
+            int candidate = ShellTextSurfaceRenderer.MeasureTextWidth(selected,
+                WindowManager.font, "Performance Widget");
             if (candidate > measured) measured = candidate;
-            candidate = WindowManager.font.MeasureString("Icon Size");
+            candidate = ShellTextSurfaceRenderer.MeasureTextWidth(selected,
+                WindowManager.font, "Icon Size");
             if (candidate > measured) measured = candidate;
             if (!guideXOS.OS.SystemMode.IsLiveMode) {
-                candidate = WindowManager.font.MeasureString("Save Settings");
+                candidate = ShellTextSurfaceRenderer.MeasureTextWidth(
+                    selected, WindowManager.font, "Save Settings");
                 if (candidate > measured) measured = candidate;
             }
             if (Desktop.Dir != null && Desktop.Dir.Length > 0) {
-                candidate = WindowManager.font.MeasureString("Up one level");
+                candidate = ShellTextSurfaceRenderer.MeasureTextWidth(
+                    selected, WindowManager.font, "Up one level");
                 if (candidate > measured) measured = candidate;
             }
             return measured + 32 > width ? measured + 32 : width;
@@ -333,8 +340,10 @@ namespace guideXOS.GUI {
 
             int iconSizeIdx = GetIconSizeItemIndex();
             DrawItem(iconSizeIdx, y, "Icon Size");
-            WindowManager.font.DrawString(X + Width - 20,
-                y + (ItemH / 2) - (WindowManager.font.FontSize / 2), ">");
+            int arrowX = X + Width - 20;
+            ShellTextSurfaceRenderer.DrawContextMenuText(
+                Framebuffer.Graphics, WindowManager.ShellTextFont,
+                WindowManager.font, ">", arrowX, y, arrowX, y, 12, ItemH);
 
             if (_showIconSizeSubmenu) {
                 int submenuX = GetSubmenuX();
@@ -351,12 +360,17 @@ namespace guideXOS.GUI {
                                                            SubmenuW - 2, ItemH,
                                                            0xFF313131);
                     }
-                    WindowManager.font.DrawString(submenuX + 8,
-                        itemY + (ItemH / 2) - (WindowManager.font.FontSize / 2),
-                        IconSizeLabels[i]);
+                    int labelX = submenuX + 8;
+                    ShellTextSurfaceRenderer.DrawContextMenuText(
+                        Framebuffer.Graphics, WindowManager.ShellTextFont,
+                        WindowManager.font, IconSizeLabels[i], labelX, itemY,
+                        labelX, itemY, SubmenuW - 40, ItemH);
                     if (IconSizes[i] == Desktop.IconSize) {
-                        WindowManager.font.DrawString(submenuX + SubmenuW - 20,
-                            itemY + (ItemH / 2) - (WindowManager.font.FontSize / 2), "*");
+                        int markerX = submenuX + SubmenuW - 20;
+                        ShellTextSurfaceRenderer.DrawContextMenuText(
+                            Framebuffer.Graphics, WindowManager.ShellTextFont,
+                            WindowManager.font, "*", markerX, itemY,
+                            markerX, itemY, 12, ItemH);
                     }
                 }
             }
@@ -369,8 +383,14 @@ namespace guideXOS.GUI {
                 Framebuffer.Graphics.FillRectangle(X + 1, y, Width - 2, ItemH,
                                                    0xFF313131);
             }
-            WindowManager.font.DrawString(X + 8,
-                y + (ItemH / 2) - (WindowManager.font.FontSize / 2), label);
+            int labelX = X + 8;
+            int labelWidth = Width - 16;
+            if (index == GetIconSizeItemIndex()) labelWidth -= 16;
+            if (labelWidth < 0) labelWidth = 0;
+            ShellTextSurfaceRenderer.DrawContextMenuText(
+                Framebuffer.Graphics, WindowManager.ShellTextFont,
+                WindowManager.font, label, labelX, y, labelX, y,
+                labelWidth, ItemH);
         }
     }
 }
