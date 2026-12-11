@@ -2,18 +2,35 @@
 param(
     [switch]$Clean,
     [switch]$BuildBaseline,
-    [string]$AdvancedServerReferenceRoot
+    [string]$AdvancedServerReferenceRoot,
+    [string]$OutputRoot,
+    [string]$StockManifestPath
 )
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $phaseRoot = Join-Path $root 'Tools\Phase19'
-$outRoot = Join-Path $root 'out\dotnet\phase19-runtime-pack'
+$defaultOutRoot = Join-Path $root 'out\dotnet\phase19-runtime-pack'
+$outRoot = if ([string]::IsNullOrWhiteSpace($OutputRoot)) {
+    $defaultOutRoot
+} elseif ([IO.Path]::IsPathRooted($OutputRoot)) {
+    [IO.Path]::GetFullPath($OutputRoot)
+} else {
+    [IO.Path]::GetFullPath((Join-Path $root $OutputRoot))
+}
 $lockPath = Join-Path $phaseRoot 'runtime-pack.lock.json'
 $contractPath = Join-Path $phaseRoot 'pal-contract.json'
+$stockImportContractPath = Join-Path $phaseRoot 'stock-import-contract.json'
 $contractSource = Join-Path $phaseRoot 'guidexos_nativeaot_pal_contract.cpp'
 $contractHeader = Join-Path $phaseRoot 'guidexos_nativeaot_pal_contract.h'
-$stockManifest = Join-Path $root 'bin\UserManagedProof\managed-image-manifest.json'
+$defaultStockManifest = Join-Path $root 'bin\UserManagedProof\managed-image-manifest.json'
+$stockManifest = if ([string]::IsNullOrWhiteSpace($StockManifestPath)) {
+    $defaultStockManifest
+} elseif ([IO.Path]::IsPathRooted($StockManifestPath)) {
+    [IO.Path]::GetFullPath($StockManifestPath)
+} else {
+    [IO.Path]::GetFullPath((Join-Path $root $StockManifestPath))
+}
 $runtimeCommit = '9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3'
 
 function Get-Hash([string]$path) {
@@ -48,8 +65,8 @@ function Invoke-NativeTools([string]$command) {
 
 if ($Clean) {
     if (Test-Path -LiteralPath $outRoot) {
-        $resolvedOut = (Resolve-Path -LiteralPath $outRoot).Path
-        $resolvedRoot = (Resolve-Path -LiteralPath (Join-Path $root 'out')).Path
+        $resolvedOut = [IO.Path]::GetFullPath((Resolve-Path -LiteralPath $outRoot).Path).TrimEnd([IO.Path]::DirectorySeparatorChar)
+        $resolvedRoot = [IO.Path]::GetFullPath((Resolve-Path -LiteralPath (Join-Path $root 'out')).Path).TrimEnd([IO.Path]::DirectorySeparatorChar)
         if (-not $resolvedOut.StartsWith($resolvedRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
             throw "Refusing to clean outside the repository output directory: $resolvedOut"
         }
@@ -60,6 +77,7 @@ New-Item -ItemType Directory -Force -Path $outRoot | Out-Null
 
 Require-File $lockPath
 Require-File $contractPath
+Require-File $stockImportContractPath
 Require-File $contractSource
 Require-File $contractHeader
 $lock = Get-Content -LiteralPath $lockPath -Raw | ConvertFrom-Json
@@ -148,6 +166,7 @@ $manifestPath = Join-Path $outRoot 'phase19-manifest.json'
 $auditArgs = @(
     (Join-Path $phaseRoot 'phase19_runtime_audit.py'),
     '--stock-manifest', $stockManifest,
+    '--stock-import-contract', $stockImportContractPath,
     '--pal-contract', $contractPath,
     '--output', $manifestPath,
     '--target', 'guidexos-x64',

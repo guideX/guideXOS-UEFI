@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "contractIdentity": "phase19-stock-win-x64-import-baseline-v1",
+  "scope": "Exact import inventory for the stock win-x64 NativeAOT comparison PE only. This is not a guideXOS PAL allowlist and does not authorize Windows imports in a guideXOS artifact.",
+  "expectedImportCount": 132,
+  "expectedDllCount": 11,
+  "referenceArtifact": {
+    "path": "bin/UserManagedProof/guideXOS.UserManagedProof.exe",
+    "sha256": "3cfa94e281117ab9ba68d1ef023cd71c70bf29106d2db3e6876143225fc57680",
+    "project": "UserManagedProof/guideXOS.UserManagedProof.csproj",
+    "entry": "UserManagedProof/Program.cs: Program.Main returns 42",
+    "sdk": "10.0.401",
+    "nativeAotPackage": "Microsoft.DotNet.ILCompiler 9.0.0",
+    "runtimePackage": "runtime.win-x64.Microsoft.DotNet.ILCompiler 9.0.0",
+    "observedNativeLinker": "MSVC 14.52.37025",
+    "observedWindowsSdk": "10.0.26100.0"
+  },
+  "knownImportResolution": {
+    "dll": "KERNEL32.dll",
+    "name": "InitializeSListHead",
+    "consumer": "MSVC LIBCMT.lib member tncleanup.obj",
+    "symbols": [
+      "__scrt_initialize_type_info",
+      "__type_info_root_node"
+    ],
+    "meaning": "Windows CRT startup initializes its type-information cleanup SList; this is outside the freestanding guideXOS PAL contract."
+  },
+  "imports": [
+    {
+      "dll": "ADVAPI32.dll",
+      "names": [
+        "AdjustTokenPrivileges",
+        "DeregisterEventSource",
+        "LookupPrivilegeValueW",
+        "OpenProcessToken",
+        "RegisterEventSourceW",
+        "ReportEventW"
+      ]
+    },
+    {
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "names": [
+        "strtoull"
+      ]
+    },
+    {
+      "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+      "names": [
+        "_callnewh",
+        "_set_new_mode",
+        "calloc",
+        "free",
+        "malloc"
+      ]
+    },
+    {
+      "dll": "api-ms-win-crt-locale-l1-1-0.dll",
+      "names": [
+        "_configthreadlocale"
+      ]
+    },
+    {
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "names": [
+        "__setusermatherr"
+      ]
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "names": [
+        "__p___argc",
+        "__p___wargv",
+        "_c_exit",
+        "_cexit",
+        "_configure_wide_argv",
+        "_crt_atexit",
+        "_exit",
+        "_get_initial_wide_environment",
+        "_initialize_onexit_table",
+        "_initialize_wide_environment",
+        "_initterm",
+        "_initterm_e",
+        "_register_onexit_function",
+        "_register_thread_local_exe_atexit_callback",
+        "_seh_filter_exe",
+        "_set_app_type",
+        "abort",
+        "exit",
+        "terminate"
+      ]
+    },
+    {
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "names": [
+        "__p__commode",
+        "_set_fmode"
+      ]
+    },
+    {
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "names": [
+        "_stricmp",
+        "strcmp",
+        "strcpy_s"
+      ]
+    },
+    {
+      "dll": "bcrypt.dll",
+      "names": [
+        "BCryptGenRandom"
+      ]
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "names": [
+        "AddVectoredExceptionHandler",
+        "CloseHandle",
+        "CreateEventExW",
+        "CreateEventW",
+        "CreateMemoryResourceNotification",
+        "CreateThread",
+        "DebugBreak",
+        "DeleteCriticalSection",
+        "DuplicateHandle",
+        "EncodePointer",
+        "EnterCriticalSection",
+        "FlsAlloc",
+        "FlsFree",
+        "FlsGetValue",
+        "FlsSetValue",
+        "FlushProcessWriteBuffers",
+        "FormatMessageW",
+        "GetConsoleOutputCP",
+        "GetCurrentProcess",
+        "GetCurrentProcessId",
+        "GetCurrentProcessorNumberEx",
+        "GetCurrentThread",
+        "GetCurrentThreadId",
+        "GetEnabledXStateFeatures",
+        "GetEnvironmentVariableW",
+        "GetLargePageMinimum",
+        "GetLastError",
+        "GetLogicalProcessorInformation",
+        "GetLogicalProcessorInformationEx",
+        "GetModuleFileNameW",
+        "GetModuleHandleExW",
+        "GetModuleHandleW",
+        "GetNumaHighestNodeNumber",
+        "GetProcAddress",
+        "GetProcessAffinityMask",
+        "GetProcessGroupAffinity",
+        "GetStdHandle",
+        "GetSystemInfo",
+        "GetSystemTimeAsFileTime",
+        "GetThreadContext",
+        "GetThreadPriority",
+        "GetTickCount64",
+        "GlobalMemoryStatusEx",
+        "InitializeContext",
+        "InitializeCriticalSection",
+        "InitializeCriticalSectionEx",
+        "InitializeSListHead",
+        "IsDebuggerPresent",
+        "IsProcessInJob",
+        "IsProcessorFeaturePresent",
+        "K32GetProcessMemoryInfo",
+        "LeaveCriticalSection",
+        "LoadLibraryExW",
+        "LocalFree",
+        "MultiByteToWideChar",
+        "QueryInformationJobObject",
+        "QueryPerformanceCounter",
+        "QueryPerformanceFrequency",
+        "RaiseException",
+        "RaiseFailFastException",
+        "ResetEvent",
+        "ResumeThread",
+        "RtlCaptureContext",
+        "RtlPcToFileHeader",
+        "RtlRestoreContext",
+        "RtlUnwindEx",
+        "RtlVirtualUnwind",
+        "SetEvent",
+        "SetLastError",
+        "SetThreadContext",
+        "SetThreadPriority",
+        "SetUnhandledExceptionFilter",
+        "SetXStateFeaturesMask",
+        "Sleep",
+        "SleepEx",
+        "SuspendThread",
+        "SwitchToThread",
+        "VerSetConditionMask",
+        "VerifyVersionInfoW",
+        "VirtualAlloc",
+        "VirtualAllocExNuma",
+        "VirtualFree",
+        "VirtualQuery",
+        "VirtualUnlock",
+        "WaitForMultipleObjectsEx",
+        "WaitForSingleObject",
+        "WaitForSingleObjectEx",
+        "WideCharToMultiByte",
+        "WriteFile"
+      ]
+    },
+    {
+      "dll": "ole32.dll",
+      "names": [
+        "CoGetApartmentType",
+        "CoInitializeEx",
+        "CoUninitialize",
+        "CoWaitForMultipleHandles"
+      ]
+    }
+  ]
+}

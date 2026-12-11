@@ -15,8 +15,6 @@ from pathlib import Path
 from typing import Any
 
 
-EXPECTED_STOCK_IMPORTS = 131
-EXPECTED_STOCK_DLLS = 11
 EXPECTED_EXTERNAL_PAL_SYMBOLS = 20
 WINDOWS_MARKERS = ("windows", "kernel32", "advapi", "ole32", "bcrypt", "crt", "win32", "loadlibrary", "getprocaddress")
 
@@ -59,9 +57,80 @@ def load_json(path: Path) -> dict[str, Any]:
     return value
 
 
+def normalize_import_inventory(entries: Any, label: str) -> dict[str, tuple[str, set[str]]]:
+    if not isinstance(entries, list):
+        raise ValueError(f"{label} imports must be a list")
+
+    normalized: dict[str, tuple[str, set[str]]] = {}
+    for entry in entries:
+        if not isinstance(entry, dict):
+            raise ValueError(f"{label} contains a non-object import entry")
+        dll = entry.get("dll")
+        names = entry.get("names")
+        if not isinstance(dll, str) or not dll:
+            raise ValueError(f"{label} contains an invalid DLL name")
+        if not isinstance(names, list) or any(not isinstance(name, str) or not name for name in names):
+            raise ValueError(f"{label} contains an invalid import-name list for {dll}")
+        dll_key = dll.casefold()
+        if dll_key in normalized:
+            raise ValueError(f"{label} contains duplicate DLL entries: {dll}")
+        if len(set(names)) != len(names):
+            raise ValueError(f"{label} contains duplicate import names for {dll}")
+        normalized[dll_key] = (dll, set(names))
+    return normalized
+
+
+def validate_stock_import_contract(stock: dict[str, Any], contract: dict[str, Any]) -> dict[str, Any]:
+    if contract.get("schemaVersion") != 1 or contract.get("contractIdentity") != "phase19-stock-win-x64-import-baseline-v1":
+        raise ValueError("Unsupported stock import contract identity or schema")
+
+    actual = normalize_import_inventory(stock.get("imports"), "Stock manifest")
+    expected = normalize_import_inventory(contract.get("imports"), "Stock import contract")
+    expected_import_count = sum(len(names) for _, names in expected.values())
+    expected_dll_count = len(expected)
+    if contract.get("expectedImportCount") != expected_import_count or contract.get("expectedDllCount") != expected_dll_count:
+        raise ValueError("Stock import contract counts do not match its exact inventory")
+
+    differences: list[str] = []
+    for dll_key in sorted(set(actual) | set(expected)):
+        actual_entry = actual.get(dll_key)
+        expected_entry = expected.get(dll_key)
+        if actual_entry is None:
+            actual_dll, actual_names = expected_entry[0], set()
+        else:
+            actual_dll, actual_names = actual_entry
+        if expected_entry is None:
+            expected_dll, expected_names = actual_entry[0], set()
+        else:
+            expected_dll, expected_names = expected_entry
+        if actual_dll != expected_dll:
+            differences.append(f"DLL casing/name mismatch: expected {expected_dll}, got {actual_dll}")
+        differences.extend(f"missing {expected_dll}!{name}" for name in sorted(expected_names - actual_names))
+        differences.extend(f"unexpected {actual_dll}!{name}" for name in sorted(actual_names - expected_names))
+
+    actual_import_count = sum(len(names) for _, names in actual.values())
+    if differences or actual_import_count != expected_import_count or len(actual) != expected_dll_count:
+        raise ValueError(
+            "Stock import inventory changed: "
+            f"expected exactly {expected_import_count}/{expected_dll_count}, "
+            f"got {actual_import_count}/{len(actual)}; "
+            f"details={differences}"
+        )
+
+    return {
+        "importCount": actual_import_count,
+        "dllCount": len(actual),
+        "dlls": [
+            {"dll": dll, "count": len(names)}
+            for dll, names in sorted((value for value in actual.values()), key=lambda item: item[0].casefold())
+        ],
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--stock-manifest", required=True, type=Path)
+    parser.add_argument("--stock-import-contract", required=True, type=Path)
     parser.add_argument("--pal-contract", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--target", default="guidexos-x64")
@@ -72,10 +141,11 @@ def main() -> int:
     args = parser.parse_args()
 
     stock = load_json(args.stock_manifest)
+    stock_import_contract = load_json(args.stock_import_contract)
     contract = load_json(args.pal_contract)
-    imports = stock.get("imports", [])
-    import_count = sum(len(entry.get("names", [])) for entry in imports)
-    dll_count = len(imports)
+    stock_inventory = validate_stock_import_contract(stock, stock_import_contract)
+    import_count = stock_inventory["importCount"]
+    dll_count = stock_inventory["dllCount"]
     external_symbols = [
         symbol
         for category in contract.get("categories", [])
@@ -87,11 +157,6 @@ def main() -> int:
 
     if args.target != contract.get("targetIdentity"):
         raise ValueError(f"Target mismatch: {args.target} != {contract.get('targetIdentity')}")
-    if import_count != EXPECTED_STOCK_IMPORTS or dll_count != EXPECTED_STOCK_DLLS:
-        raise ValueError(
-            f"Stock manifest changed: expected {EXPECTED_STOCK_IMPORTS}/{EXPECTED_STOCK_DLLS}, "
-            f"got {import_count}/{dll_count}"
-        )
     if len(symbol_names) != EXPECTED_EXTERNAL_PAL_SYMBOLS:
         raise ValueError(f"PAL contract symbol count changed: expected {EXPECTED_EXTERNAL_PAL_SYMBOLS}, got {len(symbol_names)}")
     if len(set(symbol_names)) != len(symbol_names):
@@ -146,7 +211,7 @@ def main() -> int:
             "sha256": stock.get("sha256"),
             "importCount": import_count,
             "dllCount": dll_count,
-            "dlls": [{"dll": entry.get("dll"), "count": len(entry.get("names", []))} for entry in imports],
+            "dlls": stock_inventory["dlls"],
             "helperCount": map_evidence.get("entryCount"),
             "writableStaticCount": len(map_evidence.get("writableStaticSections", [])),
             "gcEvidenceCount": len(map_evidence.get("gcSections", [])),
@@ -156,6 +221,14 @@ def main() -> int:
             "tlsTemplateBytes": tls_template_bytes,
             "exceptionDirectoryBytes": stock.get("directoriesSummary", {}).get("exception", [0, 0])[1],
             "rwxSections": [section.get("name") for section in stock.get("sections", []) if section.get("permissions") == "RWX"],
+        },
+        "stockImportContract": {
+            "identity": stock_import_contract["contractIdentity"],
+            "path": str(args.stock_import_contract),
+            "sha256": sha256(args.stock_import_contract),
+            "scope": stock_import_contract.get("scope"),
+            "referenceArtifactSha256": stock_import_contract.get("referenceArtifact", {}).get("sha256"),
+            "importsComparedExactly": True,
         },
         "customPayload": {
             "status": "NOT_BUILT",
