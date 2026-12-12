@@ -37,6 +37,29 @@ namespace guideXOS.Kernel.Drivers {
             RegisterRangeOutOfBounds
         }
 
+        public enum DiagnosticFailureStage {
+            None,
+            PciDiscovery,
+            HandoffValidation,
+            ControllerIdentity,
+            FirmwareResourceValidation,
+            MemoryMapCoverage,
+            MmioMapping,
+            CapabilityAccess,
+            CapabilityDecode
+        }
+
+        public enum MmioMemoryMapFailure {
+            None,
+            AccessUnavailable,
+            InvalidMetadata,
+            InvalidMapping,
+            DescriptorUnreadable,
+            DescriptorMalformed,
+            NonMmioOverlap,
+            MmioCoverageMissing
+        }
+
         public enum ResourceFailure {
             None,
             ContractMalformed,
@@ -72,8 +95,30 @@ namespace guideXOS.Kernel.Drivers {
         public const uint ResourceDiscoveryIncomplete = 4;
         public const uint ResourceDiscoveryTruncated = 5;
         public const uint MaximumFirmwareResources = 8;
+        public const ulong MaximumFirmwareMemoryMapEntries = 65536;
+        public const ulong MinimumFirmwareMemoryDescriptorSize = 40;
+        public const ulong MaximumFirmwareMemoryDescriptorSize = 4096;
+        public const uint EfiLoaderCodeMemoryType = 1;
+        public const uint EfiLoaderDataMemoryType = 2;
+        public const uint EfiMemoryMappedIoMemoryType = 11;
         public const ulong PageSize = 4096;
         public const uint XhciCapabilityProbeBootFlag = 0x80;
+        public const string KernelDiagnosticPhase = "post-exit-boot-services";
+
+        public struct FirmwareMemoryDescriptor {
+            public uint Type;
+            public ulong PhysicalStart;
+            public ulong NumberOfPages;
+        }
+
+        /// <summary>A bounded view over the firmware memory map.</summary>
+        public interface IReadOnlyFirmwareMemoryMapReader {
+            bool IsAvailable { get; }
+            ulong EntryCount { get; }
+            ulong DescriptorSize { get; }
+            bool TryReadDescriptor(ulong index,
+                out FirmwareMemoryDescriptor descriptor);
+        }
 
         public struct ControllerIdentity {
             public ushort Segment;
@@ -264,13 +309,13 @@ namespace guideXOS.Kernel.Drivers {
                 out ResourceMaximumEncoding encoding, out ulong rangeEnd) {
             encoding = ResourceMaximumEncoding.InclusiveEnd;
             rangeEnd = 0;
-            if (length == 0 || baseAddress > ulong.MaxValue - (length - 1))
+            if (length == 0 || baseAddress > 0xFFFFFFFFFFFFFFFFUL - (length - 1))
                 return false;
 
             ulong computedEnd = baseAddress + length - 1;
             bool inclusiveEnd = maximum == computedEnd;
             bool alignmentMask = false;
-            if (maximum != ulong.MaxValue) {
+            if (maximum != 0xFFFFFFFFFFFFFFFFUL) {
                 ulong maskSize = maximum + 1;
                 bool powerOfTwo = maskSize != 0 &&
                     (maskSize & (maskSize - 1)) == 0;
@@ -443,6 +488,138 @@ namespace guideXOS.Kernel.Drivers {
             plan.FirstPageOffset = accessBase - firstPage;
             plan.AccessLength = accessLength;
             return true;
+        }
+
+        /// <summary>
+        /// Require every page touched by a bounded MMIO access to be described
+        /// as firmware MMIO, and reject overlap with any other memory type.
+        /// The memory map never supplies or enlarges the BAR aperture.
+        /// </summary>
+        public static bool TryValidateMmioMemoryMap(ulong resourceBase,
+                ulong resourceLength, ulong accessOffset, ulong accessLength,
+                ulong pageSize, IReadOnlyFirmwareMemoryMapReader memoryMap,
+                out MmioMemoryMapFailure failure) {
+            failure = MmioMemoryMapFailure.None;
+            if (memoryMap == null || !memoryMap.IsAvailable) {
+                failure = MmioMemoryMapFailure.AccessUnavailable;
+                return false;
+            }
+            if (memoryMap.EntryCount == 0 ||
+                memoryMap.EntryCount > MaximumFirmwareMemoryMapEntries ||
+                memoryMap.DescriptorSize < MinimumFirmwareMemoryDescriptorSize ||
+                memoryMap.DescriptorSize > MaximumFirmwareMemoryDescriptorSize ||
+                memoryMap.EntryCount >
+                    0xFFFF_FFFF_FFFF_FFFFUL / memoryMap.DescriptorSize) {
+                failure = MmioMemoryMapFailure.InvalidMetadata;
+                return false;
+            }
+            if (pageSize == 0 ||
+                !TryBuildMmioMappingPlan(resourceBase, resourceLength,
+                    accessOffset, accessLength, pageSize,
+                    out MmioMappingPlan plan) ||
+                plan.PageCount == 0 || plan.PageCount > 16 ||
+                plan.PageCount > 0xFFFF_FFFF_FFFF_FFFFUL / pageSize) {
+                failure = MmioMemoryMapFailure.InvalidMapping;
+                return false;
+            }
+
+            ulong mappedLength = plan.PageCount * pageSize;
+            if (plan.FirstPhysicalPage >
+                    0xFFFF_FFFF_FFFF_FFFFUL - (mappedLength - 1)) {
+                failure = MmioMemoryMapFailure.InvalidMapping;
+                return false;
+            }
+            ulong mappedEnd = plan.FirstPhysicalPage + mappedLength - 1;
+            ulong coveredPages = 0;
+            for (ulong i = 0; i < memoryMap.EntryCount; i++) {
+                if (!memoryMap.TryReadDescriptor(i,
+                        out FirmwareMemoryDescriptor descriptor)) {
+                    failure = MmioMemoryMapFailure.DescriptorUnreadable;
+                    return false;
+                }
+                if (descriptor.NumberOfPages == 0 ||
+                    (descriptor.PhysicalStart & (pageSize - 1)) != 0 ||
+                    descriptor.NumberOfPages >
+                        0xFFFF_FFFF_FFFF_FFFFUL / pageSize) {
+                    failure = MmioMemoryMapFailure.DescriptorMalformed;
+                    return false;
+                }
+                ulong descriptorLength = descriptor.NumberOfPages * pageSize;
+                if (descriptor.PhysicalStart >
+                        0xFFFF_FFFF_FFFF_FFFFUL - (descriptorLength - 1)) {
+                    failure = MmioMemoryMapFailure.DescriptorMalformed;
+                    return false;
+                }
+                ulong descriptorEnd = descriptor.PhysicalStart +
+                    descriptorLength - 1;
+                if (descriptor.PhysicalStart > mappedEnd ||
+                    plan.FirstPhysicalPage > descriptorEnd) continue;
+                if (descriptor.Type != EfiMemoryMappedIoMemoryType) {
+                    failure = MmioMemoryMapFailure.NonMmioOverlap;
+                    return false;
+                }
+
+                ulong overlapStart = descriptor.PhysicalStart >
+                    plan.FirstPhysicalPage ? descriptor.PhysicalStart :
+                    plan.FirstPhysicalPage;
+                ulong overlapEnd = descriptorEnd < mappedEnd ?
+                    descriptorEnd : mappedEnd;
+                ulong firstIndex = (overlapStart - plan.FirstPhysicalPage) /
+                    pageSize;
+                ulong lastIndex = (overlapEnd - plan.FirstPhysicalPage) /
+                    pageSize;
+                for (ulong page = firstIndex; page <= lastIndex; page++)
+                    coveredPages |= 1UL << (int)page;
+            }
+
+            ulong requiredPages = (1UL << (int)plan.PageCount) - 1UL;
+            if (coveredPages != requiredPages) {
+                failure = MmioMemoryMapFailure.MmioCoverageMissing;
+                return false;
+            }
+            return true;
+        }
+
+        public static DiagnosticFailureStage RecordFirstDiagnosticFailure(
+                DiagnosticFailureStage firstFailure,
+                DiagnosticFailureStage observedFailure) =>
+            firstFailure == DiagnosticFailureStage.None ?
+                observedFailure : firstFailure;
+
+        public static DiagnosticFailureStage ClassifyCapabilityFailure(
+                CapabilityFailure failure) {
+            if (failure == CapabilityFailure.None)
+                return DiagnosticFailureStage.None;
+            if (failure == CapabilityFailure.AccessUnavailable ||
+                failure == CapabilityFailure.ReadFailed)
+                return DiagnosticFailureStage.CapabilityAccess;
+            if (failure == CapabilityFailure.ResourceTooSmall)
+                return DiagnosticFailureStage.FirmwareResourceValidation;
+            return DiagnosticFailureStage.CapabilityDecode;
+        }
+
+        public static string DiagnosticFailureStageName(
+                DiagnosticFailureStage stage) {
+            switch (stage) {
+                case DiagnosticFailureStage.None: return "none";
+                case DiagnosticFailureStage.PciDiscovery: return "pci-discovery";
+                case DiagnosticFailureStage.HandoffValidation: return "handoff-validation";
+                case DiagnosticFailureStage.ControllerIdentity: return "controller-identity";
+                case DiagnosticFailureStage.FirmwareResourceValidation:
+                    return "firmware-resource-validation";
+                case DiagnosticFailureStage.MemoryMapCoverage: return "memory-map-coverage";
+                case DiagnosticFailureStage.MmioMapping: return "mmio-mapping";
+                case DiagnosticFailureStage.CapabilityAccess: return "capability-access";
+                case DiagnosticFailureStage.CapabilityDecode: return "capability-decode";
+                default: return "invalid-stage";
+            }
+        }
+
+        public static string DiagnosticOutcomeName(
+                DiagnosticFailureStage firstFailure, bool anyReadSucceeded) {
+            if (firstFailure == DiagnosticFailureStage.None)
+                return anyReadSucceeded ? "capabilities-read" : "not-completed";
+            return anyReadSucceeded ? "partial" : "failed";
         }
 
         /// <summary>Return a 4 KiB PTE selector for an exact UC PAT entry.</summary>

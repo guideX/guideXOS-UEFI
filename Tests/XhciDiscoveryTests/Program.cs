@@ -20,6 +20,7 @@ internal static class Program {
         RejectsInvalidBars();
         ValidatesMappingAndResourceBounds();
         DecodesCapabilities();
+        DecodesSpareCarPcPhysicalFixture();
         DecodesScratchpadVectors();
         RejectsMalformedCapabilities();
         AuditsCapabilityBoundaries();
@@ -31,9 +32,11 @@ internal static class Program {
         ParsesFirmwareBarResources();
         RejectsUnsafeFirmwareResources();
         PlansBoundedMmioMappings();
+        ValidatesFirmwareMemoryMapCoverage();
         ValidatesUncachedPageAttributes();
         RejectsAccessBeforeMapping();
         PreservesReadOnlyAccessContract();
+        ReportsDiagnosticFailureStages();
         ContinuesAfterSyntheticProbeFailure();
         Console.WriteLine("xHCI discovery tests: PASS (" +
                           _assertions + " assertions)");
@@ -168,6 +171,43 @@ internal static class Program {
               "HCSPARAMS3 U1 latency decoded");
         Check(capabilities.U2DeviceExitLatency == 200,
               "HCSPARAMS3 U2 latency decoded");
+    }
+
+    private static void DecodesSpareCarPcPhysicalFixture() {
+        uint[] registers = {
+            (0x0100U << 16) | 0x80U,
+            (21U << 24) | (8U << 8) | 32U,
+            0x84000054U,
+            0,
+            1U,
+            0x3000U,
+            0x2000U
+        };
+        Check(XhciDiscovery.TryDecodeCapabilities(registers, 0x10000UL,
+              out XhciDiscovery.Capabilities capabilities,
+              out XhciDiscovery.CapabilityFailure failure),
+              "SPARE_CAR_PC physical capability vector decodes");
+        Check(failure == XhciDiscovery.CapabilityFailure.None &&
+              capabilities.ControllerVersion == 0x0100 &&
+              capabilities.CapabilityLength == 0x80,
+              "SPARE_CAR_PC version and CAPLENGTH match physical evidence");
+        Check(capabilities.MaximumDeviceSlots == 32 &&
+              capabilities.RootPortCount == 21 &&
+              capabilities.AdvertisedInterruptResources == 8,
+              "SPARE_CAR_PC slots, ports, and interrupters match physical evidence");
+        Check(capabilities.HcsParams2 == 0x84000054U &&
+              capabilities.ScratchpadBuffersHigh == 0 &&
+              capabilities.ScratchpadBuffersLow == 16 &&
+              capabilities.ScratchpadBufferCount == 16,
+              "SPARE_CAR_PC HCSPARAMS2 decodes to 16 scratchpads");
+        Check(!capabilities.Uses64ByteContexts &&
+              capabilities.Supports64BitAddresses,
+              "SPARE_CAR_PC uses 32-byte contexts and supports 64-bit addressing");
+        Check(capabilities.RawDoorbellOffset == 0x3000U &&
+              capabilities.DoorbellOffset == 0x3000U &&
+              capabilities.RawRuntimeRegisterOffset == 0x2000U &&
+              capabilities.RuntimeRegisterOffset == 0x2000U,
+              "SPARE_CAR_PC DBOFF and RTSOFF match physical evidence");
     }
 
     private static void DecodesScratchpadVectors() {
@@ -753,6 +793,84 @@ internal static class Program {
               "non-power-of-two page size rejected");
     }
 
+    private static void ValidatesFirmwareMemoryMapCoverage() {
+        XhciDiscovery.FirmwareMemoryDescriptor[] adjacentMmio = {
+            new XhciDiscovery.FirmwareMemoryDescriptor {
+                Type = XhciDiscovery.EfiMemoryMappedIoMemoryType,
+                PhysicalStart = 0xE0000000UL,
+                NumberOfPages = 1
+            },
+            new XhciDiscovery.FirmwareMemoryDescriptor {
+                Type = XhciDiscovery.EfiMemoryMappedIoMemoryType,
+                PhysicalStart = 0xE0001000UL,
+                NumberOfPages = 1
+            }
+        };
+        Check(XhciDiscovery.TryValidateMmioMemoryMap(0xE0000FF0UL,
+              0x2000UL, 0, 0x20UL, XhciDiscovery.PageSize,
+              new FakeFirmwareMemoryMapReader(adjacentMmio),
+              out XhciDiscovery.MmioMemoryMapFailure failure),
+              "adjacent EfiMemoryMappedIO descriptors cover a page-crossing capability read");
+        Check(failure == XhciDiscovery.MmioMemoryMapFailure.None,
+              "fully covered MMIO mapping reports no memory-map failure");
+
+        var missingFirstPage = new FakeFirmwareMemoryMapReader(
+            new[] { adjacentMmio[1] });
+        Check(!XhciDiscovery.TryValidateMmioMemoryMap(0xE0000FF0UL,
+              0x2000UL, 0, 0x20UL, XhciDiscovery.PageSize,
+              missingFirstPage, out failure) &&
+              failure == XhciDiscovery.MmioMemoryMapFailure.MmioCoverageMissing,
+              "missing memory-map coverage for any mapped page is rejected");
+
+        var conflictingMemory = new FakeFirmwareMemoryMapReader(new[] {
+            adjacentMmio[0],
+            new XhciDiscovery.FirmwareMemoryDescriptor {
+                Type = XhciDiscovery.EfiLoaderDataMemoryType,
+                PhysicalStart = 0xE0001000UL,
+                NumberOfPages = 1
+            }
+        });
+        Check(!XhciDiscovery.TryValidateMmioMemoryMap(0xE0000FF0UL,
+              0x2000UL, 0, 0x20UL, XhciDiscovery.PageSize,
+              conflictingMemory, out failure) &&
+              failure == XhciDiscovery.MmioMemoryMapFailure.NonMmioOverlap,
+              "overlap with loader memory blocks MMIO mapping");
+
+        var malformed = new FakeFirmwareMemoryMapReader(new[] {
+            new XhciDiscovery.FirmwareMemoryDescriptor {
+                Type = XhciDiscovery.EfiMemoryMappedIoMemoryType,
+                PhysicalStart = 0xE0000000UL,
+                NumberOfPages = 0
+            }
+        });
+        Check(!XhciDiscovery.TryValidateMmioMemoryMap(0xE0000000UL,
+              0x1000UL, 0, 0x20UL, XhciDiscovery.PageSize,
+              malformed, out failure) &&
+              failure == XhciDiscovery.MmioMemoryMapFailure.DescriptorMalformed,
+              "zero-length firmware memory descriptor is rejected");
+
+        var truncated = new FakeFirmwareMemoryMapReader(adjacentMmio,
+            descriptorSize: 39);
+        Check(!XhciDiscovery.TryValidateMmioMemoryMap(0xE0000FF0UL,
+              0x2000UL, 0, 0x20UL, XhciDiscovery.PageSize,
+              truncated, out failure) &&
+              failure == XhciDiscovery.MmioMemoryMapFailure.InvalidMetadata,
+              "truncated firmware memory descriptors are rejected");
+
+        var inaccessible = new FakeFirmwareMemoryMapReader(adjacentMmio,
+            failAtIndex: 1);
+        Check(!XhciDiscovery.TryValidateMmioMemoryMap(0xE0000FF0UL,
+              0x2000UL, 0, 0x20UL, XhciDiscovery.PageSize,
+              inaccessible, out failure) &&
+              failure == XhciDiscovery.MmioMemoryMapFailure.DescriptorUnreadable,
+              "inaccessible firmware memory-map entry is rejected");
+        Check(!XhciDiscovery.TryValidateMmioMemoryMap(0xE0000000UL,
+              0x1000UL, 0, 0x20UL, XhciDiscovery.PageSize, null,
+              out failure) &&
+              failure == XhciDiscovery.MmioMemoryMapFailure.AccessUnavailable,
+              "missing firmware memory-map reader blocks mapping");
+    }
+
     private static void ValidatesUncachedPageAttributes() {
         Check(XhciDiscovery.TryBuildUncachedPteFlags(
               0x0007040600070406UL, out ulong flags),
@@ -789,6 +907,35 @@ internal static class Program {
               "synthetic capability path performs reads only");
         Check(typeof(XhciDiscovery.IReadOnlyMmioReader).GetMethod("TryWrite32") == null,
               "MMIO access interface exposes no write method");
+    }
+
+    private static void ReportsDiagnosticFailureStages() {
+        XhciDiscovery.DiagnosticFailureStage firstFailure =
+            XhciDiscovery.DiagnosticFailureStage.None;
+        Check(XhciDiscovery.KernelDiagnosticPhase == "post-exit-boot-services",
+              "kernel diagnostic identifies post-ExitBootServices execution");
+        firstFailure = XhciDiscovery.RecordFirstDiagnosticFailure(firstFailure,
+            XhciDiscovery.DiagnosticFailureStage.MemoryMapCoverage);
+        firstFailure = XhciDiscovery.RecordFirstDiagnosticFailure(firstFailure,
+            XhciDiscovery.DiagnosticFailureStage.CapabilityAccess);
+        Check(firstFailure == XhciDiscovery.DiagnosticFailureStage.MemoryMapCoverage,
+              "later failures do not overwrite the first failure stage");
+        Check(XhciDiscovery.DiagnosticFailureStageName(firstFailure) ==
+              "memory-map-coverage" &&
+              XhciDiscovery.DiagnosticOutcomeName(firstFailure, false) == "failed",
+              "failed diagnostic reports the first stage and failed outcome");
+        Check(XhciDiscovery.DiagnosticOutcomeName(firstFailure, true) == "partial" &&
+              XhciDiscovery.DiagnosticOutcomeName(
+                  XhciDiscovery.DiagnosticFailureStage.None, true) ==
+                  "capabilities-read",
+              "diagnostic distinguishes partial and successful capability reads");
+        Check(XhciDiscovery.ClassifyCapabilityFailure(
+                  XhciDiscovery.CapabilityFailure.ReadFailed) ==
+                  XhciDiscovery.DiagnosticFailureStage.CapabilityAccess &&
+              XhciDiscovery.ClassifyCapabilityFailure(
+                  XhciDiscovery.CapabilityFailure.InvalidControllerVersion) ==
+                  XhciDiscovery.DiagnosticFailureStage.CapabilityDecode,
+              "read and decode failures report distinct stages");
     }
 
     private static void ContinuesAfterSyntheticProbeFailure() {
@@ -872,6 +1019,36 @@ internal static class Program {
         registers[5] = 0x1000U;
         registers[6] = 0x2000U;
         return registers;
+    }
+
+    private sealed class FakeFirmwareMemoryMapReader :
+            XhciDiscovery.IReadOnlyFirmwareMemoryMapReader {
+        private readonly XhciDiscovery.FirmwareMemoryDescriptor[] _descriptors;
+        private readonly ulong _failAtIndex;
+
+        public bool IsAvailable { get; }
+        public ulong EntryCount => (ulong)_descriptors.Length;
+        public ulong DescriptorSize { get; }
+
+        public FakeFirmwareMemoryMapReader(
+                XhciDiscovery.FirmwareMemoryDescriptor[] descriptors,
+                ulong descriptorSize = 40, bool isAvailable = true,
+                ulong failAtIndex = ulong.MaxValue) {
+            _descriptors = descriptors ??
+                new XhciDiscovery.FirmwareMemoryDescriptor[0];
+            DescriptorSize = descriptorSize;
+            IsAvailable = isAvailable;
+            _failAtIndex = failAtIndex;
+        }
+
+        public bool TryReadDescriptor(ulong index,
+                out XhciDiscovery.FirmwareMemoryDescriptor descriptor) {
+            descriptor = new XhciDiscovery.FirmwareMemoryDescriptor();
+            if (!IsAvailable || index >= EntryCount || index == _failAtIndex)
+                return false;
+            descriptor = _descriptors[(int)index];
+            return true;
+        }
     }
 
     private sealed class FakeReader : XhciDiscovery.IReadOnlyMmioReader {

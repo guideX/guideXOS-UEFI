@@ -178,25 +178,46 @@ namespace guideXOS.Misc {
         /// </summary>
         internal static void ReportXhciInitializationFrontier(
                 UefiBootInfo* bootInfo, UefiPciResourceHandoff* handoff) {
+            XhciDiscovery.DiagnosticFailureStage firstFailureStage =
+                XhciDiscovery.DiagnosticFailureStage.None;
+            bool anyCapabilityReadSucceeded = false;
+            BootConsole.WriteLine(
+                $"[USB][XHCI] diagnostic-phase={XhciDiscovery.KernelDiagnosticPhase} opt-in=enabled");
             if (PCI.Devices == null) {
+                firstFailureStage = XhciDiscovery.RecordFirstDiagnosticFailure(
+                    firstFailureStage, XhciDiscovery.DiagnosticFailureStage.PciDiscovery);
                 BootConsole.WriteLine("[USB][XHCI] stop=pci-not-initialized");
+                ReportXhciDiagnosticResult(firstFailureStage,
+                    anyCapabilityReadSucceeded);
                 return;
             }
             if (handoff == null) {
+                firstFailureStage = XhciDiscovery.RecordFirstDiagnosticFailure(
+                    firstFailureStage, XhciDiscovery.DiagnosticFailureStage.HandoffValidation);
                 BootConsole.WriteLine(
                     "[USB][XHCI] stop=resource-handoff-unavailable " +
                     "reason=legacy-loader-or-invalid-extension; capability-read=not-attempted");
+                ReportXhciDiagnosticResult(firstFailureStage,
+                    anyCapabilityReadSucceeded);
                 return;
             }
 
             if (sizeof(UefiPciResourceHandoff) != 528) {
+                firstFailureStage = XhciDiscovery.RecordFirstDiagnosticFailure(
+                    firstFailureStage, XhciDiscovery.DiagnosticFailureStage.HandoffValidation);
                 BootConsole.WriteLine(
                     "[USB][XHCI] stop=resource-handoff-invalid reason=kernel-layout");
+                ReportXhciDiagnosticResult(firstFailureStage,
+                    anyCapabilityReadSucceeded);
                 return;
             }
             if (handoff->EntryCount > XhciDiscovery.MaximumFirmwareResources) {
+                firstFailureStage = XhciDiscovery.RecordFirstDiagnosticFailure(
+                    firstFailureStage, XhciDiscovery.DiagnosticFailureStage.HandoffValidation);
                 BootConsole.WriteLine(
                     "[USB][XHCI] stop=resource-handoff-invalid reason=entry-count");
+                ReportXhciDiagnosticResult(firstFailureStage,
+                    anyCapabilityReadSucceeded);
                 return;
             }
 
@@ -211,23 +232,35 @@ namespace guideXOS.Misc {
                     handoff->Version, handoff->EntrySize, handoff->EntryCount,
                     handoff->DiscoveryStatus, entries,
                     out XhciDiscovery.ResourceFailure contractFailure)) {
+                firstFailureStage = XhciDiscovery.RecordFirstDiagnosticFailure(
+                    firstFailureStage, XhciDiscovery.DiagnosticFailureStage.HandoffValidation);
                 BootConsole.WriteLine(
                     $"[USB][XHCI] stop=resource-handoff-rejected reason={contractFailure} " +
                     $"firmware-status={handoff->DiscoveryStatus}; capability-read=not-attempted");
+                ReportXhciDiagnosticResult(firstFailureStage,
+                    anyCapabilityReadSucceeded);
                 return;
             }
 
             if (!FirmwareResourcesMatchKernelDiscovery(entries)) {
+                firstFailureStage = XhciDiscovery.RecordFirstDiagnosticFailure(
+                    firstFailureStage, XhciDiscovery.DiagnosticFailureStage.ControllerIdentity);
                 BootConsole.WriteLine(
                     "[USB][XHCI] stop=resource-handoff-rejected " +
                     "reason=firmware-kernel-discovery-mismatch; capability-read=not-attempted");
+                ReportXhciDiagnosticResult(firstFailureStage,
+                    anyCapabilityReadSucceeded);
                 return;
             }
 
             if (entries.Length == 0) {
+                firstFailureStage = XhciDiscovery.RecordFirstDiagnosticFailure(
+                    firstFailureStage, XhciDiscovery.DiagnosticFailureStage.PciDiscovery);
                 BootConsole.WriteLine(
                     "[USB][XHCI] stop=no-controller-found source=efi-pci-io; " +
                     "capability-read=not-attempted");
+                ReportXhciDiagnosticResult(firstFailureStage,
+                    anyCapabilityReadSucceeded);
                 return;
             }
 
@@ -238,6 +271,8 @@ namespace guideXOS.Misc {
                     $"id={entry.VendorId:x4}:{entry.DeviceId:x4}";
                 if (!TryFindPciDevice(entry, out PCIDevice device,
                         out bool identityValid)) {
+                    firstFailureStage = XhciDiscovery.RecordFirstDiagnosticFailure(
+                        firstFailureStage, XhciDiscovery.DiagnosticFailureStage.ControllerIdentity);
                     BootConsole.WriteLine(
                         $"[USB][XHCI] resource-rejected reason=" +
                         $"{(identityValid ? "pci-function-missing" : "pci-identity-mismatch")} {address}");
@@ -250,6 +285,9 @@ namespace guideXOS.Misc {
                         device.ClassID, device.SubClassID, device.ProgIF,
                         device.Bar0, device.Bar1,
                         out XhciDiscovery.ResourceFailure resourceFailure)) {
+                    firstFailureStage = XhciDiscovery.RecordFirstDiagnosticFailure(
+                        firstFailureStage,
+                        XhciDiscovery.DiagnosticFailureStage.FirmwareResourceValidation);
                     BootConsole.WriteLine(
                         $"[USB][XHCI] resource-rejected reason={resourceFailure} {address}");
                     continue;
@@ -259,9 +297,12 @@ namespace guideXOS.Misc {
                     $"[USB][XHCI] controller=matched bar0=validated " +
                     $"base=0x{entry.MmioBase:x} aperture=0x{entry.ApertureLength:x} {address}");
 
-                if (!MmioMappingDoesNotOverlapOtherMemory(bootInfo, entry)) {
+                if (!MmioMappingIsCoveredByFirmwareMemoryMap(bootInfo, entry,
+                        out XhciDiscovery.MmioMemoryMapFailure memoryMapFailure)) {
+                    firstFailureStage = XhciDiscovery.RecordFirstDiagnosticFailure(
+                        firstFailureStage, XhciDiscovery.DiagnosticFailureStage.MemoryMapCoverage);
                     BootConsole.WriteLine(
-                        $"[USB][XHCI] mmio-map=blocked reason=memory-map-conflict-or-invalid " +
+                        $"[USB][XHCI] mmio-map=blocked reason={memoryMapFailure} " +
                         $"base=0x{entry.MmioBase:x} {address}");
                     BootConsole.WriteLine(
                         $"[USB][XHCI] capability-read=not-attempted {address}");
@@ -272,6 +313,8 @@ namespace guideXOS.Misc {
                         entry.ApertureLength, 0,
                         XhciDiscovery.CapabilityHeaderLength,
                         out byte* registers)) {
+                    firstFailureStage = XhciDiscovery.RecordFirstDiagnosticFailure(
+                        firstFailureStage, XhciDiscovery.DiagnosticFailureStage.MmioMapping);
                     BootConsole.WriteLine(
                         $"[USB][XHCI] mmio-map=failed reason=range-pat-or-page-table " +
                         $"base=0x{entry.MmioBase:x} length=0x{entry.ApertureLength:x} {address}");
@@ -290,14 +333,19 @@ namespace guideXOS.Misc {
                         entry.ApertureLength,
                         out XhciDiscovery.Capabilities capabilities,
                         out XhciDiscovery.CapabilityFailure capabilityFailure)) {
+                    firstFailureStage = XhciDiscovery.RecordFirstDiagnosticFailure(
+                        firstFailureStage,
+                        XhciDiscovery.ClassifyCapabilityFailure(capabilityFailure));
                     BootConsole.WriteLine(
                         $"[USB][XHCI] capability-read=failed source=hardware-mmio " +
                         $"reason={capabilityFailure} {address}");
                     continue;
                 }
 
+                anyCapabilityReadSucceeded = true;
                 BootConsole.WriteLine(
-                    $"[USB][XHCI] capability-read=hardware-mmio source=efi-pci-io " +
+                    $"[USB][XHCI] capability-read=hardware-mmio source=kernel-mmio " +
+                    $"resource-source=efi-pci-io " +
                     $"base=0x{entry.MmioBase:x} aperture=0x{entry.ApertureLength:x} {address}");
                 BootConsole.WriteLine(
                     $"[USB][XHCI] capabilities raw-cap=0x{capabilities.CapabilityHeader:x8} " +
@@ -327,6 +375,17 @@ namespace guideXOS.Misc {
                     $"rtsoff raw=0x{capabilities.RawRuntimeRegisterOffset:x8} " +
                     $"decoded=0x{capabilities.RuntimeRegisterOffset:x} bounds=PASS");
             }
+            ReportXhciDiagnosticResult(firstFailureStage,
+                anyCapabilityReadSucceeded);
+        }
+
+        private static void ReportXhciDiagnosticResult(
+                XhciDiscovery.DiagnosticFailureStage firstFailureStage,
+                bool anyCapabilityReadSucceeded) {
+            BootConsole.WriteLine(
+                $"[USB][XHCI] diagnostic-result phase={XhciDiscovery.KernelDiagnosticPhase} " +
+                $"outcome={XhciDiscovery.DiagnosticOutcomeName(firstFailureStage, anyCapabilityReadSucceeded)} " +
+                $"first-failure-stage={XhciDiscovery.DiagnosticFailureStageName(firstFailureStage)}");
         }
 
         private static bool TryFindPciDevice(
@@ -359,48 +418,66 @@ namespace guideXOS.Misc {
             return foundBdf;
         }
 
-        private static bool MmioMappingDoesNotOverlapOtherMemory(
+        private sealed class UefiFirmwareMemoryMapReader :
+                XhciDiscovery.IReadOnlyFirmwareMemoryMapReader {
+            private readonly byte* _map;
+
+            public UefiFirmwareMemoryMapReader(byte* map, ulong entryCount,
+                    ulong descriptorSize) {
+                _map = map;
+                EntryCount = entryCount;
+                DescriptorSize = descriptorSize;
+            }
+
+            public bool IsAvailable => _map != null;
+            public ulong EntryCount { get; }
+            public ulong DescriptorSize { get; }
+
+            public bool TryReadDescriptor(ulong index,
+                    out XhciDiscovery.FirmwareMemoryDescriptor descriptor) {
+                descriptor = new XhciDiscovery.FirmwareMemoryDescriptor();
+                if (!IsAvailable || index >= EntryCount || DescriptorSize < 40 ||
+                    index > 0xFFFF_FFFF_FFFF_FFFFUL / DescriptorSize) return false;
+
+                ulong offset = index * DescriptorSize;
+                ulong address = (ulong)_map;
+                if (offset > 0xFFFF_FFFF_FFFF_FFFFUL - 40 ||
+                    address > 0xFFFF_FFFF_FFFF_FFFFUL - (offset + 40)) return false;
+                byte* source = _map + offset;
+                descriptor.Type = *(uint*)source;
+                descriptor.PhysicalStart = *(ulong*)(source + 8);
+                descriptor.NumberOfPages = *(ulong*)(source + 24);
+                return true;
+            }
+        }
+
+        private static bool MmioMappingIsCoveredByFirmwareMemoryMap(
                 UefiBootInfo* bootInfo,
-                XhciDiscovery.FirmwareResourceEntry entry) {
+                XhciDiscovery.FirmwareResourceEntry entry,
+                out XhciDiscovery.MmioMemoryMapFailure failure) {
+            failure = XhciDiscovery.MmioMemoryMapFailure.InvalidMetadata;
             if (bootInfo == null || !bootInfo->HasMemoryMap ||
                 bootInfo->MemoryMap == 0 || bootInfo->MemoryMapEntryCount == 0 ||
-                bootInfo->MemoryMapEntryCount > 65536 ||
-                bootInfo->MemoryMapDescriptorSize < 40 ||
-                bootInfo->MemoryMapDescriptorSize > 4096 ||
+                bootInfo->MemoryMapEntryCount >
+                    XhciDiscovery.MaximumFirmwareMemoryMapEntries ||
+                bootInfo->MemoryMapDescriptorSize <
+                    XhciDiscovery.MinimumFirmwareMemoryDescriptorSize ||
+                bootInfo->MemoryMapDescriptorSize >
+                    XhciDiscovery.MaximumFirmwareMemoryDescriptorSize ||
                 bootInfo->MemoryMapEntryCount >
                     0xFFFF_FFFF_FFFF_FFFFUL / bootInfo->MemoryMapDescriptorSize)
                 return false;
-
-            if (!XhciDiscovery.TryBuildMmioMappingPlan(entry.MmioBase,
-                    entry.ApertureLength, 0,
-                    XhciDiscovery.CapabilityHeaderLength,
-                    XhciDiscovery.PageSize, out XhciDiscovery.MmioMappingPlan plan) ||
-                plan.PageCount == 0 || plan.PageCount > 16) return false;
 
             ulong mapBytes = bootInfo->MemoryMapEntryCount *
                 bootInfo->MemoryMapDescriptorSize;
             if (bootInfo->MemoryMap > 0xFFFF_FFFF_FFFF_FFFFUL - mapBytes)
                 return false;
-            ulong mappedLength = plan.PageCount * XhciDiscovery.PageSize;
-            ulong mappedEnd = plan.FirstPhysicalPage + mappedLength - 1;
-            byte* map = (byte*)bootInfo->MemoryMap;
-            for (ulong i = 0; i < bootInfo->MemoryMapEntryCount; i++) {
-                byte* descriptor = map + i * bootInfo->MemoryMapDescriptorSize;
-                uint type = *(uint*)descriptor;
-                ulong descriptorBase = *(ulong*)(descriptor + 8);
-                ulong pageCount = *(ulong*)(descriptor + 24);
-                if (pageCount == 0 || pageCount >
-                    0xFFFF_FFFF_FFFF_FFFFUL / XhciDiscovery.PageSize) return false;
-                ulong descriptorLength = pageCount * XhciDiscovery.PageSize;
-                if (descriptorBase > 0xFFFF_FFFF_FFFF_FFFFUL -
-                        (descriptorLength - 1)) return false;
-                ulong descriptorEnd = descriptorBase + descriptorLength - 1;
-                if (descriptorBase <= mappedEnd && plan.FirstPhysicalPage <= descriptorEnd &&
-                    type != 11) { // EfiMemoryMappedIO is the only accepted overlap.
-                    return false;
-                }
-            }
-            return true;
+            UefiFirmwareMemoryMapReader reader = new(
+                (byte*)bootInfo->MemoryMap, bootInfo->MemoryMapEntryCount,
+                bootInfo->MemoryMapDescriptorSize);
+            return XhciDiscovery.TryValidateMmioMemoryMap(entry.MmioBase,
+                entry.ApertureLength, 0, XhciDiscovery.CapabilityHeaderLength,
+                XhciDiscovery.PageSize, reader, out failure);
         }
 
         private static bool FirmwareResourcesMatchKernelDiscovery(
