@@ -21,7 +21,7 @@ Before launching the production build, existing parent-history Phase19 evidence 
 
 ## 2. Exact Phase19 artifact and import origin
 
-Phase19 examines the generated inventory for the stock host comparison PE at bin/UserManagedProof/guideXOS.UserManagedProof.exe. Its matching manifest is bin/UserManagedProof/managed-image-manifest.json. The reference PE SHA-256 is 3cfa94e281117ab9ba68d1ef023cd71c70bf29106d2db3e6876143225fc57680; the production run's generated manifest SHA-256 is b87981fc18782e1171c23d51e20d952e491b2c51456c9d6ac3ac462043b343ac. The proof entry is an unchanged Program.Main returning 42.
+Phase19 examines the generated inventory for the stock host comparison PE at bin/UserManagedProof/guideXOS.UserManagedProof.exe. Its matching manifest is bin/UserManagedProof/managed-image-manifest.json. The no-op reference PE used to characterize the comparison hashed to 3cfa94e281117ab9ba68d1ef023cd71c70bf29106d2db3e6876143225fc57680; the integrated production run's PE hashed to b87981fc18782e1171c23d51e20d952e491b2c51456c9d6ac3ac462043b343ac, as recorded in the manifest's sha256 field. The proof entry is an unchanged Program.Main returning 42.
 
 The mismatch was 131 expected imports versus 132 actual imports across the same 11 DLLs. The additional symbol was KERNEL32.dll!InitializeSListHead. It entered the linked stock win-x64 NativeAOT comparison PE during MSVC linking: LIBCMT.lib member tncleanup.obj references it from __scrt_initialize_type_info / __type_info_root_node while the CRT initializes its type-information cleanup SList. The observed linker was MSVC 14.52.37025 with Windows SDK 10.0.26100.0.
 
