@@ -1,0 +1,3202 @@
+{
+  "schemaVersion": 1,
+  "createdDate": "2026-12-12",
+  "classification": "E2",
+  "classificationDescription": "Archived bytes verified by reproducible hashes; original upstream revision unknown.",
+  "sourceSnapshot": {
+    "recordedBuildInputPath": "C:\\Users\\guideX\\.codex\\worktrees\\q1\\gx\\edk2-master",
+    "archivedEvidencePath": "D:\\dev\\guideXOSUEFI_FONT_INTEGRATION\\out\\promotion-evidence\\FONT_INTEGRATION3R1\\toolchain-inputs\\edk2-master",
+    "enclosingArchiveFileCount": 742,
+    "enclosingArchiveFileSetSha256": "788A37E09FFAA83563D83158EE4C2783329461AAA95A0E94D9B556EE77200AE1",
+    "upstreamReference": "https://github.com/tianocore/edk2",
+    "upstreamUrlRecordedWithSource": false,
+    "gitMetadataPresent": false,
+    "commitSha": null,
+    "tag": null,
+    "branch": null,
+    "standaloneArchiveSha256": null,
+    "archiveForm": "Directory tree; no compressed source archive retained.",
+    "scope": "MdePkg/Include headers only; not a complete EDK II checkout.",
+    "treeHashAlgorithm": "SHA-256 of UTF-8 rows sorted by ordinal relative POSIX path: path + TAB + lowercase file SHA-256 + LF.",
+    "fileCount": 628,
+    "totalBytes": 9370395.0,
+    "treeSha256": "760fce97e324d5d9a62434e45e15721b004f62f068819262bf140015eb48b8b6",
+    "localPatchState": "Unknown; no independent .git metadata or patch bundle establishes a clean/dirty upstream diff.",
+    "lastWriteTimeUtcRange": {
+      "earliest": "2026-12-11T20:54:11.7715960Z",
+      "latest": "2026-12-11T20:54:13.1049314Z"
+    },
+    "verifiedCopyPaths": [
+      "C:\\Users\\guideX\\.codex\\worktrees\\q1\\gx\\edk2-master",
+      "D:\\dev\\guideXOSUEFI_FONT_INTEGRATION\\out\\promotion-evidence\\FONT_INTEGRATION3R1\\toolchain-inputs\\edk2-master",
+      "D:\\dev\\guideXOSUEFI_FONT_INTEGRATION\\edk2-master",
+      "D:\\dev\\guideXOSUEFI_FONT_PROMOTION\\edk2-master"
+    ]
+  },
+  "buildRelationship": {
+    "acceptedBuildSourceCommit": "28b3f7da215e38c7bf13319684d4ddb863b0c310",
+    "buildLog": "recovered-FONT_INTEGRATION2R1/logs/production-build-candidate-28b3f7d.log",
+    "buildLogSha256": "82d257e4a94f2132d87c923f5aef64cdfb1a16c21ad4ba588cfa6865fbdb50e6",
+    "evidence": "Build log reports this EDK path and compiler diagnostics reference its MdePkg/Include/Base.h. Header-only inputs contributed compile-time definitions to guideXOSBootLoader.",
+    "acceptedBootx64EfiBytes": 50688,
+    "acceptedBootx64EfiSha256": "6a74affb69fa0ec332362b2f63a834d40736755485398781ab8be1e5b8d30895",
+    "qemuFirmwareCodeSha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+    "firmwareSourceAssociation": "OVMF code is separately retained as a binary; no evidence ties its build to this header snapshot.",
+    "toolchain": [
+      ".NET SDK 10.0.401",
+      "MSVC 14.52.37025",
+      "Windows SDK/UCRT 10.0.26100.0",
+      "Python 3.12.14",
+      "LLVM llvm-objcopy",
+      "Microsoft.DotNet.ILCompiler 9.0.0"
+    ]
+  },
+  "limits": [
+    "No upstream URL, commit, tag, or branch was recorded with the snapshot.",
+    "Timestamps do not identify a unique revision.",
+    "Local modifications relative to upstream cannot be established.",
+    "Tree hash proves retained bytes, not historical upstream identity."
+  ],
+  "files": [
+    {
+      "path": "MdePkg/Include/AArch64/AArch64.h",
+      "bytes": 5663,
+      "sha256": "8c7942e998c7578f394aa41f48fb965559db99fdd68aae8be202b266c051da8b"
+    },
+    {
+      "path": "MdePkg/Include/AArch64/AArch64Mmu.h",
+      "bytes": 8134,
+      "sha256": "d407d923ce7722f4abed878105a7f0e35ff9ab219e4583811fa694612c5b7945"
+    },
+    {
+      "path": "MdePkg/Include/AArch64/AsmMacroLib.h",
+      "bytes": 2031,
+      "sha256": "846a5224b7cc851b5bce8ec820899307122e740ca7eeaed485af0d03f0289d34"
+    },
+    {
+      "path": "MdePkg/Include/AArch64/ProcessorBind.h",
+      "bytes": 7248,
+      "sha256": "be9fc82225f20cf7f2a0f8344ecf4729e878ad32fb4f9142ab7dc99c2412c1f5"
+    },
+    {
+      "path": "MdePkg/Include/Base.h",
+      "bytes": 45842,
+      "sha256": "fedaf9edaebc77a3e94649dc344fad8047cfe04b3ec09b2e3be4dcb008517c28"
+    },
+    {
+      "path": "MdePkg/Include/ConfidentialComputingGuestAttr.h",
+      "bytes": 1393,
+      "sha256": "61fa8af2edcdc777315aa19f55f9fdcaf7f0c9f1862c3fb214a519727d951e34"
+    },
+    {
+      "path": "MdePkg/Include/Ebc/ProcessorBind.h",
+      "bytes": 4043,
+      "sha256": "2fc9057350157817881316eb879da660ae9e0b36106f4c1cf0205bc7de4c96d4"
+    },
+    {
+      "path": "MdePkg/Include/Guid/Acpi.h",
+      "bytes": 1062,
+      "sha256": "dfbbe75e335eab9835c055ca475cb86c2bea22bd3939d60b923462e719f5dbd3"
+    },
+    {
+      "path": "MdePkg/Include/Guid/Apriori.h",
+      "bytes": 621,
+      "sha256": "d8f001914004e525a530e66debc0803da9115656f62157b30a00d6fe0d6a0546"
+    },
+    {
+      "path": "MdePkg/Include/Guid/AprioriFileName.h",
+      "bytes": 1101,
+      "sha256": "8657fd63d3282774ba11df80034abab3dd29648fa93c54562b20011047a115dd"
+    },
+    {
+      "path": "MdePkg/Include/Guid/Btt.h",
+      "bytes": 5088,
+      "sha256": "3cad7984694cbf37f9fd149734997589afb5e57f4502c11291a76c265bda1f87"
+    },
+    {
+      "path": "MdePkg/Include/Guid/CapsuleReport.h",
+      "bytes": 3662,
+      "sha256": "5ed72aaa10fc720afaa4e099298070a86b72fb458e008ce913cb3702327098f3"
+    },
+    {
+      "path": "MdePkg/Include/Guid/ConformanceProfiles.h",
+      "bytes": 2058,
+      "sha256": "5b928aca250971a7056ea623b67ab69b8c5d1611328b01234514ecc5430660cd"
+    },
+    {
+      "path": "MdePkg/Include/Guid/Cper.h",
+      "bytes": 45760,
+      "sha256": "7f8e311c131c4db8ce607e1a0f6bda9f7260f27471dfd9378b62a32b0e1cde9b"
+    },
+    {
+      "path": "MdePkg/Include/Guid/DebugImageInfoTable.h",
+      "bytes": 2420,
+      "sha256": "a73a9487fd26dc396f591b87fef0971d0219fb87878a396f787c8d68a2cad805"
+    },
+    {
+      "path": "MdePkg/Include/Guid/DeviceAuthentication.h",
+      "bytes": 2671,
+      "sha256": "2c9a46c8894f2e043b883aeccef0101920cf8f47a0224f6d04c75039f4cfa7f0"
+    },
+    {
+      "path": "MdePkg/Include/Guid/DxeServices.h",
+      "bytes": 608,
+      "sha256": "6170cdabcf81ce80a1ce9de4ccc5d1cbc4c7218d745235e946c81af454378f62"
+    },
+    {
+      "path": "MdePkg/Include/Guid/EventGroup.h",
+      "bytes": 1767,
+      "sha256": "766278c02a6fb311ce1f7494efe61f431ac7717c02ce67ff0229709065b3e87d"
+    },
+    {
+      "path": "MdePkg/Include/Guid/EventLegacyBios.h",
+      "bytes": 685,
+      "sha256": "6df2912a44120d8d803536f1e248df15c597a07443c9d91090b975c2f8f9c3dd"
+    },
+    {
+      "path": "MdePkg/Include/Guid/Fdt.h",
+      "bytes": 352,
+      "sha256": "0d0f66180e240b1152134ba2c21377e69a770f7e0a9cb303373eb0d50ebde5e6"
+    },
+    {
+      "path": "MdePkg/Include/Guid/FdtHob.h",
+      "bytes": 417,
+      "sha256": "82b612d3b6ebe1a347382fe1eb96b425cfcd8a5d9d19f8f8da0d58c5422fa640"
+    },
+    {
+      "path": "MdePkg/Include/Guid/FileInfo.h",
+      "bytes": 1965,
+      "sha256": "7be1fdbdf53ab9826da1ea8e40a4403edf753144d8934f129a020b97c8a3b7d9"
+    },
+    {
+      "path": "MdePkg/Include/Guid/FileSystemInfo.h",
+      "bytes": 1848,
+      "sha256": "c5c8126672999cf7e10fb40f07460f2c2d12f0d6ff81f166a6efc460a0b9ed20"
+    },
+    {
+      "path": "MdePkg/Include/Guid/FileSystemVolumeLabelInfo.h",
+      "bytes": 926,
+      "sha256": "1978db7aec10bcb20408a00f044192550443bc2ded8964c22ac727c03a3453a7"
+    },
+    {
+      "path": "MdePkg/Include/Guid/FirmwareContentsSigned.h",
+      "bytes": 543,
+      "sha256": "b6b731a8c10361fcfe2ddd4facbd7fbbd2ecbf0b8a39f4d0ebd7f5fd7f9d3c41"
+    },
+    {
+      "path": "MdePkg/Include/Guid/FirmwareFileSystem2.h",
+      "bytes": 968,
+      "sha256": "e304bee04e75f129e7a59dac9ff29780eb42d74449da65581a76cef70a2bd677"
+    },
+    {
+      "path": "MdePkg/Include/Guid/FirmwareFileSystem3.h",
+      "bytes": 705,
+      "sha256": "cb9d03d76c81dcbb513d2bf1e513e6b2be26015d5b74bd5f511948fc4b09caa4"
+    },
+    {
+      "path": "MdePkg/Include/Guid/FmpCapsule.h",
+      "bytes": 3213,
+      "sha256": "f3696ecf36fef6548b81e6ae2dc5b84073a0eb9d5a975fbd555c02056784f34f"
+    },
+    {
+      "path": "MdePkg/Include/Guid/GlobalVariable.h",
+      "bytes": 6788,
+      "sha256": "18e83a13c25bc03ae1ef64509ed9d9bec0f7e60b49c122e6f5ddf7f95941deb4"
+    },
+    {
+      "path": "MdePkg/Include/Guid/Gpt.h",
+      "bytes": 1008,
+      "sha256": "bc8374a2808fe4b11955265d28ed14160f4396c2fd72b6665aef584ee302c69b"
+    },
+    {
+      "path": "MdePkg/Include/Guid/GraphicsInfoHob.h",
+      "bytes": 1644,
+      "sha256": "837e01558ab0e00342c2c8d9c6a94b95bdbc402654ddd09372ae0cd1a32fba57"
+    },
+    {
+      "path": "MdePkg/Include/Guid/HardwareErrorVariable.h",
+      "bytes": 530,
+      "sha256": "02b42fb1723b796fcbd41f29471ec4ae2babb34d22511d6d4c6c666f28b43aa0"
+    },
+    {
+      "path": "MdePkg/Include/Guid/HiiFormMapMethodGuid.h",
+      "bytes": 517,
+      "sha256": "193ddd68b259adc2c45d3ecaf5ac864ee504cc0332bb001a1345f7cf1c7fc55b"
+    },
+    {
+      "path": "MdePkg/Include/Guid/HiiKeyBoardLayout.h",
+      "bytes": 549,
+      "sha256": "4bde5f78c5cca5b4290d6f0fd1d2a8eeaf73c647f30f4f2de13bb1ee15156252"
+    },
+    {
+      "path": "MdePkg/Include/Guid/HiiPlatformSetupFormset.h",
+      "bytes": 1176,
+      "sha256": "21e753035b2e1a25780b63619feafa4a399ae88565c2d017db7d6c9bbdda8043"
+    },
+    {
+      "path": "MdePkg/Include/Guid/HobList.h",
+      "bytes": 624,
+      "sha256": "8486a0aedfdec5751c03d68e85d66d76496f778935d069d26cfe00e39a24093a"
+    },
+    {
+      "path": "MdePkg/Include/Guid/ImageAuthentication.h",
+      "bytes": 13705,
+      "sha256": "6d8de9a50537b5ad2d51373680f629ec21700870a72fe8b5a28e4d3da1f3f9d2"
+    },
+    {
+      "path": "MdePkg/Include/Guid/JsonCapsule.h",
+      "bytes": 3032,
+      "sha256": "d5b078a3ef8e2df68e9ca84e755043c9c78d1d339a525cbc630028695bc68274"
+    },
+    {
+      "path": "MdePkg/Include/Guid/LinuxEfiInitrdMedia.h",
+      "bytes": 1154,
+      "sha256": "8c76fc59c50f21a7658853acd5b2d4ce890c42fda95dc761c3cf7a429a61aa36"
+    },
+    {
+      "path": "MdePkg/Include/Guid/MdePkgTokenSpace.h",
+      "bytes": 444,
+      "sha256": "73673cda6ef26b65ebac2c6ba07d814620df8c9a61c0c7370c0ef8eb22d35a7f"
+    },
+    {
+      "path": "MdePkg/Include/Guid/MemoryAllocationHob.h",
+      "bytes": 880,
+      "sha256": "17284705235be76f72b75e0c325f8bc56c04390b64793385534d50d73b86f1a1"
+    },
+    {
+      "path": "MdePkg/Include/Guid/MemoryAttributesTable.h",
+      "bytes": 945,
+      "sha256": "22a2d38afe7e7950b217e5aaafd69cf3aa6e47dfd5eecf83860e6ce38324295c"
+    },
+    {
+      "path": "MdePkg/Include/Guid/MemoryOverwriteControl.h",
+      "bytes": 2390,
+      "sha256": "cd679305c3c25f85010eb9507a72b1f03e213b53eb3171ef4a0bcf94758920ac"
+    },
+    {
+      "path": "MdePkg/Include/Guid/Mps.h",
+      "bytes": 754,
+      "sha256": "464d4e1b0cd6d2748ee1e8f4eb758c199a7c0ac65db4cd426a43f7fd7d2e91a4"
+    },
+    {
+      "path": "MdePkg/Include/Guid/PcAnsi.h",
+      "bytes": 1321,
+      "sha256": "24e83bcdbe7ac4a93b2f992ec760c2d13f4e105346bd0a97ad862e36f28df886"
+    },
+    {
+      "path": "MdePkg/Include/Guid/Rng.h",
+      "bytes": 6710,
+      "sha256": "dce2cc8aba4a04a8388f6d163fac6f1eb667e46ad94ffe80517ae66fb540a755"
+    },
+    {
+      "path": "MdePkg/Include/Guid/RtPropertiesTable.h",
+      "bytes": 2472,
+      "sha256": "fb9e0170832e379560435aa60df5b82e2a7b04dd23a2ffd86b5d2222c1753b1e"
+    },
+    {
+      "path": "MdePkg/Include/Guid/SmBios.h",
+      "bytes": 850,
+      "sha256": "43cb29bab1276202f158b725f1f693239fbc1b17e5adb4a0e65002dfc7516aec"
+    },
+    {
+      "path": "MdePkg/Include/Guid/SmramMemoryReserve.h",
+      "bytes": 1343,
+      "sha256": "c3ef5ec2db869f573295b058e6f1eeb551904bd8393d89e0b05e567a47de045b"
+    },
+    {
+      "path": "MdePkg/Include/Guid/StatusCodeDataTypeId.h",
+      "bytes": 30657,
+      "sha256": "42b1faf7e2d12534559b002581529e7689ae9d151d86ccdc0fc3443ea6a2179e"
+    },
+    {
+      "path": "MdePkg/Include/Guid/SystemResourceTable.h",
+      "bytes": 5038,
+      "sha256": "10fc8daefc64ffb0c24988763ca934848d10e9292988f03e4172cb96a641eeca"
+    },
+    {
+      "path": "MdePkg/Include/Guid/VectorHandoffTable.h",
+      "bytes": 888,
+      "sha256": "1a844578ae6ed2bdf06aa8e5708d28635b5117061302eeaef203c753fc3f2eba"
+    },
+    {
+      "path": "MdePkg/Include/Guid/WinCertificate.h",
+      "bytes": 3529,
+      "sha256": "0bbd18ac30f846cf707e3ae7015d980185caf2b166ca410d373c7cd4c3898ab3"
+    },
+    {
+      "path": "MdePkg/Include/Ia32/Nasm.inc",
+      "bytes": 1425,
+      "sha256": "acebf7b34822ec640e0fb530578075df40ce37eb7753624a3b91003498c2bc15"
+    },
+    {
+      "path": "MdePkg/Include/Ia32/ProcessorBind.h",
+      "bytes": 7503,
+      "sha256": "7ec23c59b2643d476451655ca0d2f60e2fb56b78bc3b62a96f26c44e49ed498f"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Acpi.h",
+      "bytes": 503,
+      "sha256": "313cd93966b331406f5f2308f4f59f75a84753fbcd2d8508961ece719e5eecf6"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Acpi10.h",
+      "bytes": 20217,
+      "sha256": "1b08ce3e7064909f1695c19a29fc0f7d2cfba7d6afe52c5eef08c5532557c10e"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Acpi20.h",
+      "bytes": 16496,
+      "sha256": "58a61a4553128868a2aa93c0b969fe97ffbb235626a71066329a2f67bc8aa211"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Acpi30.h",
+      "bytes": 23592,
+      "sha256": "ba96fcf7062601f20d579961bc5c45ba930326259b8ffca8db220ac8eee8922e"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Acpi40.h",
+      "bytes": 44411,
+      "sha256": "9f3ac839557884bb1afb7d0c67e901f1b48d4a0a7ec075ffc4809245535e1d40"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Acpi50.h",
+      "bytes": 75025,
+      "sha256": "352d6714aadbeb7efdbe04b3d39511283bf390408c20c96539c31985b7751f1e"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Acpi51.h",
+      "bytes": 73101,
+      "sha256": "cb08137e60a79d13f991ee55a7cdd7a724820329a20f5a1eb987fd20a3df526c"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Acpi60.h",
+      "bytes": 83895,
+      "sha256": "a42996ec54f89f1454722dea6bac5eedea6a14d59b612c410daaa111d3376d66"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Acpi61.h",
+      "bytes": 85696,
+      "sha256": "93bb088fe1525965c7810eaf6338ad281c07d83988d618c18ed791ff67b2eb86"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Acpi62.h",
+      "bytes": 106444,
+      "sha256": "6fbb6285639fe18f46fbf053438b8d181e49c7c1fcc3b7d410a11f566bd60ca1"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Acpi63.h",
+      "bytes": 106234,
+      "sha256": "2460b19af37052172565968a0b855ed15128360cdbd3910c7868cd3080bb5af4"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Acpi64.h",
+      "bytes": 118345,
+      "sha256": "48265c390586d7a2562b3a2ed6cee290fa22e9cb854a57b409d9cbe9a0d1d701"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Acpi65.h",
+      "bytes": 118504,
+      "sha256": "31d94a19551288d08387cdf43aeb3b458ef44ec19abf16164cc4eb89a2c131e8"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Acpi66.h",
+      "bytes": 123830,
+      "sha256": "dffda15b57ab7804a676f476b6e69dafc752f2f4d942475c261325465f899307"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/AcpiAml.h",
+      "bytes": 6556,
+      "sha256": "49c246183bf7b42f898bf183c88450e14984637d82788fc1820256b0e99bd72a"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/AlertStandardFormatTable.h",
+      "bytes": 3913,
+      "sha256": "3c8f094320625bb30a5680d879c0f3b353413d2fc4e93a0e0efcf6fd06e3144e"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/ArmAgdiTable.h",
+      "bytes": 1581,
+      "sha256": "eb6b57a582b8e4d364b346178b1c5e3b602b7c4f6aca2dd6e3158d0da8097d51"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/ArmErrorSourceTable.h",
+      "bytes": 10085,
+      "sha256": "5adeea735b23791918c3b7da8b02e9ec0ba697da688cfbc18cececa130daa581"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/ArmFfaBootInfo.h",
+      "bytes": 3148,
+      "sha256": "ce746efb2c325a2aa12c082a9863ddcbfc90ac8c2c3ab0602292d68997e58230"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/ArmFfaMemMgmt.h",
+      "bytes": 10940,
+      "sha256": "f83eb44fa22da99e4f60e6802412b1c790204a5802422b6f4830ce5b70042b57"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/ArmFfaPartInfo.h",
+      "bytes": 3128,
+      "sha256": "28115be2de651aca129fa1feb99306d60f2204bc79839126101da5d313aa369d"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/ArmFfaSvc.h",
+      "bytes": 9962,
+      "sha256": "23d4fd31805acfa383ef75accd186f85b8bc158a421fa352d7140466ec62ed3e"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/ArmPerformanceMonitoringUnitTable.h",
+      "bytes": 2058,
+      "sha256": "c1e0f632be8de82018978eb521e6aff2564a9ec36c03cb546d3be071697cef09"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/ArmStdSmc.h",
+      "bytes": 8144,
+      "sha256": "3e0fb497da0422b4e0d3c26201814dd79b06bab3bfc5e45770da1e22aac5f4ad"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Atapi.h",
+      "bytes": 41149,
+      "sha256": "008aab53f24708d52f3d318b5c0418596b5936222c298ea2836a3e5f2080df67"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Bluetooth.h",
+      "bytes": 1198,
+      "sha256": "95e0690500d17f00408c47a5ee8eb649e0884231ed03bdc1baa1b654a93838f3"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Bmp.h",
+      "bytes": 939,
+      "sha256": "4bc0cb7094ca0568be05c9cf1382353dff772fe32130e9990eded6694b89e2fa"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Cxl.h",
+      "bytes": 440,
+      "sha256": "fa570048cf23ba89be2aae874c12ad8c395a549cb93562a82ba8a784489dc28a"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Cxl11.h",
+      "bytes": 31652,
+      "sha256": "727c456fbe5acfc635a4ed5600291c365ea782ae1dcb54a0493d6cc8176d1e87"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Cxl20.h",
+      "bytes": 19117,
+      "sha256": "373962e59585d792fa3d6333336e7c54e4ad3b52e7c210c5461318b680eb8f50"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Cxl30.h",
+      "bytes": 14525,
+      "sha256": "5d69795246f71d6e02a0633d8c5af6f414999b31d2ab357b9274d5d5a83c8cea"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Cxl31.h",
+      "bytes": 1114,
+      "sha256": "0eec116d07e985b4cc1f15d6bb0af014bb55ac313635f9e7eec17911c94c8424"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/DebugPort2Table.h",
+      "bytes": 2927,
+      "sha256": "b423f1d1428d506c1cfb953ce5b85163899b9f0126623cfab7e84f43e0e0b7d1"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/DebugPortTable.h",
+      "bytes": 1044,
+      "sha256": "e6d16f32163b80d8579384243c9f43f5c3011b19ed4b90921f236574d0e224a5"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Dhcp.h",
+      "bytes": 13852,
+      "sha256": "b89c31e909355df3d876da7f2f3f6c46948dd662973fb34864ff12718b2265ed"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/DmaRemappingReportingTable.h",
+      "bytes": 12193,
+      "sha256": "4d9444867b63707fdb9732aad7d5e54823b3b121a23a88c81c74f13036c093b4"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/ElTorito.h",
+      "bytes": 3500,
+      "sha256": "a518a85068372b8f1684d88a055ca10181590b8568063c00c3112f3f42f74c8d"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Emmc.h",
+      "bytes": 19633,
+      "sha256": "7b1db2a23512388408a27d840d9bfa11e9a40ef750fb97a3cb4b0bd100bf1035"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/HighPrecisionEventTimerTable.h",
+      "bytes": 1820,
+      "sha256": "2bb025de18ff6dc700e6c0c48e90209c84d5cd5d4390356a7b93a8842c35a409"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Hsti.h",
+      "bytes": 2716,
+      "sha256": "9af29a6af6ad6db8717d96500c4bd33cda6184929ca44cfebd38fe02ae93ab95"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Http11.h",
+      "bytes": 11813,
+      "sha256": "d76964a4f316788975352a3391118d6466cd06d82f08522dd8b2d00058be291e"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/IoRemappingTable.h",
+      "bytes": 9850,
+      "sha256": "0102bb259bba3a9a489817e27b61532e3ebbb40ef25a773ee21c51358de5b0af"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Ipmi.h",
+      "bytes": 3578,
+      "sha256": "749a5cb8697359394332c5a2c3dd98972bd369d3f480cb8f55c2573a6d074a8d"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/IpmiFruInformationStorage.h",
+      "bytes": 2632,
+      "sha256": "f7a72803638ecac19b3ad2e153e100c824fca3a76064034afefcc256f8a851a4"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/IpmiKcs.h",
+      "bytes": 1931,
+      "sha256": "958f7a54515199b90d5f0af0246c6e41180ed752c66a7cfd35352c85fe66ab32"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/IpmiNetFnApp.h",
+      "bytes": 30787,
+      "sha256": "95142fe753a429124e1f5b1123ed9d503d3a82aff2018a487d2d75cc6b84059d"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/IpmiNetFnBridge.h",
+      "bytes": 5526,
+      "sha256": "f3689504b4d947bf7d68af3f812405bc824c2f3e097b2409d2b2faf6fe639637"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/IpmiNetFnChassis.h",
+      "bytes": 13952,
+      "sha256": "fefcdb053b0f480cd3fd87c1b5ad40e43ff35c0318b6ca0ed2c6c7988d5acfe7"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/IpmiNetFnFirmware.h",
+      "bytes": 1064,
+      "sha256": "6eabb736e0e1b5df454658ea28a6947d95d37e78afd6c70df408dfcb93727f66"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/IpmiNetFnGroupExtension.h",
+      "bytes": 2866,
+      "sha256": "4e4bb9b6b0eed09d322270fad554bebbf6482143deb2611b2abfe6cf4aa798fe"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/IpmiNetFnOem.h",
+      "bytes": 424,
+      "sha256": "c0413b3ce79f70e0975bb4fb5b31d233f713e24789801340319426ef116b6c22"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/IpmiNetFnSensorEvent.h",
+      "bytes": 2779,
+      "sha256": "9847d578952e7e735d182bda37cf0bdb5581a25672a14969e5063be53b9c1bce"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/IpmiNetFnStorage.h",
+      "bytes": 24643,
+      "sha256": "819ec3bc8a6d0fe27c65e42f3faeb75aac7f8d67c683b3abd955563ff40cae58"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/IpmiNetFnTransport.h",
+      "bytes": 24788,
+      "sha256": "3d8a1e0bff0f8bb2642a58eb1b9b0359e2a97880e23b00be1d98b4318e0cdf6b"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/IpmiSerial.h",
+      "bytes": 1837,
+      "sha256": "86bfac88d192be9f75ad81f49f91ba728c5685afda767bcfd1504f7303af5488"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/IpmiSsif.h",
+      "bytes": 2526,
+      "sha256": "54c13ce2af5273e9a60c8075f723c7307914e53447d54e5867c8cf3288314e11"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/IScsiBootFirmwareTable.h",
+      "bytes": 6836,
+      "sha256": "080aff373028e81c1c2df6df1373ed0aa6ba0acc854ed2d744b8eb5d310b4b3a"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/LegacyBiosMpTable.h",
+      "bytes": 10789,
+      "sha256": "98d65ea56d6c1ba1cdfeccfed9a8eb29d3778c21c6e95c0bdb778e513380eaf2"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/LowPowerIdleTable.h",
+      "bytes": 2739,
+      "sha256": "ce9be5e912bd9b8901fbab6d0d79b5a47f8e0501a525f3bb2c746a63fdaa8bfe"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Mbr.h",
+      "bytes": 1148,
+      "sha256": "40c48348d2c385bfc9916f306003391457b72bce62e889a9cc2b377c078b06d2"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Mctp.h",
+      "bytes": 5879,
+      "sha256": "fbad1a3123b62a29853b18898ca1c7823fdd01e4e368995f2adc1c02aedc80f1"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/MemoryMappedConfigurationSpaceAccessTable.h",
+      "bytes": 1435,
+      "sha256": "d9ef8a160085e06b27e1ef2764479c1575a41fd8ffb11b99c0337fd092dbe32e"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/MemoryOverwriteRequestControlLock.h",
+      "bytes": 1402,
+      "sha256": "ed1e5e57821307f4fa2d408413257a20fe4ac0aeec3fb0eaee2d46d6705b0bc0"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Mpam.h",
+      "bytes": 6641,
+      "sha256": "11e8e8e3ff01717cd32f121b562a0cf2b3a7c2895aecba968d54e47df046dc68"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Nvme.h",
+      "bytes": 43318,
+      "sha256": "12d7c2c7bd434a214cee792367a14fcb7914ca4f0fa4f95d10fdf5b1fa5a3b3a"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Pci.h",
+      "bytes": 311,
+      "sha256": "0bb20709ac5f01a4fa0512f1c3a2d1b4ee788a7a72f309ff038d8fb18a49289b"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Pci22.h",
+      "bytes": 29437,
+      "sha256": "3a07f2884ae48f625948013476efabbf77bc04b94609f741e99aef0bdfc28186"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Pci23.h",
+      "bytes": 3175,
+      "sha256": "753d2b2c02850d234910a1137b76316d5644f963aab486b977d4583057521fee"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Pci30.h",
+      "bytes": 1631,
+      "sha256": "4eac2dd5acf413683386dc545c8e1ca7140f0498f83933bb009d189bd6180eb5"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/PciCodeId.h",
+      "bytes": 2444,
+      "sha256": "5f2659f1daeaa22d21d436328e8d2959b1a637eaebf49f8c8ae0ff6c1047209c"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/PciExpress21.h",
+      "bytes": 32538,
+      "sha256": "cfbe7fc378ed82c0789fb468d7e0159cd285b2205150e5031386915fc5a0bb92"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/PciExpress30.h",
+      "bytes": 2932,
+      "sha256": "fa36f49c704020e6fc56bbdfbf7a7d85dd9675789b978a7b808e3e914f47da28"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/PciExpress31.h",
+      "bytes": 3360,
+      "sha256": "49c0ec16d95a182c04255c1f875f4f9f19a1987c04e4f9a0ef8b03dd65fb78d0"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/PciExpress40.h",
+      "bytes": 10387,
+      "sha256": "a9fb37324b0bf9ccc65a09c02e9d7dc63d419c9aab7a5ea109bc1e51c7f478bd"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/PciExpress50.h",
+      "bytes": 6527,
+      "sha256": "b155ff2aa663bb535c563842386d170effdfeff324e92fd81c2271c75599522a"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/PciExpress60.h",
+      "bytes": 7305,
+      "sha256": "67aff2ec30ba14f183998b2a906182086352f68d85c4d8f18fc954c3cfc5dcf4"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/PciExpress70.h",
+      "bytes": 3031,
+      "sha256": "76ecc9a112237a81deb2a4f670f9dfd7c8ede7392aec7ac232ae80a6a03cb890"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/PeImage.h",
+      "bytes": 28535,
+      "sha256": "5bca85cc20d406f42554441859f6809331208d5bbcec443b3f3fecb38311a25c"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Pldm.h",
+      "bytes": 3223,
+      "sha256": "c1725846f431caddfcd6062f79cfb6555bee19848b7d253cee191315702b4197"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/PldmSmbiosTransfer.h",
+      "bytes": 5863,
+      "sha256": "1f3174013c14ab359bc44a418f6b3dd8ef2b205206df1a95a2054f18e1fc161c"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/RiscVIoMappingTable.h",
+      "bytes": 4542,
+      "sha256": "f6bdc566788b75bc767458f24b9e3e2167b87c1ba4eeb9e79ba1fbbfb9e38a25"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Scsi.h",
+      "bytes": 15067,
+      "sha256": "41f5c4badb10a0571297d5c8807d2933a6109e9eab4e7a50ba0c97dd498791ae"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Sd.h",
+      "bytes": 9498,
+      "sha256": "8d552cdc4ce6b64d1e4517bd0c157d0c120cb3931bee7faeebcc573fb26fffa7"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/SdramSpd.h",
+      "bytes": 2544,
+      "sha256": "b6fdcde03cc356184d492b713c46ea2672fdb957fc112cc24991d9575671754b"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/SdramSpdDdr3.h",
+      "bytes": 34676,
+      "sha256": "8f04d08adc98dc9945436ebd983888c8b3ac3e0b7d51edf4aa49e62baa5d273b"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/SdramSpdDdr4.h",
+      "bytes": 45793,
+      "sha256": "890dac0950b67868c012c64e3b8db3f59efca8a89693058fa6f1c045ed5bf980"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/SdramSpdLpDdr.h",
+      "bytes": 19953,
+      "sha256": "3e0fdacbffe1abfe355a900e8e48679061c159c4b07580edd17a8d4974aa5c6a"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/SerialPortConsoleRedirectionTable.h",
+      "bytes": 7142,
+      "sha256": "9af58019efb571f6dbb6fa0885a532c8bcb86641a0a191c7785b7b989d1106a4"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/ServiceProcessorManagementInterfaceTable.h",
+      "bytes": 3938,
+      "sha256": "c79b7a847fd1e6688a66a98234ea845b4f957c90052218bc0ec47f2cedb7d304"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/SmBios.h",
+      "bytes": 123705,
+      "sha256": "98cb6227105bd45c48338c769aa2d17ff69989f08502d5b766cded31c2fc1a85"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/SmBus.h",
+      "bytes": 1791,
+      "sha256": "35e8567aa4698d577bed57677810bc511719abf51e662e80cf4ca2a60ed0e206"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Spdm.h",
+      "bytes": 45368,
+      "sha256": "6e4b4341e39afbb8da07682fe5a39ef1dac67777e52abb150335b4450f622053"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/SpiNorFlashJedecSfdp.h",
+      "bytes": 12617,
+      "sha256": "4ebf1ab259ae74340e65f0074f487486beafd041048fd9db5681365721990144"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/TcgPhysicalPresence.h",
+      "bytes": 6666,
+      "sha256": "765cf56c5089037d83a5b47f492dd8a7904fdf0b85e4bc4e7a9e93367ce72c14"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/TcgStorageCore.h",
+      "bytes": 17354,
+      "sha256": "2aa30fb66e90a9e4eb5b4de38f8902efd0c8de6359b64652e578ba967dcbffe9"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/TcgStorageOpal.h",
+      "bytes": 12543,
+      "sha256": "755ca42e05c4040bf5a01192b468335c7bcaa586544726d17cb36921f710159a"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/TcpaAcpi.h",
+      "bytes": 1785,
+      "sha256": "1ea825639bf250ce9b783a074868a8b14ae40efa9870a2a70a27bc1241d37955"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Tdx.h",
+      "bytes": 6488,
+      "sha256": "e671de187cf0350a92df327990a3582866e5f404bd5ca1927065a9e8e1b49b11"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Tls1.h",
+      "bytes": 5164,
+      "sha256": "a34d121468af27e645c84fd223aba6c90c5b4daaa11bd617591358bbd1baab08"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Tpm12.h",
+      "bytes": 85857,
+      "sha256": "b4bddd44516b12dda5398dace49f05546dcc5c4f5bacf7207da4fafcea5b9ea4"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Tpm20.h",
+      "bytes": 65004,
+      "sha256": "8488ffb050d8d20cd9937888c7f80691d71cc2e1a0d4cf75a85eee09d9278bb0"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Tpm2Acpi.h",
+      "bytes": 4102,
+      "sha256": "56cf26e1b8f7de275a90d370ec71cac2bdf81f1dcc45748bf8dc5b22e5ce2962"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/TpmPtp.h",
+      "bytes": 17015,
+      "sha256": "824ff124b6668210e857ba3d9de123dac58d241fe536b2e71e8103f0127d8902"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/TpmTis.h",
+      "bytes": 5160,
+      "sha256": "d38a6e5ea61833189831bf09034315f84e0a16f8a38562f7a509efef7b64367c"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Udf.h",
+      "bytes": 4021,
+      "sha256": "fc4291a72fb4882099da5c9614f01178b5388a7ca076498b1ef948965a8dee3a"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/UefiTcgPlatform.h",
+      "bytes": 28489,
+      "sha256": "685bb1e2a351c3cdebaf67c89d780db15c37389e2765c90c0845f9f9e1041e10"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Ufs.h",
+      "bytes": 25721,
+      "sha256": "0732ed278ee6cac82de8db320563130f882fd4837ec7b99ffdcfff2b95efabcc"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/UfsHci.h",
+      "bytes": 15843,
+      "sha256": "56521ecf16ad7bb15253958537810eadcaf8aea346e37b2a81d26dc76839cdd2"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/Usb.h",
+      "bytes": 11271,
+      "sha256": "f94dfa269d22d9cc43e6bc11f000ba2eaab7e1bde14e32ddc5182f698e2345e3"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/WatchdogActionTable.h",
+      "bytes": 3522,
+      "sha256": "3a8c8a02a78b6740902ff134490c3990c34103d0c1214347a9257dc97070e998"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/WatchdogResourceTable.h",
+      "bytes": 1546,
+      "sha256": "3b90d71b97bdfee677ac758b0d39f9ce4a9edb64b6200dd93879d4a9ebb353ba"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/WindowsSmmSecurityMitigationTable.h",
+      "bytes": 982,
+      "sha256": "dfebc7e73955a0fcafa71d17139ef8a5a6373aafca3eb5f9b56b1c0dd9988692"
+    },
+    {
+      "path": "MdePkg/Include/IndustryStandard/WindowsUxCapsule.h",
+      "bytes": 923,
+      "sha256": "6535aceb38961c39d220d912cd37af5b74997cb740813c657452301ba11a19c6"
+    },
+    {
+      "path": "MdePkg/Include/Library/ArmFfaLib.h",
+      "bytes": 8729,
+      "sha256": "fccf8111a92af16023507304d879fcb23aac71254def741b7f39b2c5e955266d"
+    },
+    {
+      "path": "MdePkg/Include/Library/ArmFfaMemMgmtLib.h",
+      "bytes": 10930,
+      "sha256": "596964968844f71ff12869305b4f143e65483fad7234d462faae8515716300a4"
+    },
+    {
+      "path": "MdePkg/Include/Library/ArmLib.h",
+      "bytes": 11368,
+      "sha256": "cfb7e4c550094d4b71b21084ac50b23c2e3470a95feb3e9b58197f5e2fd8265d"
+    },
+    {
+      "path": "MdePkg/Include/Library/ArmSmcLib.h",
+      "bytes": 2541,
+      "sha256": "7c27ac149d5cb41a8167f9b3411b71abc7b9a572c2653ccef5118b5ab9a59b9a"
+    },
+    {
+      "path": "MdePkg/Include/Library/ArmSvcLib.h",
+      "bytes": 1208,
+      "sha256": "ed9fe4c436772d71c3330614fe078b27ead4c9e670a82b1898670a6cb7349ce4"
+    },
+    {
+      "path": "MdePkg/Include/Library/ArmTrngLib.h",
+      "bytes": 3474,
+      "sha256": "887ab6acdb30b71008030c13839ee82361e3508dd0ecafb2107c2957280d84a5"
+    },
+    {
+      "path": "MdePkg/Include/Library/BaseLib.h",
+      "bytes": 271260,
+      "sha256": "ae63451c76646bd0800c9d1ab334fb8005da38b9cb48133ebbae020071d7385d"
+    },
+    {
+      "path": "MdePkg/Include/Library/BaseMemoryLib.h",
+      "bytes": 16154,
+      "sha256": "9d5dfaed66c6b29876a02be176b01e775ad33ac6ec55a2303057e7b9f83a8ada"
+    },
+    {
+      "path": "MdePkg/Include/Library/BaseRiscVSbiLib.h",
+      "bytes": 3100,
+      "sha256": "c8c50de704fedc429bf1623862620271905dfd7defe4755e6a873518a29945f9"
+    },
+    {
+      "path": "MdePkg/Include/Library/CacheMaintenanceLib.h",
+      "bytes": 7663,
+      "sha256": "a7bd720bbd75cc49bb03911d6d1d7de0638734720869d66a59a3c8addef18ae5"
+    },
+    {
+      "path": "MdePkg/Include/Library/CcProbeLib.h",
+      "bytes": 441,
+      "sha256": "2f1a535ee42797d30dae18f70899ab255fef4e18a01ac43c604e5b6fdf24b508"
+    },
+    {
+      "path": "MdePkg/Include/Library/CpuLib.h",
+      "bytes": 2866,
+      "sha256": "1c0f5bef40c06a4a6fa29312b2e8853056f170905f39866eda1dc6f12f41dec1"
+    },
+    {
+      "path": "MdePkg/Include/Library/DebugLib.h",
+      "bytes": 27701,
+      "sha256": "53101c711c8208d58299403c2a31025099a705038cd3b2c456de9d38a0c826a8"
+    },
+    {
+      "path": "MdePkg/Include/Library/DebugPrintErrorLevelLib.h",
+      "bytes": 864,
+      "sha256": "b30ad05550d1d1e2016597d9d3f31bbf0730e7a0848f8bd47c78054e0e0b516f"
+    },
+    {
+      "path": "MdePkg/Include/Library/DevicePathLib.h",
+      "bytes": 21130,
+      "sha256": "018d53a99d52d1fda8b4511d02ac876a1143f156e6fe615228f1a11b4b320efe"
+    },
+    {
+      "path": "MdePkg/Include/Library/DxeCoreEntryPoint.h",
+      "bytes": 2916,
+      "sha256": "ab72a20f26c6db3a82b835d09182a43390e6c206c373f28a05ca56a6eefe7f9d"
+    },
+    {
+      "path": "MdePkg/Include/Library/DxeServicesLib.h",
+      "bytes": 17101,
+      "sha256": "a56b5d93d2fd8c733a60e09e6631f2f5bbfc7dec2f49a85dbd1e59a59a52d816"
+    },
+    {
+      "path": "MdePkg/Include/Library/DxeServicesTableLib.h",
+      "bytes": 1055,
+      "sha256": "c363f55e9c87b9778199384d4512092c0f2e15c615ddd93dc49b31c05c9cd463"
+    },
+    {
+      "path": "MdePkg/Include/Library/ExtractGuidedSectionLib.h",
+      "bytes": 15195,
+      "sha256": "973daaed26deaf35e2183155dc992f72bddc28278e785ee9ed43b6f58d920aca"
+    },
+    {
+      "path": "MdePkg/Include/Library/FdtLib.h",
+      "bytes": 25163,
+      "sha256": "922ba7682d288e22912aa04d106aa88acdd3820e2c5c56bb48b076bef4b921d1"
+    },
+    {
+      "path": "MdePkg/Include/Library/FileHandleLib.h",
+      "bytes": 18791,
+      "sha256": "b15dbccdec3f6feb2a13dfcf489eb83f6656ff1697f58f0bceca852daaa3fa93"
+    },
+    {
+      "path": "MdePkg/Include/Library/FvLib.h",
+      "bytes": 3539,
+      "sha256": "a7065cc20a7265dc3f4e49de890ffc38f7d0db9755a93f66ec2d3fdaef92dcd1"
+    },
+    {
+      "path": "MdePkg/Include/Library/HobLib.h",
+      "bytes": 20421,
+      "sha256": "ca4a8e8b4dadd8312fd53184fe1199d7beb2a80b537c03fbb72d3626853985ed"
+    },
+    {
+      "path": "MdePkg/Include/Library/HstiLib.h",
+      "bytes": 5753,
+      "sha256": "49e3817580afb58d7c54dceaff0fe97a7f5e94f4aa7137ca7f6de0c29e05d248"
+    },
+    {
+      "path": "MdePkg/Include/Library/IoLib.h",
+      "bytes": 97953,
+      "sha256": "a165f1c7777a53929ba0ac6876b0c8269133561d6d4832319d7a2958c9f4a4e4"
+    },
+    {
+      "path": "MdePkg/Include/Library/JedecJep106Lib.h",
+      "bytes": 756,
+      "sha256": "336f7b3c44a8abc8356d209d0daa330bab3de5c6e59a3bfb82bce709847f1b48"
+    },
+    {
+      "path": "MdePkg/Include/Library/MemoryAllocationLib.h",
+      "bytes": 17810,
+      "sha256": "6a5ea0095527482c268572f3c26ff7f76fff653d24a50690af7e8baff6880923"
+    },
+    {
+      "path": "MdePkg/Include/Library/MipiSysTLib.h",
+      "bytes": 1980,
+      "sha256": "e768f1de2d4ac9b0c2f6d0ad5d937055466936cefa1a46e7d2215e31a66c4270"
+    },
+    {
+      "path": "MdePkg/Include/Library/MmServicesTableLib.h",
+      "bytes": 508,
+      "sha256": "4c172ec5d0ee4499e43951ed96353e7760e16e77877c02392c77612f6ba796fe"
+    },
+    {
+      "path": "MdePkg/Include/Library/MmUnblockMemoryLib.h",
+      "bytes": 1803,
+      "sha256": "6a8e2c41e5cae0d2c4c1cda8b97ca1446bc1863cd4891a737a7748de3837d6b2"
+    },
+    {
+      "path": "MdePkg/Include/Library/OrderedCollectionLib.h",
+      "bytes": 15214,
+      "sha256": "516b87629e8e51e028f11d0113cee6dfc0a3dbf3ee291c572e37af844ff7934b"
+    },
+    {
+      "path": "MdePkg/Include/Library/PcdLib.h",
+      "bytes": 58781,
+      "sha256": "707399eb01c5a1dbc7847d206aa7e2e2ab96bfd17d6c51fb0becbcd4ca7a1196"
+    },
+    {
+      "path": "MdePkg/Include/Library/PciCf8Lib.h",
+      "bytes": 40834,
+      "sha256": "5e1cae5f13469422164f542c84e4e8f779e85bf2bc5ff562295217fb5618d24c"
+    },
+    {
+      "path": "MdePkg/Include/Library/PciExpressLib.h",
+      "bytes": 38879,
+      "sha256": "c07c441571719a1f2849a7daf1e9da3779732701b196be4045df4b22123f86c5"
+    },
+    {
+      "path": "MdePkg/Include/Library/PciLib.h",
+      "bytes": 38857,
+      "sha256": "bc020638bf495b3547d1c6ac783213417f5c087ac6f17eacfbd65ddd636cdd0b"
+    },
+    {
+      "path": "MdePkg/Include/Library/PciSegmentInfoLib.h",
+      "bytes": 1118,
+      "sha256": "afdbbfaf59ac90d335766a170d73d1077a82056e63f9ce7c14eb9ce632e40ce7"
+    },
+    {
+      "path": "MdePkg/Include/Library/PciSegmentLib.h",
+      "bytes": 40131,
+      "sha256": "528a9d66bda72ed8729d494897176fea4a525da0a172d4fe46231bcf397a82d8"
+    },
+    {
+      "path": "MdePkg/Include/Library/PeCoffExtraActionLib.h",
+      "bytes": 1392,
+      "sha256": "0e5593e8132e580249715b93bfd7e3b94f470d25b0896c0fb2ef970d9b2ea4bd"
+    },
+    {
+      "path": "MdePkg/Include/Library/PeCoffGetEntryPointLib.h",
+      "bytes": 3520,
+      "sha256": "a7b6927cb9e5021e638d08814df818207f6935ac0a165973e3dfd64faef65fe3"
+    },
+    {
+      "path": "MdePkg/Include/Library/PeCoffLib.h",
+      "bytes": 18124,
+      "sha256": "323dfa12617c57d988cb80bbad5f40930f03c8ce171f59ae48d8d47d9e54f361"
+    },
+    {
+      "path": "MdePkg/Include/Library/PeiCoreEntryPoint.h",
+      "bytes": 6477,
+      "sha256": "0ea5b0a2d854f15d005bcec3e1026f0be564ed90322149aba37833b13cb36848"
+    },
+    {
+      "path": "MdePkg/Include/Library/PeimEntryPoint.h",
+      "bytes": 3473,
+      "sha256": "6135ff4d20653b269674de348d2992b5508c1a28a6aca6c69fe9ea809dd0558b"
+    },
+    {
+      "path": "MdePkg/Include/Library/PeiServicesLib.h",
+      "bytes": 20993,
+      "sha256": "a2e9bb158246d7964cd47178ef0e3881fa2f9f4bf6432fb9efe848d0a52bcecd"
+    },
+    {
+      "path": "MdePkg/Include/Library/PeiServicesTablePointerLib.h",
+      "bytes": 2138,
+      "sha256": "170ed22ac87e799fe4ddc7edfd3557c62d41591fc3cc211fee401b5c5880fe9b"
+    },
+    {
+      "path": "MdePkg/Include/Library/PerformanceLib.h",
+      "bytes": 33456,
+      "sha256": "f2a9f826dca2417e78fa254612263176bbd3d10479d7173b3ba7701e0ffa5332"
+    },
+    {
+      "path": "MdePkg/Include/Library/PostCodeLib.h",
+      "bytes": 4782,
+      "sha256": "7c3d786043788ed48d5eade3d91841000e72397e1b47a456f7325e72f12571e5"
+    },
+    {
+      "path": "MdePkg/Include/Library/PrintLib.h",
+      "bytes": 40635,
+      "sha256": "a517beb32ce58e1791e04853f5635bdbe13614231cd0995ce3e70db1ebfa0d01"
+    },
+    {
+      "path": "MdePkg/Include/Library/RegisterFilterLib.h",
+      "bytes": 6580,
+      "sha256": "e0c3ceb94dba449dca41f6f7cc9b4afebd67a57b808bb46e3a660ba0ee50a877"
+    },
+    {
+      "path": "MdePkg/Include/Library/ReportStatusCodeLib.h",
+      "bytes": 22321,
+      "sha256": "3fe77c8724b9c33f7d8b0b868219eea2624dcdc1422ba220c5f2bace8e387cfd"
+    },
+    {
+      "path": "MdePkg/Include/Library/ResourcePublicationLib.h",
+      "bytes": 1249,
+      "sha256": "39afc675b3fa4762f190f16baebe319bff82491fdddf8f5511b6fddaab3072c0"
+    },
+    {
+      "path": "MdePkg/Include/Library/RngLib.h",
+      "bytes": 2154,
+      "sha256": "da53a4ed8831f3676dd20d01068ad10db4649926d41789cb3d8cd2ce8dec1453"
+    },
+    {
+      "path": "MdePkg/Include/Library/S3BootScriptLib.h",
+      "bytes": 24400,
+      "sha256": "83d6308a7c764bd53e6c2df023bb94cbb03d28ea87a289e1a6103463798babed"
+    },
+    {
+      "path": "MdePkg/Include/Library/S3IoLib.h",
+      "bytes": 96942,
+      "sha256": "6ee1f95a5ebfd8c97347777eef3148d422168c6a8fdb46de89e9099af79cc159"
+    },
+    {
+      "path": "MdePkg/Include/Library/S3PciLib.h",
+      "bytes": 39815,
+      "sha256": "0a3fbe0702b16026acdc9ffa40e4ebea75443f059334c4d9d834bf9fd718e33a"
+    },
+    {
+      "path": "MdePkg/Include/Library/S3PciSegmentLib.h",
+      "bytes": 40415,
+      "sha256": "f6c573cd2876d3121910a79928a02fd0b13ee1c885708a69d373e75bb0ef126a"
+    },
+    {
+      "path": "MdePkg/Include/Library/S3SmbusLib.h",
+      "bytes": 23334,
+      "sha256": "efb7a71894f9620ae07c4d53e03bdf817ab0748b2024cebc0cc9ff6b86aa1f39"
+    },
+    {
+      "path": "MdePkg/Include/Library/S3StallLib.h",
+      "bytes": 778,
+      "sha256": "a4d29debcda6680481e04d57aa15307e329792b5fc77ea9276e2a443ea7df8eb"
+    },
+    {
+      "path": "MdePkg/Include/Library/SafeIntLib.h",
+      "bytes": 102398,
+      "sha256": "95569a2966ad4c428bdb0b00e4ca6b176c3ba898d5cfb5673ab6fba6e999b86a"
+    },
+    {
+      "path": "MdePkg/Include/Library/SerialPortLib.h",
+      "bytes": 6542,
+      "sha256": "4bbd2c3d2af9332f05bee5ec434b04f7434319fcd2311dfb309d0c1d4f980dc8"
+    },
+    {
+      "path": "MdePkg/Include/Library/SmbusLib.h",
+      "bytes": 23797,
+      "sha256": "d82f7d279330e549364318cc0cc957634a017bec643834541cf02ffdcc4527cf"
+    },
+    {
+      "path": "MdePkg/Include/Library/SmiHandlerProfileLib.h",
+      "bytes": 3450,
+      "sha256": "ed0cb8b5eb7cb12686aedaf7fa9c132b36eb75074e538d95dae7da266c07fed2"
+    },
+    {
+      "path": "MdePkg/Include/Library/SmmCpuRendezvousLib.h",
+      "bytes": 601,
+      "sha256": "99174026828540564f960cfe8feb1ed04e98f7f82cc2f47a01c3ddea24b99299"
+    },
+    {
+      "path": "MdePkg/Include/Library/SmmIoLib.h",
+      "bytes": 1185,
+      "sha256": "7ebe0260286e25d7cdac41202f7168fdc226e8122a8f6aeb835add767ba6ea7c"
+    },
+    {
+      "path": "MdePkg/Include/Library/SmmLib.h",
+      "bytes": 1671,
+      "sha256": "4716b411b29773b68e4d2c0d7b748be939e1b4292dd3b7d8e6577e4b9fb05079"
+    },
+    {
+      "path": "MdePkg/Include/Library/SmmMemLib.h",
+      "bytes": 5082,
+      "sha256": "d72f3205a5f9b22b9c0739332ebcd0cb541819bab92e060893093cf26e92961d"
+    },
+    {
+      "path": "MdePkg/Include/Library/SmmPeriodicSmiLib.h",
+      "bytes": 7275,
+      "sha256": "935b649392c2999781f73477a65b2600ceba5a8c19161135465720c677744f16"
+    },
+    {
+      "path": "MdePkg/Include/Library/SmmServicesTableLib.h",
+      "bytes": 892,
+      "sha256": "b275c3f913ff9c4b36570f917640bc69e04f70e84b07343b3093d525059ea31f"
+    },
+    {
+      "path": "MdePkg/Include/Library/StackCheckFailureHookLib.h",
+      "bytes": 643,
+      "sha256": "8be5320b285d39450a72d04e01080effa9d85e6462ce832456c952c474ead04f"
+    },
+    {
+      "path": "MdePkg/Include/Library/StackCheckLib.h",
+      "bytes": 2233,
+      "sha256": "82ae3c466557128d5fb6a4ba8000b8aeedd151e5499046a1dc3fd4ffdb8df692"
+    },
+    {
+      "path": "MdePkg/Include/Library/StandaloneMmCoreEntryPoint.h",
+      "bytes": 3065,
+      "sha256": "9d0fd09dc2ecc8ba218a3a9312f66b6bcfaba10668a01297b7e676919f4ee9c3"
+    },
+    {
+      "path": "MdePkg/Include/Library/StandaloneMmDriverEntryPoint.h",
+      "bytes": 5413,
+      "sha256": "9acce99c1f0ba4b1bb56d6b7a3baf8b6b0f5cf1ba9b0de1d3a3fab047042ca9e"
+    },
+    {
+      "path": "MdePkg/Include/Library/SynchronizationLib.h",
+      "bytes": 8779,
+      "sha256": "3b859934e1f34ea8a57aa4167c06d86b00380fc3458d62a46d4d7f443181a11f"
+    },
+    {
+      "path": "MdePkg/Include/Library/TdxLib.h",
+      "bytes": 2029,
+      "sha256": "1b27735258b25dae55b412733c42fce4fdac01c78e21d3ff10346a14bf439273"
+    },
+    {
+      "path": "MdePkg/Include/Library/TimerLib.h",
+      "bytes": 3128,
+      "sha256": "bb6ad0f0b7556ba06f6ea24c0bf058fa00423fb2974044f5343e796881672780"
+    },
+    {
+      "path": "MdePkg/Include/Library/TraceHubDebugSysTLib.h",
+      "bytes": 2322,
+      "sha256": "1c175b0e038561c14257d801c880a5aebdd7dd9218269dc8cecb8f9ca4334594"
+    },
+    {
+      "path": "MdePkg/Include/Library/UefiApplicationEntryPoint.h",
+      "bytes": 5067,
+      "sha256": "17e87adbd396f79c053570111bbc689e4103b671b994b30633e8f41a85ce0bcc"
+    },
+    {
+      "path": "MdePkg/Include/Library/UefiBootServicesTableLib.h",
+      "bytes": 618,
+      "sha256": "ff55e3ccd1c3e6981dd2af6186efa07aa763e99e572319e25d7e84771748b845"
+    },
+    {
+      "path": "MdePkg/Include/Library/UefiDecompressLib.h",
+      "bytes": 4783,
+      "sha256": "59f67246cde258d45496e7d474c32c93a2275ae61435c44a848372048209ef5e"
+    },
+    {
+      "path": "MdePkg/Include/Library/UefiDriverEntryPoint.h",
+      "bytes": 7205,
+      "sha256": "ff43b8156c88b2abec3d69f4dd06461325055025a72dd82e0aa7a18d58fcc820"
+    },
+    {
+      "path": "MdePkg/Include/Library/UefiLib.h",
+      "bytes": 75729,
+      "sha256": "106928c4343be5ff44c678e9f5ef35138e7f9aaf7da93c6827124181fbf389ac"
+    },
+    {
+      "path": "MdePkg/Include/Library/UefiRuntimeLib.h",
+      "bytes": 33065,
+      "sha256": "aebf2d481bf857b535bcb7f97be92031b7728dacf8a56b5d136defc60d6a6375"
+    },
+    {
+      "path": "MdePkg/Include/Library/UefiRuntimeServicesTableLib.h",
+      "bytes": 1035,
+      "sha256": "b6c0a78b1e1374fd2984bcb32e648fd991c50780474c16bae8f2d1b37a9f4cea"
+    },
+    {
+      "path": "MdePkg/Include/Library/UefiScsiLib.h",
+      "bytes": 76319,
+      "sha256": "5b54033f4620979de940fccfe0bd94f5fd5917751ffa4ce4b53b230a1f255e34"
+    },
+    {
+      "path": "MdePkg/Include/Library/UefiUsbLib.h",
+      "bytes": 28985,
+      "sha256": "8782a3e3f6010ff5bc770f820230c6537a9782d88711accd3a2cf231f3135bd4"
+    },
+    {
+      "path": "MdePkg/Include/Library/UnitTestLib.h",
+      "bytes": 36939,
+      "sha256": "e9065667388d8b662067d1d2a3b370ad7128d2a4be901b71f769a2e64140c67b"
+    },
+    {
+      "path": "MdePkg/Include/LoongArch64/ProcessorBind.h",
+      "bytes": 3027,
+      "sha256": "606d645a176eae41a6ca75ba23339c7dcf4a5ec3c64d50fa4247b5e65bd55863"
+    },
+    {
+      "path": "MdePkg/Include/Pi/PiBootMode.h",
+      "bytes": 1136,
+      "sha256": "7ef4ab818983cc4f622ce914cbe33081a6495e48d91707563e6a2a619f21b4cf"
+    },
+    {
+      "path": "MdePkg/Include/Pi/PiDependency.h",
+      "bytes": 956,
+      "sha256": "240b4ae72c62ce8af4bfdd853ae7f5a062e8203b3559f94edc9a049f69a93349"
+    },
+    {
+      "path": "MdePkg/Include/Pi/PiDxeCis.h",
+      "bytes": 32090,
+      "sha256": "4e8357b8b0cc96302dfbdd68f7bfa8bc95b965f7c746a063be65bddec8d83342"
+    },
+    {
+      "path": "MdePkg/Include/Pi/PiFirmwareFile.h",
+      "bytes": 17848,
+      "sha256": "9db002e19ab153c625f2fc6413538cbdadea0945a076976208eebc283e5fb21e"
+    },
+    {
+      "path": "MdePkg/Include/Pi/PiFirmwareVolume.h",
+      "bytes": 7837,
+      "sha256": "4f6b750ea84214a8e5a046ad6d6f8f83eff06ac2cbf3452462b42d751e5eb58c"
+    },
+    {
+      "path": "MdePkg/Include/Pi/PiHob.h",
+      "bytes": 17554,
+      "sha256": "72fce014109850a6ee66d76f0d173c2b7c9053ff0aeeb827ff3bef1263ab2880"
+    },
+    {
+      "path": "MdePkg/Include/Pi/PiI2c.h",
+      "bytes": 11259,
+      "sha256": "e41e02980feea1559255b19590eb6bd96f0d0087d8bcfcc85c4f3b5bb632cd7e"
+    },
+    {
+      "path": "MdePkg/Include/Pi/PiMmCis.h",
+      "bytes": 13282,
+      "sha256": "631b1f30424cd3b2f9b93ddd5fe3aad7df4e05b29d3c8a5afe62f033b8b044df"
+    },
+    {
+      "path": "MdePkg/Include/Pi/PiMultiPhase.h",
+      "bytes": 8699,
+      "sha256": "8ce9f63dcf45739b714b38e71da253edf96d06a53f07147270b4a5861088037a"
+    },
+    {
+      "path": "MdePkg/Include/Pi/PiPeiCis.h",
+      "bytes": 38883,
+      "sha256": "cb528d8e5d185713e3322c0e17ecf704efc72ce2fb59c2ac9edc075c47c9fed0"
+    },
+    {
+      "path": "MdePkg/Include/Pi/PiS3BootScript.h",
+      "bytes": 2103,
+      "sha256": "78c7fb58aed5f9bb585158e4ac6e1323bb8ece1372bf24f4dd431fda68f1e67d"
+    },
+    {
+      "path": "MdePkg/Include/Pi/PiSmmCis.h",
+      "bytes": 7358,
+      "sha256": "071a2395c78180cd9cf4b5e38d931fd1198d32f5ea23d128664d3fc8c812e5a0"
+    },
+    {
+      "path": "MdePkg/Include/Pi/PiStatusCode.h",
+      "bytes": 47400,
+      "sha256": "28350a19fb941568497709f0da822c545f7cd55ac9b9ff1f61b24b763e0181b2"
+    },
+    {
+      "path": "MdePkg/Include/PiDxe.h",
+      "bytes": 370,
+      "sha256": "a7a15158cd4ccadf18345119232ca29c937dd272d9712a613d664557b6cd4a52"
+    },
+    {
+      "path": "MdePkg/Include/PiMm.h",
+      "bytes": 325,
+      "sha256": "61c6bcdc47bcec7a0d827bcaef312fc33e12a50486ad1daf0e6c2e41a01c1ec4"
+    },
+    {
+      "path": "MdePkg/Include/PiPei.h",
+      "bytes": 495,
+      "sha256": "11cfd3147a490aa6ed5a6fa4a261099911cb5746ee5dba06bb0e4b2817780a2a"
+    },
+    {
+      "path": "MdePkg/Include/PiSmm.h",
+      "bytes": 336,
+      "sha256": "1bd6169a401a505904cb26b4a86edce55b9c57803c1002eda17a68af4e4607f5"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/BlockIo.h",
+      "bytes": 10109,
+      "sha256": "02c7a2282aed179546a49a97db8475ead4d8c4ec345af09c069f79ea8e5b1d0c"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/BlockIo2.h",
+      "bytes": 9104,
+      "sha256": "eb4a0d64e021780078f4e75eef520f5167f882990807cf09d3ec4b3e796f20a2"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/BootInRecoveryMode.h",
+      "bytes": 607,
+      "sha256": "eaf8dd543b8ff4bdb3dd7c6e736b7148a4c54ad1731449cd5eed8a774a99d2aa"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/Capsule.h",
+      "bytes": 4746,
+      "sha256": "6590637db5b434259cbaace1a19199d039a3d39810012ee299ac46b3a67a84ae"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/CpuIo.h",
+      "bytes": 13033,
+      "sha256": "70d698d11c2554db1a68a1f6392e4a212e9b4feb8dd509b151cca88df76eac07"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/Decompress.h",
+      "bytes": 2426,
+      "sha256": "1f533e7f2dcbf01bb638d7746802699c53dab805beb4614dafcb76034473b6b5"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/DelayedDispatch.h",
+      "bytes": 3288,
+      "sha256": "9ee80e79246968ccefb75efaa4fd930f27fd184b00e7fd1035e9dbd6b8a56004"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/DeviceRecoveryModule.h",
+      "bytes": 6302,
+      "sha256": "cc2f0d887ccb93ec1b7e093807ced3bafdb405b4f70d8dbd24f999c74eeda683"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/DxeIpl.h",
+      "bytes": 2216,
+      "sha256": "8389fb861b8a5972d1503c1e22e68ccc1bf67d7ec56a8c9bef803e0af8684ad5"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/EndOfPeiPhase.h",
+      "bytes": 760,
+      "sha256": "70cd07848860e5429fcf8a71ae6918fa0bbfee342a509eb3bee847b7c49e9072"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/FirmwareVolume.h",
+      "bytes": 11033,
+      "sha256": "74daa904f823707e50f1f7176acda9e7b61afb208738542f54acc168b5a5c98e"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/FirmwareVolumeInfo.h",
+      "bytes": 2125,
+      "sha256": "f989f4dad2281bbb2706bcd25893c66edbb83892fb263753bdfa454ba9909eb5"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/FirmwareVolumeInfo2.h",
+      "bytes": 2244,
+      "sha256": "36f07a13332ccca17b530b031cba3a213ff3130f920039411713bb3d5509150f"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/Graphics.h",
+      "bytes": 2889,
+      "sha256": "44bb52e61b10f20151a7239a54eeef5680f4408d8256dccdbc373bbc6659ad59"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/GuidedSectionExtraction.h",
+      "bytes": 4439,
+      "sha256": "0e95095288e351da8920307626f5caa3a30d04ec40ab419dc088a8f0e1f70bed"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/I2cMaster.h",
+      "bytes": 4092,
+      "sha256": "6cead16d7165628fa9d6a2f3bdfc1f3c0ed13e4c3fb66604501ed704b54c2a63"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/IsaHc.h",
+      "bytes": 4035,
+      "sha256": "6f3d689618ba924afda4f8eb91912a3de86d927cbe23e5147bf69091a0fcfb64"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/LoadFile.h",
+      "bytes": 2717,
+      "sha256": "da24835eda34999288f5541bf58a9347a6271a5cf38e453b17739875d86db07a"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/LoadImage.h",
+      "bytes": 1314,
+      "sha256": "df34d74d2c9379911a11f5b0e7fe5c975be67f844cdb37aacf1324b3c0f9dad0"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/MasterBootMode.h",
+      "bytes": 766,
+      "sha256": "e751fc7ef675c18c735b63c9c420124142af5c2e569fcc81a39397a8cbbfad43"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/MemoryDiscovered.h",
+      "bytes": 817,
+      "sha256": "da79644f34ac3039c271c2de54519210166299731d4fe964cda268e379f5855c"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/MmAccess.h",
+      "bytes": 7170,
+      "sha256": "346bd106f2c40cbfc8167a37f6066dbe44a0e76b1f4f97666420be047dd6532b"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/MmCommunication.h",
+      "bytes": 2655,
+      "sha256": "67885433a50a71a8030bcb824b31c90d68bec347e295699c29688241f1a729a8"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/MmCommunication3.h",
+      "bytes": 1545,
+      "sha256": "a653288d2aff242f64805900c6fdb86bf76bb4fcf1370093384c9a6003dac94e"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/MmConfiguration.h",
+      "bytes": 2217,
+      "sha256": "3ab4ee8990bdba2600d85bfbf3d8bcbd6b540c66ecc87997d5ffaf53aba6d299"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/MmControl.h",
+      "bytes": 4015,
+      "sha256": "4a2b49e4783233e6173fdcf572fc00f0bba27aeb82f837ade335ffbeda275c54"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/MpServices.h",
+      "bytes": 14092,
+      "sha256": "731b8026434d6ccb60e88096c644c3b60d5605dd2f24029e9740d7470f4aa1a1"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/MpServices2.h",
+      "bytes": 14540,
+      "sha256": "b273d1c0b63ef7ac33a6820a9477623f7af00d17c91207e355542f696ec9326e"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/Pcd.h",
+      "bytes": 28878,
+      "sha256": "7ccae1de7af1d0d8394c0d11adcfb70b36ef1d72b3611a59184803d4f6d8518b"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/PcdInfo.h",
+      "bytes": 3348,
+      "sha256": "3eae9644ef3bde307051413a438775ce4e0eb16acb9849b95cbb7b2c51fc9eef"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/PciCfg2.h",
+      "bytes": 5415,
+      "sha256": "0be17a9137377d82b8c7ef4beacecd52e15ed0aa35ad6de975cb690eb557f204"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/PeiCoreFvLocation.h",
+      "bytes": 1245,
+      "sha256": "6252a2859f0b2773bc2b874c9e045e39b2e44d37cbdce7f2d2ecd42ced5c0886"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/PiPcd.h",
+      "bytes": 18129,
+      "sha256": "0f8950e44c3e980a3abe378496c0c2970a22418675d29871f96c12b248cbceb2"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/PiPcdInfo.h",
+      "bytes": 2339,
+      "sha256": "67b9e1115ddfc486fbc9f5f950d60d85107a88ecc858a7d867add8fa521c8c99"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/ReadOnlyVariable2.h",
+      "bytes": 5130,
+      "sha256": "f69d988725c4014dbea35f1448de97a06e5d4db72ac45536044a6ceaed0356aa"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/RecoveryModule.h",
+      "bytes": 3410,
+      "sha256": "d51926e115385953539dc0b4e639ae5df37dc396edaa0a1f5a553f7c047bdc7f"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/ReportStatusCodeHandler.h",
+      "bytes": 2690,
+      "sha256": "860f4911f7e091c29973f4697bc4ff3fb294d5d9beef081078bff7c93b7f64ef"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/Reset.h",
+      "bytes": 917,
+      "sha256": "b875352d9f4640051616acf47700bb71ac7c19107816a3cc06d148e29298a28f"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/Reset2.h",
+      "bytes": 802,
+      "sha256": "a8465cbc71852fbf38db8ee0007c9f79349531f400b47e249973a8c5dcfb0954"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/Rng.h",
+      "bytes": 645,
+      "sha256": "979933157e373fbe99777df034097854b9d98a9c6dce3987c028a96c50c21d80"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/S3Resume2.h",
+      "bytes": 3253,
+      "sha256": "b8389f0afd36c5fcd89878d414925db46fb3d85977e95453eae35805ded493b9"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/SecHobData.h",
+      "bytes": 1779,
+      "sha256": "943335a85abf8c5b08016859fc69144f2464c3077b2dbcf5b670a1108736af76"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/SecPlatformInformation.h",
+      "bytes": 5063,
+      "sha256": "e3648dd68452cabe9297585dd2ab834103eb52d1d5fc3a4b13f51832ad1d2589"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/SecPlatformInformation2.h",
+      "bytes": 2651,
+      "sha256": "d8bd746c681360a997085344f39030aa9e62ee08b0f21f5673d3732a79b847d1"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/Security2.h",
+      "bytes": 4294,
+      "sha256": "ea3ee590e0d2cf8c06c29566e75c2fe64c554c7318cb82000471262edf2535ca"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/Smbus2.h",
+      "bytes": 9235,
+      "sha256": "6dd24bca78937662eb8cdd8bc1f3400437cf1c189bfa59e326da06ef164ccef5"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/Stall.h",
+      "bytes": 1556,
+      "sha256": "46277bd82e87248dce36951c704960ef6ba47dba50af18c8fe2f4d86d53a4bb9"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/StatusCode.h",
+      "bytes": 972,
+      "sha256": "6c439b72245788fdd74a0b93d57dc0164648e8207e7dd158b63e3a395e523692"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/SuperIo.h",
+      "bytes": 7480,
+      "sha256": "709646e499e6f51af076ec7f6b0cffa3ce1185e945f53a047101c21c100f5e53"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/TemporaryRamDone.h",
+      "bytes": 1641,
+      "sha256": "4012302e186748732e7b94da3219c03788e3240dfc6af5011beb4086c198ea5a"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/TemporaryRamSupport.h",
+      "bytes": 2221,
+      "sha256": "3fd9b2a33685278e5e3de773d03cfab685345f70a491251286329a58e6991b55"
+    },
+    {
+      "path": "MdePkg/Include/Ppi/VectorHandoffInfo.h",
+      "bytes": 2255,
+      "sha256": "4fe770828af4e649b5a56dba639c44a7e1763ca1a663ec63ebaf268a09eb815b"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/AbsolutePointer.h",
+      "bytes": 7380,
+      "sha256": "4bdbbae05ef7d85dce1ac25cac0270f72c6c4974f4ed35585f7f5fbc21d38723"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/AcpiSystemDescriptionTable.h",
+      "bytes": 9722,
+      "sha256": "97d0f4080f6d98cffc19acafddc4d29c92c54b8db01079db5fe9e0070f0bdd0a"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/AcpiTable.h",
+      "bytes": 4656,
+      "sha256": "aeadedc31d360290e13f9faaa5017d27867b790af88db6f7a144d52cd9f0db7e"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/AdapterInformation.h",
+      "bytes": 9700,
+      "sha256": "9afb9d6d40002f4925c873af89ed1e95827941f80d0d4194ee58a6aefadb7209"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Arp.h",
+      "bytes": 15811,
+      "sha256": "862399820adff09261cae8be0e5008c256f9d93ecec29b7858875c267ff064c1"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/AtaPassThru.h",
+      "bytes": 23593,
+      "sha256": "395a2c5e2768ff047959ad7cddab6684a4c1b61abb5e8cbb895440a528a2f387"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/AuthenticationInfo.h",
+      "bytes": 6927,
+      "sha256": "6feb0881bc1bdd528eee7aa0ca5d8c44a01ce63dc0f8f612b0b3cf159fd29eb3"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Bds.h",
+      "bytes": 2552,
+      "sha256": "9dff61ca5728bc2fdf060dbb7a1341f91a50ca96e6f22b93e15261201c190199"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Bis.h",
+      "bytes": 22697,
+      "sha256": "12eb57e52d93523356a5e1ec3d5b0843485bb125986fe1bc8df8cb2dba2e2ef7"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/BlockIo.h",
+      "bytes": 7734,
+      "sha256": "8b62cb2c34e259e8fa507bc0f0bbaf39801d55935e50441075a3166fe10fd426"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/BlockIo2.h",
+      "bytes": 8126,
+      "sha256": "50eeae6711e7efabbbbf5e09607d0e7c586ded8e8e65d93bddebd242aa951d8e"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/BlockIoCrypto.h",
+      "bytes": 24614,
+      "sha256": "7e651d34e4b86c7796344c4dd50f2a98592d2e969bd11b44375175f8498cae62"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/BluetoothAttribute.h",
+      "bytes": 11753,
+      "sha256": "f2fe14c3a9631e1431a2f348aa4b97d1bc3aa448e390fe53960f5abc44c1ddb2"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/BluetoothConfig.h",
+      "bytes": 21774,
+      "sha256": "2d7a4006323a944ee819540d6ae1a765f10f8ff61a8cf6df1ab1347cb5f5609d"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/BluetoothHc.h",
+      "bytes": 20716,
+      "sha256": "1eff94a51f2f03852384357bc92c593a687e3fd492b0432119eb9bbe97f70b09"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/BluetoothIo.h",
+      "bytes": 19062,
+      "sha256": "0d89fab54783a8f7dbc5ada8d9994c08e7faa0a88374868d83be5e89300ad711"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/BluetoothLeConfig.h",
+      "bytes": 28838,
+      "sha256": "c9b27597863ad451c9c2241dd1cdd69ec5a92256bad5eb66a3bd0b9a3f43461b"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/BootManagerPolicy.h",
+      "bytes": 6657,
+      "sha256": "ed3f3157b1805039830b06fac83882aa66e17fac66b80388f23f161d033e67e8"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/BusSpecificDriverOverride.h",
+      "bytes": 2813,
+      "sha256": "bbf87c8ffc541df4e46ebd4f51e8546426fc8758f60143db3f7d049b266aa335"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Capsule.h",
+      "bytes": 1175,
+      "sha256": "eca3ac80f1b893d92a01d74eaa62d25919e651c82c044a192a7417e82679307d"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/CcMeasurement.h",
+      "bytes": 11059,
+      "sha256": "527bfea9ee8c7c9cdca0e5b1c6f0e2a449dd48c125e14a3c77f278293fca8b58"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/ComponentName.h",
+      "bytes": 5889,
+      "sha256": "67378e498beb939ca49016e501f8dd28a571063a46e36999721230e80193c401"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/ComponentName2.h",
+      "bytes": 6685,
+      "sha256": "26f4ef102a6c5a2ac9181ab1643a2e1b7387504d030ea29e53b73851873d9659"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Cpu.h",
+      "bytes": 12588,
+      "sha256": "5ea29c03035cafb84c74d35bc5735d4af07ce35dd92b134debf4cd4a3fd6ced2"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/CpuIo2.h",
+      "bytes": 5313,
+      "sha256": "b47fbacc5a8f8e1fa6492d638523721dea876e2b3aaf807d4c5d18aa1c5540b5"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DebugPort.h",
+      "bytes": 4453,
+      "sha256": "36af054542275cc4e26095507c0ba5f45c278ce39e794274d04daaa8351874c7"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DebugSupport.h",
+      "bytes": 28060,
+      "sha256": "2532732603660373128278841f59bf64d8080722684bf9440211ce7d99e29800"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Decompress.h",
+      "bytes": 5347,
+      "sha256": "9b56f2a548f5c54de9f1090c15ff7708897e5f9456e518eee46aab4131775a69"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DeferredImageLoad.h",
+      "bytes": 3445,
+      "sha256": "a93687c9ca5c6b266302f9cc239b3431f23257f42ee3ad00f3bdf4f76743f341"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DevicePath.h",
+      "bytes": 40367,
+      "sha256": "4ef412fa29df1ca6bea267c5f2134bb4a11a3ea0dfa5aa627874486d80797a1a"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DevicePathFromText.h",
+      "bytes": 2124,
+      "sha256": "c2ee2a2754e8d1cb774344bd97c75e2f69aa092daa595055e98dca1d36045b7b"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DevicePathToText.h",
+      "bytes": 2902,
+      "sha256": "e65e82ebb3a0278fe6d7944fb4d227e6f512ea7724443ba715ffb008a3a551be"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DevicePathUtilities.h",
+      "bytes": 6687,
+      "sha256": "38ae116eb3d85d374c8173a5e7d3ef180dae3d59b71609bb4d453ff955f26314"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Dhcp4.h",
+      "bytes": 32839,
+      "sha256": "ab63ec58f3187477b91402a49c8829e42c6ad80b6612d817b40423fe5ded9b6a"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Dhcp6.h",
+      "bytes": 35546,
+      "sha256": "fca2f7c4bda8b24fcfadb3224c56bb60d829825eeffd227c7bb50c303700c719"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DiskInfo.h",
+      "bytes": 7468,
+      "sha256": "0f7409e1ee0c9ac69dfba071833bea26a6de89806bec625ccbb255549e5205d2"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DiskIo.h",
+      "bytes": 3849,
+      "sha256": "5f03ca5ec658ffc7a20b2866d1d1232e396ba1923cc1674fbb3a7df69142f0f8"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DiskIo2.h",
+      "bytes": 7283,
+      "sha256": "615fb05887286ac3943572e91eeac9815ea9d4ead7d364c81ce4e8db2780b714"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Dns4.h",
+      "bytes": 20948,
+      "sha256": "e3178abeda362d9df814dc4bfbed6927f034e0fb861eb47f8fe4b3a9cf43a71c"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Dns6.h",
+      "bytes": 21332,
+      "sha256": "5145f8a2e0c01e6abffc579a795ed4ad5a17bd59506018bb16659717f2466775"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DriverBinding.h",
+      "bytes": 10615,
+      "sha256": "9cdbfab98629534548f7dca45e1226f33ad081f3adee92b9fc13bdf319e56a93"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DriverConfiguration.h",
+      "bytes": 9612,
+      "sha256": "e8707e782eef1d16f7132bffb7bb7d2728ae7b0e32f82eb12e51d58766ac7e8f"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DriverConfiguration2.h",
+      "bytes": 10581,
+      "sha256": "6a3775cab59767abf98c873f645d842ecd96490afa1ec11724a16ef7d996da22"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DriverDiagnostics.h",
+      "bytes": 6216,
+      "sha256": "85da722377c4f46d3a2bea4fd69cca20b7781bce225cda084df10d5f291d95af"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DriverDiagnostics2.h",
+      "bytes": 5608,
+      "sha256": "e4fc8dd2b62e57e230db69c17e1d7f6e2118182cfa6efb483e83bce107fc3e55"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DriverFamilyOverride.h",
+      "bytes": 2311,
+      "sha256": "2dae408f6a2d311fa5bd72331c71c9c635d21d23553a6908ebde1ed8a43dceb3"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DriverHealth.h",
+      "bytes": 11453,
+      "sha256": "93d07ebeb2d16a228a14f23dfb347afe394b51cda3d3eafed99c82668ecd7974"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DriverSupportedEfiVersion.h",
+      "bytes": 1338,
+      "sha256": "95ba2548cd52fd015bbeb47496ecb386e9a26468d074eaacfecf4fa317bd083a"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DxeMmReadyToLock.h",
+      "bytes": 492,
+      "sha256": "7a6f32ca7c6028c6b3c8d398dc37e624da1c3b2b93668e09f836758f7f0b67e4"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/DxeSmmReadyToLock.h",
+      "bytes": 1544,
+      "sha256": "2d8eb579f7b592e9147603f2081bbaf4e0aedc4e8fb3654c71e6335eda3092ed"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Eap.h",
+      "bytes": 6176,
+      "sha256": "e51a590943db82ce493b9b099b77f6f3329fad0a9413cb5247a427bad19c04c5"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/EapConfiguration.h",
+      "bytes": 5244,
+      "sha256": "517762fce5cfcd377fbc28b9b1b493c971142718c97f7ac3a484633ebd20c2d4"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/EapManagement.h",
+      "bytes": 14663,
+      "sha256": "2d42c76fbfc9468118b1f3484a1f2798aa01ea89857bdeacbaa38cef9c7083ba"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/EapManagement2.h",
+      "bytes": 3195,
+      "sha256": "e5819dddfebefcaa70eaa1dea3ded02261f4912656141cabc4fe3c65f7a00001"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Ebc.h",
+      "bytes": 9999,
+      "sha256": "95d4bc88ef5103cf9991af9e744da8a346c78b583b3457dc94ad8140de02a46c"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/EdidActive.h",
+      "bytes": 1562,
+      "sha256": "f369021052c3645d6aba58147a5ac35d36ef7fac1d0d42b841327085017d69f7"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/EdidDiscovered.h",
+      "bytes": 1435,
+      "sha256": "3e35cc822aae5cdf5fb9d08036faf72191f6092e04025ef91f4ccd4edfb48b29"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/EdidOverride.h",
+      "bytes": 2230,
+      "sha256": "af1425a8a64b607593147657ae1bf74852bca293c6e0353c8ac546a825eeb911"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/EraseBlock.h",
+      "bytes": 3729,
+      "sha256": "66545ff6a151ba3d630e9dd9e19ba2e37a962ff5ea60f542aae78f9d8a79d4ac"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/FirmwareManagement.h",
+      "bytes": 28753,
+      "sha256": "fd335c15cfcab3b079a4a13d73fb7ec32a5b7dad75e12ed577ea17791e920673"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/FirmwareVolume2.h",
+      "bytes": 33286,
+      "sha256": "8ae95451ce40e9dfa076b4dacaf996623ce88d5e5bad6e562d114228e41bdf67"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/FirmwareVolumeBlock.h",
+      "bytes": 14094,
+      "sha256": "b12ae71166369fbb1de832caa44e7a44fcd52139427914e7e47d57d30e205c65"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/FormBrowser2.h",
+      "bytes": 7072,
+      "sha256": "175a25e514128b9aafae897022f6b830d77a95bd56f8b1ea23ddb3a5a704d0d7"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Ftp4.h",
+      "bytes": 23556,
+      "sha256": "021009aa640122e7447523d01039e2a13ce5f66ea5697f8c28de4e7c2a647a75"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/GraphicsOutput.h",
+      "bytes": 10426,
+      "sha256": "8056348b5887ef9b8c425eb917b029594a0ad850ea6627c3bb80cc3167847286"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/GuidedSectionExtraction.h",
+      "bytes": 6310,
+      "sha256": "e898998299c1a3b9b25864e48746901744466f14a6b7f4608e3b8b671851219a"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Hash.h",
+      "bytes": 6212,
+      "sha256": "c9eb1cd429b0e9a457abe696cc87b8cc4e177882b47a6ab03fdf982b01ebfd16"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Hash2.h",
+      "bytes": 8056,
+      "sha256": "65f38361dbb92eca8fffb2d10bc06f713c18c0d7b5020491677fab1be05809a3"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/HiiConfigAccess.h",
+      "bytes": 9919,
+      "sha256": "b0e4ea48ba1b86753e09ea7a031d1a66bc4de0dd0bc2da63cd869fe6c181c68b"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/HiiConfigKeyword.h",
+      "bytes": 9332,
+      "sha256": "27366e7dc31afefe7c3ebb700255eb73f87e1db97caa8849bc55049af9641b1f"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/HiiConfigRouting.h",
+      "bytes": 19641,
+      "sha256": "24e8b99391afb21e9e3fcdb944a9cce92c34c219e1b841491f3ca61b2b2fa86b"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/HiiDatabase.h",
+      "bytes": 20266,
+      "sha256": "096779a6196bcc16834a6697930537d63f36c7a46cb5972526913027d26ddfc6"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/HiiFont.h",
+      "bytes": 20534,
+      "sha256": "158933e36d79a6744ead12b26e6b431db407a764091b5f77dbd6b399f4bbf9a2"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/HiiImage.h",
+      "bytes": 12548,
+      "sha256": "48712b072b0a71ce28928b8d01ffaf0bfb1b6867346681438accc73bf01db887"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/HiiImageDecoder.h",
+      "bytes": 8558,
+      "sha256": "f5d4c5314c2273908eb82a8f56cc0deedd735d5b37410aa95af0e326d9c52e66"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/HiiImageEx.h",
+      "bytes": 11644,
+      "sha256": "0c0ff1acb6af4f72b2550e2ce9a1b712ee3d02015471e33e55b97374f426833f"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/HiiPackageList.h",
+      "bytes": 796,
+      "sha256": "d9ceeb83ebd0776b460b2f05be6530c495806828952f6c8fb221770dc0198056"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/HiiPopup.h",
+      "bytes": 2370,
+      "sha256": "eb6163cd424906dca5ca62e4ce93062744f89cd9d1e6e9b90efe2dd406f5d010"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/HiiString.h",
+      "bytes": 11591,
+      "sha256": "ef7f35e3b708185c412b1569b4acf0a4a2db2d6eb2ae8313abde38575bac808b"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Http.h",
+      "bytes": 20933,
+      "sha256": "f605c471af4a34a4503b1efff96e077e59e97e6ba483e8e7c3a4d024a9206bfc"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/HttpBootCallback.h",
+      "bytes": 3620,
+      "sha256": "8f81d8f7ccbdc4443df10fecd573a3ac76ef47db90b49609e86eb287a4b48f08"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/HttpUtilities.h",
+      "bytes": 4969,
+      "sha256": "ff6dfe51ae655912017595609451fd38f5cb04952d47d1b594a9254b1a0d755b"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/I2cBusConfigurationManagement.h",
+      "bytes": 8271,
+      "sha256": "b41479b1785ce317ce7a06bce1e918a957cb66377038cc64071a5749ecff86d8"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/I2cEnumerate.h",
+      "bytes": 3700,
+      "sha256": "10d9168a413abe1d9ea858b7debdf1252dca3f402a1767a97a2aade25eef6d7b"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/I2cHost.h",
+      "bytes": 6405,
+      "sha256": "8acefaf73f182e31db8221620632e45f67f74b2a1a2ba0d718ba4959834beddb"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/I2cIo.h",
+      "bytes": 7118,
+      "sha256": "df306498f2aebc1fa12acba70f48961f2c33a4ba31965cd87a738bfe0cc44d5e"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/I2cMaster.h",
+      "bytes": 7879,
+      "sha256": "8b4f74f4dcfcae96f21b8e71861972414d712408f2e11307241a062b62970f5c"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/IdeControllerInit.h",
+      "bytes": 24532,
+      "sha256": "e53075ebaa8b3fd55c092b8c2555a142072606ed24a029e087bc224dc284f42b"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/IncompatiblePciDeviceSupport.h",
+      "bytes": 8870,
+      "sha256": "4896678d749f4c72ee519464062035ed0503143aa476c99fad8bd052c5bad07c"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Ip4.h",
+      "bytes": 25929,
+      "sha256": "dbb611f02a9bc227d66e8d095943c400e387a7db910dc9cdef0e680f744e5dd8"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Ip4Config2.h",
+      "bytes": 14323,
+      "sha256": "6d361c40a6ff08d8f87cad5144b8b24444b27486c8892fb42f801e0192d65fa4"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Ip6.h",
+      "bytes": 40200,
+      "sha256": "67cce256e4525f91fc2a5df5c18efa0c5cd34af950d0ebfb617065de716e7077"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Ip6Config.h",
+      "bytes": 15985,
+      "sha256": "27cc975dd481a9f4f15ff9a75c67052e1d2c0d9d02962af82ac8fac142c4d6d7"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/IpSec.h",
+      "bytes": 11156,
+      "sha256": "41f4140e3770c25e0dda79ee910d77d358fdf6c524e01d28ab8c30376e086d47"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/IpSecConfig.h",
+      "bytes": 28864,
+      "sha256": "f76ee86371a10f62d23ce6697b7429d87ec5d700d51bf142e6147a20a2763d33"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/IsaHc.h",
+      "bytes": 3976,
+      "sha256": "9c135dde63187537436e1b16b827795f1ea77ff3f104c86e9dbac7c22ca305af"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/IScsiInitiatorName.h",
+      "bytes": 3252,
+      "sha256": "42646700fccc441ff9737f8402125bbaddd4a74b043730ad8913b47a8254e04c"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Kms.h",
+      "bytes": 81305,
+      "sha256": "ab3f0c66e0beded42cc1a82aecd92aa478a262fdab4afa6725fc712acffe46e0"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/LegacyRegion2.h",
+      "bytes": 10500,
+      "sha256": "cddb4ece7b46f0a8c12855332390dcbaccae56304b87f7c506368a8a3b0556b3"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/LegacySpiController.h",
+      "bytes": 9217,
+      "sha256": "91d8321dd771f46069fdb899519a0c61d136bf8553b9f2a013b59f780f811e98"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/LegacySpiFlash.h",
+      "bytes": 6653,
+      "sha256": "8c19d5743e643f8f6581ca6f4910deecd43ed0987d2fcae21311bd71b07fef44"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/LegacySpiSmmController.h",
+      "bytes": 882,
+      "sha256": "ce48b45a44802abd9b20d4c3dc79d6e88681d93fbfd73c2ef508deae0ac38c5b"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/LegacySpiSmmFlash.h",
+      "bytes": 826,
+      "sha256": "5479a9d8ac5bb52454ad0845be2c3f67cc93ad7a2322867cfb151993d7448355"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/LoadedImage.h",
+      "bytes": 3098,
+      "sha256": "349b3894f83ca943779dffce3b86772cb17b60c67505137940ae4c0b5ba8dc4c"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/LoadFile.h",
+      "bytes": 3202,
+      "sha256": "11e19a9b7e93728dec1e083ce5cfb72b1c9f12b475dbded0bb124a95c2a632fd"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/LoadFile2.h",
+      "bytes": 3003,
+      "sha256": "d8428bb2effaf895816665e0475869e71d42f2ce9c2f38fb4045843d4c9b592b"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/ManagedNetwork.h",
+      "bytes": 15375,
+      "sha256": "9d64780c51914d1b1ca5a67b71382c384612e65f7b1b65cae4d580221b07fee3"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MemoryAccept.h",
+      "bytes": 1025,
+      "sha256": "ada5dbd67e9cafc87e24ee57c4eaa00a23379480654b556fe0ecbc57f2c0de6b"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MemoryAttribute.h",
+      "bytes": 6213,
+      "sha256": "dbb2cb552860f93efd8affe4cac2d89094f89781659f1f6610fffb991a4d81f1"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Metronome.h",
+      "bytes": 2861,
+      "sha256": "56529a990170e4f0478990d36997a07b637d75799294f52bbe11567fcb5f15f4"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmAccess.h",
+      "bytes": 4520,
+      "sha256": "dbc8ccabfe2085b1d539c9064fb1df3bda8248b254f1c58913364665c9cd3283"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmBase.h",
+      "bytes": 2892,
+      "sha256": "edac7de4c8ff75a84557488771209e65ea7d2766b49112294b171e39e6df07cd"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmCommunication.h",
+      "bytes": 3093,
+      "sha256": "16154a78d0a5bc2b7283eec9f05ac1cbcabfeca1afbaef60045e44e0e3e82c8f"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmCommunication2.h",
+      "bytes": 2915,
+      "sha256": "d45ae9cc79e50f3ce52bbb30c9e7a63a54d43d36ea01a146fe0011aaf8a583f4"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmCommunication3.h",
+      "bytes": 2587,
+      "sha256": "30f35cc1bd6c37286be1e0945004be52c49f0d686af7486a970ccb600e1f079a"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmConfiguration.h",
+      "bytes": 2127,
+      "sha256": "658a605324d58ba2f2e96a8591e17eabaf57ec68032ba5cc6c97c219ae0dad50"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmControl.h",
+      "bytes": 4172,
+      "sha256": "c4a1f8ceb6890d7ea927d38d0761321ba639870ca5bd2733e65cd57072ae2bc0"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmCpu.h",
+      "bytes": 9930,
+      "sha256": "bd40ac41b5933519c4a2f6f18de40aecb04218a1b7638af9523cbeabd6cc5b7e"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmCpuIo.h",
+      "bytes": 2871,
+      "sha256": "b2aff7e83378a5ccf48e7c7cdaa3cc4627f3efdaa715aabb777b63d786cf6511"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmEndOfDxe.h",
+      "bytes": 755,
+      "sha256": "d952542aa138f2d1fff16fa001dc8e27171e336abd0c4e389a7556c3ea64ad76"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmGpiDispatch.h",
+      "bytes": 4803,
+      "sha256": "e7a5abe7be03047978dc8d5f9ffbbf1620abaf5066477750fb5135b27fa02d86"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmIoTrapDispatch.h",
+      "bytes": 5297,
+      "sha256": "43e5d2c4e0dd677573d87e3fbf8cde911144454da5b445b9cc0ad572d97d180f"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmMp.h",
+      "bytes": 19950,
+      "sha256": "357e2ca34bcdc053952e49571d4f05f8eee7eaa6d493cbe2ffeb4c3505b28673"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmPciRootBridgeIo.h",
+      "bytes": 917,
+      "sha256": "8481c79a5e973d6496a977fd20116df32def9beeff3a627d2c567db21ee99a3b"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmPeriodicTimerDispatch.h",
+      "bytes": 7277,
+      "sha256": "ab7e2e6d82dfa6bfc2b6362e0f805af489eeee6ce3476a31b9365f54c2ef50a3"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmPowerButtonDispatch.h",
+      "bytes": 4322,
+      "sha256": "26b9bee2debd630af6ecf607da95a1d2a8d2c77e10561acc5dda6276fdb80ce9"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmReadyToLock.h",
+      "bytes": 930,
+      "sha256": "bc2e1fdda593788e1b763cdd32ff26b1050b222235b75584870dc4d5a6bdee7f"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmReportStatusCodeHandler.h",
+      "bytes": 2830,
+      "sha256": "6449b51e4267036152a6f7ea8995dcae01918cefe36d2817c512b24202089773"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmStandbyButtonDispatch.h",
+      "bytes": 4480,
+      "sha256": "685e5c9a33076e9dfa37df691192164f8758c454240b278d24ce9b464bdc86a1"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmStatusCode.h",
+      "bytes": 2306,
+      "sha256": "8c117231696b51c85f54ca4240eb3f79d14ca9d4c739f28261c2bbf2e54c8650"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmSwDispatch.h",
+      "bytes": 5289,
+      "sha256": "7ec65daa0c476abd6366287a6403e7f7e8d26d109aac1a9e3757e5c7d6def800"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmSxDispatch.h",
+      "bytes": 4334,
+      "sha256": "1b44aff05d725dacedfc9a6fed1066240a89d36a246cd3855f472c61893ac355"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MmUsbDispatch.h",
+      "bytes": 4798,
+      "sha256": "a0308c54c77586083892672aadf619608f105b16f51028eb95f81f0e6741b7df"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MonotonicCounter.h",
+      "bytes": 678,
+      "sha256": "4dd5ab3aece75a2a567b18b7a055483807eabdffeafe4ccfdfbfda3f10f43932"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/MpService.h",
+      "bytes": 35794,
+      "sha256": "ec672fa9ce004e520b4874d9ff86a2f126a2bbae4a744d5946f11090e6a86c13"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Mtftp4.h",
+      "bytes": 22557,
+      "sha256": "0405beabb5cb98a912799f16601ec3814a4ebe14edaa87069142d48505b7b128"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Mtftp6.h",
+      "bytes": 35495,
+      "sha256": "e373de949fad89c5611611a724cde3cfcf985ffeb3d08e6beff48ff95480a293"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/NetworkInterfaceIdentifier.h",
+      "bytes": 4431,
+      "sha256": "bb3f0b82ed3066ace758803f50e759e78f3f5ffe38a21b2feae4be3f5dd1b11d"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/NvdimmLabel.h",
+      "bytes": 12528,
+      "sha256": "325413c4356ecf87e5e0e482ee615bbbf9a7085b4c215807889b2009692cec95"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/NvmExpressPassthru.h",
+      "bytes": 13137,
+      "sha256": "e7b8f0a21334c02378f6935fee40c505510cb555f88e760ba5ed57e92041e7cd"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/PartitionInfo.h",
+      "bytes": 1588,
+      "sha256": "762fffa4bb0913de2a8820a596c5b005c254bac25c5d3cbcee8af1f4617f8a1f"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Pcd.h",
+      "bytes": 29040,
+      "sha256": "6dc062bc381b31a710a4add9dc2e46c63fbbcecfcefc6cb536a023bd5e34c02c"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/PcdInfo.h",
+      "bytes": 3481,
+      "sha256": "349aac7319f1ee00cc6fdfc201371422a7a0fbf2f98dde2b14410ce0f7646b32"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/PciEnumerationComplete.h",
+      "bytes": 694,
+      "sha256": "d69f221ea81132c91b05421c63a2e8c50c61c1820cbdadf4e7fa5eca02f8e4c1"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/PciHostBridgeResourceAllocation.h",
+      "bytes": 19209,
+      "sha256": "0e0190e1ca4e423aa24c672b1d7c93cc97d6470f786af5b28579122285a24c6d"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/PciHotPlugInit.h",
+      "bytes": 12285,
+      "sha256": "49810980c0dfa1a41a781fca59f3bd45abec9ab43df6e11f439c04aeb9194141"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/PciHotPlugRequest.h",
+      "bytes": 8656,
+      "sha256": "02fb96ed361b08445239f5d3fd6c97d01714e09ade703a91cbf448170d1a9a33"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/PciIo.h",
+      "bytes": 26550,
+      "sha256": "84cea7959494a397568c26e604081493ff338653b2b9b779f4546c64f189ebd4"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/PciOverride.h",
+      "bytes": 1083,
+      "sha256": "f21be94d76af3596b2ebc5055410cfa5e0de5b4204471956b13201d3b794e776"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/PciPlatform.h",
+      "bytes": 16213,
+      "sha256": "bff672b48968f2b418143cc909deb327e79de93d372854f3fce068c8601dad5d"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/PciRootBridgeIo.h",
+      "bytes": 19201,
+      "sha256": "151b89e0706019ce558382e1750830d39ee00e2222b24a7e4eeb7e4fcdcd94f1"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/PiPcd.h",
+      "bytes": 17757,
+      "sha256": "a18c3829b5d9969d6c08ca1a5afba8eb980ff92b0c0b88235fd62bc25415343a"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/PiPcdInfo.h",
+      "bytes": 2471,
+      "sha256": "c10d1ba3b00f27ec8e928806d15f397aa967b298f54fb0b2cee7f45719ef98db"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Pkcs7Verify.h",
+      "bytes": 14198,
+      "sha256": "85f48623bdec296926ff30f98ab1c82d847a441fd61c215a7068b1e0c89b079a"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/PlatformDriverOverride.h",
+      "bytes": 6519,
+      "sha256": "2a81b99e142a6696bd66eff22cd966f4aa54204436f61f8f051c78b5599fd1e5"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/PlatformToDriverConfiguration.h",
+      "bytes": 17691,
+      "sha256": "4cb7c37c7a2cf1656b92588b0eebc39df5b1beeb4beebde1c2e54dc2b88afdf8"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/PxeBaseCode.h",
+      "bytes": 45127,
+      "sha256": "d54b60c184b477b82ab604d37e92ebaf9618cad0ab7ae9cb9cac055ff4caa083"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/PxeBaseCodeCallBack.h",
+      "bytes": 4688,
+      "sha256": "edfcb3198c35a284cd85112a7c15c45df59a02e20415e12d380139ae1678634d"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/RamDisk.h",
+      "bytes": 3795,
+      "sha256": "2626302256cac375b599bacfaa95cb152d50589138d6729486015afaf0b98458"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/RealTimeClock.h",
+      "bytes": 1016,
+      "sha256": "b75d410bdb20e889e4423790ea10d39191662a99b26c4d7a871357ed83db8eed"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/RedfishDiscover.h",
+      "bytes": 10182,
+      "sha256": "40bee5b73e0babfe54d69cf672a472899cf373d1326dcc57f6ae5726fd4221d4"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/RegularExpressionProtocol.h",
+      "bytes": 7152,
+      "sha256": "0236aef538c4fd73c6c8f12ac1d57fa28bf11ea3969fbc4fe37601f2aab61554"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/ReportStatusCodeHandler.h",
+      "bytes": 3798,
+      "sha256": "e0712d10e8c062c21a2b360ece09476de28edbb26825602bd55c52ebd52aec90"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Reset.h",
+      "bytes": 745,
+      "sha256": "4f68d1b480ce47c91303a3986e8594035da730a8d54f6b21c09cc760dff44c92"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/ResetNotification.h",
+      "bytes": 3241,
+      "sha256": "4ea0cb9923440d307e4d376c75498d50ebf3025086465b933cf732bef16e5dcc"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Rest.h",
+      "bytes": 3322,
+      "sha256": "e017153bb982047762e37bd2f37c7073859c4d672ffd4feb0fff0137e7612ada"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/RestEx.h",
+      "bytes": 20194,
+      "sha256": "70703813645930f3243ed074f9f19d69bb37cdb15b87706edc0bae88315d03d2"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/RestJsonStructure.h",
+      "bytes": 6432,
+      "sha256": "6f86252cb846a8c61a1e0f14e9fc90d53c2829b37419f64918fa938748849536"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Rng.h",
+      "bytes": 722,
+      "sha256": "a803ea796a9ea8579a81b05b55abef30f4f36bd775df07c85c39b32fd70fb5b5"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Runtime.h",
+      "bytes": 4848,
+      "sha256": "b4627d86edb50ce2fbaaa0e4c362c0bdadbe4308e3893bc856fbc0778f9fff00"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/S3SaveState.h",
+      "bytes": 9002,
+      "sha256": "3a7e861a4117176332876f8bbad7eb773230767f3483c9c089b06d184be03a61"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/S3SmmSaveState.h",
+      "bytes": 1743,
+      "sha256": "f9190c4ae2e20e7e05c54a983a3a1671b081d87922569f9b6b4f67703ba7de00"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/ScsiIo.h",
+      "bytes": 14556,
+      "sha256": "e1bdc6bc11b0fa94c3c35d40526692bb8db1b6168939042b85e732fc133b6b93"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/ScsiPassThruExt.h",
+      "bytes": 18893,
+      "sha256": "8331c9d02710dd1bba019a4e5d1c16e3c502786a22c007a785f4eb2dee63f726"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SdMmcPassThru.h",
+      "bytes": 11090,
+      "sha256": "5cfa5dc8f33f37df83f5acd5fa8b05be150a0a3dcf8daecbff0710f83b643d6f"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Security.h",
+      "bytes": 4554,
+      "sha256": "4fe3dbf09ef00d121eef9df1d184763a8e4cb71243c1925b73c475e39190be02"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Security2.h",
+      "bytes": 5617,
+      "sha256": "11a8fe2815df57f3b5b3842f536614f4e847aa8ec81bc6c4ff9912368692a7ed"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SecurityPolicy.h",
+      "bytes": 523,
+      "sha256": "c934efb9b22e1343d9d4cdd48b4b245139369c75fd0bf577e33ddf8ee19bcfe4"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SerialIo.h",
+      "bytes": 10253,
+      "sha256": "c3429c9ff631246a6f0e1cbc0752a9cd9fa0dc26be1bad744f257f90de679da9"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/ServiceBinding.h",
+      "bytes": 3804,
+      "sha256": "4a62d9277f0adc21c133b4231475a4ade946a05750c1ad5386c49c872c564bbc"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Shell.h",
+      "bytes": 49085,
+      "sha256": "0da74717061adfd95cb1433daa8c8eeee5c39deea7425e0a6cbcb6dcc6a87dbd"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/ShellDynamicCommand.h",
+      "bytes": 2629,
+      "sha256": "771628e781be996e712534398d4f379eb8a3a4e82bd74800beed931cc20dd67e"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/ShellParameters.h",
+      "bytes": 1626,
+      "sha256": "cb40ce57378a975eaa9b6157d2bb256e0a554edd0b97508ef0af5972329ec5c4"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SimpleFileSystem.h",
+      "bytes": 23257,
+      "sha256": "71881262caa5430e75e4292bc2003efc577d13a5db910b8b63f304e021cbaf40"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SimpleNetwork.h",
+      "bytes": 27945,
+      "sha256": "511eacd2128d0403b61bb11d09ff106fb68f9b642f6487166d7981b15d60edc2"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SimplePointer.h",
+      "bytes": 4614,
+      "sha256": "0c9bacfc8b535ee6ffe39c4c30df90beef2be2c8edfafda6d2ba8a792ff8b637"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SimpleTextIn.h",
+      "bytes": 3769,
+      "sha256": "1e1d115414a4f81c82f660f161139961eae4965420c0ae27406c874ea4e14ce4"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SimpleTextInEx.h",
+      "bytes": 11446,
+      "sha256": "caed5497213eb0ba18fbf5c6bfe225c6e468f0e9d7fd2a3b13520b05b912dcc1"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SimpleTextOut.h",
+      "bytes": 14825,
+      "sha256": "8459fb6468178b5cd690f9e487ead2776ae76efbca923fca68e5f68503fb7b9f"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmartCardEdge.h",
+      "bytes": 30924,
+      "sha256": "8153b54647c8e6507031351ce0903b2fa881cda0f42ccfde20cffc0e3b87bfeb"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmartCardReader.h",
+      "bytes": 15212,
+      "sha256": "3738ceaf28521d0fe0a03957dedb8c999a71168bada9d8e251fcf803eabeaf77"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Smbios.h",
+      "bytes": 13302,
+      "sha256": "3bf1fa45f17749076fd4d82980a1b3d0983564260fc165d169dba841ec1b3d8a"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmbusHc.h",
+      "bytes": 11154,
+      "sha256": "c8f504977e4844cef2f333954f82ebbce3e3d3234a97df45e92f60c788282de4"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmAccess2.h",
+      "bytes": 1269,
+      "sha256": "09bb6a25f56dba9896d94e6705a9fc76dfd2372c3de07dddddb2b16a161de3f8"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmBase2.h",
+      "bytes": 2909,
+      "sha256": "983aa63ed380e617372eb0c5fef1d4bc2345bbc5796315f702431b107f6de18c"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmCommunication.h",
+      "bytes": 725,
+      "sha256": "4f76756ff150eed00312dd2ca391baaeadd82af331316249beed2a16f58c7a94"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmConfiguration.h",
+      "bytes": 2682,
+      "sha256": "794a0d4a8388b8a06dae94a935eb66e70bc1d6b6e8d40a4654629990fd336888"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmControl2.h",
+      "bytes": 1359,
+      "sha256": "a43467dc58d19c2daec47fea98ca188e67654007c77c7c2425fa455d51936309"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmCpu.h",
+      "bytes": 8124,
+      "sha256": "6e994e92e730189f94bf98e29c45c7c5f9d9ee770d3af2ccd92401d653d51aaf"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmCpuIo2.h",
+      "bytes": 881,
+      "sha256": "f0d83728519d1124d53408ed5e8afcbdfa5e460bed7aae8e0af794882aa6f291"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmEndOfDxe.h",
+      "bytes": 920,
+      "sha256": "9ec59181fb814f6f0aaba07fd1439d5c87bb4a99dc2517f6edf5b5dfd585df22"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmGpiDispatch2.h",
+      "bytes": 1314,
+      "sha256": "ac7d1b77a09d1d2db8e4e632dda16009b372e38fa705002944d7449de06ee72c"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmIoTrapDispatch2.h",
+      "bytes": 1388,
+      "sha256": "ef5d4a689ae6d0f63fc4cdbe8e97682e55ccf640812959d1273981eac62c9a53"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmPciRootBridgeIo.h",
+      "bytes": 877,
+      "sha256": "19c733b9030eee79acf957a6fa3a084e16af56cb99831687b0391d7fd6deb514"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmPeriodicTimerDispatch2.h",
+      "bytes": 7166,
+      "sha256": "23afa84cf177bf065f24d197f03966bb141b984881ae53dc0bf78d79a55661a5"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmPowerButtonDispatch2.h",
+      "bytes": 1110,
+      "sha256": "7b9fc5e7b8272fc347f6455d22125786baf6459a8d56e1837a18dd93891c9449"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmReadyToLock.h",
+      "bytes": 1099,
+      "sha256": "d21331c2c30dd4ac53da12b189a0d7176e86780efc3aa466810f292b8d5a3f42"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmReportStatusCodeHandler.h",
+      "bytes": 969,
+      "sha256": "3aeb98dd1fc888db97043b2c071a39b1006cdfb6b0c4e5017110429a8c0ca63d"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmStandbyButtonDispatch2.h",
+      "bytes": 1142,
+      "sha256": "b2f22453017b9e4e28e1322f488bbf06e2b7e84def59a56eca4a4dab65c56f3d"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmStatusCode.h",
+      "bytes": 661,
+      "sha256": "8030b959f237f3abad45a8a78ddaddb6fa8f93c9b558712afcaffbb966303198"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmSwDispatch2.h",
+      "bytes": 5326,
+      "sha256": "0c331aaceaf1f9d708e085ac43975b8d48f3cec2bce3a6d4172b0c84a73c3877"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmSxDispatch2.h",
+      "bytes": 871,
+      "sha256": "9cd6dce0644435bcd87a74f15ff715faf93f80a7e6d8f887a4f1e172ccc8cf64"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SmmUsbDispatch2.h",
+      "bytes": 1035,
+      "sha256": "e061ca1d702f6b4e9b86d767b433cfc6e173b21d5bf71f748317960876ca6c3f"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SpiConfiguration.h",
+      "bytes": 11110,
+      "sha256": "13af0a90c9e4b497ed9224a45d37c09f01f2173d0a956eea88a0237e29e9c61d"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SpiHc.h",
+      "bytes": 8029,
+      "sha256": "0c9f4363fc202f0c27354ae74d6925baacc99263c9855de6153a45d531b66bb4"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SpiIo.h",
+      "bytes": 12067,
+      "sha256": "63acbf88801cf5be1702ceff11db310311aab435328809bf8c8196b79c7b6e4c"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SpiNorFlash.h",
+      "bytes": 8381,
+      "sha256": "e7cdeb0ed68d01cf64338446766e467601643070cd34dba125830de86a8017fc"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SpiSmmConfiguration.h",
+      "bytes": 837,
+      "sha256": "653e446b427dee3173ef1370a5389f829e2e56575d21be2cbed2fc824f8300d0"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SpiSmmHc.h",
+      "bytes": 724,
+      "sha256": "af40806a7e9913b56a4859770218ad5058a208cc3fc0c1a3fbb2ab718e9bc876"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SpiSmmNorFlash.h",
+      "bytes": 801,
+      "sha256": "ebb14a70c35b299281beb27a561e74124efc1fc7933fa4e3d9275785cf68c7b6"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/StatusCode.h",
+      "bytes": 2161,
+      "sha256": "afb7e10e7e2a3dec1e756750b1c77cce9bcfa52f0616b273fb3fdd4d1bf5cde3"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/StorageSecurityCommand.h",
+      "bytes": 12313,
+      "sha256": "b1162fb807cc108b2b166a6548c20bc2063a677efbf75320ac10b45ba47e7c82"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SuperIo.h",
+      "bytes": 7738,
+      "sha256": "3855ae9dde934b53c25779b0bdbf3e7818e3d979bfd626da402b0aab86fe4340"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/SuperIoControl.h",
+      "bytes": 2917,
+      "sha256": "ba6df046be1ef8f9cf8c40b5d3b880c242b3358dc523fd0242bc65a4f82d3fcf"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Supplicant.h",
+      "bytes": 15056,
+      "sha256": "4dc30aa8294192bab8a33ddeb7db97da860fd5fbce7207e9ef09460f86b2054d"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/TapeIo.h",
+      "bytes": 9886,
+      "sha256": "6f4144472c02a1f8c3aaabe63e97d48175e059284dac0fea1962c2e9da3e69b3"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Tcg2Protocol.h",
+      "bytes": 13086,
+      "sha256": "0a95b6e5a545347e43f2d6dfd57ef91547789c690382802ef4094924ddea3fcd"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/TcgService.h",
+      "bytes": 8888,
+      "sha256": "50c9670782c36525c904a80a4b70440db05bbcb9c53786a6bf34f8e5a9b7cfbe"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Tcp4.h",
+      "bytes": 25647,
+      "sha256": "94f15cea43848be68a6419829a5a9579be5a96ca199af02610976d2bec509274"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Tcp6.h",
+      "bytes": 39045,
+      "sha256": "67aca4fea149e316b7ee61dea10d27c442938b8be70e28de8d1313e006b47b8b"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Timer.h",
+      "bytes": 7716,
+      "sha256": "9f7276778496e339fca6f2e0bfa9f35aa535b525503210f71581777b6d08e57a"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Timestamp.h",
+      "bytes": 3142,
+      "sha256": "dc211c06a4bb1260f5ac98a98b11f0b283f28fd6a817a3a17c10bb5a9867443c"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Tls.h",
+      "bytes": 18730,
+      "sha256": "c92ddc1a7403812a389602ac81f86f43502d587e90c5fc83aeb9c2beac9997f5"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/TlsConfig.h",
+      "bytes": 4602,
+      "sha256": "324165c99b7708cea7c9bb636ed449d8e1c7459bad1d46374476e9ba92214fb4"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/TrEEProtocol.h",
+      "bytes": 9436,
+      "sha256": "a184a531264b08dab425303bfc31e4b5d0d8e39e9d16a8a3d0402f92d6f70988"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Udp4.h",
+      "bytes": 19550,
+      "sha256": "14b3fa037ed4b9751374c27dbaf1f7755f34e8f183124ba3776bc12241f73fc4"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Udp6.h",
+      "bytes": 27203,
+      "sha256": "244dc8c9d489f56d3d5dcd44cd52275df3920aa8e21426a8139cf0566c647b7a"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/UfsDeviceConfig.h",
+      "bytes": 5819,
+      "sha256": "5446e753131566a4f029c49f5fd4a98ffef9ac4e2c4b2c33d6046edc99982bf0"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/UnicodeCollation.h",
+      "bytes": 5501,
+      "sha256": "b56ac7eeedc3a2b370c34066d0fe4118e4be7685fa9819861dc255200b8baa26"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Usb2HostController.h",
+      "bytes": 34406,
+      "sha256": "2a81c57f301cc917b2c4c74634bb4914e70581ae0f315ede2b6b8716970d6557"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/UsbFunctionIo.h",
+      "bytes": 27427,
+      "sha256": "78c2442bd22746106c95d5c70d620b5574b963447489d0ea2cbf41e6f3960f9f"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/UsbIo.h",
+      "bytes": 24640,
+      "sha256": "453241d6e61cddfb871763ca1333d7d7489cb91d18b81f50553cb5623572d122"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/UserCredential.h",
+      "bytes": 12982,
+      "sha256": "3cee96d975a89088495c5805ae9ca65ee61ac74c56b67418283f7341df1d6553"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/UserCredential2.h",
+      "bytes": 13991,
+      "sha256": "cbbc0ec13c889770c2866cfbb54e3ad85cef1ab00ec596706245bb22e6d50057"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/UserManager.h",
+      "bytes": 26085,
+      "sha256": "5cf7bc75ac33b6ccb8469f12dc41b31b6f05a59482478749a02fec1d4b0c8e5c"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/Variable.h",
+      "bytes": 1914,
+      "sha256": "4d6f0996c36b62d9218cb0708791798c3964d399558fabf6d20a4ee25a8a0101"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/VariableWrite.h",
+      "bytes": 1856,
+      "sha256": "50250215144bdf4ebfbc22f40f10336b46aa32e5d483b3ac87a0f7cdb934f709"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/VlanConfig.h",
+      "bytes": 5235,
+      "sha256": "c60a7878ef3b029db6b18f4cd54f3e893343a0ab8bc6cdf4c5356103aaf03b99"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/WatchdogTimer.h",
+      "bytes": 5698,
+      "sha256": "2531e8a5fc5c2336374d5a19e037ae9e73dfdb64a27efdaf82dccabea1a93552"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/WiFi.h",
+      "bytes": 36279,
+      "sha256": "ec7b5c06ba334ec37038a0aa40f5ecd35cc72caa3ce25fbd41d5fe2f3962dd3a"
+    },
+    {
+      "path": "MdePkg/Include/Protocol/WiFi2.h",
+      "bytes": 13176,
+      "sha256": "648406bd3c7b4e0396d729929c562d4029d87cb93840f45699ad02a462dd4887"
+    },
+    {
+      "path": "MdePkg/Include/Register/Amd/ArchitecturalMsr.h",
+      "bytes": 1392,
+      "sha256": "220c3595fd09162c39fb82394b6eab554016a2d62cc299bd131927facb08d877"
+    },
+    {
+      "path": "MdePkg/Include/Register/Amd/Cpuid.h",
+      "bytes": 18958,
+      "sha256": "bab46d6d0804a271ad13e2286be2a18347af9597b84326af44368fc92044c7b1"
+    },
+    {
+      "path": "MdePkg/Include/Register/Amd/Ghcb.h",
+      "bytes": 8793,
+      "sha256": "9e9be6ebf5e294af60110fb579bb594087afc1c0f1709ecf8f38cd051a1847c5"
+    },
+    {
+      "path": "MdePkg/Include/Register/Amd/Msr.h",
+      "bytes": 746,
+      "sha256": "d5e7140ccb168ae80ce0dd10a1b1890524497b1aedbaa302626c81fd3102f0cb"
+    },
+    {
+      "path": "MdePkg/Include/Register/Amd/SevSnpMsr.h",
+      "bytes": 6141,
+      "sha256": "e4c2b354a3bbb56cd7be3e635deea7e9d7fd611426e9d5f5b53156a4cdbb0bc6"
+    },
+    {
+      "path": "MdePkg/Include/Register/Amd/SmramSaveStateMap.h",
+      "bytes": 6356,
+      "sha256": "ae5c191a4bcb5efce0063d2db7483d1cebbdbe599ccf393460f7a102b265e21b"
+    },
+    {
+      "path": "MdePkg/Include/Register/Amd/Svsm.h",
+      "bytes": 3201,
+      "sha256": "a44de791d509cc5e4204d417d87b09f0c8b6e8dfd9b7494fbef22c562f218d17"
+    },
+    {
+      "path": "MdePkg/Include/Register/Amd/SvsmMsr.h",
+      "bytes": 772,
+      "sha256": "0713808ce1041ce03a5e25a95cda92d5aae8ef3a7b24ffa97cdaf42fa8648275"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/ArchitecturalMsr.h",
+      "bytes": 207230,
+      "sha256": "c5dc527c8386598e3389a843de194b8a0888986c1cf8ec3cf170c1f482d0a7b8"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Cpuid.h",
+      "bytes": 142772,
+      "sha256": "2407a55ec2e208748247549557c08cc3c564fcc23e1e36f95775b547cd58dda6"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/LocalApic.h",
+      "bytes": 7059,
+      "sha256": "fd5273c108347d4403de28a3139c2968be93f66358b33aca6420f417184c357f"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Microcode.h",
+      "bytes": 7137,
+      "sha256": "081243c87ae8da48244861eadbfcfc9b1470bf2e942f485b3d96b9b9a0f863e1"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr.h",
+      "bytes": 1634,
+      "sha256": "f1430c438b2697d205a075158a3d652e5fa8ffe741ed8ba682a5ae799aa323fa"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/AtomMsr.h",
+      "bytes": 25300,
+      "sha256": "cf243128cd4968365f54c7d4b78e35303de3ca58067d6fa4e3539c70bec240eb"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/BroadwellMsr.h",
+      "bytes": 10614,
+      "sha256": "cfede2bd321d2fd9b0a91170f0d70fb5ab88de19667a472d27aec5fdccfd5914"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/Core2Msr.h",
+      "bytes": 34583,
+      "sha256": "824e950db439aa3db1963dc0cb7de59f841e6f0a6a335e9a1e356a996ef42753"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/CoreMsr.h",
+      "bytes": 30621,
+      "sha256": "7291808189937519e0a9d2d2d68feb418c97dce15c67f8b71b746b5ee44e49ef"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/GoldmontMsr.h",
+      "bytes": 85911,
+      "sha256": "3503877521997860b9ec74ab0f001ec7f4a1e623e47b193092cbcbd00a2f7ce3"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/GoldmontPlusMsr.h",
+      "bytes": 11136,
+      "sha256": "d7229ca8961bb5fa571692db8e9626e9ad9c033a8b44e19cfdaf4b23ca93a393"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/HaswellEMsr.h",
+      "bytes": 183487,
+      "sha256": "08134c659b62a44e0e58a2ee365490f1f4f2db571c432c79428614667aee1c32"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/HaswellMsr.h",
+      "bytes": 87423,
+      "sha256": "11281d24dbcd02dcead6753c01d6a07536d26a8ef48275566edf6f494e8e655a"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/IvyBridgeMsr.h",
+      "bytes": 85807,
+      "sha256": "dc8aee1ccc54cce5dc084fe80f1b6aafca88e2b78b7ec64acca0d3b87ac548d9"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/NehalemMsr.h",
+      "bytes": 209529,
+      "sha256": "5663ab35e0632458589b7cc9691611baf174454acce5c0770f786b94ff921fdf"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/P6Msr.h",
+      "bytes": 43029,
+      "sha256": "e1ed7fe3ac165017184746fd9e24de820e69c2c002858d14dd29b9c6f94d6813"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/Pentium4Msr.h",
+      "bytes": 89278,
+      "sha256": "3cf6494f2230eb36e030e73dba72e89082caad10eb43891a5463148a535742d2"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/PentiumMMsr.h",
+      "bytes": 22118,
+      "sha256": "f89a77cce9b22e550f900138ec5bfb53b4d73515f735041f3428127b0f03e47d"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/PentiumMsr.h",
+      "bytes": 3591,
+      "sha256": "c965938e3577c6f762b891b4255ea47872f4d07d1f5075a0dc18411416d415dc"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/SandyBridgeMsr.h",
+      "bytes": 147319,
+      "sha256": "7959cd18cfa0e1dcf273e0a3e3e6a21938c3064aff84c7f940ce70ff1b95a4d5"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/SilvermontMsr.h",
+      "bytes": 51082,
+      "sha256": "462b630f6790a752d024b246f51cc7289ff6c29c8b4ed60e467ef793171ae63e"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/SkylakeMsr.h",
+      "bytes": 123172,
+      "sha256": "edc4255d8db58c9cc0645976e5835165adf1bf6af4e6072af728abee902f7b40"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/Xeon5600Msr.h",
+      "bytes": 6035,
+      "sha256": "b30b8fc1992993f890e259ed5a49f99198d83bc7d8cf0d6cd1a099711fcb6669"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/XeonDMsr.h",
+      "bytes": 40115,
+      "sha256": "13e878c4536a5317857aee08a98bcd3a0a0e32a1c024e1f85c2881df360f7ab6"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/XeonE7Msr.h",
+      "bytes": 11720,
+      "sha256": "dfa714876cec76c3bae788a9b7a578a3ede67166b84b804b6db6b5c19a931aa3"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/Msr/XeonPhiMsr.h",
+      "bytes": 50778,
+      "sha256": "4c972cb01e569d62c550521bd0680f98cf676d287e81b06f88eebbb4adcc52ac"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/SmramSaveStateMap.h",
+      "bytes": 5380,
+      "sha256": "ed82536af2de88f4152e12736a6a51a1e9195ef6f59c75f0ac708bab99850f04"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/StmApi.h",
+      "bytes": 36092,
+      "sha256": "dcfa25668d83ee364a994636682680e5667d4d4698ad85760333347220a4680d"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/StmResourceDescriptor.h",
+      "bytes": 5382,
+      "sha256": "4d7af638d8e0dee037bfc7bbbf5228558cf30d58adfdfc31d251b3f27afce157"
+    },
+    {
+      "path": "MdePkg/Include/Register/Intel/StmStatusCode.h",
+      "bytes": 3708,
+      "sha256": "c93db8b43620b08105aff12038429fbc62d7bf98a32f74115c5fe673167850de"
+    },
+    {
+      "path": "MdePkg/Include/Register/LoongArch64/Cpucfg.h",
+      "bytes": 15906,
+      "sha256": "4afaaffcfbee1c0f7858b298a4c92367f1eac98c3b92b80b185608bf0d5dec7f"
+    },
+    {
+      "path": "MdePkg/Include/Register/LoongArch64/Csr.h",
+      "bytes": 9079,
+      "sha256": "36623e278a064a671324bd0a7fa5512f466d7562119ba93572160fab86714a49"
+    },
+    {
+      "path": "MdePkg/Include/Register/RiscV64/RiscVEncoding.h",
+      "bytes": 4115,
+      "sha256": "ce02fb99c0618b77d83065924ad8b7ef5bbb95748f9998ed93005453d4199694"
+    },
+    {
+      "path": "MdePkg/Include/Register/RiscV64/RiscVImpl.h",
+      "bytes": 578,
+      "sha256": "7772efcd709be84c337f307b64a3f13e656d9bd4fc08e691c983abfbe2b239b1"
+    },
+    {
+      "path": "MdePkg/Include/RiscV64/ProcessorBind.h",
+      "bytes": 4688,
+      "sha256": "fbfcde57b367daf3d01700b1818fcda1524721120d647576ba18463e4341373f"
+    },
+    {
+      "path": "MdePkg/Include/RiscV64/RiscVasm.inc",
+      "bytes": 321,
+      "sha256": "2ce2aaf646c17853f9452eda26780a10f78559561e8cfecc9e4031bc02964573"
+    },
+    {
+      "path": "MdePkg/Include/Uefi.h",
+      "bytes": 523,
+      "sha256": "b1750c005a1e090e3f882b53a33801900844255369d649f99f5eb966ac070e0e"
+    },
+    {
+      "path": "MdePkg/Include/Uefi/UefiAcpiDataTable.h",
+      "bytes": 507,
+      "sha256": "15e165c519162beabe673b0573fa8cc45002586ecdffdc2245c81382018d9794"
+    },
+    {
+      "path": "MdePkg/Include/Uefi/UefiBaseType.h",
+      "bytes": 9434,
+      "sha256": "2e4c254ea1d2dbeccc66fd0693506caa6d01913a3ad8b823b984ad4f906ab1ca"
+    },
+    {
+      "path": "MdePkg/Include/Uefi/UefiGpt.h",
+      "bytes": 5211,
+      "sha256": "bd35cfe034675f2d371ecbaaf9b71c9e561f4938a95c1f0656218a3b8401b8c2"
+    },
+    {
+      "path": "MdePkg/Include/Uefi/UefiInternalFormRepresentation.h",
+      "bytes": 62324,
+      "sha256": "8e313a387c9a12d89e24d2a340aeb4c93034e2a9aaa3058260d39a671461fc1b"
+    },
+    {
+      "path": "MdePkg/Include/Uefi/UefiMultiPhase.h",
+      "bytes": 8945,
+      "sha256": "0d192475bafdfcb3cef9ef54e9499fdf96d0a648a5a1ec738d9c24f05a2faa0e"
+    },
+    {
+      "path": "MdePkg/Include/Uefi/UefiPxe.h",
+      "bytes": 51485,
+      "sha256": "6e13c150e7f81c7672ea2f79083d75019b1508324722bdd438159d0b781bf952"
+    },
+    {
+      "path": "MdePkg/Include/Uefi/UefiSpec.h",
+      "bytes": 97840,
+      "sha256": "f5b560117fb4ee9bc6d2ad3b7fa239edc25346bf0c5b0f594312a0a21817340e"
+    },
+    {
+      "path": "MdePkg/Include/X64/Nasm.inc",
+      "bytes": 1871,
+      "sha256": "efc69b68f487ae0b472b61dd74210afb2848d4d3379d6cbb2e9cdbfe7cd24162"
+    },
+    {
+      "path": "MdePkg/Include/X64/ProcessorBind.h",
+      "bytes": 7851,
+      "sha256": "8f6819ed84259d357d9cf47a533b7225bf0d8a11a24a7184475c35d4743ff32f"
+    }
+  ]
+}

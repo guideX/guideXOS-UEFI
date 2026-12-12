@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 1,
+  "createdDate": "2026-12-12",
+  "gate": "P",
+  "liveModeRegression": "PASS",
+  "installedSystemPersistence": "P-BLOCKED",
+  "acceptedProductionSourceCommit": "28b3f7da215e38c7bf13319684d4ddb863b0c310",
+  "bootMediaType": "Disposable directory-backed FAT LiveMode media copied from the accepted ESP",
+  "artifactRoot": "D:\\dev\\guideXOSUEFI_FONT_POSTPROMOTION\\out\\qualification-artifacts\\FONT_POSTPROMOTION1_LIVEMODE",
+  "qemu": {
+    "executable": "C:\\Program Files\\qemu\\qemu-system-x86_64.exe",
+    "machine": "q35,accel=tcg",
+    "memoryMiB": 1024,
+    "network": "disabled",
+    "physicalHostDrivesAttached": false,
+    "bootMedia": "live-esp copy",
+    "firmwareCodeSha256": "33090cc07675baa5190d9f1e84bf5176b33bcbfa9bacac522961150cdb6dbb2a",
+    "variableStoreBeforeRunSha256": "71d934c7d1e33c4f55317fa398dcf16f9963466f53c0e061114793711f7e6cb8",
+    "variableStoreAfterRunSha256": "a279c5143ae2347daed92c7a9f256eef9caa3d4085f8c43003594a6ab4f5867b"
+  },
+  "results": [
+    {
+      "check": "Fresh default",
+      "result": "PASS",
+      "evidence": "Boot 1 serial reports LiveMode and Bitmap; font settings screenshot shows Bitmap 20 px."
+    },
+    {
+      "check": "Save Settings in LiveMode",
+      "result": "PASS",
+      "evidence": "Right-click menu screenshot contains no Save Settings item."
+    },
+    {
+      "check": "Immediate TrueType selection",
+      "result": "PASS",
+      "evidence": "TrueType 18 px shown active; serial confirms Roboto-Regular.ttf loaded and TrueType draws/rasterizes."
+    },
+    {
+      "check": "LiveMode cold restart",
+      "result": "PASS",
+      "evidence": "After clean QEMU exit, a second QAC-reserved boot used the same copied ESP and variable-store paths; serial reports LiveMode and Bitmap again; Settings shows Bitmap 20 px."
+    },
+    {
+      "check": "QMP system_reset attempt",
+      "result": "NOT_COUNTED",
+      "evidence": "QMP accepted system_reset but guest display remained solid cyan and no new boot markers appeared; this was not used as reboot evidence."
+    },
+    {
+      "check": "Installed save and reboot restoration",
+      "result": "BLOCKED",
+      "evidence": "Supported guideXOS UEFI install workflow is not functional; no installed guest or writable system disk was created."
+    }
+  ],
+  "qacReservations": [
+    {
+      "id": "7e706b2bd65948f0a470587cd97276d9",
+      "mode": "acceptance",
+      "state": "Released",
+      "childPid": 18580,
+      "exitCode": 0,
+      "releaseVerified": true
+    },
+    {
+      "id": "04be06f93ffd4523b8f702e5240f0995",
+      "mode": "acceptance",
+      "state": "Released",
+      "childPid": 7204,
+      "exitCode": 0,
+      "releaseVerified": true
+    }
+  ],
+  "qacFinal": {
+    "coordinator": "Online",
+    "version": "2.0.0",
+    "qemuProcesses": 0,
+    "reservations": 0,
+    "managedSessions": 0,
+    "queued": 0,
+    "blocked": 0,
+    "finalQmpPort": 45878,
+    "portReleased": true
+  },
+  "screenshots": [
+    {
+      "path": "00-live-mode-boot.png",
+      "sha256": "4c1d4fd361e108902622082016d19039fbb11daf998ea5ccb6becd71263f55c3"
+    },
+    {
+      "path": "04-fonts-default.png",
+      "sha256": "4e018a558b08692f60afab6572e56f1e789a2cc09e7520a8cc9624e4b639e539"
+    },
+    {
+      "path": "06-live-context-menu-full.png",
+      "sha256": "9b793bc1fc682175333cdbc02973c88a8893a51fcdf0d22788eb1db4296941f4"
+    },
+    {
+      "path": "09-truetype-current.png",
+      "sha256": "7cfcc6cbda4c2bba5de04a887e67befbb47b2008244e85bfcad9c12261c23940"
+    },
+    {
+      "path": "10-truetype-desktop.png",
+      "sha256": "ffeb6b52f5b4a7f5393546b77b32ba4c63b4256a8cd51f3066440ba6021e858d"
+    },
+    {
+      "path": "11-live-reset-default.png",
+      "sha256": "878379c144e860bf6b61061fd9be562ab410b344f8275605349bf1c91949c323"
+    },
+    {
+      "path": "12-after-cold-reboot.png",
+      "sha256": "7d72675f46f581ba02aafb5a852063667771f09a40840ccbf28cb54c58768ca2"
+    },
+    {
+      "path": "13-font-settings-after-reboot.png",
+      "sha256": "291426ff2b2d577d9dee7acaa4f2f3c9a770d31feb02ea111d49df6c5fe137d3"
+    }
+  ],
+  "logs": [
+    {
+      "path": "serial-live-mode.log",
+      "sha256": "a5d2549b96dffeed60bccc5274a2301a136df474c7f2124c704fdea07826a6c5"
+    },
+    {
+      "path": "serial-live-mode-reboot.log",
+      "sha256": "4135af9dcf62240de0c84c95b0df157d6bd8f0348cf9a831c2edb8fa106ec205"
+    },
+    {
+      "path": "qmp-live-mode.log",
+      "sha256": "48d644eed6b45b296a9374a4fa6c0b06126dfc985a90b4d6c479bfc392c14402"
+    },
+    {
+      "path": "qac-final-status.txt",
+      "sha256": "8f4b0d601f423d3adbd3d290401bc0c817d4c85babab1963fc5f9359cfb41fad"
+    },
+    {
+      "path": "qac-final-list.txt",
+      "sha256": "152201354443030db19021c440110a78dcbb8c70a4c6072e6ae09d457827bbc5"
+    },
+    {
+      "path": "qac-run1-inspection.json",
+      "sha256": "9947658d676ca06906e52ca972a0f0e8b092f9a79229942c0b90f611ac41b716"
+    },
+    {
+      "path": "qac-run2-inspection.json",
+      "sha256": "4e4c09ca5a38a4db3e0d28087ac6447db11b826b25ac91a189490c60c4702d9b"
+    },
+    {
+      "path": "preflight-media-manifest.json",
+      "sha256": "816760b8d5ef4937c2f0bd2bd8e8237b9e7dc088d864dc17997a431a8081723b"
+    }
+  ],
+  "mediaFilesUnchanged": true
+}
