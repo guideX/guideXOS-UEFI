@@ -80,6 +80,8 @@ The candidate manifest is out/integration2r1/candidate/candidate-artifact-manife
 | kernel.elf and ESP copy | 4,780,032 | 46E1B7FE1C84FA38ED5E89712214A4378179D34FD2D68FBE2847D6FF518728B5 |
 | ramdisk.img and ESP copy | 56,293,606 | 9E36DAFF9A0934E8FB4C01D437AAA515C8E1AEA1891B676C5F63C9B5439CC049 |
 
+The candidate manifest also captured the 540,672-byte OVMF variable store before guest execution (5D2AC383371B408398ACCEE7EC27C8C09EA5B74A0DE0CEEA6513388B15BE5D1E). QEMU updated that mutable guest state during boot; its retained post-run SHA-256 is 71D934C7D1E33C4F55317FA398DCF16F9963466F53C0E061114793711F7E6CB8. It is excluded from the production binary identity above. At final inspection, the other 10 manifest entries matched their recorded sizes and hashes.
+
 ## 8. Hosted regression qualification
 
 All accepted hosted baselines were retained:
