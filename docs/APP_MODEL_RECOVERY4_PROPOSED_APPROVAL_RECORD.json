@@ -1,0 +1,114 @@
+{
+  "schema": "guidexos-amconv3b-candidate-approval/v1",
+  "version": 1,
+  "approval_id": "AMCONV3B-NEWGEN-RECOVERY4-001",
+  "status": "proposed",
+  "approved_at_utc": null,
+  "approver_key_id": null,
+  "source": {
+    "app_model_commit": "1939b316f54b2e9a2d038ad50b82444e6d5b9cce"
+  },
+  "runtime_provenance": {
+    "kernel_nativeaot_packages": [
+      {
+        "id": "Microsoft.DotNet.ILCompiler",
+        "version": "7.0.0-alpha.1.22074.1",
+        "sha256": "D143C68E1600A53B4F4823A1BEBCA4A63859E6412CBCF8368C324B1610D10B54"
+      },
+      {
+        "id": "runtime.win-x64.Microsoft.DotNet.ILCompiler",
+        "version": "7.0.0-alpha.1.22074.1",
+        "sha256": "D6EC10854A9D8507B872F4A90EF0DC32CFE9507AA7E651BF453AF432B657AFB8"
+      }
+    ],
+    "managed_artifact_packages": [
+      {
+        "id": "Microsoft.DotNet.ILCompiler",
+        "version": "9.0.0",
+        "sha256": "57545AE891CBF760BFC0E34B0542C99FE03BB33B72CD8C701C70B23962B718E4"
+      },
+      {
+        "id": "runtime.guidexos-x64.Microsoft.DotNet.ILCompiler",
+        "version": "9.0.0",
+        "sha256": "FFA86177BFF33A3070A3C7C81F4BAD1EAE7AC9A1AB2918A5CE30A7750A7C4B5F"
+      },
+      {
+        "id": "runtime.win-x64.Microsoft.DotNet.ILCompiler",
+        "version": "9.0.0",
+        "sha256": "BD16433283A6A81EB2AB824ACD3468958AFCAA2D1D9E68BE6C6F845583981C18"
+      }
+    ],
+    "managed_artifact_source": {
+      "status": "blocked",
+      "source_commit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+      "expected_modified_files": 54,
+      "matched_modified_files": 53,
+      "mismatch": {
+        "path": "src/coreclr/nativeaot/Common/src/Internal/Runtime/CompilerHelpers/StartupCodeHelpers.cs",
+        "expected_sha256": "2F344B56514381B52216611A2C955802EA48B5E4C66A9CF671C7EAFD6577324F",
+        "actual_sha256": "FB29E5D225ACD2E7D0584FBA4C1CE67E553E9EDAE345DEFAA26747B2A925A9C3"
+      },
+      "evidence_sha256": "B889C850116372680437EFA2E086A015FA7F3095CD8F3452451A5AE77430EAE3"
+    }
+  },
+  "build": {
+    "configuration": "Kernel: Release/AppRuntime, UefiDiagnosticMode=AppRuntime, SkipISO=true, /fixed /base:0x10000000; loader: Release|x64 EFI Application with efi_main entry and RandomizedBaseAddress=false; ELF conversion: Tools/pe_to_elf_v2.py --symbol KMain",
+    "toolchain": {
+      "dotnet_sdk": "10.0.401",
+      "visual_studio": "18.11.1",
+      "msvc_toolset": "14.51.36231",
+      "compiler": "19.51.36263.0",
+      "linker": "14.51.36263.0",
+      "windows_sdk": "10.0.26100",
+      "nasm": "2.15.05",
+      "python": "3.12.14",
+      "cmake": "4.3.1",
+      "ninja": "1.13.2"
+    },
+    "evidence_sha256": {
+      "kernel_build_log": "64E46213617F9D2F0465FE059BF18325304D63002318CCAE5FF5A999B820D48C",
+      "loader_build_log": "A1F283D508550B854AB0DB24D5ED5DCC673E611268984D473743414276D0CF1D",
+      "pe_to_elf_log": "51CA1CC428542292AE57E6B6F904AC7E8F11B0F0C3076F8D21BE9D269FD60197",
+      "pe_to_elf_converter": "4B7EB3DB32297638EF47583051EEA6CD00E7046ACC31AB0CAF55995820B5D313",
+      "managed_artifact_generation_report": "DD6A02119A2E0EFE899F362C459E5A454CC06AF0BE0596606A238ABB9A13ED07",
+      "recovery2_report": "E3DE48D8C04F0300762056B37A3423CC1C84673A53ED4816691ACAD896BC7867",
+      "recovery3_report": "B889C850116372680437EFA2E086A015FA7F3095CD8F3452451A5AE77430EAE3"
+    }
+  },
+  "managed_artifact_audit": {
+    "candidate-a": {
+      "csv_sha256": "1D89ADEF29DF64340510F6C6D1A9607600D2FAE3FA392B2EB47815FED725969A",
+      "row_count": 41,
+      "descriptor_agreement": 41,
+      "build_staging_agreement": 41,
+      "ramdisk_staging_agreement": 41,
+      "compiled_allowlist_agreement": 41
+    },
+    "candidate-b": {
+      "csv_sha256": "6A514516B48B9CDCF5423D68CEBEC81A5ACB661A385B1CF504241C202A86E735",
+      "row_count": 41,
+      "descriptor_agreement": 41,
+      "build_staging_agreement": 41,
+      "ramdisk_staging_agreement": 41,
+      "compiled_allowlist_agreement": 41
+    }
+  },
+  "candidates": {
+    "candidate-a": {
+      "rdsk_version": 1,
+      "loader_sha256": "61109AEEBC68853D7EC196984D412AF4DF04D59697AB79752CD9678C0BC90628",
+      "kernel_sha256": "E929BBCDD9CA8D38AFEE59023108F82C223563575590CAAA15C8FF46C1F02D84",
+      "rdsk_sha256": "52B504E591D76B51FCE1164B7DBD6C0660F2130EAAC331F0BEED7E54BD1E321A",
+      "esp_tree_sha256": "A0CA5D6FC12682217238F15E4961F1265CFD8CFAADA5AFCFC3E22F7EC2A101E3",
+      "managed_audit_sha256": "1D89ADEF29DF64340510F6C6D1A9607600D2FAE3FA392B2EB47815FED725969A"
+    },
+    "candidate-b": {
+      "rdsk_version": 2,
+      "loader_sha256": "61109AEEBC68853D7EC196984D412AF4DF04D59697AB79752CD9678C0BC90628",
+      "kernel_sha256": "E929BBCDD9CA8D38AFEE59023108F82C223563575590CAAA15C8FF46C1F02D84",
+      "rdsk_sha256": "0064D2B4BD3FA76581482F3D5E473CA4212A24D8780C9DD2F2EC42ECB6BEF714",
+      "esp_tree_sha256": "E51DD82D8094BE4CD17E8C123F6134ECB71A4770941616AE2264CC9496F57CDC",
+      "managed_audit_sha256": "6A514516B48B9CDCF5423D68CEBEC81A5ACB661A385B1CF504241C202A86E735"
+    }
+  }
+}
