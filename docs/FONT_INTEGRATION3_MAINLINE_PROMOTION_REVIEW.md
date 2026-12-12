@@ -6,7 +6,7 @@
 
 ## Decision
 
-The accepted FONT_INTEGRATION2R1 source and its qualification record are traceable to source commit `28b3f7da215e38c7bf13319684d4ddb863b0c310`. The current candidate branch is `FONT_INTEGRATION` at `ccf050253cc0fde55e867984f18c6b785663ced7`; its four commits after the accepted source are report-only changes. The candidate includes the accepted FONTS9R3 changes and the full mainline baseline.
+The accepted FONT_INTEGRATION2R1 source and its qualification record are traceable to source commit `28b3f7da215e38c7bf13319684d4ddb863b0c310`. At review start, the evaluated candidate branch `FONT_INTEGRATION` was at `ccf050253cc0fde55e867984f18c6b785663ced7`, with four report-only commits after the accepted source. This review adds documentation-only commits above that evaluated HEAD; the candidate source remains unchanged. The candidate includes the accepted FONTS9R3 changes and the full mainline baseline.
 
 The live `main` branch was checked on 2026-12-11 through the GitHub branch endpoint and remains at `4b899bf080ac64e8698459524c79aef53e5a293c`, the previously accepted integration baseline. No newer mainline changes require integration or new qualification.
 
@@ -24,7 +24,7 @@ This is a review and handoff only. No mainline branch, remote, tag, or publicati
 | Accepted mainline baseline | `4b899bf080ac64e8698459524c79aef53e5a293c` |
 | Candidate worktree at review start | Clean; no tracked or untracked changes reported |
 
-The authentic build, hosted checks, and QAC guest qualification were performed on `28b3f7d`, not on the later report HEAD. The commits after it are:
+The authentic build, hosted checks, and QAC guest qualification were performed on `28b3f7d`, not on the later report HEAD. As of the reviewed HEAD `ccf0502`, the four report-only commits after it were:
 
 | Commit | Subject | Scope |
 |---|---|---|
