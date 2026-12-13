@@ -1,0 +1,570 @@
+{
+  "schemaVersion": 1,
+  "comparisonTarget": "stock Windows NativeAOT proof only; not a guideXOS runtime or kernel claim",
+  "nativeToolchain": {
+    "dotnetSdk": "10.0.401",
+    "ilcompilerPackage": "Microsoft.DotNet.ILCompiler 9.0.0",
+    "msvcToolsVersion": "14.52.37025",
+    "linkerVersion": "14.52",
+    "windowsSdkVersion": "10.0.26100.0"
+  },
+  "evidence": {
+    "baselineCommit": "41a2ea1cb219c46ee2f86f0938c62cb14735b14e",
+    "baselineImageSha256": "D4C21692150C4E9EFBD1413DF9EAF2DB022EA17D98FBD4E9C1293B1CBA3C2EEF",
+    "baselineImageBytes": 886272,
+    "baselineManifestSha256": "7EB34D5CE015D5D6EF940ABAB043870941142205C616610DFC96CCFD3ECF3583",
+    "phase19IntegrationLogSha256": "E0D825F87EC860480A443AD47744CEDE4A4A45DAFBCC30D8BFCF0706A338C745",
+    "importOriginReproduction": {
+      "kind": "separate exact-object relink diagnostic; not the original Phase 19 build output",
+      "nativeToolchain": "MSVC 14.52.37025 / linker 14.52 / Windows SDK 10.0.26100.0",
+      "imageSha256": "9A471B2ADDD48F1C74A8C54D7C179ED60B928BA94ED4CAB47883A44B19D296C6",
+      "imageBytes": 886272,
+      "mapSha256": "1B0B606DC6CBF2686DA640F501C50B1F77B37EFB44E83DE26EB7FF44B33EB9E3",
+      "linkerLogSha256": "52E4B61BD8FCB9AB8B79C6C3387515860C71D0010D55D888C134797600A6353A",
+      "crtProvider": "LIBCMT.lib(processor_features.obj)",
+      "crtArchiveSha256": "3E31FC7708C00ABDC5F3AF055E09B56C846F703754CA85666A4D3493ED2434E8",
+      "crtImportReference": "__imp_IsProcessorFeaturePresent",
+      "kernelImportProvider": "KERNEL32.dll!IsProcessorFeaturePresent"
+    },
+    "legacy131Comparison": {
+      "comparisonManifestSha256": "0E99A0E8219AF7196A62F511F40127717E53DE035F505DD40D0431579ADFFB94",
+      "comparisonImageSha256": "A680B256139E59907737CB9021354315C62FF3816F2318BFD91765A594BBAEA0",
+      "comparisonImageBytes": 886784,
+      "comparisonImportCount": 131,
+      "comparisonDllCount": 11,
+      "onlyIdentityInR16Set": "KERNEL32.dll!IsProcessorFeaturePresent",
+      "interpretation": "Historical stock proof comparison; not an expected target artifact."
+    }
+  },
+  "expectedDllCount": 11,
+  "imports": [
+    {
+      "dll": "ADVAPI32.dll",
+      "name": "RegisterEventSourceW"
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "name": "ReportEventW"
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "name": "OpenProcessToken"
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "name": "AdjustTokenPrivileges"
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "name": "LookupPrivilegeValueW"
+    },
+    {
+      "dll": "ADVAPI32.dll",
+      "name": "DeregisterEventSource"
+    },
+    {
+      "dll": "bcrypt.dll",
+      "name": "BCryptGenRandom"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "EncodePointer"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "FlsFree"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "CloseHandle"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "CreateEventExW"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "DuplicateHandle"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "FormatMessageW"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetConsoleOutputCP"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetCurrentProcess"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetCurrentProcessorNumberEx"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetCurrentThread"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetEnvironmentVariableW"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetLastError"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetModuleFileNameW"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetStdHandle"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetThreadPriority"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetTickCount64"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "IsDebuggerPresent"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "LocalFree"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "MultiByteToWideChar"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "QueryPerformanceCounter"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "QueryPerformanceFrequency"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "RaiseFailFastException"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "SetEvent"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "SetLastError"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "Sleep"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "VirtualAlloc"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "VirtualFree"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "WaitForMultipleObjectsEx"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "WideCharToMultiByte"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "WriteFile"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "FlushProcessWriteBuffers"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "WaitForSingleObjectEx"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "AddVectoredExceptionHandler"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetModuleHandleW"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetProcAddress"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "RtlVirtualUnwind"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "RtlCaptureContext"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "RtlRestoreContext"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "VerSetConditionMask"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "FlsAlloc"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "FlsGetValue"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "FlsSetValue"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "CreateEventW"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "SwitchToThread"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "CreateThread"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetCurrentThreadId"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "SetThreadPriority"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "SuspendThread"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "ResumeThread"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetThreadContext"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "SetThreadContext"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "CreateMemoryResourceNotification"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "QueryInformationJobObject"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetModuleHandleExW"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "LoadLibraryExW"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetProcessAffinityMask"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "VerifyVersionInfoW"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "InitializeContext"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetEnabledXStateFeatures"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "SetXStateFeaturesMask"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "VirtualQuery"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetSystemTimeAsFileTime"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "DeleteCriticalSection"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "EnterCriticalSection"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "InitializeCriticalSectionEx"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "LeaveCriticalSection"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "ResetEvent"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "SleepEx"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "DebugBreak"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "InitializeCriticalSection"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "WaitForSingleObject"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetCurrentProcessId"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GlobalMemoryStatusEx"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetSystemInfo"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetLogicalProcessorInformation"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetLogicalProcessorInformationEx"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetLargePageMinimum"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "VirtualUnlock"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "VirtualAllocExNuma"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "IsProcessInJob"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetNumaHighestNodeNumber"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "GetProcessGroupAffinity"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "K32GetProcessMemoryInfo"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "RaiseException"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "RtlPcToFileHeader"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "RtlUnwindEx"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "IsProcessorFeaturePresent"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "SetUnhandledExceptionFilter"
+    },
+    {
+      "dll": "KERNEL32.dll",
+      "name": "InitializeSListHead"
+    },
+    {
+      "dll": "ole32.dll",
+      "name": "CoWaitForMultipleHandles"
+    },
+    {
+      "dll": "ole32.dll",
+      "name": "CoUninitialize"
+    },
+    {
+      "dll": "ole32.dll",
+      "name": "CoInitializeEx"
+    },
+    {
+      "dll": "ole32.dll",
+      "name": "CoGetApartmentType"
+    },
+    {
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "name": "strcpy_s"
+    },
+    {
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "name": "strcmp"
+    },
+    {
+      "dll": "api-ms-win-crt-string-l1-1-0.dll",
+      "name": "_stricmp"
+    },
+    {
+      "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+      "name": "strtoull"
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "terminate"
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_configure_wide_argv"
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_initialize_wide_environment"
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_get_initial_wide_environment"
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_initterm"
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_set_app_type"
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_seh_filter_exe"
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "exit"
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_exit"
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "__p___argc"
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "__p___wargv"
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_cexit"
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_c_exit"
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_register_thread_local_exe_atexit_callback"
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_initterm_e"
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "abort"
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_crt_atexit"
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_initialize_onexit_table"
+    },
+    {
+      "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_register_onexit_function"
+    },
+    {
+      "dll": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "__setusermatherr"
+    },
+    {
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "name": "_set_fmode"
+    },
+    {
+      "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "name": "__p__commode"
+    },
+    {
+      "dll": "api-ms-win-crt-locale-l1-1-0.dll",
+      "name": "_configthreadlocale"
+    },
+    {
+      "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+      "name": "free"
+    },
+    {
+      "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+      "name": "calloc"
+    },
+    {
+      "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+      "name": "_set_new_mode"
+    },
+    {
+      "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+      "name": "malloc"
+    },
+    {
+      "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+      "name": "_callnewh"
+    }
+  ]
+}

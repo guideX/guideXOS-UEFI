@@ -7,7 +7,25 @@
   "sdk": {
     "version": "10.0.401",
     "rollForward": "disable",
-    "globalJson": "UserManagedProof/global.json"
+    "globalJson": "UserManagedProof/global.json",
+    "archive": {
+      "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/10.0.401/dotnet-sdk-10.0.401-win-x64.zip",
+      "sha512": "24B670AD3D923BFCF47DF6C3B034152398B42F6DBC388E10D783AEE1CFB5E5817D399FC0AE2A12CFA822A55E61D34830CCB15C50EF6EFEE437AB874BB7C79430",
+      "releaseMetadataUrl": "https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/10.0/releases.json"
+    }
+  },
+  "nativeToolchain": {
+    "msvcToolsVersion": "14.52.37025",
+    "linkerVersion": "14.52",
+    "windowsSdkVersion": "10.0.26100.0",
+    "lockedFiles": [
+      { "root": "VCToolsInstallDir", "relativePath": "bin/Hostx64/x64/link.exe", "sha256": "6089FBB8CA5D7BEB5A69E625BF614EF23EBE07100A987C8A32B121F906E3FB51" },
+      { "root": "VCToolsInstallDir", "relativePath": "bin/Hostx64/x64/cl.exe", "sha256": "87B094E4FB3C646247B8EB515B5DAA4FD73F991FE7CC42E98C0C9E3D3805D6FB" },
+      { "root": "VCToolsInstallDir", "relativePath": "bin/Hostx64/x64/lib.exe", "sha256": "C691EBED32B6A69B0EEED3138A3CCBCEB43DAEABC951E249FB075EBAB463ACF" },
+      { "root": "VCToolsInstallDir", "relativePath": "lib/x64/LIBCMT.lib", "sha256": "3E31FC7708C00ABDC5F3AF055E09B56C846F703754CA85666A4D3493ED2434E8" },
+      { "root": "WindowsSdkLibDir", "relativePath": "um/x64/kernel32.lib", "sha256": "842F5CE7AD8CF5AAB7491B791E7968D2BE510AE93F4019D3311797289399D221" },
+      { "root": "WindowsSdkLibDir", "relativePath": "ucrt/x64/ucrt.lib", "sha256": "7EF4EAC926BF597D2F243F16CDFED7E0DB22CB3CA34A1D7E088A84C994A03D66" }
+    ]
   },
   "nativeAot": {
     "ilcompilerPackage": "Microsoft.DotNet.ILCompiler",

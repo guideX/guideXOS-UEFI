@@ -14,6 +14,7 @@ $contractPath = Join-Path $phaseRoot 'pal-contract.json'
 $contractSource = Join-Path $phaseRoot 'guidexos_nativeaot_pal_contract.cpp'
 $contractHeader = Join-Path $phaseRoot 'guidexos_nativeaot_pal_contract.h'
 $stockManifest = Join-Path $root 'bin\UserManagedProof\managed-image-manifest.json'
+$stockImportLockPath = Join-Path $phaseRoot 'stock-imports.lock.json'
 $runtimeCommit = '9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3'
 
 function Get-Hash([string]$path) {
@@ -40,10 +41,61 @@ function Find-VcVars64 {
 }
 
 function Invoke-NativeTools([string]$command) {
-    $vcvars = Find-VcVars64
+    if (-not $script:nativeToolchain) { throw 'Pinned native toolchain has not been verified.' }
+    $vcvars = $script:nativeToolchain.vcvars
     $full = "call `"$vcvars`" && $command"
     & cmd.exe /d /s /c $full
     if ($LASTEXITCODE -ne 0) { throw "Native tool command failed with exit code $LASTEXITCODE" }
+}
+
+function Get-PinnedNativeToolchain($toolchainLock) {
+    $vcvars = Find-VcVars64
+    $probe = "call `"$vcvars`" && set VCToolsVersion && set WindowsSDKVersion && set VCToolsInstallDir && set WindowsSdkDir"
+    $lines = @(& cmd.exe /d /s /c $probe)
+    if ($LASTEXITCODE -ne 0) { throw 'Unable to query the Visual Studio x64 toolchain environment.' }
+    $values = @{}
+    foreach ($line in $lines) {
+        if ($line -match '^(VCToolsVersion|WindowsSDKVersion|VCToolsInstallDir|WindowsSdkDir)=(.*)$') {
+            $values[$Matches[1]] = $Matches[2].Trim()
+        }
+    }
+    $actualMsvc = $values['VCToolsVersion']
+    $actualSdk = $values['WindowsSDKVersion'].TrimEnd('\')
+    if ($actualMsvc -ne $toolchainLock.msvcToolsVersion) {
+        throw "MSVC toolset mismatch: expected $($toolchainLock.msvcToolsVersion), got $actualMsvc"
+    }
+    if ($actualSdk -ne $toolchainLock.windowsSdkVersion) {
+        throw "Windows SDK mismatch: expected $($toolchainLock.windowsSdkVersion), got $actualSdk"
+    }
+    if (-not $values['VCToolsInstallDir'] -or -not $values['WindowsSdkDir']) {
+        throw 'Visual Studio did not expose its pinned native toolchain roots.'
+    }
+    $vcRoot = $values['VCToolsInstallDir'].TrimEnd('\')
+    $sdkLibRoot = Join-Path (Join-Path $values['WindowsSdkDir'].TrimEnd('\') 'Lib') $actualSdk
+    $toolFiles = @()
+    foreach ($item in $toolchainLock.lockedFiles) {
+        $base = switch ($item.root) {
+            'VCToolsInstallDir' { $vcRoot }
+            'WindowsSdkLibDir' { $sdkLibRoot }
+            default { throw "Unknown native toolchain root in lock: $($item.root)" }
+        }
+        $path = Join-Path $base ($item.relativePath -replace '/', [IO.Path]::DirectorySeparatorChar)
+        Require-File $path
+        $actualHash = Get-Hash $path
+        if ($actualHash -ne $item.sha256) {
+            throw "Native toolchain hash mismatch: $path expected $($item.sha256), got $actualHash"
+        }
+        $toolFiles += [ordered]@{ path = $path; sha256 = $actualHash }
+    }
+    return [ordered]@{
+        vcvars = $vcvars
+        msvcToolsVersion = $actualMsvc
+        linkerVersion = $toolchainLock.linkerVersion
+        windowsSdkVersion = $actualSdk
+        vcToolsInstallDir = $vcRoot
+        windowsSdkLibDir = $sdkLibRoot
+        lockedFiles = $toolFiles
+    }
 }
 
 if ($Clean) {
@@ -62,11 +114,21 @@ Require-File $lockPath
 Require-File $contractPath
 Require-File $contractSource
 Require-File $contractHeader
+Require-File $stockImportLockPath
 $lock = Get-Content -LiteralPath $lockPath -Raw | ConvertFrom-Json
 $contract = Get-Content -LiteralPath $contractPath -Raw | ConvertFrom-Json
 if ($lock.targetIdentity -ne 'guidexos-x64' -or $contract.targetIdentity -ne 'guidexos-x64') { throw 'Phase 19 target identity is not guidexos-x64.' }
+$script:nativeToolchain = Get-PinnedNativeToolchain $lock.nativeToolchain
 
-$sdkVersion = (& dotnet --version).Trim()
+$proofProjectRoot = Join-Path $root 'UserManagedProof'
+Push-Location $proofProjectRoot
+try {
+    $sdkVersion = (& dotnet --version).Trim()
+    $sdkExitCode = $LASTEXITCODE
+} finally {
+    Pop-Location
+}
+if ($sdkExitCode -ne 0) { throw 'Unable to resolve the SDK pinned by UserManagedProof/global.json.' }
 if ($sdkVersion -ne $lock.sdk.version) { throw "Pinned SDK mismatch: expected $($lock.sdk.version), got $sdkVersion" }
 
 $profile = [Environment]::GetFolderPath('UserProfile')
@@ -149,6 +211,7 @@ $manifestPath = Join-Path $outRoot 'phase19-manifest.json'
 $auditArgs = @(
     (Join-Path $phaseRoot 'phase19_runtime_audit.py'),
     '--stock-manifest', $stockManifest,
+    '--stock-import-lock', $stockImportLockPath,
     '--pal-contract', $contractPath,
     '--output', $manifestPath,
     '--target', 'guidexos-x64',
@@ -167,10 +230,11 @@ $toolchainRecord = [ordered]@{
     sourceRepository = $lock.nativeAot.sourceRepository
     sourceCommit = $lock.nativeAot.sourceCommit
     stockTarget = $lock.nativeAot.stockTarget
+    nativeToolchain = $script:nativeToolchain
     globalSdkModified = $false
     advancedServerReferenceRoot = $AdvancedServerReferenceRoot
     advancedServerRuntimeGitRoot = $referenceGitRoot
-    nativeTools = (Find-VcVars64)
+    nativeTools = $script:nativeToolchain.vcvars
     lockedFiles = @($lockedFiles | ForEach-Object { [ordered]@{ path = $_.path; sha256 = (Get-Hash $_.path) } })
     contractObject = $objectPath
     contractArchive = $archivePath

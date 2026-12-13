@@ -16,6 +16,12 @@ hashes, compiles `guidexos_nativeaot_pal_contract.cpp` without CRT/Win32
 references, archives that contract object, and generates
 `out/dotnet/phase19-runtime-pack/phase19-manifest.json`.
 
+The stock Windows comparison is checked against the exact DLL/symbol identity
+set in `stock-imports.lock.json`; count equality alone cannot pass the audit.
+`runtime-pack.lock.json` pins the SDK release archive provenance and hashes the
+MSVC and Windows SDK linker inputs before invoking native tools. This stock
+comparison remains separate from any `guidexos-x64` payload or kernel claim.
+
 This is intentionally a source-build gate, not a fake completed runtime pack.
 The installed package chooses `Microsoft.NETCore.Native.Windows.targets`,
 hard-codes Windows SDK libraries, and links Windows bootstrapper/GC/runtime

@@ -222,7 +222,6 @@
 
 	<ItemGroup>
 		<LinkerArg Include="/fixed /base:0x10000000 /map:Kernel.map" />
-		<LinkerArg Include="/FORCE:UNRESOLVED" />
 		<!-- Force include KMainWrapper from native_stubs.obj so it is not stripped. -->
 		<LinkerArg Include="/INCLUDE:KMainWrapper" />
 	</ItemGroup>
