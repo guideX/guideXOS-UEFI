@@ -137,8 +137,11 @@ if ($symbolText -match 'UNDEF') { throw 'PAL contract archive contains undefined
 if ($symbolText -match '(?i)kernel32|advapi32|ole32|bcrypt|ucrt|msvcrt|win32') { throw 'PAL contract archive contains a forbidden Windows/CRT dependency name.' }
 
 if ($BuildBaseline -or -not (Test-Path -LiteralPath $stockManifest -PathType Leaf)) {
-    & powershell.exe -ExecutionPolicy Bypass -File (Join-Path $root 'Tools\build_managed_user_proof.ps1') -NoRestore
-    if ($LASTEXITCODE -ne 0) { throw 'Stock Phase 17 baseline build failed.' }
+    # This NativeAOT publish must inherit the same VS toolchain environment as
+    # the PAL archive build, and a clean checkout must be allowed to restore.
+    $baselineBuildScript = Join-Path $root 'Tools\build_managed_user_proof.ps1'
+    $baselineBuildCommand = "powershell.exe -ExecutionPolicy Bypass -File `"$baselineBuildScript`""
+    Invoke-NativeTools $baselineBuildCommand
 }
 Require-File $stockManifest
 
