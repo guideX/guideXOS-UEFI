@@ -1124,7 +1124,7 @@ namespace guideXOS.FS {
             TryWriteAllBytes(Name, Content);
         }
 
-        public FatOperationResult TryReadAllBytes(string Name, out byte[] content) {
+        public override FatOperationResult TryReadAllBytes(string Name, out byte[] content) {
             content = null;
             if (!StartOperation()) return LastOperationResult = FatOperationResult.NotMounted;
             if (string.IsNullOrEmpty(Name)) return LastOperationResult = FatOperationResult.InvalidPath;

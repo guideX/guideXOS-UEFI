@@ -14,6 +14,7 @@
     <Compile Include="DialogNotificationTextChecks.cs" />
     <Compile Include="ProductionFontProviderChecks.cs" />
     <Compile Include="FontPreferenceConfigurationChecks.cs" />
+    <Compile Include="SettingsSaveContractChecks.cs" />
     <Compile Include="ProductionDesktopControlStubs.cs" />
     <Compile Include="NotificationPipelineHostedChecks.cs" />
     <Compile Include="NotificationPipelineTestTypes.cs" />
@@ -23,6 +24,8 @@
     <Compile Include="../../Kernel/Misc/IFont.cs" Link="IFont.cs" />
     <Compile Include="../../Kernel/Misc/SharedTextFont.cs" Link="SharedTextFont.cs" />
     <Compile Include="../../Kernel/Misc/SharedFontPreferenceConfig.cs" Link="SharedFontPreferenceConfig.cs" />
+    <Compile Include="../../Kernel/Misc/SharedSettingsConfig.cs" Link="SharedSettingsConfig.cs" />
+    <Compile Include="../../Kernel/Misc/SettingsSaveContract.cs" Link="SettingsSaveContract.cs" />
     <Compile Include="../../Kernel/Misc/SharedTextLayout.cs" Link="SharedTextLayout.cs" />
     <Compile Include="../../guideXOS/GUI/UefiDesktopInteraction.cs" Link="UefiDesktopInteraction.cs" />
     <Compile Include="../../guideXOS/GUI/UefiDesktopLabelRenderer.cs" Link="UefiDesktopLabelRenderer.cs" />

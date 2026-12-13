@@ -107,6 +107,14 @@ namespace guideXOS.FS {
         public static FatOperationResult WriteAllBytes(string name, byte[] content) => TryWriteAllBytes(name, content);
         public static FatOperationResult TryWriteAllBytes(string name, byte[] content) =>
             Instance == null ? FatOperationResult.NotMounted : Instance.TryWriteAllBytes(name, content);
+        public static FatOperationResult TryReadAllBytes(string name,
+                out byte[] content) {
+            if (Instance == null) {
+                content = null;
+                return FatOperationResult.NotMounted;
+            }
+            return Instance.TryReadAllBytes(name, out content);
+        }
         public static FatOperationResult TryDelete(string name) =>
             Instance == null ? FatOperationResult.NotMounted : Instance.TryDelete(name);
         public static FatOperationResult TrySync() =>
@@ -213,6 +221,12 @@ namespace guideXOS.FS {
         public abstract void WriteAllBytes(string Name, byte[] Content);
         /// <summary>Truthful write result; filesystems opt in when they can report operation status.</summary>
         public virtual FatOperationResult TryWriteAllBytes(string name, byte[] content) => FatOperationResult.Unsupported;
+        /// <summary>Reads a complete file only when the filesystem can report a reliable result.</summary>
+        public virtual FatOperationResult TryReadAllBytes(string name,
+                out byte[] content) {
+            content = null;
+            return FatOperationResult.Unsupported;
+        }
         /// <summary>Read at most maximumBytes from a file into a validated caller buffer.</summary>
         public virtual FatOperationResult TryReadRange(string name, long offset,
                 byte[] destination, int destinationOffset, int maximumBytes,

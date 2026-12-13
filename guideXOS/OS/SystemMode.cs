@@ -75,31 +75,5 @@ namespace guideXOS.OS {
             }
         }
         
-        /// <summary>
-        /// Check if writable storage is available
-        /// </summary>
-        public static bool CanWriteSettings() {
-            if (IsLiveMode) return false;
-            
-            try {
-                // Try to write a test file
-                string testPath = "/etc/.write_test";
-                byte[] testData = new byte[] { 0x54, 0x45, 0x53, 0x54 }; // "TEST"
-                File.WriteAllBytes(testPath, testData);
-                testData.Dispose();
-                
-                // Try to read it back
-                if (File.Exists(testPath)) {
-                    byte[] readBack = File.ReadAllBytes(testPath);
-                    bool success = readBack != null && readBack.Length == 4;
-                    readBack?.Dispose();
-                    return success;
-                }
-            } catch {
-                // Write failed - no writable storage
-            }
-            
-            return false;
-        }
     }
 }

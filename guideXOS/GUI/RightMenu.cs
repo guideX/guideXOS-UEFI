@@ -173,9 +173,13 @@ namespace guideXOS.GUI {
             }
             currentItem++;
 
-            if (!guideXOS.OS.SystemMode.IsLiveMode) {
+            if (guideXOS.OS.Configuration.IsSaveSettingsAvailable) {
                 if (Hit(currentItem, mx, my)) {
-                    guideXOS.OS.Configuration.SaveConfiguration();
+                    guideXOS.Misc.SettingsSaveResult saveResult =
+                        guideXOS.OS.Configuration.SaveConfiguration();
+                    NotificationManager.Add(new Notify(saveResult.UserMessage,
+                        saveResult.IsError ? NotificationLevel.Error :
+                            NotificationLevel.None));
                     Program.MarkUefiContextMenuActivated("SAVE_SETTINGS");
                     Dismiss("COMMAND");
                     return;
@@ -214,14 +218,14 @@ namespace guideXOS.GUI {
 
         private int GetMenuItemCount() {
             int count = 3; // Display Options, Performance Widget, Icon Size
-            if (!guideXOS.OS.SystemMode.IsLiveMode) count++;
+            if (guideXOS.OS.Configuration.IsSaveSettingsAvailable) count++;
             if (Desktop.Dir != null && Desktop.Dir.Length > 0) count++;
             return count;
         }
 
         private int GetIconSizeItemIndex() {
             int index = 2;
-            if (!guideXOS.OS.SystemMode.IsLiveMode) index++;
+            if (guideXOS.OS.Configuration.IsSaveSettingsAvailable) index++;
             if (Desktop.Dir != null && Desktop.Dir.Length > 0) index++;
             _iconSizeItemIndex = index;
             return index;
@@ -246,7 +250,7 @@ namespace guideXOS.GUI {
             candidate = ShellTextSurfaceRenderer.MeasureTextWidth(selected,
                 WindowManager.font, "Icon Size");
             if (candidate > measured) measured = candidate;
-            if (!guideXOS.OS.SystemMode.IsLiveMode) {
+            if (guideXOS.OS.Configuration.IsSaveSettingsAvailable) {
                 candidate = ShellTextSurfaceRenderer.MeasureTextWidth(
                     selected, WindowManager.font, "Save Settings");
                 if (candidate > measured) measured = candidate;
@@ -328,7 +332,7 @@ namespace guideXOS.GUI {
             DrawItem(1, y, perfVisible ? "Performance Widget ?" : "Performance Widget");
             y += ItemH;
 
-            if (!guideXOS.OS.SystemMode.IsLiveMode) {
+            if (guideXOS.OS.Configuration.IsSaveSettingsAvailable) {
                 DrawItem(2, y, "Save Settings");
                 y += ItemH;
             }

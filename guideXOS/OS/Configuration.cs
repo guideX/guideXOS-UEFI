@@ -9,8 +9,17 @@ namespace guideXOS.OS {
     /// Only functional when NOT in LiveMode
     /// </summary>
     internal static class Configuration {
-        private const string ConfigDir = "/etc/guidexos";
         private const string ConfigFile = "/etc/guidexos/config.ini";
+        private static readonly string[] SavedSettingKeys = new string[] {
+            "icon_size",
+            "show_widgets_on_startup",
+            "enable_fade_animations",
+            "enable_window_slide_animations",
+            "enable_auto_background_rotation",
+            "background_rotation_interval_minutes",
+            "font_provider",
+            "font_size"
+        };
         
         private static bool _initialized = false;
         internal static SharedFontProviderKind FontProviderPreference {
@@ -70,24 +79,23 @@ namespace guideXOS.OS {
         /// <summary>
         /// Save all configuration to disk
         /// </summary>
-        public static void SaveConfiguration() {
-            if (SystemMode.IsLiveMode) {
-                BootConsole.WriteLine("[CONFIG] Cannot save in LiveMode");
-                return;
+        internal static bool IsSaveSettingsAvailable =>
+            SettingsSaveContract.IsAvailable(SystemMode.IsLiveMode);
+
+        public static SettingsSaveResult SaveConfiguration() {
+            if (!SettingsSaveContract.IsAvailable(SystemMode.IsLiveMode)) {
+                SettingsSaveResult liveMode = SettingsSaveContract.LiveMode();
+                BootConsole.WriteLine("[CONFIG] " + liveMode.UserMessage);
+                return liveMode;
             }
-            
-            if (!SystemMode.CanWriteSettings()) {
-                BootConsole.WriteLine("[CONFIG] Storage not writable");
-                return;
+
+            SettingsSaveResult result = SaveUISettings();
+            if (result.Succeeded) {
+                BootConsole.WriteLine("[CONFIG] Settings write and storage sync completed; reboot restoration is unverified");
+            } else {
+                BootConsole.WriteLine("[CONFIG] " + result.UserMessage);
             }
-            
-            try {
-                // Save UI settings
-                SaveUISettings();
-                BootConsole.WriteLine("[CONFIG] Configuration saved to disk");
-            } catch {
-                BootConsole.WriteLine("[CONFIG] Error saving configuration");
-            }
+            return result;
         }
         
         /// <summary>
@@ -132,26 +140,52 @@ namespace guideXOS.OS {
         /// <summary>
         /// Save UI settings to config file
         /// </summary>
-        private static void SaveUISettings() {
+        private static SettingsSaveResult SaveUISettings() {
+            byte[] existingData = null;
+            byte[] data = null;
+            string existingContent = string.Empty;
+            string content = null;
+            FatOperationResult readResult;
             try {
-                string content = "# guideXOS Configuration\n";
-                content += "icon_size=" + Desktop.IconSize.ToString() + "\n";
-                content += "show_widgets_on_startup=" + (UISettings.ShowWidgetsOnStartup ? "true" : "false") + "\n";
-                content += "enable_fade_animations=" + (UISettings.EnableFadeAnimations ? "true" : "false") + "\n";
-                content += "enable_window_slide_animations=" + (UISettings.EnableWindowSlideAnimations ? "true" : "false") + "\n";
-                content += "enable_auto_background_rotation=" + (UISettings.EnableAutoBackgroundRotation ? "true" : "false") + "\n";
-                content += "background_rotation_interval_minutes=" + UISettings.BackgroundRotationIntervalMinutes.ToString() + "\n";
-                content = SharedFontPreferenceConfig.Append(content,
-                    FontProviderPreference, TrueTypeFontSizePreference);
-                
-                byte[] data = GetBytesFromString(content);
-                File.WriteAllBytes(ConfigFile, data);
-                data.Dispose();
-                content.Dispose();
-                
-                BootConsole.WriteLine("[CONFIG] UI settings saved");
+                readResult = File.TryReadAllBytes(ConfigFile, out existingData);
             } catch {
-                BootConsole.WriteLine("[CONFIG] Error saving UI settings");
+                return SettingsSaveContract.ReadFailed(
+                    FatOperationResult.ReadFailure);
+            }
+            if (readResult == FatOperationResult.Success) {
+                if (existingData == null)
+                    return SettingsSaveContract.ReadFailed(
+                        FatOperationResult.ReadFailure);
+                existingContent = GetStringFromBytes(existingData);
+            } else if (readResult != FatOperationResult.NotFound) {
+                return SettingsSaveContract.ReadFailed(readResult);
+            }
+
+            try {
+                string[] values = new string[] {
+                    Desktop.IconSize.ToString(),
+                    UISettings.ShowWidgetsOnStartup ? "true" : "false",
+                    UISettings.EnableFadeAnimations ? "true" : "false",
+                    UISettings.EnableWindowSlideAnimations ? "true" : "false",
+                    UISettings.EnableAutoBackgroundRotation ? "true" : "false",
+                    UISettings.BackgroundRotationIntervalMinutes.ToString(),
+                    FontProviderPreference == SharedFontProviderKind.TrueType
+                        ? "truetype" : "bitmap",
+                    TrueTypeFontSizePreference.ToString()
+                };
+                content = SharedSettingsConfig.Update(existingContent,
+                    SavedSettingKeys, values);
+                data = GetBytesFromString(content);
+                return SettingsSaveContract.Save(
+                    () => File.TryWriteAllBytes(ConfigFile, data),
+                    () => File.TrySync());
+            } catch {
+                return SettingsSaveContract.SerializationFailed();
+            } finally {
+                if (existingData != null) existingData.Dispose();
+                if (data != null) data.Dispose();
+                if (existingContent != null) existingContent.Dispose();
+                if (content != null) content.Dispose();
             }
         }
 

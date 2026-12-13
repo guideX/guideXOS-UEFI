@@ -26,11 +26,13 @@ namespace guideXOS.FontTests {
             int fileDialogOwnershipFailures =
                 FileDialogPathOwnershipChecks.Run();
             int fonts2Failures = SharedTextFontChecks.Run(fontBytes);
+            int settingsSaveFailures = SettingsSaveContractChecks.Run();
 
             Console.WriteLine("FONTS1 hosted checks: " + _checks +
                               ", failures: " + _failures);
             return _failures == 0 && fonts2Failures == 0 &&
-                fileDialogOwnershipFailures == 0 ? 0 : 1;
+                fileDialogOwnershipFailures == 0 && settingsSaveFailures == 0
+                    ? 0 : 1;
         }
 
         private static void CheckNotificationTrailingGlyph(byte[] fontBytes) {
