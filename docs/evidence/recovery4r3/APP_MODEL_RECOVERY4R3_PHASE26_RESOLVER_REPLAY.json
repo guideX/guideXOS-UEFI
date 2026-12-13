@@ -1,0 +1,70 @@
+{
+  "schema": "APP_MODEL_RECOVERY4R3_PHASE26_RESOLVER_REPLAY/v1",
+  "sourceCommit": "5de2723caa96c9de444f94343b1de99d36215f99",
+  "sourceParent": "a239589403d277adf8d089d714dbfc4e450e0c76",
+  "sourceCommitSignatureStatus": "N (unsigned)",
+  "pinnedRuntimeCommit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "runtimeSourcePath": "src/coreclr/nativeaot/System.Private.CoreLib/src/Internal/Runtime/CompilerHelpers/InteropHelpers.cs",
+  "pinnedGitBlob": "6b246e4ee4567e2ff813bf26de6fbaa89ac2b34e",
+  "pinnedSource": {
+    "bytes": 26960,
+    "sha256": "6C1BEB27D5BEB17A97A5A2B39F149C8131E0A254F7A845EFE7C6E059E0EDED50"
+  },
+  "phase23Input": {
+    "bytes": 27666,
+    "sha256": "0B904E6C5720985A21DE7155D6DDB3DC84D6C8592A0FEDCCC2728395AE9B7274",
+    "construction": "Pinned Git blob converted from LF to CRLF; matches retained Phase 23 CoreLib PDB document checksum."
+  },
+  "builderSource": {
+    "path": "Tools/Phase26/build_phase26_managed_proof.ps1",
+    "gitBlob": "7da058f7001d0d9f1fe9a4335b61d24e39ef282b",
+    "bytes": 55414,
+    "sha256": "3958A2A5287226C85771C28E2CA3C4A2C745F1D4647392FC4AC641201DF16AE3"
+  },
+  "builderCommitPatch": {
+    "artifact": "APP_MODEL_RECOVERY4R3_PHASE26_RESOLVER_BUILDER.patch",
+    "bytes": 8032,
+    "sha256": "284A6482A481A40CA2B55995B24FC625146434656F317D788317776CECC23734"
+  },
+  "transformedSourcePatch": {
+    "artifact": "APP_MODEL_RECOVERY4R3_PHASE26_RESOLVER_SOURCE.patch",
+    "bytes": 2997,
+    "sha256": "857DA632FD276F25E666E130ED224EE10135F7B99BCFD7C1B88FB5FD5EBC980F",
+    "lineEndingsNormalized": true
+  },
+  "isolatedReplay": {
+    "powershellVersion": "7.7.0",
+    "rawBytes": 29051,
+    "rawSha256": "359E88995CDDC5474D2AF5D2189EE1AC0FB8320CAD4E407B8F2D7601EF594EFD",
+    "normalizedLfBytes": 28343,
+    "normalizedLfSha256": "8C741B617DE88C1BED28126D98C96FFA2367EAF73733C0096BB8F43AB35A76CA",
+    "normalizedContentMatchesRecoveredSource": true
+  },
+  "retainedBuild": {
+    "powershellVersion": "7.6.9",
+    "recoveredSourceBytes": 29082,
+    "recoveredSourceSha256": "80FCE44B9B9F31EA8ECE49012A33C9C0988B81795AA0F4E7A2E508D04BD519F1",
+    "phase26PdbSha256": "02CF8873C4CFB432AAF1D405F9C02BBA452CE69E57BEF8CC17C96D9D81FFBADD",
+    "phase26CoreLibDllSha256": "36C86F292B446B129C367DBC5F2F3F04FA7B74E0013DD79931F2C17734525345",
+    "pdbDocumentChecksumMatchesRecoveredSource": true
+  },
+  "phase26ManagedProofBinary": {
+    "sha256": "060FBD8A5DD684584E847E05CF9AEA326299B40C94627A6A1D218D59810D2632",
+    "bytes": 701952,
+    "mapSha256": "04864CC0FDE920B534B74EF79C92162A22825C069C888A306C856A99C7716998",
+    "mapBytes": 1009169,
+    "managedExecution": false,
+    "mapContainsKernel32GetProcAddress": true,
+    "mapContainsKernel32GetProcAddressFixupCell": true
+  },
+  "latestRetainedKernel": {
+    "path": "out/recovery2/kernel-appruntime/kernel.elf",
+    "sha256": "E929BBCDD9CA8D38AFEE59023108F82C223563575590CAAA15C8FF46C1F02D84",
+    "bytes": 4911104,
+    "mapSha256": "965E7C260A3A2DD4C478D42247ECAEB33791B48DF5A517A82C1A48EBCDE8CB01",
+    "buildLogSha256": "64E46213617F9D2F0465FE059BF18325304D63002318CCAE5FF5A999B820D48C",
+    "kernelNativeAotVersion": "7.0.0-alpha.1.22074.1",
+    "sameHashAsCandidateEspKernels": true
+  },
+  "conclusion": "Source-content replay is exact after line-ending normalization. The retained build PDB binds 80FCE... as the actual Phase 26 source bytes. Current Phase 26 resolver dispatch is compiled out under FEATURE_OBJCMARSHAL; no owner approval is recommended for this revision."
+}

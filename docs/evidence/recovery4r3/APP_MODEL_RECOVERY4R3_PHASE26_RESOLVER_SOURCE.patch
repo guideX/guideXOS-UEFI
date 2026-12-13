@@ -1,0 +1,81 @@
+--- a/InteropHelpers.cs
++++ b/InteropHelpers.cs
+@@ -245,6 +245,11 @@
+             return Marshal.PtrToStringAnsi((IntPtr)buffer, (int)Marshal.SysStringByteLen((IntPtr)buffer));
+         }
+ 
++#if TARGET_GUIDEXOS
++        [MethodImpl(MethodImplOptions.InternalCall)]
++        [RuntimeImport("*", "PalGetProcAddress")]
++        private static extern unsafe IntPtr ResolveGuidexosProcAddress(IntPtr module, byte* methodName);
++#endif
+         internal static unsafe IntPtr ResolvePInvoke(MethodFixupCell* pCell)
+         {
+             if (pCell->Target != IntPtr.Zero)
+@@ -256,7 +261,15 @@
+         [MethodImpl(MethodImplOptions.NoInlining)]
+         internal static unsafe IntPtr ResolvePInvokeSlow(MethodFixupCell* pCell)
+         {
++#if TARGET_GUIDEXOS
++            // GUIDEXOS has no Windows TEB/system-error slot. The PAL keeps the
++            // NativeAOT P/Invoke error in the managed thread block, so reading
++            // the Windows Kernel32 import here would recursively resolve the
++            // very cell that is currently being fixed up.
++            int lastSystemError = Marshal.GetLastPInvokeError();
++#else
+             int lastSystemError = Marshal.GetLastSystemError();
++#endif
+ 
+             ModuleFixupCell* pModuleCell = pCell->Module;
+             IntPtr hModule = pModuleCell->Handle;
+@@ -268,7 +281,11 @@
+ 
+             FixupMethodCell(hModule, pCell);
+ 
++#if TARGET_GUIDEXOS
++            Marshal.SetLastPInvokeError(lastSystemError);
++#else
+             Marshal.SetLastSystemError(lastSystemError);
++#endif
+ 
+             return pCell->Target;
+         }
+@@ -290,6 +307,14 @@
+ 
+         internal static unsafe void FixupModuleCell(ModuleFixupCell* pCell)
+         {
++#if TARGET_GUIDEXOS
++            // GUIDEXOS has no host loader or module handle table. The PAL
++            // resolves the bounded native entrypoint name directly, so give
++            // every module cell a stable nonzero sentinel and skip the
++            // Windows/AssemblyLoadContext loader path entirely.
++            Interlocked.CompareExchange(ref pCell->Handle, new IntPtr(1), IntPtr.Zero);
++            return;
++#else
+             string moduleName = GetModuleName(pCell);
+ 
+             uint dllImportSearchPath = 0;
+@@ -336,6 +361,7 @@
+                 // Some other thread won the race to fix it up.
+                 FreeLibrary(hModule);
+             }
++#endif
+         }
+ 
+         internal static unsafe void FixupMethodCell(IntPtr hModule, MethodFixupCell* pCell)
+@@ -344,6 +370,15 @@
+             IntPtr pTarget;
+ 
+ #if FEATURE_OBJCMARSHAL
++
++#if TARGET_GUIDEXOS
++            pTarget = ResolveGuidexosProcAddress(hModule, methodName);
++            if (pTarget != IntPtr.Zero)
++            {
++                pCell->Target = pTarget;
++                return;
++            }
++#endif
+ #pragma warning disable CA1416
+             if (pCell->IsObjectiveCMessageSend && ObjectiveCMarshal.TryGetGlobalMessageSendCallback(pCell->ObjectiveCMessageSendFunction, out pTarget))
+             {
