@@ -2,7 +2,7 @@
 param(
     [string]$SourceRoot = '',
     [string]$OutputRoot = '',
-    [string]$BuildTarget = 'Runtime.WorkstationGC',
+    [string]$BuildTarget = 'Runtime.WorkstationGC bootstrapper Runtime.VxsortDisabled standalonegc-disabled zlibstatic.lib',
     [switch]$ConfigureOnly
 )
 
@@ -48,7 +48,12 @@ finally { Pop-Location }
 $buildDir = $buildDirectory
 $compileCommands = Join-Path $buildDir 'compile_commands.json'
 $entries = @()
-if (Test-Path -LiteralPath $compileCommands -PathType Leaf) { $entries = @(Get-Content -LiteralPath $compileCommands -Raw | ConvertFrom-Json) }
+if (Test-Path -LiteralPath $compileCommands -PathType Leaf) {
+    # Assign the parsed JSON array directly. Windows PowerShell 5.1 emits a
+    # top-level JSON array as one pipeline object, which an outer @() counts as
+    # a single entry and then hides its fields from Where-Object.
+    $entries = ConvertFrom-Json -InputObject (Get-Content -LiteralPath $compileCommands -Raw)
+}
 $record = [ordered]@{
     schema = 1
     generatedBy = 'Tools/Phase22/build_guidexos_native_runtime.ps1'

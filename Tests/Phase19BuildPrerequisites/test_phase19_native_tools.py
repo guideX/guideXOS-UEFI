@@ -80,6 +80,14 @@ class Phase19NativeToolsTests(unittest.TestCase):
         lock = json.loads((AUDIT_DIR / "runtime-pack.lock.json").read_text(encoding="utf-8"))
         self.assertEqual(lock["nativeToolchain"]["msvcToolsVersion"], "14.52.37025")
         self.assertEqual(lock["nativeToolchain"]["windowsSdkVersion"], "10.0.26100.0")
+        hashes = [item["sha256"] for item in lock["nativeToolchain"]["lockedFiles"]]
+        self.assertTrue(all(len(value) == 64 and all(char in "0123456789ABCDEF" for char in value) for value in hashes))
+        lib_hash = next(
+            item["sha256"]
+            for item in lock["nativeToolchain"]["lockedFiles"]
+            if item["relativePath"] == "bin/Hostx64/x64/lib.exe"
+        )
+        self.assertEqual(lib_hash, "C691EBED32B6A69B0EEED3138CA3CCBCEB43DAEABC951E249FB075EBAB463ACF")
         self.assertIn("Get-PinnedNativeToolchain $lock.nativeToolchain", self.source)
         self.assertIn("--stock-import-lock", self.source)
 
