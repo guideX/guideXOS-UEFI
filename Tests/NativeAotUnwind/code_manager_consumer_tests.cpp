@@ -390,6 +390,14 @@ int main(int argc, char** argv)
         auto* base = image.bytes.data();
         auto* manager = new CoffNativeCodeManager(reinterpret_cast<uintptr_t>(base),
             base + image.codeStartRva, image.codeSize, image.functions, image.functionCount, nullptr, 0);
+        MethodInfo outsideRangeInfo{};
+        Require(!manager->CoffNativeCodeManager::FindMethodInfo(
+                    base + image.codeStartRva - 1, &outsideRangeInfo),
+                "COFF manager accepted a control PC before the managed-code range");
+        Require(!manager->CoffNativeCodeManager::FindMethodInfo(
+                    base + image.codeStartRva + image.codeSize, &outsideRangeInfo),
+                "COFF manager accepted the exclusive managed-code range end");
+        std::cout << "LOOKUP boundaries=outside_rejected\n";
 
         const uint64_t preferredBase = manager ? reinterpret_cast<const IMAGE_NT_HEADERS64*>(base +
             reinterpret_cast<const IMAGE_DOS_HEADER*>(base)->e_lfanew)->OptionalHeader.ImageBase : 0;

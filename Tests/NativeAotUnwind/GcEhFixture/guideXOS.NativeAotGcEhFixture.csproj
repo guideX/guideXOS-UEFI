@@ -33,6 +33,7 @@
   <ItemGroup>
     <LinkerArg Include="/base:0x0000401000000000" />
     <LinkerArg Include="/fixed" />
+    <LinkerArg Include="/MAP:&quot;$(Phase23LinkMap)&quot;" Condition="'$(RuntimeIdentifier)' == 'win-x64' and '$(Phase23LinkMap)' != ''" />
     <PackageReference Include="Microsoft.DotNet.ILCompiler" Version="9.0.0" />
 <NativeLibrary Include="$(Phase23R4SyscallObject)" Condition="'$(Phase23R4SyscallObject)' != ''" />
   </ItemGroup>

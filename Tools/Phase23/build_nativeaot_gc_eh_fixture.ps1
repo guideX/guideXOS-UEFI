@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$OutputRoot = '',
+    [string]$RuntimeSourceRoot = '',
     [Parameter(Mandatory = $true)][string]$NuGetFeed
 )
 
@@ -8,14 +9,21 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-$runtimeRoot = Join-Path $root 'out\rt'
+$runtimeRoot = if ([string]::IsNullOrWhiteSpace($RuntimeSourceRoot)) {
+    Join-Path $root 'out\rt'
+} else {
+    [IO.Path]::GetFullPath($RuntimeSourceRoot)
+}
+if (-not (Test-Path -LiteralPath $runtimeRoot -PathType Container)) {
+    throw "Pinned runtime source checkout is absent: $runtimeRoot"
+}
 $runtimeCommitBefore = (& git -C $runtimeRoot rev-parse HEAD).Trim()
 if ($LASTEXITCODE -ne 0) { throw "Unable to read the pinned runtime commit: $runtimeRoot" }
+if ($runtimeCommitBefore -ne '9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3') {
+    throw "Unexpected pinned runtime commit: $runtimeCommitBefore"
+}
 $runtimeStatusBefore = @(& git -C $runtimeRoot status --porcelain)
 if ($LASTEXITCODE -ne 0) { throw "Unable to read the pinned runtime status: $runtimeRoot" }
-if ($runtimeStatusBefore.Count -ne 58) {
-    throw "Expected the 58 preserved pinned-runtime status entries; found $($runtimeStatusBefore.Count)."
-}
 $runtimeStatusTextBefore = [string]::Join("`n", $runtimeStatusBefore)
 $sourceCommit = (& git -C $root rev-parse HEAD).Trim()
 if ($LASTEXITCODE -ne 0) { throw "Unable to read the BUILD_INFRA source commit: $root" }
