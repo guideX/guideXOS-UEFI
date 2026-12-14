@@ -198,11 +198,7 @@ namespace guideXOS.DefaultApps {
                     return true;
 
                 case InstallStep.FormatWarning:
-                    // Start installation
-                    _installInProgress = true;
-                    _installProgress = 0;
-                    StartInstallation();
-                    return true;
+                    return StartInstallation();
 
                 case InstallStep.Complete:
                     Visible = false;
@@ -211,13 +207,14 @@ namespace guideXOS.DefaultApps {
             return true;
         }
 
-        private void StartInstallation() {
-            _statusMessage = "Installing guideXOS...";
-            // Reset phases
-            _didPartition = false;
-            _didFormat = false;
-            _didCopyFiles = false;
-            _didBootloader = false;
+        private bool StartInstallation() {
+            // The legacy implementation below writes an MBR and formats raw
+            // device offsets without GPT partition discovery or a stable
+            // disposable-image identity. Keep the UI fail-closed until a
+            // native UEFI path can prove both the target and mounted root.
+            _installInProgress = false;
+            _statusMessage = "Installation blocked: native UEFI disk identity, GPT partition access, and writable root mounting are not implemented. No disk was written.";
+            return false;
         }
 
         public override void OnDraw() {
@@ -350,36 +347,22 @@ namespace guideXOS.DefaultApps {
         private void DrawPartitionSetupStep() {
             int contentY = Y + 100;
 
-            WindowManager.font.DrawString(X + Pad, contentY, "Partition Configuration");
+            WindowManager.font.DrawString(X + Pad, contentY, "UEFI Installation Readiness");
             contentY += 40;
 
             if (_selectedDiskIndex >= 0 && _selectedDiskIndex < _availableDisks.Count) {
                 var disk = _availableDisks[_selectedDiskIndex];
 
                 string[] lines = new string[] {
-                    "The installer will create the following partitions:",
+                    "The existing disk workflow is BIOS/MBR only and is disabled.",
                     "",
-                    $"Disk: {disk.Name}",
-                    $"Total Size: {FormatSize(disk.TotalSectors * (disk.BytesPerSector == 0 ? 512UL : disk.BytesPerSector))}",
+                    $"Selected device: {disk.Name}",
+                    $"Reported capacity: {FormatSize(disk.TotalSectors * (disk.BytesPerSector == 0 ? 512UL : disk.BytesPerSector))}",
                     "",
-                    "Partition Layout (editable):",
-                    $"  - Boot Partition (FAT32) - {_bootPartitionMB} MB",
-                    $"  - System Partition ({_systemFs}) - Remaining space",
+                    "This build cannot identify an authorized disposable image by",
+                    "its backing path, parse GPT partitions, or mount a writable root.",
                     "",
-                    "Adjustments:",
-                    "  [+/-] Increase/Decrease boot size (64 MB - 1024 MB)",
-                    "  [Space] Toggle system filesystem (EXT2/EXT3/EXT4)",
-                    "",
-                    "The boot partition will contain:",
-                    "  - Bootloader (GRUB)",
-                    "  - Kernel image",
-                    "",
-                    "The system partition will contain:",
-                    "  - System files",
-                    "  - Applications",
-                    "  - User data",
-                    "",
-                    "Click Next to continue."
+                    "No partition, filesystem, or file-copy operation will run."
                 };
 
                 for (int i = 0; i < lines.Length; i++) {
@@ -392,40 +375,21 @@ namespace guideXOS.DefaultApps {
         private void DrawFormatWarningStep() {
             int contentY = Y + 100;
 
-            WindowManager.font.DrawString(X + Pad, contentY, "WARNING: Data Will Be Erased");
+            WindowManager.font.DrawString(X + Pad, contentY, "Native UEFI Installation Is Unavailable");
             contentY += 50;
 
-            if (_selectedDiskIndex >= 0 && _selectedDiskIndex < _availableDisks.Count) {
-                var disk = _availableDisks[_selectedDiskIndex];
+            string[] lines = new string[] {
+                "This build cannot safely prepare or install to a disk.",
+                "",
+                "The legacy path writes BIOS/MBR data and does not verify",
+                "GPT partitions, the authorized backing image, or a writable root.",
+                "",
+                "No disk will be modified. Use Back to leave this screen."
+            };
 
-                string[] lines = new string[] {
-                    "The following disk will be formatted:",
-                    "",
-                    $"  {disk.Name}",
-                    $"  Size: {FormatSize(disk.TotalSectors * (disk.BytesPerSector == 0 ? 512UL : disk.BytesPerSector))}",
-                    "",
-                    "ALL DATA ON THIS DISK WILL BE PERMANENTLY DELETED!",
-                    "",
-                    "This includes:",
-                    "  - All files and folders",
-                    "  - Any existing operating systems",
-                    "  - All personal data",
-                    "  - All applications and programs",
-                    "",
-                    "This action CANNOT be undone!",
-                    "",
-                    "Make sure you have:",
-                    "  * Backed up all important data",
-                    "  * Selected the correct disk",
-                    "  * Saved any work in progress",
-                    "",
-                    "Click Next to begin installation, or Back to change settings."
-                };
-
-                for (int i = 0; i < lines.Length; i++) {
-                    WindowManager.font.DrawString(X + Pad, contentY, lines[i], Width - Pad * 2, WindowManager.font.FontSize);
-                    contentY += WindowManager.font.FontSize + 6;
-                }
+            for (int i = 0; i < lines.Length; i++) {
+                WindowManager.font.DrawString(X + Pad, contentY, lines[i], Width - Pad * 2, WindowManager.font.FontSize);
+                contentY += WindowManager.font.FontSize + 6;
             }
         }
 
@@ -684,7 +648,7 @@ namespace guideXOS.DefaultApps {
             _btnNextX = X + Width - Pad - BtnW;
             _btnNextY = btnY;
             string nextLabel = _currentStep == (int)InstallStep.Complete ? "Finish" :
-                              _currentStep == (int)InstallStep.FormatWarning ? "Install" : "Next";
+                              _currentStep == (int)InstallStep.FormatWarning ? "Blocked" : "Next";
             bool nextEnabled = _currentStep != (int)InstallStep.Installing;
             DrawButton(_btnNextX, _btnNextY, BtnW, BtnH, nextLabel, nextEnabled);
 

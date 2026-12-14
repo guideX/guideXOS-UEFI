@@ -1,21 +1,18 @@
-using guideXOS.FS;
-using guideXOS.Kernel.Drivers;
-using System;
-
 namespace guideXOS.OS {
     /// <summary>
     /// System Mode Detection - determines if OS is running in LiveMode or Installed Mode
-    /// LiveMode: Running from USB/CD/Read-only media - settings cannot be saved
-    /// Installed: Running from hard drive - settings are persisted
+    /// Until the bootloader provides verified boot-device provenance and the
+    /// kernel mounts a writable root volume, the only safe classification is
+    /// LiveMode. A configuration file in the ramdisk is not installation proof.
     /// </summary>
     internal static class SystemMode {
         private static bool _isLiveMode = true;
         private static bool _detected = false;
-        private static string _bootDevice = "ramdisk";
+        private const string LiveBootDevice = "ramdisk";
+        private static string _bootDevice = LiveBootDevice;
         
         /// <summary>
-        /// True if running from USB/CD/read-only media (no persistent storage)
-        /// False if installed to hard drive (can save settings)
+        /// True until the boot path and a writable installed root are verified.
         /// </summary>
         public static bool IsLiveMode {
             get {
@@ -27,7 +24,7 @@ namespace guideXOS.OS {
         }
         
         /// <summary>
-        /// Boot device identifier (ramdisk, /dev/sda2, etc.)
+        /// Verified installed root identity, or the safe LiveMode fallback.
         /// </summary>
         public static string BootDevice => _bootDevice;
         
@@ -38,42 +35,15 @@ namespace guideXOS.OS {
         public static void DetectMode() {
             if (_detected) return;
             
-            try {
-                // Check for boot configuration file
-                if (File.Exists("/boot/config.txt")) {
-                    // Boot config exists - system is installed
-                    _isLiveMode = false;
-                    _bootDevice = "/dev/sda2"; // default system partition
-                    BootConsole.WriteLine($"[BOOT] System Mode: Installed ({_bootDevice})");
-                } else {
-                    // No boot config - running from ramdisk (LiveMode)
-                    _isLiveMode = true;
-                    _bootDevice = "ramdisk";
-                    BootConsole.WriteLine("[BOOT] System Mode: LiveMode (USB/CD)");
-                }
-            } catch {
-                // On any error, assume LiveMode (safer default)
-                _isLiveMode = true;
-                _bootDevice = "ramdisk";
-                BootConsole.WriteLine("[BOOT] System Mode: LiveMode (detection failed)");
-            }
-            
+            // BootInfo currently carries no EFI boot-device identity, and the
+            // kernel mounts only the loader-provided ramdisk as File.Instance.
+            // Keep settings in LiveMode until both facts are represented and
+            // verified by the boot/storage path.
+            _isLiveMode = true;
+            _bootDevice = LiveBootDevice;
+            BootConsole.WriteLine(
+                "[BOOT] System Mode: LiveMode (installed root not verified)");
             _detected = true;
         }
-        
-        /// <summary>
-        /// Force LiveMode setting (for testing)
-        /// </summary>
-        public static void ForceLiveMode(bool liveMode) {
-            _isLiveMode = liveMode;
-            _detected = true;
-            if (liveMode) {
-                _bootDevice = "ramdisk";
-                BootConsole.WriteLine("[BOOT] System Mode: Forced LiveMode");
-            } else {
-                BootConsole.WriteLine("[BOOT] System Mode: Forced Installed");
-            }
-        }
-        
     }
 }
