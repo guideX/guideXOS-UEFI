@@ -1,0 +1,22 @@
+{
+  "schema": "APP_MODEL_RECOVERY4R5_PHASE26_RESOLVER_REPLAY/v1",
+  "transformVersion": "phase26-resolver-correction-v2",
+  "runtimeCommit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "sourcePath": "src/coreclr/nativeaot/System.Private.CoreLib/src/Internal/Runtime/CompilerHelpers/InteropHelpers.cs",
+  "pinnedGitBlobSha1": "6b246e4ee4567e2ff813bf26de6fbaa89ac2b34e",
+  "pinnedSourceSha256": "6C1BEB27D5BEB17A97A5A2B39F149C8131E0A254F7A845EFE7C6E059E0EDED50",
+  "phase23InputSha256": "0B904E6C5720985A21DE7155D6DDB3DC84D6C8592A0FEDCCC2728395AE9B7274",
+  "phase23InputBytes": 27666,
+  "transformInstructionsSha256": "2644DD4080365786ACA2F3E4F3970CB074C0D8BE6F317909366F2B9540BBE304",
+  "correctedSourceSha256": "C257C30E1D8EF76508F200421F775B9C8C54CCABCD8F8F9CC82542E4D4623D4D",
+  "correctedSourceBytes": 29959,
+  "correctionPatchSha256": "AA00E3ABF1D9424A7750160B04A41FE6A2B0C78B3B66FAF89CC001CA297C0BBC",
+  "correctionPatchBytes": 4922,
+  "stableOutputInventory": [
+    "InteropHelpers.phase23-input.cs",
+    "InteropHelpers.phase26-resolver-v2.cs",
+    "InteropHelpers.phase26-resolver-v2.patch",
+    "replay.json"
+  ],
+  "sourceVerified": true
+}

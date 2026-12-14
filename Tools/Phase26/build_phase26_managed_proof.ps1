@@ -7,6 +7,8 @@ param(
     [string]$PalSource = '',
     [string]$ShimSource = '',
     [string]$SyscallSource = '',
+    [string]$RuntimeSourceRoot = '',
+    [string]$RuntimeDotnetPath = '',
     [string[]]$ProjectProperties = @()
 )
 
@@ -21,6 +23,8 @@ if ([string]::IsNullOrWhiteSpace($ProjectPath)) { $ProjectPath = Join-Path $root
 if ([string]::IsNullOrWhiteSpace($PalSource)) { $PalSource = Join-Path $PSScriptRoot 'guidexos_phase26_pal_contract.cpp' }
 if ([string]::IsNullOrWhiteSpace($ShimSource)) { $ShimSource = Join-Path $PSScriptRoot 'guidexos_link_shim.cpp' }
 if ([string]::IsNullOrWhiteSpace($SyscallSource)) { $SyscallSource = Join-Path $PSScriptRoot 'guidexos_phase26_syscall.asm' }
+if ([string]::IsNullOrWhiteSpace($RuntimeSourceRoot)) { $RuntimeSourceRoot = Join-Path $root 'out\rt' }
+$RuntimeSourceRoot = (Resolve-Path -LiteralPath $RuntimeSourceRoot).Path
 
 $findVcVarsHelper = Join-Path $root 'Tools\Find-VcVars64.ps1'
 if (-not (Test-Path -LiteralPath $findVcVarsHelper -PathType Leaf)) {
@@ -114,14 +118,24 @@ function New-Phase26CompilerBatch([string]$Name, [string]$CompileCommand, [switc
     return $batchPath
 }
 
+function Use-SelectedPhase26Compiler([string]$CompileCommand) {
+    $recordedCompiler = [regex]::Match($CompileCommand, '^(?<path>\S*cl\.exe)(?<spacing>\s+)', [Text.RegularExpressions.RegexOptions]::IgnoreCase)
+    if (-not $recordedCompiler.Success) { throw 'The recorded native compile command has no leading cl.exe path.' }
+    $recordedRuntimeRoot = (Resolve-Path -LiteralPath (Join-Path $root 'out\rt')).Path
+    $CompileCommand = $CompileCommand.Replace($recordedRuntimeRoot, $runtimeSourceRoot)
+    $replacement = '"' + $compiler.FullName + '"' + $recordedCompiler.Groups['spacing'].Value
+    return $replacement + $CompileCommand.Substring($recordedCompiler.Length)
+}
+
 # Phase 23 intentionally carried the stock NativeAOT CoreLib.  GUIDEXOS has no
 # Windows TEB/system-error slot, so the first P/Invoke-cell fixup would call
 # back into its own unresolved Kernel32.GetLastError cell.  Build the pinned
 # NativeAOT CoreLib from the runtime source with the TARGET_GUIDEXOS resolver
 # adaptation enabled; this keeps the managed resolver and its PAL closure
 # source-derived and auditable.
-$runtimeSourceRoot = Join-Path $root 'out\rt'
-$runtimeDotnet = Join-Path $runtimeSourceRoot '.dotnet\dotnet.exe'
+$runtimeSourceRoot = $RuntimeSourceRoot
+if ([string]::IsNullOrWhiteSpace($RuntimeDotnetPath)) { $RuntimeDotnetPath = Join-Path $runtimeSourceRoot '.dotnet\dotnet.exe' }
+$runtimeDotnet = (Resolve-Path -LiteralPath $RuntimeDotnetPath).Path
 $bundledPythonDirectory = Join-Path $env:USERPROFILE '.cache\codex-runtimes\codex-primary-runtime\dependencies\python'
 $nativePathEntries = @([Environment]::GetEnvironmentVariable('Path') -split ';' | Where-Object { -not [string]::IsNullOrWhiteSpace($_) })
 $requiredNativePathEntries = @(
@@ -296,12 +310,12 @@ if (-not $gcEnvironmentText.Contains($gcEnvironmentOld)) {
 [IO.File]::WriteAllText($gcEnvironmentSource,
     $gcEnvironmentText.Replace($gcEnvironmentOld, $gcEnvironmentNew),
     [Text.UTF8Encoding]::new($false))
-$gcCompileCommandsPath = Join-Path $root 'out\rt\artifacts\obj\coreclr\guidexos.x64.Release\compile_commands.json'
+$gcCompileCommandsPath = Join-Path $runtimeSourceRoot 'artifacts\obj\coreclr\guidexos.x64.Release\compile_commands.json'
 if (-not (Test-Path -LiteralPath $gcCompileCommandsPath -PathType Leaf)) {
     throw 'The pinned GUIDEXOS GC compile command record is absent.'
 }
 $gcCompileEntries = Get-Content -LiteralPath $gcCompileCommandsPath -Raw | ConvertFrom-Json
-$windowsCompileCommandsPath = Join-Path $root 'out\rt\artifacts\obj\coreclr\windows.x64.Release\compile_commands.json'
+$windowsCompileCommandsPath = Join-Path $runtimeSourceRoot 'artifacts\obj\coreclr\windows.x64.Release\compile_commands.json'
 if (-not (Test-Path -LiteralPath $windowsCompileCommandsPath -PathType Leaf)) {
     throw 'The pinned Windows NativeAOT compile command record is absent.'
 }
@@ -311,7 +325,7 @@ $gcCompileEntry = @($gcCompileEntries | Where-Object {
     ([string]$_.command) -match 'Runtime\.WorkstationGC'
 }) | Select-Object -First 1
 if ($null -eq $gcCompileEntry) { throw 'The release Runtime.WorkstationGC GUIDEXOS GC compile command is absent.' }
-$gcCompileCommand = [string]$gcCompileEntry.command
+$gcCompileCommand = Use-SelectedPhase26Compiler ([string]$gcCompileEntry.command)
 $gcStockSource = ([string]$gcCompileEntry.file).Replace('/', '\')
 $gcCompileCommand = $gcCompileCommand.Replace($gcStockSource, $gcEnvironmentSource)
 $gcEnvironmentObject = Join-Path $work 'gcenv.guidexos.phase26.obj'
@@ -345,7 +359,7 @@ $startupCompileEntry = @($gcCompileEntries | Where-Object {
     ([string]$_.command) -match 'Runtime\.WorkstationGC'
 }) | Select-Object -First 1
 if ($null -eq $startupCompileEntry) { throw 'The release NativeAOT startup compile command is absent.' }
-$startupCompileCommand = [string]$startupCompileEntry.command
+$startupCompileCommand = Use-SelectedPhase26Compiler ([string]$startupCompileEntry.command)
 $startupStockSource = ([string]$startupCompileEntry.file).Replace('/', '\')
 $startupCompileCommand = $startupCompileCommand.Replace($startupStockSource, $startupSource)
 $startupObject = Join-Path $work 'startup.phase26.obj'
@@ -371,7 +385,7 @@ $gcHelpersCompileEntry = @($gcCompileEntries | Where-Object {
     ([string]$_.command) -match 'Runtime\.WorkstationGC'
 }) | Select-Object -First 1
 if ($null -eq $gcHelpersCompileEntry) { throw 'The release NativeAOT GC helper compile command is absent.' }
-$gcHelpersCompileCommand = [string]$gcHelpersCompileEntry.command
+$gcHelpersCompileCommand = Use-SelectedPhase26Compiler ([string]$gcHelpersCompileEntry.command)
 $gcHelpersStockSource = ([string]$gcHelpersCompileEntry.file).Replace('/', '\')
 $gcHelpersCompileCommand = $gcHelpersCompileCommand.Replace($gcHelpersStockSource, $gcHelpersSource)
 $gcHelpersObject = Join-Path $work 'GCHelpers.phase26.obj'
@@ -399,7 +413,7 @@ $stackIteratorCompileEntry = @($gcCompileEntries | Where-Object {
     ([string]$_.command) -match 'Runtime\.WorkstationGC'
 }) | Select-Object -First 1
 if ($null -eq $stackIteratorCompileEntry) { throw 'The release NativeAOT stack-frame iterator compile command is absent.' }
-$stackIteratorCompileCommand = [string]$stackIteratorCompileEntry.command
+$stackIteratorCompileCommand = Use-SelectedPhase26Compiler ([string]$stackIteratorCompileEntry.command)
 $stackIteratorStockSource = ([string]$stackIteratorCompileEntry.file).Replace('/', '\')
 $stackIteratorCompileCommand = $stackIteratorCompileCommand.Replace($stackIteratorStockSource, $stackIteratorSource)
 $stackIteratorObject = Join-Path $work 'StackFrameIterator.phase26.obj'
@@ -427,7 +441,7 @@ $runtimeInstanceCompileEntry = @($gcCompileEntries | Where-Object {
     ([string]$_.command) -match 'Runtime\.WorkstationGC'
 }) | Select-Object -First 1
 if ($null -eq $runtimeInstanceCompileEntry) { throw 'The release NativeAOT runtime-instance compile command is absent.' }
-$runtimeInstanceCompileCommand = [string]$runtimeInstanceCompileEntry.command
+$runtimeInstanceCompileCommand = Use-SelectedPhase26Compiler ([string]$runtimeInstanceCompileEntry.command)
 $runtimeInstanceStockSource = ([string]$runtimeInstanceCompileEntry.file).Replace('/', '\')
 $runtimeInstanceCompileCommand = $runtimeInstanceCompileCommand.Replace($runtimeInstanceStockSource, $runtimeInstanceSource)
 $runtimeInstanceObject = Join-Path $work 'RuntimeInstance.phase26.obj'
@@ -455,7 +469,7 @@ $coffNativeCodeManagerCompileEntry = @($windowsCompileEntries | Where-Object {
     ([string]$_.command) -match 'Runtime\.WorkstationGC'
 }) | Select-Object -First 1
 if ($null -eq $coffNativeCodeManagerCompileEntry) { throw 'The release NativeAOT COFF code-manager compile command is absent.' }
-$coffNativeCodeManagerCompileCommand = [string]$coffNativeCodeManagerCompileEntry.command
+$coffNativeCodeManagerCompileCommand = Use-SelectedPhase26Compiler ([string]$coffNativeCodeManagerCompileEntry.command)
 $coffNativeCodeManagerStockSource = ([string]$coffNativeCodeManagerCompileEntry.file).Replace('/', '\')
 $coffNativeCodeManagerCompileCommand = $coffNativeCodeManagerCompileCommand.Replace($coffNativeCodeManagerStockSource, $coffNativeCodeManagerSource)
 $coffNativeCodeManagerObject = Join-Path $work 'CoffNativeCodeManager.phase26.obj'

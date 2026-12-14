@@ -1,0 +1,23 @@
+{
+  "schema": "APP_MODEL_RECOVERY4R5_PHASE26_QUALIFICATION/v1",
+  "runtimeCommit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "runtimeSourceRoot": "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5\\qualification-robocopy\\runtime-source",
+  "phase23PackManifestSha256": "B08E816F93048C282CA5F48C80D4EDA29EECFE778FA500D257352E31D485FDD7",
+  "phase23PackFiles": 887,
+  "phase23PackBytes": 466562707.0,
+  "transformInstructionsSha256": "2644DD4080365786ACA2F3E4F3970CB074C0D8BE6F317909366F2B9540BBE304",
+  "correctedCoreLibSourceSha256": "C257C30E1D8EF76508F200421F775B9C8C54CCABCD8F8F9CC82542E4D4623D4D",
+  "buildRecordSha256": "F984D6B0ABE605C66E3FAE9346A640454820D1EB04A2EB04F732FB56BEE501E2",
+  "buildRecord": "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5\\qualification-build3\\managed-proof\\phase26-managed-proof-build.json",
+  "buildLog": "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5\\qualification-build3\\phase26-build.log",
+  "sourceChanges": [
+    {
+      "path": "coreclr\\nativeaot\\System.Private.CoreLib\\src\\Internal\\Runtime\\CompilerHelpers\\InteropHelpers.cs",
+      "change": "modified",
+      "beforeSha256": "80FCE44B9B9F31EA8ECE49012A33C9C0988B81795AA0F4E7A2E508D04BD519F1",
+      "afterSha256": "C257C30E1D8EF76508F200421F775B9C8C54CCABCD8F8F9CC82542E4D4623D4D"
+    }
+  ],
+  "managedExecution": false,
+  "targetBuildExitCode": 0
+}

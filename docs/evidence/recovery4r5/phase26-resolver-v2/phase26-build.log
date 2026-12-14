@@ -1,0 +1,109 @@
+
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+
+  ILLink.RoslynAnalyzer -> D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5\qualification-robocopy\runtime-source\artifacts\bin\ILLink.RoslynAnalyzer\x64\Release\netstandard2.0\ILLink.RoslynAnalyzer.dll
+  ILLink.CodeFixProvider -> D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5\qualification-robocopy\runtime-source\artifacts\bin\ILLink.CodeFixProvider\x64\Release\netstandard2.0\ILLink.CodeFixProvider.dll
+  Mono.Linker -> D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5\qualification-robocopy\runtime-source\artifacts\bin\Mono.Linker\ref\x64\Release\net9.0\illink.dll
+  Mono.Linker -> D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5\qualification-robocopy\runtime-source\artifacts\bin\Mono.Linker\x64\Release\net9.0\illink.dll
+  ILLink.Tasks -> D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5\qualification-robocopy\runtime-source\artifacts\bin\ILLink.Tasks\x64\Release\net9.0\ILLink.Tasks.dll
+  System.Private.CoreLib.Generators -> D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5\qualification-robocopy\runtime-source\artifacts\bin\System.Private.CoreLib.Generators\x64\Release\netstandard2.0\System.Private.CoreLib.Generators.dll
+  Microsoft.Interop.SourceGeneration -> D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5\qualification-robocopy\runtime-source\artifacts\bin\Microsoft.Interop.SourceGeneration\x64\Release\netstandard2.0\Microsoft.Interop.SourceGeneration.dll
+  LibraryImportGenerator -> D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5\qualification-robocopy\runtime-source\artifacts\bin\LibraryImportGenerator\x64\Release\netstandard2.0\Microsoft.Interop.LibraryImportGenerator.dll
+  System.Private.CoreLib -> D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5\qualification-robocopy\runtime-source\artifacts\bin\System.Private.CoreLib\ref\x64\Release\net9.0\System.Private.CoreLib.dll
+  System.Private.CoreLib -> D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5\qualification-build3\phase26-runtime-pack\_phase26-build\corelib-output\aotsdk\System.Private.CoreLib.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:27.28
+compiler=C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\cl.exe
+compilerVersion=14.52.37032.0
+vcvars=C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\Build\vcvars64.bat
+windowsSdkVersion=10.0.26100.0
+INCLUDE=C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\include;C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\ATLMFC\include;C:\Program Files\Microsoft Visual Studio\18\Community\VC\Auxiliary\VS\include;C:\Program Files (x86)\Windows Kits\10\include\10.0.26100.0\ucrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\um;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\shared;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\winrt;C:\Program Files (x86)\Windows Kits\10\\include\10.0.26100.0\\cppwinrt;C:\Program Files (x86)\Windows Kits\NETFXSDK\4.8\include\um
+WindowsSdkDir=C:\Program Files (x86)\Windows Kits\10\
+UCRTVersion=10.0.26100.0
+C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\cl.exe
+gcenv.guidexos.cpp
+startup.cpp
+GCHelpers.cpp
+StackFrameIterator.cpp
+RuntimeInstance.cpp
+CoffNativeCodeManager.cpp
+guidexos_phase26_pal_contract.cpp
+guidexos_link_shim.cpp
+  Determining projects to restore...
+D:\dev\guideXOSUEFI_APP_MODEL\UserManagedProof\guideXOS.UserManagedProof.csproj : warning NU1903: Package 'Microsoft.DotNet.ILCompiler' 9.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-p3jp-9v83-76w9
+  Restored D:\dev\guideXOSUEFI_APP_MODEL\UserManagedProof\guideXOS.UserManagedProof.csproj (in 2.16 sec).
+D:\dev\guideXOSUEFI_APP_MODEL\UserManagedProof\guideXOS.UserManagedProof.csproj : warning NU1903: Package 'Microsoft.DotNet.ILCompiler' 9.0.0 has a known high severity vulnerability, https://github.com/advisories/GHSA-p3jp-9v83-76w9
+  guideXOS.UserManagedProof -> D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5\qualification-build3\managed-proof\bin\guideXOS.UserManagedProof.dll
+D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5\qualification-build3\managed-proof\packages-cache\microsoft.dotnet.ilcompiler\9.0.0\build\Microsoft.DotNet.ILCompiler.SingleEntry.targets(57,5): warning : Delete explicit 'Microsoft.DotNet.ILCompiler' package reference in your project file to avoid versioning problems. [D:\dev\guideXOSUEFI_APP_MODEL\UserManagedProof\guideXOS.UserManagedProof.csproj]
+  Generating native code
+Runtime.WorkstationGC.lib(gcwks.cpp.obj) : warning LNK4210: .CRT section exists; there may be unhandled static initializers or terminators [D:\dev\guideXOSUEFI_APP_MODEL\UserManagedProof\guideXOS.UserManagedProof.csproj]
+  guideXOS.UserManagedProof -> D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5\qualification-build3\managed-proof\publish\
+{
+    "schema":  1,
+    "generatedBy":  "Tools/Phase23/build_user_managed_proof.ps1",
+    "target":  "guidexos-x64",
+    "targetOs":  "guidexos",
+    "packManifest":  "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5\\qualification-build3\\phase26-runtime-pack\\guidexos-runtime-pack.manifest.json",
+    "packageFeed":  "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5\\qualification-build3\\phase26-runtime-pack\\packages",
+    "linker":  "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+    "libraryCreator":  "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\lib.exe",
+    "project":  "D:\\dev\\guideXOSUEFI_APP_MODEL\\UserManagedProof\\guideXOS.UserManagedProof.csproj",
+    "artifact":  {
+                     "path":  "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5\\qualification-build3\\managed-proof\\publish\\guideXOS.UserManagedProof.exe",
+                     "length":  704512,
+                     "sha256":  "74414F20F807848F45981F4E3EB83F96B7C121CC177A02DA53E61C6B62C5D99E"
+                 },
+    "nativeIntermediateOutput":  "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5\\qualification-build3\\managed-proof\\obj\\",
+    "restoreSources":  [
+                           "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5\\qualification-build3\\phase26-runtime-pack\\packages"
+                       ],
+    "fallback":  "forbidden: win-x64",
+    "managedExecution":  false
+}
+Wrote D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5\qualification-build3\managed-proof\user-managed-proof-build.json
+PHASE26_MANAGED_RANGE_PATCH_START_RVA=0x41000
+PHASE26_MANAGED_RANGE_PATCH_END_RVA=0x7808B
+PHASE26_TLS_VECTOR_ADAPTER_OFFSET=0x6D9A
+PHASE26_TLS_VECTOR_ADAPTER_SHA256=9AE4C37508EE83E144E300C75AD4CFDC25DA7F214E2192B9E2840D1B7DE06B72
+{
+    "schema":  1,
+    "generatedBy":  "Tools/Phase26/build_phase26_managed_proof.ps1",
+    "target":  "guidexos-x64",
+    "targetOs":  "guidexos",
+    "inheritedPhase23Artifact":  "C8D60ABE6D91917F4E236F435A8C2D4272386CEC830C07AFA691897A23DA195A",
+    "artifact":  {
+                     "path":  "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5\\qualification-build3\\managed-proof\\publish\\guideXOS.UserManagedProof.exe",
+                     "length":  704512,
+                     "sha256":  "9AE4C37508EE83E144E300C75AD4CFDC25DA7F214E2192B9E2840D1B7DE06B72"
+                 },
+    "palObject":  {
+                      "path":  "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5\\qualification-build3\\phase26-runtime-pack\\_phase26-build\\guidexos_nativeaot_pal_contract.obj",
+                      "sha256":  "8FE44BBD4B41CB27B1817FA6E72AF36F9E4247A105500A4A394F2BBB4DE5841E"
+                  },
+    "shimObject":  {
+                       "path":  "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5\\qualification-build3\\phase26-runtime-pack\\_phase26-build\\guidexos_link_shim.obj",
+                       "sha256":  "2CE9E7FF209841F1ACBA72BCE380761F02E5783EA6158CD40BA28AA7FB7BB871"
+                   },
+    "syscallObject":  {
+                          "path":  "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5\\qualification-build3\\phase26-runtime-pack\\_phase26-build\\guidexos_phase26_syscall.obj",
+                          "sha256":  "67BC040CC6CFFEAA628132D2E9657639A49BB05189C127C7F9BABB7ADEA7820E"
+                      },
+    "gcEnvironmentOverlay":  {
+                                 "path":  "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5\\qualification-build3\\phase26-runtime-pack\\_phase26-build\\gcenv.guidexos.phase26.cpp",
+                                 "object":  "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5\\qualification-build3\\phase26-runtime-pack\\_phase26-build\\gcenv.guidexos.phase26.obj",
+                                 "virtualMemoryLimit":  "0x100000000",
+                                 "sha256":  "F9AA30C6EC5FD64C7A310899AEEC651DE5B28A9CA79B838B06BB717EB994BCD7"
+                             },
+    "coreLibAdaptation":  {
+                              "source":  "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5\\qualification-robocopy\\runtime-source\\src\\coreclr\\nativeaot\\System.Private.CoreLib\\src\\Internal\\Runtime\\CompilerHelpers\\InteropHelpers.cs",
+                              "assembly":  "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5\\qualification-build3\\phase26-runtime-pack\\_phase26-build\\corelib-output\\aotsdk\\System.Private.CoreLib.dll",
+                              "sha256":  "31965F9CB55B396B37DF5F7799DD9F059A6298006D7181292E0C91E75EEC7941",
+                              "target":  "TARGET_GUIDEXOS"
+                          },
+    "managedExecution":  false
+}

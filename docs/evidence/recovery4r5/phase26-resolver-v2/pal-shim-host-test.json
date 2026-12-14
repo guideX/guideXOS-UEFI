@@ -1,0 +1,22 @@
+{
+  "schema": "APP_MODEL_RECOVERY4R5_PHASE26_PAL_HOST_TEST/v1",
+  "testSourceSha256": "D86206CC3609592568B5A43169398CCF8C561BDED21294931CAD032D2A7F071B",
+  "shimObjectSha256": "2CE9E7FF209841F1ACBA72BCE380761F02E5783EA6158CD40BA28AA7FB7BB871",
+  "palObjectSha256": "8FE44BBD4B41CB27B1817FA6E72AF36F9E4247A105500A4A394F2BBB4DE5841E",
+  "syscallObjectSha256": "67BC040CC6CFFEAA628132D2E9657639A49BB05189C127C7F9BABB7ADEA7820E",
+  "compiler": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\cl.exe",
+  "compilerVersion": "14.52.37032.0",
+  "windowsSdk": "10.0.26100.0",
+  "testImage": "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5\\qualification-report\\pal-shim-host-test\\pal_shim_host_test.exe",
+  "testImageSha256": "74C69ADED776BD99AF97429D9224063E0A5562A2367A50975BE7A6EE09CCEA35",
+  "testLogSha256": "4CE7D7FFA8B0C52BF2BA46F346FCBBCFD22E1E7894A5A0A1763D7892082F4190",
+  "exitCode": 0,
+  "checks": [
+    "known PAL symbol",
+    "missing symbol returns null",
+    "null name returns null",
+    "repeated resolution is stable",
+    "module argument is ignored by the target name resolver"
+  ],
+  "dynamicCoreLibResolverExecution": false
+}

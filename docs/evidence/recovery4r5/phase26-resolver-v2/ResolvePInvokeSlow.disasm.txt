@@ -1,0 +1,87 @@
+
+out\recovery4r5\qualification-build3\managed-proof\publish\guideXOS.UserManagedProof.exe:     file format pei-x86-64
+
+
+Disassembly of section .__manag:
+
+0000401000060d50 <.__manag+0x1fd50>:
+    401000060d50:	55                   	push   rbp
+    401000060d51:	57                   	push   rdi
+    401000060d52:	56                   	push   rsi
+    401000060d53:	53                   	push   rbx
+    401000060d54:	48 83 ec 28          	sub    rsp,0x28
+    401000060d58:	48 8d 6c 24 40       	lea    rbp,[rsp+0x40]
+    401000060d5d:	48 8b d9             	mov    rbx,rcx
+    401000060d60:	65 48 8b 0c 25 58 00 	mov    rcx,QWORD PTR gs:0x58
+    401000060d67:	00 00 
+    401000060d69:	8b 05 85 7d 04 00    	mov    eax,DWORD PTR [rip+0x47d85]        # 0x4010000a8af4
+    401000060d6f:	ba e0 10 02 00       	mov    edx,0x210e0
+    401000060d74:	48 03 14 c1          	add    rdx,QWORD PTR [rcx+rax*8]
+    401000060d78:	48 8b 32             	mov    rsi,QWORD PTR [rdx]
+    401000060d7b:	48 85 f6             	test   rsi,rsi
+    401000060d7e:	74 3b                	je     0x401000060dbb
+    401000060d80:	48 8b fe             	mov    rdi,rsi
+    401000060d83:	8b 4f 50             	mov    ecx,DWORD PTR [rdi+0x50]
+    401000060d86:	89 4d e4             	mov    DWORD PTR [rbp-0x1c],ecx
+    401000060d89:	48 8b 73 10          	mov    rsi,QWORD PTR [rbx+0x10]
+    401000060d8d:	48 8b 0e             	mov    rcx,QWORD PTR [rsi]
+    401000060d90:	48 85 c9             	test   rcx,rcx
+    401000060d93:	75 0b                	jne    0x401000060da0
+    401000060d95:	48 8b ce             	mov    rcx,rsi
+    401000060d98:	e8 83 00 00 00       	call   0x401000060e20
+    401000060d9d:	48 8b 0e             	mov    rcx,QWORD PTR [rsi]
+    401000060da0:	48 8b d3             	mov    rdx,rbx
+    401000060da3:	e8 88 00 00 00       	call   0x401000060e30
+    401000060da8:	90                   	nop
+    401000060da9:	8b 45 e4             	mov    eax,DWORD PTR [rbp-0x1c]
+    401000060dac:	89 47 50             	mov    DWORD PTR [rdi+0x50],eax
+    401000060daf:	48 8b 03             	mov    rax,QWORD PTR [rbx]
+    401000060db2:	48 83 c4 28          	add    rsp,0x28
+    401000060db6:	5b                   	pop    rbx
+    401000060db7:	5e                   	pop    rsi
+    401000060db8:	5f                   	pop    rdi
+    401000060db9:	5d                   	pop    rbp
+    401000060dba:	c3                   	ret
+    401000060dbb:	48 8b ca             	mov    rcx,rdx
+    401000060dbe:	48 8d 05 bb ea ff ff 	lea    rax,[rip+0xffffffffffffeabb]        # 0x40100005f880
+    401000060dc5:	ff d0                	call   rax
+    401000060dc7:	48 8b f0             	mov    rsi,rax
+    401000060dca:	eb b4                	jmp    0x401000060d80
+    401000060dcc:	55                   	push   rbp
+    401000060dcd:	57                   	push   rdi
+    401000060dce:	56                   	push   rsi
+    401000060dcf:	53                   	push   rbx
+    401000060dd0:	48 83 ec 28          	sub    rsp,0x28
+    401000060dd4:	65 48 8b 0c 25 58 00 	mov    rcx,QWORD PTR gs:0x58
+    401000060ddb:	00 00 
+    401000060ddd:	8b 05 11 7d 04 00    	mov    eax,DWORD PTR [rip+0x47d11]        # 0x4010000a8af4
+    401000060de3:	ba e0 10 02 00       	mov    edx,0x210e0
+    401000060de8:	48 03 14 c1          	add    rdx,QWORD PTR [rcx+rax*8]
+    401000060dec:	48 8b 3a             	mov    rdi,QWORD PTR [rdx]
+    401000060def:	48 85 ff             	test   rdi,rdi
+    401000060df2:	74 02                	je     0x401000060df6
+    401000060df4:	eb 0f                	jmp    0x401000060e05
+    401000060df6:	48 8b ca             	mov    rcx,rdx
+    401000060df9:	48 8d 05 80 ea ff ff 	lea    rax,[rip+0xffffffffffffea80]        # 0x40100005f880
+    401000060e00:	ff d0                	call   rax
+    401000060e02:	48 8b f8             	mov    rdi,rax
+    401000060e05:	8b 45 e4             	mov    eax,DWORD PTR [rbp-0x1c]
+    401000060e08:	89 47 50             	mov    DWORD PTR [rdi+0x50],eax
+    401000060e0b:	48 83 c4 28          	add    rsp,0x28
+    401000060e0f:	5b                   	pop    rbx
+    401000060e10:	5e                   	pop    rsi
+    401000060e11:	5f                   	pop    rdi
+    401000060e12:	5d                   	pop    rbp
+    401000060e13:	c3                   	ret
+    401000060e14:	90                   	nop
+    401000060e15:	90                   	nop
+    401000060e16:	90                   	nop
+    401000060e17:	90                   	nop
+    401000060e18:	90                   	nop
+    401000060e19:	90                   	nop
+    401000060e1a:	90                   	nop
+    401000060e1b:	90                   	nop
+    401000060e1c:	90                   	nop
+    401000060e1d:	90                   	nop
+    401000060e1e:	90                   	nop
+    401000060e1f:	90                   	nop

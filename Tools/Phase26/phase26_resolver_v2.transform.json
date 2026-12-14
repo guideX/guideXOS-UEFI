@@ -1,0 +1,38 @@
+{
+  "schema": "APP_MODEL_PHASE26_RESOLVER_TRANSFORM/v2",
+  "version": "phase26-resolver-correction-v2",
+  "inputSha256": "0B904E6C5720985A21DE7155D6DDB3DC84D6C8592A0FEDCCC2728395AE9B7274",
+  "lineEndings": "CRLF",
+  "replacements": [
+    {
+      "id": "resolver-declaration-and-bounded-name-helper",
+      "find": "        internal static unsafe IntPtr ResolvePInvoke(MethodFixupCell* pCell)",
+      "replace": "#if TARGET_GUIDEXOS\n        private const int MaxGuidexosProcNameBytes = 255;\n\n        [MethodImpl(MethodImplOptions.InternalCall)]\n        [RuntimeImport(\"*\", \"PalGetProcAddress\")]\n        private static extern unsafe IntPtr ResolveGuidexosProcAddress(IntPtr module, byte* methodName);\n\n        private static unsafe int GetGuidexosProcNameLength(byte* methodName)\n        {\n            if (methodName == null)\n                return -1;\n\n            for (int i = 0; i <= MaxGuidexosProcNameBytes; i++)\n            {\n                if (methodName[i] == 0)\n                    return i;\n            }\n\n            return -1;\n        }\n#endif\n\n        internal static unsafe IntPtr ResolvePInvoke(MethodFixupCell* pCell)"
+    },
+    {
+      "id": "preserve-target-error-through-exceptional-resolution",
+      "find": "        [MethodImpl(MethodImplOptions.NoInlining)]\n        internal static unsafe IntPtr ResolvePInvokeSlow(MethodFixupCell* pCell)\n        {\n            int lastSystemError = Marshal.GetLastSystemError();\n\n            ModuleFixupCell* pModuleCell = pCell->Module;\n            IntPtr hModule = pModuleCell->Handle;\n            if (hModule == IntPtr.Zero)\n            {\n                FixupModuleCell(pModuleCell);\n                hModule = pModuleCell->Handle;\n            }\n\n            FixupMethodCell(hModule, pCell);\n\n            Marshal.SetLastSystemError(lastSystemError);\n\n            return pCell->Target;\n        }",
+      "replace": "        [MethodImpl(MethodImplOptions.NoInlining)]\n        internal static unsafe IntPtr ResolvePInvokeSlow(MethodFixupCell* pCell)\n        {\n#if TARGET_GUIDEXOS\n            int lastSystemError = Marshal.GetLastPInvokeError();\n            try\n            {\n#else\n            int lastSystemError = Marshal.GetLastSystemError();\n#endif\n                ModuleFixupCell* pModuleCell = pCell->Module;\n                IntPtr hModule = pModuleCell->Handle;\n                if (hModule == IntPtr.Zero)\n                {\n                    FixupModuleCell(pModuleCell);\n                    hModule = pModuleCell->Handle;\n                }\n\n                FixupMethodCell(hModule, pCell);\n#if TARGET_GUIDEXOS\n            }\n            finally\n            {\n                Marshal.SetLastPInvokeError(lastSystemError);\n            }\n#else\n                Marshal.SetLastSystemError(lastSystemError);\n#endif\n            return pCell->Target;\n        }"
+    },
+    {
+      "id": "guidexos-module-sentinel-contract",
+      "find": "        internal static unsafe void FixupModuleCell(ModuleFixupCell* pCell)\n        {",
+      "replace": "        internal static unsafe void FixupModuleCell(ModuleFixupCell* pCell)\n        {\n#if TARGET_GUIDEXOS\n            // GUIDEXOS has no host loader or module table. The target PAL\n            // resolver is name-based; handle 1 is its explicit module sentinel.\n            Interlocked.CompareExchange(ref pCell->Handle, new IntPtr(1), IntPtr.Zero);\n            return;\n#else"
+    },
+    {
+      "id": "close-guidexos-module-branch",
+      "find": "        }\n\n        internal static unsafe void FixupMethodCell(IntPtr hModule, MethodFixupCell* pCell)",
+      "replace": "#endif\n        }\n\n        internal static unsafe void FixupMethodCell(IntPtr hModule, MethodFixupCell* pCell)"
+    },
+    {
+      "id": "exclusive-guidexos-dispatch-and-validated-input",
+      "find": "#if TARGET_WINDOWS\n            CharSet charSetMangling = pCell->CharSetMangling;",
+      "replace": "#if TARGET_GUIDEXOS\n            int methodNameLength = GetGuidexosProcNameLength(methodName);\n            if (hModule != new IntPtr(1))\n                throw new InvalidOperationException(\"GUIDEXOS P/Invoke module fixup handle is invalid.\");\n            if (methodNameLength <= 0)\n                throw new EntryPointNotFoundException(\"GUIDEXOS P/Invoke entry point name is null, empty, or longer than 255 bytes.\");\n\n            // The target import table is name-based. A zero PAL result is\n            // handled by the common EntryPointNotFoundException path below;\n            // this branch cannot fall through to a host loader.\n            pTarget = ResolveGuidexosProcAddress(hModule, methodName);\n#elif TARGET_WINDOWS\n            CharSet charSetMangling = pCell->CharSetMangling;"
+    },
+    {
+      "id": "bounded-failure-name-and-target-error",
+      "find": "            if (pTarget == IntPtr.Zero)\n            {\n                string entryPointName = Encoding.UTF8.GetString(methodName, string.strlen(methodName));\n                throw new EntryPointNotFoundException(SR.Format(SR.Arg_EntryPointNotFoundExceptionParameterized, entryPointName, GetModuleName(pCell->Module)));\n            }",
+      "replace": "            if (pTarget == IntPtr.Zero)\n            {\n#if TARGET_GUIDEXOS\n                string entryPointName = Encoding.UTF8.GetString(methodName, methodNameLength);\n                throw new EntryPointNotFoundException(SR.Format(SR.Arg_EntryPointNotFoundExceptionParameterized, entryPointName, \"GUIDEXOS\"));\n#else\n                string entryPointName = Encoding.UTF8.GetString(methodName, string.strlen(methodName));\n                throw new EntryPointNotFoundException(SR.Format(SR.Arg_EntryPointNotFoundExceptionParameterized, entryPointName, GetModuleName(pCell->Module)));\n#endif\n            }"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+--- a/src/coreclr/nativeaot/System.Private.CoreLib/src/Internal/Runtime/CompilerHelpers/InteropHelpers.cs
++++ b/src/coreclr/nativeaot/System.Private.CoreLib/src/Internal/Runtime/CompilerHelpers/InteropHelpers.cs
+@@ -245,6 +245,28 @@
+             return Marshal.PtrToStringAnsi((IntPtr)buffer, (int)Marshal.SysStringByteLen((IntPtr)buffer));
+         }
+ 
++#if TARGET_GUIDEXOS
++        private const int MaxGuidexosProcNameBytes = 255;
++
++        [MethodImpl(MethodImplOptions.InternalCall)]
++        [RuntimeImport("*", "PalGetProcAddress")]
++        private static extern unsafe IntPtr ResolveGuidexosProcAddress(IntPtr module, byte* methodName);
++
++        private static unsafe int GetGuidexosProcNameLength(byte* methodName)
++        {
++            if (methodName == null)
++                return -1;
++
++            for (int i = 0; i <= MaxGuidexosProcNameBytes; i++)
++            {
++                if (methodName[i] == 0)
++                    return i;
++            }
++
++            return -1;
++        }
++#endif
++
+         internal static unsafe IntPtr ResolvePInvoke(MethodFixupCell* pCell)
+         {
+             if (pCell->Target != IntPtr.Zero)
+@@ -256,20 +278,31 @@
+         [MethodImpl(MethodImplOptions.NoInlining)]
+         internal static unsafe IntPtr ResolvePInvokeSlow(MethodFixupCell* pCell)
+         {
++#if TARGET_GUIDEXOS
++            int lastSystemError = Marshal.GetLastPInvokeError();
++            try
++            {
++#else
+             int lastSystemError = Marshal.GetLastSystemError();
+-
+-            ModuleFixupCell* pModuleCell = pCell->Module;
+-            IntPtr hModule = pModuleCell->Handle;
+-            if (hModule == IntPtr.Zero)
+-            {
+-                FixupModuleCell(pModuleCell);
+-                hModule = pModuleCell->Handle;
+-            }
+-
+-            FixupMethodCell(hModule, pCell);
+-
+-            Marshal.SetLastSystemError(lastSystemError);
+-
++#endif
++                ModuleFixupCell* pModuleCell = pCell->Module;
++                IntPtr hModule = pModuleCell->Handle;
++                if (hModule == IntPtr.Zero)
++                {
++                    FixupModuleCell(pModuleCell);
++                    hModule = pModuleCell->Handle;
++                }
++
++                FixupMethodCell(hModule, pCell);
++#if TARGET_GUIDEXOS
++            }
++            finally
++            {
++                Marshal.SetLastPInvokeError(lastSystemError);
++            }
++#else
++                Marshal.SetLastSystemError(lastSystemError);
++#endif
+             return pCell->Target;
+         }
+ 
+@@ -290,6 +323,12 @@
+ 
+         internal static unsafe void FixupModuleCell(ModuleFixupCell* pCell)
+         {
++#if TARGET_GUIDEXOS
++            // GUIDEXOS has no host loader or module table. The target PAL
++            // resolver is name-based; handle 1 is its explicit module sentinel.
++            Interlocked.CompareExchange(ref pCell->Handle, new IntPtr(1), IntPtr.Zero);
++            return;
++#else
+             string moduleName = GetModuleName(pCell);
+ 
+             uint dllImportSearchPath = 0;
+@@ -336,6 +375,7 @@
+                 // Some other thread won the race to fix it up.
+                 FreeLibrary(hModule);
+             }
++#endif
+         }
+ 
+         internal static unsafe void FixupMethodCell(IntPtr hModule, MethodFixupCell* pCell)
+@@ -354,7 +394,18 @@
+ #pragma warning restore CA1416
+ #endif
+ 
+-#if TARGET_WINDOWS
++#if TARGET_GUIDEXOS
++            int methodNameLength = GetGuidexosProcNameLength(methodName);
++            if (hModule != new IntPtr(1))
++                throw new InvalidOperationException("GUIDEXOS P/Invoke module fixup handle is invalid.");
++            if (methodNameLength <= 0)
++                throw new EntryPointNotFoundException("GUIDEXOS P/Invoke entry point name is null, empty, or longer than 255 bytes.");
++
++            // The target import table is name-based. A zero PAL result is
++            // handled by the common EntryPointNotFoundException path below;
++            // this branch cannot fall through to a host loader.
++            pTarget = ResolveGuidexosProcAddress(hModule, methodName);
++#elif TARGET_WINDOWS
+             CharSet charSetMangling = pCell->CharSetMangling;
+             if (charSetMangling == 0)
+             {
+@@ -382,8 +433,13 @@
+ #endif
+             if (pTarget == IntPtr.Zero)
+             {
++#if TARGET_GUIDEXOS
++                string entryPointName = Encoding.UTF8.GetString(methodName, methodNameLength);
++                throw new EntryPointNotFoundException(SR.Format(SR.Arg_EntryPointNotFoundExceptionParameterized, entryPointName, "GUIDEXOS"));
++#else
+                 string entryPointName = Encoding.UTF8.GetString(methodName, string.strlen(methodName));
+                 throw new EntryPointNotFoundException(SR.Format(SR.Arg_EntryPointNotFoundExceptionParameterized, entryPointName, GetModuleName(pCell->Module)));
++#endif
+             }
+ 
+             pCell->Target = pTarget;

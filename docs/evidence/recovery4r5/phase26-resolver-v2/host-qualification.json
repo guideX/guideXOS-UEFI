@@ -1,0 +1,23 @@
+{
+  "schema": "APP_MODEL_RECOVERY4R5_PHASE26_HOST_CORELIB/v1",
+  "sourceSha256": "C257C30E1D8EF76508F200421F775B9C8C54CCABCD8F8F9CC82542E4D4623D4D",
+  "runtimeCommit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "targetOS": "windows",
+  "targetArchitecture": "x64",
+  "targetsWindows": true,
+  "targetsGuidexos": false,
+  "transformInstructionsSha256": "2644DD4080365786ACA2F3E4F3970CB074C0D8BE6F317909366F2B9540BBE304",
+  "asmOffsetsSource": "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5\\qualification-robocopy\\runtime-source\\artifacts\\obj\\coreclr\\guidexos.x64.Release\\nativeaot\\Runtime\\Full\\AsmOffsets.cs",
+  "asmOffsetsSourceSha256": "250067F1EF0FD4450523C1D00481AEDDD97699B46A397584FBA0BE20C53DC5A4",
+  "asmOffsetsBuildInputSha256": "F85A59649FDAAE4A9F5EC4ED3EB1D070F34528D44DCC3B4B6D5E4EA3EE38B424",
+  "asmOffsetsAbi": "x64 Windows-compatible ABI shared by GUIDEXOS and Windows; the file contains host layout constants.",
+  "asmOffsetsAnalyzerHeader": "Added auto-generated marker only; layout constants are byte-for-byte unchanged.",
+  "assembly": "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5\\qualification-report\\host-corelib-v4\\bin\\aotsdk\\System.Private.CoreLib.dll",
+  "assemblySha256": "C164034D932729B3BBF69B8065E195F5BC35A1D048E48631D8BA5976FA86C8F6",
+  "assemblyBytes": 5468672,
+  "restoreExitCode": 0,
+  "buildExitCode": 0,
+  "restoreLogSha256": "2301657740BF5F8A76A0C9BCB52EAE5F9EE462F5CCCBC2C79023F44B4B2011C8",
+  "buildLogSha256": "053852C30B59E23DF295369216CA03182A3243E16D4E0BBA3D2F9B74C17076A3",
+  "managedExecution": false
+}
