@@ -2,6 +2,8 @@ import importlib.util
 import subprocess
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,7 +25,17 @@ class Phase26ResolverV2Tests(unittest.TestCase):
         first = resolver.apply_transform(self.phase23, self.instructions)
         second = resolver.apply_transform(self.phase23, self.instructions)
         self.assertEqual(first, second)
+        self.assertEqual(
+            resolver.sha256(first),
+            "C257C30E1D8EF76508F200421F775B9C8C54CCABCD8F8F9CC82542E4D4623D4D",
+        )
         resolver.validate_corrected_source(first.decode("utf-8"))
+
+    def test_rejects_runtime_checkout_at_wrong_revision(self):
+        wrong_head = SimpleNamespace(stdout="deadbeef\n")
+        with patch.object(resolver.subprocess, "run", return_value=wrong_head):
+            with self.assertRaisesRegex(resolver.ReplayError, "Runtime HEAD mismatch"):
+                resolver.git_source(RUNTIME)
 
     def test_rejects_modified_source_input(self):
         altered = self.phase23.replace(b"TARGET_WINDOWS", b"TARGET_LINUX", 1)
