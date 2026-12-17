@@ -1,0 +1,9 @@
+{
+  "schema": "APP_MODEL_EXPERIMENTAL_ADMISSION/v1",
+  "status": "proposed-unapproved",
+  "sourceCommit": "1c359825fe5658026493ce885be0fecc9348370d",
+  "imageSha256": "1D18C6D33D64F9358D69AC0DD4269BC5A3FDA219D5A7FCEEC781F57D9D32E819",
+  "descriptorSha256": "CC8AC394CA4403C4AE6B86CC5C852D648757AA454798042EBC511C76FC5384CD",
+  "flags": 31,
+  "sourceImage": "out/recovery4r5r3/test-image-final/guideXOS.TargetRuntimeResolver.exe"
+}

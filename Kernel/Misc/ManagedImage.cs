@@ -274,6 +274,9 @@ namespace guideXOS.Misc {
                 return ManagedArtifactIdentities.Matches(hash, flags);
             }
             if ((flags & ManagedImageContract.FlagPhase26ManagedEntry) != 0) {
+#if EXPERIMENTAL_RESOLVER_ADMISSION
+                if (ExperimentalResolverIdentity.Matches(hash, flags)) return true;
+#endif
                 return U32(hash, 0) == 0xE1A4E1B9U &&
                     U32(hash, 4) == 0x95950AB9U &&
                     U32(hash, 8) == 0x6BF00337U &&

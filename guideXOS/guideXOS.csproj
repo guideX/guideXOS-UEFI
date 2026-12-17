@@ -106,6 +106,13 @@
 	<PropertyGroup Condition="'$(UefiDiagnosticMode)' == 'Ring3Phase25'">
 		<DefineConstants>$(DefineConstants);UEFI_DIAGNOSTIC_RING3_PHASE25</DefineConstants>
 	</PropertyGroup>
+	<!-- Explicit experimental admission. Never enabled by a normal build. -->
+	<PropertyGroup Condition="'$(UefiDiagnosticMode)' == 'ExperimentalResolverAdmission'">
+		<DefineConstants>$(DefineConstants);EXPERIMENTAL_RESOLVER_ADMISSION</DefineConstants>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(UefiDiagnosticMode)' == 'ExperimentalResolverAdmission'">
+		<Compile Include="../Tools/Recovery4R5R5/ExperimentalResolverIdentity.g.cs" />
+	</ItemGroup>
 	<PropertyGroup Condition="'$(UefiDiagnosticMode)' == 'Ring3Phase26'">
 		<DefineConstants>$(DefineConstants);UEFI_DIAGNOSTIC_RING3_PHASE26</DefineConstants>
 	</PropertyGroup>
