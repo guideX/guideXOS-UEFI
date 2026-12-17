@@ -1,0 +1,104 @@
+using System;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Threading;
+
+namespace guideXOS.Misc {
+    internal static class PageTable { internal const ulong UserAddressLimit = 0x0000800000000000UL; }
+    internal static class Native { internal static void Out8(int port, byte value) { } }
+    internal static class ManagedImageContract {
+        // INSERT_CONSTANTS
+    }
+    // INSERT_KERNEL_TYPES
+    internal static class IdentityHarness {
+        // INSERT_KERNEL_METHODS
+        internal static bool Match(byte[] hash, uint flags) => MatchesExpectedSha256(hash, flags);
+    }
+}
+
+internal static class SR {
+    internal const string Arg_EntryPointNotFoundExceptionParameterized = "{0}: {1}";
+    internal static string Format(string format, object a, object b) => string.Format(format, a, b);
+}
+internal unsafe struct ModuleFixupCell { internal IntPtr Handle; }
+internal unsafe struct MethodFixupCell { internal IntPtr Target; internal ModuleFixupCell* Module; internal IntPtr MethodName; }
+internal static unsafe class ResolverHarness {
+    private const int MaxGuidexosProcNameBytes = 255;
+    internal static int Calls;
+    private static IntPtr ResolveGuidexosProcAddress(IntPtr module, byte* name) {
+        Calls++;
+        Marshal.SetLastPInvokeError(88);
+        return *name == (byte)'K' ? new IntPtr(42) : IntPtr.Zero;
+    }
+    // INSERT_RESOLVER_METHODS
+}
+
+internal static unsafe class Program {
+    static void Check(bool condition, string message) { if (!condition) throw new Exception(message); }
+    static void Main(string[] args) {
+        string root = args[0];
+        byte[] descriptor = File.ReadAllBytes(Path.Combine(root, "out/recovery4r5r3/test-image-final/guideXOS.TargetRuntimeResolver.gxmi"));
+        byte[] image = File.ReadAllBytes(Path.Combine(root, "out/recovery4r5r3/test-image-final/guideXOS.TargetRuntimeResolver.exe"));
+        byte[] testHash = descriptor[84..116];
+        byte[] historical = Convert.FromHexString("B9E1A4E1B90A95953703F06B064FE9DBF01E10DCA59906B7981C63F008371589");
+        Check(BitConverter.ToUInt32(descriptor, 16) == 0x1f, "phase 26 flags");
+        Check(!guideXOS.Misc.IdentityHarness.Match(testHash, 0x1f), "test must be rejected");
+        Check(guideXOS.Misc.IdentityHarness.Match(historical, 0x1f), "historical identity");
+        historical[31] ^= 1;
+        Check(!guideXOS.Misc.IdentityHarness.Match(historical, 0x1f), "modified digest");
+        Check(!guideXOS.Misc.IdentityHarness.Match(new byte[32], 0x1f), "unknown digest");
+        Check(guideXOS.Misc.ManagedImageDescriptorReader.TryRead(descriptor, out var testDescriptor, out var reason), "read target descriptor");
+        Check(!guideXOS.Misc.ManagedImageDescriptorReader.TryValidate(testDescriptor, image, out reason) && reason == "ARTIFACT_HASH", "target admission rejection");
+        byte[] oldImage = File.ReadAllBytes(Path.Combine(root, "ramdisk_src/Native/guideXOS.Phase26ManagedProof.exe"));
+        byte[] oldDescriptor = File.ReadAllBytes(Path.Combine(root, "ramdisk_src/Native/guideXOS.Phase26ManagedProof.gxmi"));
+        Check(guideXOS.Misc.ManagedImageDescriptorReader.TryRead(oldDescriptor, out var accepted, out reason), "read historical descriptor");
+        Check(guideXOS.Misc.ManagedImageDescriptorReader.TryValidate(accepted, oldImage, out reason), "historical validation: " + reason);
+        oldImage[oldImage.Length - 1] ^= 1;
+        Check(!guideXOS.Misc.ManagedImageDescriptorReader.TryValidate(accepted, oldImage, out reason) && reason == "ARTIFACT_HASH", "modified image rejection");
+        oldImage[oldImage.Length - 1] ^= 1;
+        accepted.Sections[0].RawPointer ^= 1;
+        Check(!guideXOS.Misc.ManagedImageDescriptorReader.TryValidate(accepted, oldImage, out reason) && reason == "DESCRIPTOR_PE_MISMATCH", "descriptor mismatch rejection: " + reason);
+        accepted.Sections[0].RawPointer ^= 1; accepted.Sha256[0] ^= 1;
+        Check(!guideXOS.Misc.ManagedImageDescriptorReader.TryValidate(accepted, oldImage, out reason) && reason == "ARTIFACT_HASH", "allowlist hash rejection");
+
+        byte[] known = Encoding.ASCII.GetBytes("Known\0");
+        byte[] missing = Encoding.ASCII.GetBytes("Missing\0");
+        byte[] empty = { 0 };
+        byte[] boundary = new byte[257]; Array.Fill(boundary, (byte)'K'); boundary[255] = 0;
+        fixed (byte* k = known, m = missing, e = empty, b = boundary) {
+            ModuleFixupCell mod = default;
+            MethodFixupCell cell = new MethodFixupCell { Module = &mod, MethodName = (IntPtr)k };
+            Marshal.SetLastPInvokeError(1234);
+            Check(ResolverHarness.ResolvePInvoke(&cell) == new IntPtr(42) && mod.Handle == new IntPtr(1), "zero fixup");
+            Check(Marshal.GetLastPInvokeError() == 1234 && ResolverHarness.Calls == 1, "successful restoration");
+            Check(ResolverHarness.ResolvePInvoke(&cell) == new IntPtr(42) && ResolverHarness.Calls == 1, "cached lookup");
+            foreach (long value in new long[] { 2, -1 }) {
+                mod.Handle = new IntPtr(value); cell.Target = IntPtr.Zero;
+                try { ResolverHarness.ResolvePInvoke(&cell); throw new Exception("invalid accepted"); }
+                catch (InvalidOperationException) { }
+                Check(ResolverHarness.Calls == 1 && Marshal.GetLastPInvokeError() == 1234, "invalid handle path");
+            }
+            mod.Handle = new IntPtr(1); cell.MethodName = (IntPtr)m;
+            try { ResolverHarness.ResolvePInvoke(&cell); throw new Exception("missing accepted"); }
+            catch (EntryPointNotFoundException) { }
+            Check(ResolverHarness.Calls == 2 && Marshal.GetLastPInvokeError() == 1234, "missing restoration");
+            try { ResolverHarness.ResolvePInvoke(&cell); throw new Exception("missing retry accepted"); }
+            catch (EntryPointNotFoundException) { }
+            Check(ResolverHarness.Calls == 3 && cell.Target == IntPtr.Zero && Marshal.GetLastPInvokeError() == 1234, "missing retry");
+            foreach (IntPtr name in new IntPtr[] { IntPtr.Zero, (IntPtr)e }) {
+                cell.MethodName = name;
+                try { ResolverHarness.ResolvePInvoke(&cell); throw new Exception("empty name accepted"); }
+                catch (EntryPointNotFoundException) { }
+            }
+            Check(ResolverHarness.Calls == 3, "malformed name reached PAL");
+            cell.MethodName = (IntPtr)b;
+            Check(ResolverHarness.ResolvePInvoke(&cell) == new IntPtr(42), "255-byte name");
+            cell.Target = IntPtr.Zero; boundary[255] = (byte)'K'; boundary[256] = 0;
+            try { ResolverHarness.ResolvePInvoke(&cell); throw new Exception("long name accepted"); }
+            catch (EntryPointNotFoundException) { }
+            Check(ResolverHarness.Calls == 4, "long name reached PAL");
+        }
+        Console.WriteLine("PASS: extracted production descriptor reader, SHA-256 and identity; V2 resolver methods (hosted stub PAL)");
+    }
+}

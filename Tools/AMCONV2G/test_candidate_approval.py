@@ -277,6 +277,25 @@ class CandidateApprovalTests(unittest.TestCase):
             source = REPO / "out/recovery2/packages/candidate-a/ESP/ramdisk.img"
             shutil.copy2(source, path)
 
+    def test_substituted_kernel_is_not_authorized(self) -> None:
+        paths = [self.root / "kernel.elf"] + [
+            self.root / candidate / "ESP" / "kernel.elf"
+            for candidate in ("candidate-a", "candidate-b")
+        ]
+        try:
+            for path in paths:
+                with path.open("r+b") as stream:
+                    stream.seek(-1, 2)
+                    value = stream.read(1)
+                    stream.seek(-1, 2)
+                    stream.write(bytes((value[0] ^ 1,)))
+            with self.assertRaisesRegex(ValueError, "kernel differs from signed"):
+                self._validate()
+        finally:
+            source = REPO / "out/recovery2/packages/kernel.elf"
+            for path in paths:
+                shutil.copy2(source, path)
+
     def test_loader_rebuild_is_not_authorized(self) -> None:
         path = self.root / "candidate-b" / "ESP" / "EFI" / "BOOT" / "BOOTX64.EFI"
         with path.open("r+b") as stream:
