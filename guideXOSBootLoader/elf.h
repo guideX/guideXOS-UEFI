@@ -7,6 +7,7 @@
 #include <Library/PrintLib.h>
 #include <Protocol/SimpleFileSystem.h>
 #include <stdint.h>
+#include "elf_allocation_capture.h"
 
 // ---- Minimal ELF64 definitions needed by elf.cpp ----
 typedef uint16_t Elf64_Half;
@@ -57,5 +58,6 @@ EFI_STATUS LoadElf(
     UINT64* kernelBase,
     UINT64* kernelEntryOffset,
     UINT64* outKernelTotalSizeBytes = nullptr,
-    UINT64* outMinLoadVaddr = nullptr
+    UINT64* outMinLoadVaddr = nullptr,
+    guidexos::loader_capture::Allocation* outAllocation = nullptr
 );

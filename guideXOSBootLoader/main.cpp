@@ -678,11 +678,17 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE* SystemTable) {
     UINT64 kernelEntryOffset;
     UINT64 kernelTotalSize = 0;
     UINT64 kernelMinVaddr = 0;
-    status = LoadElf(SystemTable, KernelFile, &kernelBase, &kernelEntryOffset, &kernelTotalSize, &kernelMinVaddr);
+    guidexos::loader_capture::Allocation kernelAllocation{};
+    status = LoadElf(SystemTable, KernelFile, &kernelBase, &kernelEntryOffset, &kernelTotalSize, &kernelMinVaddr, &kernelAllocation);
     if (EFI_ERROR(status)) {
         Print(L"Failed to load ELF kernel\n");
         return status;
     }
+
+    // Diagnostic only; not a runtime image descriptor or a handoff ABI.
+    Print(L"ELF allocation: base=%lx pages=%lx type=%u purpose=%u vaddr=%lx imageBytes=%lx\n",
+          kernelAllocation.Base, kernelAllocation.Pages, kernelAllocation.MemoryType,
+          kernelAllocation.Purpose, kernelAllocation.ImageVirtualBase, kernelAllocation.ImageBytes);
 
     UINT64 entryPhys = kernelBase + kernelEntryOffset;
     UINT64 entryVirt = kernelMinVaddr + kernelEntryOffset;

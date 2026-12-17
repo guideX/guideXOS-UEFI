@@ -9,10 +9,13 @@ EFI_STATUS LoadElf(
     UINT64* kernelBase,
     UINT64* kernelEntryOffset,
     UINT64* outKernelTotalSizeBytes,
-    UINT64* outMinLoadVaddr
+    UINT64* outMinLoadVaddr,
+    guidexos::loader_capture::Allocation* outAllocation
 )
 {
     EFI_STATUS status;
+    // Never leave a stale diagnostic allocation on any failed load.
+    if (outAllocation) *outAllocation = {};
 
     // --- 1. Read ELF header ---
     Elf64_Ehdr ehdr;
@@ -44,7 +47,8 @@ EFI_STATUS LoadElf(
         return EFI_LOAD_ERROR;
     }
 
-    if (ehdr.e_phoff == 0 || ehdr.e_phnum == 0) {
+    if (ehdr.e_phoff == 0 || ehdr.e_phnum == 0 ||
+        ehdr.e_phentsize < sizeof(Elf64_Phdr)) {
         Print((CONST CHAR16*)L"ELF: No program headers\n");
         return EFI_LOAD_ERROR;
     }
@@ -79,9 +83,16 @@ EFI_STATUS LoadElf(
     for (UINT16 i = 0; i < ehdr.e_phnum; ++i) {
         Elf64_Phdr* ph = (Elf64_Phdr*)((UINT8*)phdrs + i * ehdr.e_phentsize);
 
-        if (ph->p_type != PT_LOAD || ph->p_memsz == 0) {
-            continue;
+        if (ph->p_type != PT_LOAD) continue;
+        // Reject arithmetic and file/memory contradictions before allocating or
+        // copying. This does not qualify the rest of the ELF parser.
+        if (ph->p_filesz > ph->p_memsz ||
+            ph->p_vaddr > UINT64_MAX - ph->p_memsz ||
+            ph->p_offset > UINT64_MAX - ph->p_filesz) {
+            LocalFreePool(SystemTable, phdrs, phTableSize);
+            return EFI_LOAD_ERROR;
         }
+        if (ph->p_memsz == 0) continue;
 
         if (ph->p_vaddr < minLoadVaddr) {
             minLoadVaddr = ph->p_vaddr;
@@ -105,7 +116,13 @@ EFI_STATUS LoadElf(
           minLoadVaddr, maxLoadVaddr, totalSize);
 
     // --- 4. Allocate contiguous physical memory ---
-    UINTN numPages = (UINTN)((totalSize + EFI_PAGE_SIZE - 1) / EFI_PAGE_SIZE);
+    uint64_t pageCount = 0;
+    if (!guidexos::loader_capture::PagesForBytes(totalSize, &pageCount) ||
+        pageCount > (UINTN)-1) {
+        LocalFreePool(SystemTable, phdrs, phTableSize);
+        return EFI_LOAD_ERROR;
+    }
+    UINTN numPages = (UINTN)pageCount;
     EFI_PHYSICAL_ADDRESS physBase = 0;
 
     status = SystemTable->BootServices->AllocatePages(
@@ -120,6 +137,17 @@ EFI_STATUS LoadElf(
         return status;
     }
 
+    // Capture only the values of the allocation that actually just succeeded.
+    // This local record does not assert that the ELF is a NativeAOT PE.
+    static_assert(EFI_PAGE_SIZE == guidexos::loader_capture::PageSize, "page size mismatch");
+    static_assert(EfiLoaderData == guidexos::loader_capture::LoaderData, "memory type mismatch");
+    guidexos::loader_capture::Allocation allocation{};
+    if (!guidexos::loader_capture::RecordKernelElfAllocation(&allocation,
+            physBase, numPages, minLoadVaddr, totalSize, EfiLoaderData)) {
+        SystemTable->BootServices->FreePages(physBase, numPages);
+        LocalFreePool(SystemTable, phdrs, phTableSize);
+        return EFI_LOAD_ERROR;
+    }
     UINT8* basePtr = (UINT8*)(UINTN)physBase;
 
     // Zero the entire region first (handles gaps and BSS)
@@ -145,6 +173,7 @@ EFI_STATUS LoadElf(
             status = KernelFile->SetPosition(KernelFile, ph->p_offset);
             if (EFI_ERROR(status)) {
                 Print((CONST CHAR16*)L"ELF: Failed to seek to segment %u: %r\n", i, status);
+                SystemTable->BootServices->FreePages(physBase, numPages);
                 LocalFreePool(SystemTable, phdrs, phTableSize);
                 return status;
             }
@@ -153,6 +182,7 @@ EFI_STATUS LoadElf(
             status = KernelFile->Read(KernelFile, &segRead, segDest);
             if (EFI_ERROR(status) || segRead != ph->p_filesz) {
                 Print((CONST CHAR16*)L"ELF: Failed to read segment %u\n", i);
+                SystemTable->BootServices->FreePages(physBase, numPages);
                 LocalFreePool(SystemTable, phdrs, phTableSize);
                 return EFI_LOAD_ERROR;
             }
@@ -180,6 +210,7 @@ EFI_STATUS LoadElf(
     if (entryOffset >= totalSize) {
         Print((CONST CHAR16*)L"ELF: ERROR - Entry offset 0x%lx exceeds total size 0x%lx\n",
               entryOffset, totalSize);
+        SystemTable->BootServices->FreePages(physBase, numPages);
         LocalFreePool(SystemTable, phdrs, phTableSize);
         return EFI_LOAD_ERROR;
     }
@@ -196,6 +227,7 @@ EFI_STATUS LoadElf(
         *outMinLoadVaddr = minLoadVaddr;
     }
 
+    if (outAllocation) *outAllocation = allocation;
     LocalFreePool(SystemTable, phdrs, phTableSize);
     return EFI_SUCCESS;
 }

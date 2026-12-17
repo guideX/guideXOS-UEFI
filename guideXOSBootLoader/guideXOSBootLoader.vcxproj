@@ -108,6 +108,7 @@
     <ClInclude Include="boot_splash.h" />
     <ClInclude Include="debug_helpers.h" />
     <ClInclude Include="elf.h" />
+    <ClInclude Include="elf_allocation_capture.h" />
     <ClInclude Include="acpi.h" />
     <ClInclude Include="guidexOSBootInfo.h" />
     <ClInclude Include="fb_console.h" />
