@@ -13,8 +13,8 @@
   },
   "toolchain": {
     "host": "windows-amd64",
-    "nativeCompiler": "MSVC 19.52.37029 from Visual Studio 18 Community native x64 tools",
-    "nativeCompilerVersion": "19.52.37029",
+    "nativeCompiler": "MSVC 19.52.37032 from Visual Studio 18 Community native x64 tools",
+    "nativeCompilerVersion": "19.52.37032",
     "buildSystem": "CMake 4.3.1 + Ninja 1.13.2",
     "runtimeBuildSubset": "Clr.NativeAotRuntime",
     "runtimeBuildConfiguration": "Release",

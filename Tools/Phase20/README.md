@@ -13,7 +13,7 @@ powershell -ExecutionPolicy Bypass -File .\Tools\Phase20\build_pinned_runtime_so
 powershell -ExecutionPolicy Bypass -File .\Tools\Phase20\phase20_source_audit.ps1
 ```
 
-The source build uses the locked MSVC `19.52.37029`, CMake `4.3.1`, and
+The source build uses the locked MSVC `19.52.37032`, CMake `4.3.1`, and
 Ninja `1.13.2` toolchain. It verifies the selected compiler version before
 building. Keep the checkout path short enough that generated NativeAOT object
 paths stay below Windows' path limit: the Brotli GuardCF object failed with a
