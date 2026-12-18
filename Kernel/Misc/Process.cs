@@ -821,6 +821,11 @@ namespace guideXOS.Misc {
                     else if (ManagedImage.IsPhase27Failure) expectedReturn = 21;
                     else if (ManagedImage.IsPhase27) expectedReturn = 27;
                 }
+#if EXPERIMENTAL_RESOLVER_ADMISSION
+                if (ManagedImage != null && ExperimentalResolverIdentity.Matches(
+                        ManagedImage.Descriptor.Sha256, ManagedImage.Descriptor.Flags))
+                    expectedReturn = 0;
+#endif
                 return TryReadBootstrapResult() &&
                     (ManagedImage != null && ManagedImage.IsPhase26 ?
                         BootstrapResultFlags == ManagedBootstrapResultContract.Phase26SuccessFlags &&

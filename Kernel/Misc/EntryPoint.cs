@@ -478,6 +478,12 @@ namespace guideXOS.Misc {
             }
 #endif
 
+#if EXPERIMENTAL_RESOLVER_ADMISSION
+            if (BootConsole.CurrentMode == guideXOS.BootMode.UEFI) {
+                Ring3Proof.ScheduleExperimentalResolver();
+                BootConsole.WriteLine("EXPERIMENTAL_RESOLVER_QUEUED=1");
+            }
+#endif
 #if UEFI_DIAGNOSTIC_RING3_PHASE26
             if (BootConsole.CurrentMode == guideXOS.BootMode.UEFI) {
                 Ring3Proof.SchedulePhase26();

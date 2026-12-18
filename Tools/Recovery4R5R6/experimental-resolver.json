@@ -1,0 +1,12 @@
+{
+  "schema": "APP_MODEL_EXPERIMENTAL_DIAGNOSTIC/v1",
+  "buildMode": "ExperimentalResolverAdmission",
+  "diagnostic": "experimental-resolver-v1",
+  "status": "proposed-unapproved",
+  "processLifetimes": 1,
+  "expectedReturnCode": 0,
+  "expectedExitCode": 0,
+  "resolverEvidenceRequired": true,
+  "resolverInstrumentationAvailable": false,
+  "guestExecutionAuthorized": false
+}

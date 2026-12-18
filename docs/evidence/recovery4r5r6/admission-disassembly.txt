@@ -1,0 +1,374 @@
+
+Dump of file D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5r6\bin\x64\Release\net7.0\win-x64\native\guideXOS.exe
+
+File Type: EXECUTABLE IMAGE
+
+guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__MatchesExpectedSha256:
+  000000001004CC70: 57                 push        rdi
+  000000001004CC71: 56                 push        rsi
+  000000001004CC72: 48 83 EC 28        sub         rsp,28h
+  000000001004CC76: 48 8B F1           mov         rsi,rcx
+  000000001004CC79: 48 85 F6           test        rsi,rsi
+  000000001004CC7C: 0F 84 15 06 00 00  je          000000001004D297
+  000000001004CC82: 8B 4E 08           mov         ecx,dword ptr [rsi+8]
+  000000001004CC85: 83 F9 20           cmp         ecx,20h
+  000000001004CC88: 0F 85 09 06 00 00  jne         000000001004D297
+  000000001004CC8E: F6 C2 40           test        dl,40h
+  000000001004CC91: 0F 84 C4 00 00 00  je          000000001004CD5B
+  000000001004CC97: 48 8B CE           mov         rcx,rsi
+  000000001004CC9A: 33 D2              xor         edx,edx
+  000000001004CC9C: E8 7F 08 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CCA1: 3D A0 FE 36 33     cmp         eax,3336FEA0h
+  000000001004CCA6: 0F 85 EB 05 00 00  jne         000000001004D297
+  000000001004CCAC: 48 8B CE           mov         rcx,rsi
+  000000001004CCAF: BA 04 00 00 00     mov         edx,4
+  000000001004CCB4: E8 67 08 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CCB9: 3D 8A FF 2F 4E     cmp         eax,4E2FFF8Ah
+  000000001004CCBE: 0F 85 D3 05 00 00  jne         000000001004D297
+  000000001004CCC4: 48 8B CE           mov         rcx,rsi
+  000000001004CCC7: BA 08 00 00 00     mov         edx,8
+  000000001004CCCC: E8 4F 08 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CCD1: 3D A6 10 A5 EA     cmp         eax,0EAA510A6h
+  000000001004CCD6: 0F 85 BB 05 00 00  jne         000000001004D297
+  000000001004CCDC: 48 8B CE           mov         rcx,rsi
+  000000001004CCDF: BA 0C 00 00 00     mov         edx,0Ch
+  000000001004CCE4: E8 37 08 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CCE9: 3D 5A 23 AF 32     cmp         eax,32AF235Ah
+  000000001004CCEE: 0F 85 A3 05 00 00  jne         000000001004D297
+  000000001004CCF4: 48 8B CE           mov         rcx,rsi
+  000000001004CCF7: BA 10 00 00 00     mov         edx,10h
+  000000001004CCFC: E8 1F 08 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CD01: 3D 18 10 E4 6E     cmp         eax,6EE41018h
+  000000001004CD06: 0F 85 8B 05 00 00  jne         000000001004D297
+  000000001004CD0C: 48 8B CE           mov         rcx,rsi
+  000000001004CD0F: BA 14 00 00 00     mov         edx,14h
+  000000001004CD14: E8 07 08 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CD19: 3D E2 0D D6 D3     cmp         eax,0D3D60DE2h
+  000000001004CD1E: 0F 85 73 05 00 00  jne         000000001004D297
+  000000001004CD24: 48 8B CE           mov         rcx,rsi
+  000000001004CD27: BA 18 00 00 00     mov         edx,18h
+  000000001004CD2C: E8 EF 07 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CD31: 3D A3 64 82 41     cmp         eax,418264A3h
+  000000001004CD36: 0F 85 5B 05 00 00  jne         000000001004D297
+  000000001004CD3C: 48 8B CE           mov         rcx,rsi
+  000000001004CD3F: BA 1C 00 00 00     mov         edx,1Ch
+  000000001004CD44: E8 D7 07 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CD49: 3D DB 6F 0A 11     cmp         eax,110A6FDBh
+  000000001004CD4E: 40 0F 94 C7        sete        dil
+  000000001004CD52: 40 0F B6 FF        movzx       edi,dil
+  000000001004CD56: E9 31 05 00 00     jmp         000000001004D28C
+  000000001004CD5B: F6 C2 20           test        dl,20h
+  000000001004CD5E: 0F 84 C4 00 00 00  je          000000001004CE28
+  000000001004CD64: 48 8B CE           mov         rcx,rsi
+  000000001004CD67: 33 D2              xor         edx,edx
+  000000001004CD69: E8 B2 07 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CD6E: 3D FD 5D 7D 68     cmp         eax,687D5DFDh
+  000000001004CD73: 0F 85 1E 05 00 00  jne         000000001004D297
+  000000001004CD79: 48 8B CE           mov         rcx,rsi
+  000000001004CD7C: BA 04 00 00 00     mov         edx,4
+  000000001004CD81: E8 9A 07 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CD86: 3D B0 FE 5E 21     cmp         eax,215EFEB0h
+  000000001004CD8B: 0F 85 06 05 00 00  jne         000000001004D297
+  000000001004CD91: 48 8B CE           mov         rcx,rsi
+  000000001004CD94: BA 08 00 00 00     mov         edx,8
+  000000001004CD99: E8 82 07 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CD9E: 3D D6 32 B0 D0     cmp         eax,0D0B032D6h
+  000000001004CDA3: 0F 85 EE 04 00 00  jne         000000001004D297
+  000000001004CDA9: 48 8B CE           mov         rcx,rsi
+  000000001004CDAC: BA 0C 00 00 00     mov         edx,0Ch
+  000000001004CDB1: E8 6A 07 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CDB6: 3D F6 54 36 0D     cmp         eax,0D3654F6h
+  000000001004CDBB: 0F 85 D6 04 00 00  jne         000000001004D297
+  000000001004CDC1: 48 8B CE           mov         rcx,rsi
+  000000001004CDC4: BA 10 00 00 00     mov         edx,10h
+  000000001004CDC9: E8 52 07 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CDCE: 3D 54 4A 5B 90     cmp         eax,905B4A54h
+  000000001004CDD3: 0F 85 BE 04 00 00  jne         000000001004D297
+  000000001004CDD9: 48 8B CE           mov         rcx,rsi
+  000000001004CDDC: BA 14 00 00 00     mov         edx,14h
+  000000001004CDE1: E8 3A 07 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CDE6: 3D 7E 96 AF A0     cmp         eax,0A0AF967Eh
+  000000001004CDEB: 0F 85 A6 04 00 00  jne         000000001004D297
+  000000001004CDF1: 48 8B CE           mov         rcx,rsi
+  000000001004CDF4: BA 18 00 00 00     mov         edx,18h
+  000000001004CDF9: E8 22 07 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CDFE: 3D D2 23 C3 E1     cmp         eax,0E1C323D2h
+  000000001004CE03: 0F 85 8E 04 00 00  jne         000000001004D297
+  000000001004CE09: 48 8B CE           mov         rcx,rsi
+  000000001004CE0C: BA 1C 00 00 00     mov         edx,1Ch
+  000000001004CE11: E8 0A 07 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CE16: 3D 34 10 88 B4     cmp         eax,0B4881034h
+  000000001004CE1B: 40 0F 94 C7        sete        dil
+  000000001004CE1F: 40 0F B6 FF        movzx       edi,dil
+  000000001004CE23: E9 64 04 00 00     jmp         000000001004D28C
+  000000001004CE28: F7 C2 00 04 00 00  test        edx,400h
+  000000001004CE2E: 0F 84 C4 00 00 00  je          000000001004CEF8
+  000000001004CE34: 48 8B CE           mov         rcx,rsi
+  000000001004CE37: 33 D2              xor         edx,edx
+  000000001004CE39: E8 E2 06 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CE3E: 3D 13 15 21 75     cmp         eax,75211513h
+  000000001004CE43: 0F 85 4E 04 00 00  jne         000000001004D297
+  000000001004CE49: 48 8B CE           mov         rcx,rsi
+  000000001004CE4C: BA 04 00 00 00     mov         edx,4
+  000000001004CE51: E8 CA 06 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CE56: 3D BC 0E 7F E8     cmp         eax,0E87F0EBCh
+  000000001004CE5B: 0F 85 36 04 00 00  jne         000000001004D297
+  000000001004CE61: 48 8B CE           mov         rcx,rsi
+  000000001004CE64: BA 08 00 00 00     mov         edx,8
+  000000001004CE69: E8 B2 06 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CE6E: 3D 51 7E 73 E3     cmp         eax,0E3737E51h
+  000000001004CE73: 0F 85 1E 04 00 00  jne         000000001004D297
+  000000001004CE79: 48 8B CE           mov         rcx,rsi
+  000000001004CE7C: BA 0C 00 00 00     mov         edx,0Ch
+  000000001004CE81: E8 9A 06 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CE86: 3D 73 95 18 94     cmp         eax,94189573h
+  000000001004CE8B: 0F 85 06 04 00 00  jne         000000001004D297
+  000000001004CE91: 48 8B CE           mov         rcx,rsi
+  000000001004CE94: BA 10 00 00 00     mov         edx,10h
+  000000001004CE99: E8 82 06 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CE9E: 3D D8 71 4B E9     cmp         eax,0E94B71D8h
+  000000001004CEA3: 0F 85 EE 03 00 00  jne         000000001004D297
+  000000001004CEA9: 48 8B CE           mov         rcx,rsi
+  000000001004CEAC: BA 14 00 00 00     mov         edx,14h
+  000000001004CEB1: E8 6A 06 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CEB6: 3D BD F1 FD 10     cmp         eax,10FDF1BDh
+  000000001004CEBB: 0F 85 D6 03 00 00  jne         000000001004D297
+  000000001004CEC1: 48 8B CE           mov         rcx,rsi
+  000000001004CEC4: BA 18 00 00 00     mov         edx,18h
+  000000001004CEC9: E8 52 06 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CECE: 3D 5E 42 CE 3D     cmp         eax,3DCE425Eh
+  000000001004CED3: 0F 85 BE 03 00 00  jne         000000001004D297
+  000000001004CED9: 48 8B CE           mov         rcx,rsi
+  000000001004CEDC: BA 1C 00 00 00     mov         edx,1Ch
+  000000001004CEE1: E8 3A 06 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CEE6: 3D D7 92 EC 96     cmp         eax,96EC92D7h
+  000000001004CEEB: 40 0F 94 C7        sete        dil
+  000000001004CEEF: 40 0F B6 FF        movzx       edi,dil
+  000000001004CEF3: E9 94 03 00 00     jmp         000000001004D28C
+  000000001004CEF8: F7 C2 00 02 00 00  test        edx,200h
+  000000001004CEFE: 0F 84 C4 00 00 00  je          000000001004CFC8
+  000000001004CF04: 48 8B CE           mov         rcx,rsi
+  000000001004CF07: 33 D2              xor         edx,edx
+  000000001004CF09: E8 12 06 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CF0E: 3D CB E0 10 11     cmp         eax,1110E0CBh
+  000000001004CF13: 0F 85 7E 03 00 00  jne         000000001004D297
+  000000001004CF19: 48 8B CE           mov         rcx,rsi
+  000000001004CF1C: BA 04 00 00 00     mov         edx,4
+  000000001004CF21: E8 FA 05 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CF26: 3D 3B 11 6E B8     cmp         eax,0B86E113Bh
+  000000001004CF2B: 0F 85 66 03 00 00  jne         000000001004D297
+  000000001004CF31: 48 8B CE           mov         rcx,rsi
+  000000001004CF34: BA 08 00 00 00     mov         edx,8
+  000000001004CF39: E8 E2 05 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CF3E: 3D 22 69 14 D6     cmp         eax,0D6146922h
+  000000001004CF43: 0F 85 4E 03 00 00  jne         000000001004D297
+  000000001004CF49: 48 8B CE           mov         rcx,rsi
+  000000001004CF4C: BA 0C 00 00 00     mov         edx,0Ch
+  000000001004CF51: E8 CA 05 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CF56: 3D 04 55 81 68     cmp         eax,68815504h
+  000000001004CF5B: 0F 85 36 03 00 00  jne         000000001004D297
+  000000001004CF61: 48 8B CE           mov         rcx,rsi
+  000000001004CF64: BA 10 00 00 00     mov         edx,10h
+  000000001004CF69: E8 B2 05 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CF6E: 3D DB 7C 21 96     cmp         eax,96217CDBh
+  000000001004CF73: 0F 85 1E 03 00 00  jne         000000001004D297
+  000000001004CF79: 48 8B CE           mov         rcx,rsi
+  000000001004CF7C: BA 14 00 00 00     mov         edx,14h
+  000000001004CF81: E8 9A 05 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CF86: 3D D0 DD 8F D6     cmp         eax,0D68FDDD0h
+  000000001004CF8B: 0F 85 06 03 00 00  jne         000000001004D297
+  000000001004CF91: 48 8B CE           mov         rcx,rsi
+  000000001004CF94: BA 18 00 00 00     mov         edx,18h
+  000000001004CF99: E8 82 05 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CF9E: 3D 5D 83 EE 79     cmp         eax,79EE835Dh
+  000000001004CFA3: 0F 85 EE 02 00 00  jne         000000001004D297
+  000000001004CFA9: 48 8B CE           mov         rcx,rsi
+  000000001004CFAC: BA 1C 00 00 00     mov         edx,1Ch
+  000000001004CFB1: E8 6A 05 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CFB6: 3D A8 67 0C 79     cmp         eax,790C67A8h
+  000000001004CFBB: 40 0F 94 C7        sete        dil
+  000000001004CFBF: 40 0F B6 FF        movzx       edi,dil
+  000000001004CFC3: E9 C4 02 00 00     jmp         000000001004D28C
+  000000001004CFC8: F7 C2 00 01 00 00  test        edx,100h
+  000000001004CFCE: 0F 84 C4 00 00 00  je          000000001004D098
+  000000001004CFD4: 48 8B CE           mov         rcx,rsi
+  000000001004CFD7: 33 D2              xor         edx,edx
+  000000001004CFD9: E8 42 05 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CFDE: 3D CC 95 AA BA     cmp         eax,0BAAA95CCh
+  000000001004CFE3: 0F 85 AE 02 00 00  jne         000000001004D297
+  000000001004CFE9: 48 8B CE           mov         rcx,rsi
+  000000001004CFEC: BA 04 00 00 00     mov         edx,4
+  000000001004CFF1: E8 2A 05 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004CFF6: 3D 46 51 2C E2     cmp         eax,0E22C5146h
+  000000001004CFFB: 0F 85 96 02 00 00  jne         000000001004D297
+  000000001004D001: 48 8B CE           mov         rcx,rsi
+  000000001004D004: BA 08 00 00 00     mov         edx,8
+  000000001004D009: E8 12 05 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004D00E: 3D EE 57 01 67     cmp         eax,670157EEh
+  000000001004D013: 0F 85 7E 02 00 00  jne         000000001004D297
+  000000001004D019: 48 8B CE           mov         rcx,rsi
+  000000001004D01C: BA 0C 00 00 00     mov         edx,0Ch
+  000000001004D021: E8 FA 04 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004D026: 3D 9D DC 4C 56     cmp         eax,564CDC9Dh
+  000000001004D02B: 0F 85 66 02 00 00  jne         000000001004D297
+  000000001004D031: 48 8B CE           mov         rcx,rsi
+  000000001004D034: BA 10 00 00 00     mov         edx,10h
+  000000001004D039: E8 E2 04 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004D03E: 3D 0D CB 35 CF     cmp         eax,0CF35CB0Dh
+  000000001004D043: 0F 85 4E 02 00 00  jne         000000001004D297
+  000000001004D049: 48 8B CE           mov         rcx,rsi
+  000000001004D04C: BA 14 00 00 00     mov         edx,14h
+  000000001004D051: E8 CA 04 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004D056: 3D 49 FE 4F 65     cmp         eax,654FFE49h
+  000000001004D05B: 0F 85 36 02 00 00  jne         000000001004D297
+  000000001004D061: 48 8B CE           mov         rcx,rsi
+  000000001004D064: BA 18 00 00 00     mov         edx,18h
+  000000001004D069: E8 B2 04 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004D06E: 3D 41 0D 18 BE     cmp         eax,0BE180D41h
+  000000001004D073: 0F 85 1E 02 00 00  jne         000000001004D297
+  000000001004D079: 48 8B CE           mov         rcx,rsi
+  000000001004D07C: BA 1C 00 00 00     mov         edx,1Ch
+  000000001004D081: E8 9A 04 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004D086: 3D 9B F7 DD D3     cmp         eax,0D3DDF79Bh
+  000000001004D08B: 40 0F 94 C7        sete        dil
+  000000001004D08F: 40 0F B6 FF        movzx       edi,dil
+  000000001004D093: E9 F4 01 00 00     jmp         000000001004D28C
+  000000001004D098: F6 C2 80           test        dl,80h
+  000000001004D09B: 0F 84 C4 00 00 00  je          000000001004D165
+  000000001004D0A1: 48 8B CE           mov         rcx,rsi
+  000000001004D0A4: 33 D2              xor         edx,edx
+  000000001004D0A6: E8 75 04 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004D0AB: 3D FA FF 05 8A     cmp         eax,8A05FFFAh
+  000000001004D0B0: 0F 85 E1 01 00 00  jne         000000001004D297
+  000000001004D0B6: 48 8B CE           mov         rcx,rsi
+  000000001004D0B9: BA 04 00 00 00     mov         edx,4
+  000000001004D0BE: E8 5D 04 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004D0C3: 3D C9 5E 6A 2B     cmp         eax,2B6A5EC9h
+  000000001004D0C8: 0F 85 C9 01 00 00  jne         000000001004D297
+  000000001004D0CE: 48 8B CE           mov         rcx,rsi
+  000000001004D0D1: BA 08 00 00 00     mov         edx,8
+  000000001004D0D6: E8 45 04 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004D0DB: 3D 24 BB A0 20     cmp         eax,20A0BB24h
+  000000001004D0E0: 0F 85 B1 01 00 00  jne         000000001004D297
+  000000001004D0E6: 48 8B CE           mov         rcx,rsi
+  000000001004D0E9: BA 0C 00 00 00     mov         edx,0Ch
+  000000001004D0EE: E8 2D 04 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004D0F3: 3D 46 64 4C 28     cmp         eax,284C6446h
+  000000001004D0F8: 0F 85 99 01 00 00  jne         000000001004D297
+  000000001004D0FE: 48 8B CE           mov         rcx,rsi
+  000000001004D101: BA 10 00 00 00     mov         edx,10h
+  000000001004D106: E8 15 04 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004D10B: 3D 71 77 88 6C     cmp         eax,6C887771h
+  000000001004D110: 0F 85 81 01 00 00  jne         000000001004D297
+  000000001004D116: 48 8B CE           mov         rcx,rsi
+  000000001004D119: BA 14 00 00 00     mov         edx,14h
+  000000001004D11E: E8 FD 03 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004D123: 3D 76 24 83 C1     cmp         eax,0C1832476h
+  000000001004D128: 0F 85 69 01 00 00  jne         000000001004D297
+  000000001004D12E: 48 8B CE           mov         rcx,rsi
+  000000001004D131: BA 18 00 00 00     mov         edx,18h
+  000000001004D136: E8 E5 03 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004D13B: 3D 91 33 4C 3E     cmp         eax,3E4C3391h
+  000000001004D140: 0F 85 51 01 00 00  jne         000000001004D297
+  000000001004D146: 48 8B CE           mov         rcx,rsi
+  000000001004D149: BA 1C 00 00 00     mov         edx,1Ch
+  000000001004D14E: E8 CD 03 00 00     call        guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__U32
+  000000001004D153: 3D D3 55 52 84     cmp         eax,845255D3h
+  000000001004D158: 40 0F 94 C7        sete        dil
+  000000001004D15C: 40 0F B6 FF        movzx       edi,dil
+  000000001004D160: E9 27 01 00 00     jmp         000000001004D28C
+  000000001004D165: F7 C2 00 F8 FF FF  test        edx,0FFFFF800h
+  000000001004D16B: 74 0E              je          000000001004D17B
+  000000001004D16D: 48 8B CE           mov         rcx,rsi
+  000000001004D170: 48 83 C4 28        add         rsp,28h
+  000000001004D174: 5E                 pop         rsi
+  000000001004D175: 5F                 pop         rdi
+  000000001004D176: E9 D1 DE 01 00     jmp         guideXOS_guideXOS_Misc_ManagedArtifactIdentities__Matches
+  000000001004D17B: F6 C2 10           test        dl,10h
+  000000001004D17E: 74 0E              je          000000001004D18E
+  000000001004D180: 48 8B CE           mov         rcx,rsi
+  000000001004D183: 48 83 C4 28        add         rsp,28h
+  000000001004D187: 5E                 pop         rsi
+  000000001004D188: 5F                 pop         rdi
+  000000001004D189: E9 F2 79 FF FF     jmp         guideXOS_guideXOS_Misc_ExperimentalResolverIdentity__Matches
+  000000001004D18E: 80 7E 10 C8        cmp         byte ptr [rsi+10h],0C8h
+  000000001004D192: 0F 85 FF 00 00 00  jne         000000001004D297
+  000000001004D198: 80 7E 11 D6        cmp         byte ptr [rsi+11h],0D6h
+  000000001004D19C: 0F 85 F5 00 00 00  jne         000000001004D297
+  000000001004D1A2: 80 7E 12 0A        cmp         byte ptr [rsi+12h],0Ah
+  000000001004D1A6: 0F 85 EB 00 00 00  jne         000000001004D297
+  000000001004D1AC: 80 7E 13 BE        cmp         byte ptr [rsi+13h],0BEh
+  000000001004D1B0: 0F 85 E1 00 00 00  jne         000000001004D297
+  000000001004D1B6: 80 7E 14 6D        cmp         byte ptr [rsi+14h],6Dh
+  000000001004D1BA: 0F 85 D7 00 00 00  jne         000000001004D297
+  000000001004D1C0: 80 7E 15 91        cmp         byte ptr [rsi+15h],91h
+  000000001004D1C4: 0F 85 CD 00 00 00  jne         000000001004D297
+  000000001004D1CA: 80 7E 16 91        cmp         byte ptr [rsi+16h],91h
+  000000001004D1CE: 0F 85 C3 00 00 00  jne         000000001004D297
+  000000001004D1D4: 80 7E 17 7F        cmp         byte ptr [rsi+17h],7Fh
+  000000001004D1D8: 0F 85 B9 00 00 00  jne         000000001004D297
+  000000001004D1DE: 80 7E 18 4E        cmp         byte ptr [rsi+18h],4Eh
+  000000001004D1E2: 0F 85 AF 00 00 00  jne         000000001004D297
+  000000001004D1E8: 80 7E 19 23        cmp         byte ptr [rsi+19h],23h
+  000000001004D1EC: 0F 85 A5 00 00 00  jne         000000001004D297
+  000000001004D1F2: 80 7E 1A 6F        cmp         byte ptr [rsi+1Ah],6Fh
+  000000001004D1F6: 0F 85 9B 00 00 00  jne         000000001004D297
+  000000001004D1FC: 80 7E 1B 43        cmp         byte ptr [rsi+1Bh],43h
+  000000001004D200: 0F 85 91 00 00 00  jne         000000001004D297
+  000000001004D206: 80 7E 1C 5A        cmp         byte ptr [rsi+1Ch],5Ah
+  000000001004D20A: 0F 85 87 00 00 00  jne         000000001004D297
+  000000001004D210: 80 7E 1D 8C        cmp         byte ptr [rsi+1Dh],8Ch
+  000000001004D214: 0F 85 7D 00 00 00  jne         000000001004D297
+  000000001004D21A: 80 7E 1E 2D        cmp         byte ptr [rsi+1Eh],2Dh
+  000000001004D21E: 75 77              jne         000000001004D297
+  000000001004D220: 80 7E 1F 42        cmp         byte ptr [rsi+1Fh],42h
+  000000001004D224: 75 71              jne         000000001004D297
+  000000001004D226: 80 7E 20 72        cmp         byte ptr [rsi+20h],72h
+  000000001004D22A: 75 6B              jne         000000001004D297
+  000000001004D22C: 80 7E 21 38        cmp         byte ptr [rsi+21h],38h
+  000000001004D230: 75 65              jne         000000001004D297
+  000000001004D232: 80 7E 22 6C        cmp         byte ptr [rsi+22h],6Ch
+  000000001004D236: 75 5F              jne         000000001004D297
+  000000001004D238: 80 7E 23 EC        cmp         byte ptr [rsi+23h],0ECh
+  000000001004D23C: 75 59              jne         000000001004D297
+  000000001004D23E: 80 7E 24 83        cmp         byte ptr [rsi+24h],83h
+  000000001004D242: 75 53              jne         000000001004D297
+  000000001004D244: 80 7E 25 0C        cmp         byte ptr [rsi+25h],0Ch
+  000000001004D248: 75 4D              jne         000000001004D297
+  000000001004D24A: 80 7E 26 07        cmp         byte ptr [rsi+26h],7
+  000000001004D24E: 75 47              jne         000000001004D297
+  000000001004D250: 80 7E 27 AF        cmp         byte ptr [rsi+27h],0AFh
+  000000001004D254: 75 41              jne         000000001004D297
+  000000001004D256: 80 7E 28 A6        cmp         byte ptr [rsi+28h],0A6h
+  000000001004D25A: 75 3B              jne         000000001004D297
+  000000001004D25C: 80 7E 29 91        cmp         byte ptr [rsi+29h],91h
+  000000001004D260: 75 35              jne         000000001004D297
+  000000001004D262: 80 7E 2A 89        cmp         byte ptr [rsi+2Ah],89h
+  000000001004D266: 75 2F              jne         000000001004D297
+  000000001004D268: 80 7E 2B 7A        cmp         byte ptr [rsi+2Bh],7Ah
+  000000001004D26C: 75 29              jne         000000001004D297
+  000000001004D26E: 80 7E 2C 23        cmp         byte ptr [rsi+2Ch],23h
+  000000001004D272: 75 23              jne         000000001004D297
+  000000001004D274: 80 7E 2D DA        cmp         byte ptr [rsi+2Dh],0DAh
+  000000001004D278: 75 1D              jne         000000001004D297
+  000000001004D27A: 80 7E 2E 19        cmp         byte ptr [rsi+2Eh],19h
+  000000001004D27E: 75 17              jne         000000001004D297
+  000000001004D280: 80 7E 2F 5A        cmp         byte ptr [rsi+2Fh],5Ah
+  000000001004D284: 40 0F 94 C7        sete        dil
+  000000001004D288: 40 0F B6 FF        movzx       edi,dil
+  000000001004D28C: 40 0F B6 C7        movzx       eax,dil
+  000000001004D290: 48 83 C4 28        add         rsp,28h
+  000000001004D294: 5E                 pop         rsi
+  000000001004D295: 5F                 pop         rdi
+  000000001004D296: C3                 ret
+  000000001004D297: 33 C0              xor         eax,eax
+  000000001004D299: 48 83 C4 28        add         rsp,28h
+  000000001004D29D: 5E                 pop         rsi
+  000000001004D29E: 5F                 pop         rdi
+  000000001004D29F: C3                 ret
+guideXOS_guideXOS_Misc_ManagedImageDescriptorReader__MatchesImageSha256:
+  000000001004D2A0: 57                 push        rdi
+
+  Summary
+
+       B7000 .managed

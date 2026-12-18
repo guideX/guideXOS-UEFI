@@ -1,0 +1,74 @@
+
+Dump of file D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5r6\bin\x64\Release\net7.0\win-x64\native\guideXOS.exe
+
+File Type: EXECUTABLE IMAGE
+
+guideXOS_guideXOS_Misc_ExperimentalResolverIdentity__Matches:
+  0000000010044B80: 56                 push        rsi
+  0000000010044B81: 48 83 EC 20        sub         rsp,20h
+  0000000010044B85: 48 8B F1           mov         rsi,rcx
+  0000000010044B88: 48 85 F6           test        rsi,rsi
+  0000000010044B8B: 74 0B              je          0000000010044B98
+  0000000010044B8D: 83 7E 08 20        cmp         dword ptr [rsi+8],20h
+  0000000010044B91: 75 05              jne         0000000010044B98
+  0000000010044B93: 83 FA 1F           cmp         edx,1Fh
+  0000000010044B96: 74 08              je          0000000010044BA0
+  0000000010044B98: 33 C0              xor         eax,eax
+  0000000010044B9A: 48 83 C4 20        add         rsp,20h
+  0000000010044B9E: 5E                 pop         rsi
+  0000000010044B9F: C3                 ret
+  0000000010044BA0: 48 8B CE           mov         rcx,rsi
+  0000000010044BA3: 33 D2              xor         edx,edx
+  0000000010044BA5: E8 5A 02 00 00     call        guideXOS_guideXOS_Misc_ExperimentalResolverIdentity__Read
+  0000000010044BAA: 3D 1D 18 C6 D3     cmp         eax,0D3C6181Dh
+  0000000010044BAF: 0F 85 9A 00 00 00  jne         0000000010044C4F
+  0000000010044BB5: 48 8B CE           mov         rcx,rsi
+  0000000010044BB8: BA 04 00 00 00     mov         edx,4
+  0000000010044BBD: E8 42 02 00 00     call        guideXOS_guideXOS_Misc_ExperimentalResolverIdentity__Read
+  0000000010044BC2: 3D 3D 64 F9 35     cmp         eax,35F9643Dh
+  0000000010044BC7: 0F 85 82 00 00 00  jne         0000000010044C4F
+  0000000010044BCD: 48 8B CE           mov         rcx,rsi
+  0000000010044BD0: BA 08 00 00 00     mov         edx,8
+  0000000010044BD5: E8 2A 02 00 00     call        guideXOS_guideXOS_Misc_ExperimentalResolverIdentity__Read
+  0000000010044BDA: 3D 8D 69 AC 0D     cmp         eax,0DAC698Dh
+  0000000010044BDF: 75 6E              jne         0000000010044C4F
+  0000000010044BE1: 48 8B CE           mov         rcx,rsi
+  0000000010044BE4: BA 0C 00 00 00     mov         edx,0Ch
+  0000000010044BE9: E8 16 02 00 00     call        guideXOS_guideXOS_Misc_ExperimentalResolverIdentity__Read
+  0000000010044BEE: 3D D4 26 9B C5     cmp         eax,0C59B26D4h
+  0000000010044BF3: 75 5A              jne         0000000010044C4F
+  0000000010044BF5: 48 8B CE           mov         rcx,rsi
+  0000000010044BF8: BA 10 00 00 00     mov         edx,10h
+  0000000010044BFD: E8 02 02 00 00     call        guideXOS_guideXOS_Misc_ExperimentalResolverIdentity__Read
+  0000000010044C02: 3D A3 FD A2 19     cmp         eax,19A2FDA3h
+  0000000010044C07: 75 46              jne         0000000010044C4F
+  0000000010044C09: 48 8B CE           mov         rcx,rsi
+  0000000010044C0C: BA 14 00 00 00     mov         edx,14h
+  0000000010044C11: E8 EE 01 00 00     call        guideXOS_guideXOS_Misc_ExperimentalResolverIdentity__Read
+  0000000010044C16: 3D D5 A7 FC EE     cmp         eax,0EEFCA7D5h
+  0000000010044C1B: 75 32              jne         0000000010044C4F
+  0000000010044C1D: 48 8B CE           mov         rcx,rsi
+  0000000010044C20: BA 18 00 00 00     mov         edx,18h
+  0000000010044C25: E8 DA 01 00 00     call        guideXOS_guideXOS_Misc_ExperimentalResolverIdentity__Read
+  0000000010044C2A: 3D C7 81 F5 7D     cmp         eax,7DF581C7h
+  0000000010044C2F: 75 1E              jne         0000000010044C4F
+  0000000010044C31: 48 8B CE           mov         rcx,rsi
+  0000000010044C34: BA 1C 00 00 00     mov         edx,1Ch
+  0000000010044C39: E8 C6 01 00 00     call        guideXOS_guideXOS_Misc_ExperimentalResolverIdentity__Read
+  0000000010044C3E: 3D 9D 32 E8 19     cmp         eax,19E8329Dh
+  0000000010044C43: 0F 94 C0           sete        al
+  0000000010044C46: 0F B6 C0           movzx       eax,al
+  0000000010044C49: 48 83 C4 20        add         rsp,20h
+  0000000010044C4D: 5E                 pop         rsi
+  0000000010044C4E: C3                 ret
+  0000000010044C4F: 33 C0              xor         eax,eax
+  0000000010044C51: 48 83 C4 20        add         rsp,20h
+  0000000010044C55: 5E                 pop         rsi
+  0000000010044C56: C3                 ret
+  0000000010044C57: 90                 nop
+guideXOS_guideXOS_Misc_ExperimentalResolverIdentity__MatchesDescriptor:
+  0000000010044C58: 57                 push        rdi
+
+  Summary
+
+       B7000 .managed

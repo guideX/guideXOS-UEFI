@@ -275,8 +275,8 @@ namespace guideXOS.Misc {
             }
             if ((flags & ManagedImageContract.FlagPhase26ManagedEntry) != 0) {
 #if EXPERIMENTAL_RESOLVER_ADMISSION
-                if (ExperimentalResolverIdentity.Matches(hash, flags)) return true;
-#endif
+                return ExperimentalResolverIdentity.Matches(hash, flags);
+#else
                 return U32(hash, 0) == 0xE1A4E1B9U &&
                     U32(hash, 4) == 0x95950AB9U &&
                     U32(hash, 8) == 0x6BF00337U &&
@@ -285,6 +285,7 @@ namespace guideXOS.Misc {
                     U32(hash, 20) == 0xB70699A5U &&
                     U32(hash, 24) == 0xF0631C98U &&
                     U32(hash, 28) == 0x89153708U;
+#endif
             }
             return hash[0] == 0xC8 && hash[1] == 0xD6 &&
                 hash[2] == 0x0A && hash[3] == 0xBE &&
@@ -1020,6 +1021,14 @@ namespace guideXOS.Misc {
             if (!ManagedImageDescriptorReader.TryRead(descriptorBytes,
                     out descriptor, out failure))
                 return false;
+#if EXPERIMENTAL_RESOLVER_ADMISSION
+            if (ExperimentalResolverIdentity.Matches(descriptor.Sha256, descriptor.Flags) &&
+                !ExperimentalResolverIdentity.MatchesDescriptor(descriptorBytes)) {
+                DisposeDescriptor(descriptor);
+                failure = "EXPERIMENTAL_DESCRIPTOR_HASH";
+                return false;
+            }
+#endif
             if (!ManagedImageDescriptorReader.TryValidate(descriptor, image,
                     out failure)) {
                 DisposeDescriptor(descriptor);
