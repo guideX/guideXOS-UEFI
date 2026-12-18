@@ -7,8 +7,8 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[2]
 out = root / 'out/recovery4r5r7'
 runtime = out / 'runtime-source'
-pack = out / 'runtime-pack-5'
-proof = out / 'managed-proof-5'
+pack = out / 'runtime-pack-6'
+proof = out / 'managed-proof-6'
 objects = runtime / 'artifacts/obj'
 paths = set((objects / 'nativeaot/System.Private.CoreLib/guidexos.x64.Release').rglob('*.cs'))
 paths.update([objects / 'runtime_version.h', objects / '_version.h',
@@ -19,7 +19,7 @@ paths.update((pack / '_phase26-build').glob('*.cpp'))
 paths.update((pack / '_phase26-build').glob('*.obj'))
 paths.update((proof / 'packages-cache').rglob('ilc.exe'))
 paths.update((proof / 'packages-cache').rglob('*.nupkg'))
-for rsp in (next(proof.rglob('link.rsp')), next((out / 'kernel-final').rglob('link.rsp'))):
+for rsp in (next(proof.rglob('link.rsp')), next((out / 'kernel-qualified-3').rglob('link.rsp'))):
     paths.add(rsp)
     for line in rsp.read_text(encoding='utf-8-sig').splitlines():
         match = re.fullmatch(r'"(.+\.(?:obj|lib))"', line, re.I)

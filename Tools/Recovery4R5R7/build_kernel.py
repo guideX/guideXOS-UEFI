@@ -8,7 +8,7 @@ root = Path(__file__).resolve().parents[2]
 if sys.argv[1:] not in ([], ['--production']):
     raise SystemExit('Only --production is supported')
 production = bool(sys.argv[1:])
-out = root / 'out/recovery4r5r7' / ('production-phase26' if production else 'kernel-final')
+out = root / 'out/recovery4r5r7' / ('production-phase26' if production else 'kernel-qualified-3')
 if out.exists():
     raise SystemExit('Refusing to replace an existing kernel build')
 out.mkdir(parents=True)

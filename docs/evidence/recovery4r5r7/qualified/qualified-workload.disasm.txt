@@ -1,0 +1,139 @@
+
+D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5r7\qualified-image\guideXOS.ExperimentalResolver.exe:     file format pei-x86-64
+
+
+Disassembly of section .__manag:
+
+0000401000065c90 <.__manag+0x24c90>:
+    401000065c90:	push   rbp
+    401000065c91:	push   rbx
+    401000065c92:	sub    rsp,0x38
+    401000065c96:	lea    rbp,[rsp+0x40]
+    401000065c9b:	xor    eax,eax
+    401000065c9d:	mov    QWORD PTR [rbp-0x10],rax
+    401000065ca1:	xor    ecx,ecx
+    401000065ca3:	movabs rax,0x401100010104
+    401000065cad:	mov    DWORD PTR [rax],ecx
+    401000065caf:	movabs rax,0x401100010108
+    401000065cb9:	mov    DWORD PTR [rax],ecx
+    401000065cbb:	movabs rax,0x40110001010c
+    401000065cc5:	mov    DWORD PTR [rax],ecx
+    401000065cc7:	movabs rcx,0x401100010100
+    401000065cd1:	mov    DWORD PTR [rcx],0x52543731
+    401000065cd7:	mov    ecx,0x1
+    401000065cdc:	call   0x401000065c10
+    401000065ce1:	mov    rcx,QWORD PTR gs:0x58
+    401000065cea:	mov    eax,DWORD PTR [rip+0x42e64]        # 0x4010000a8b54
+    401000065cf0:	mov    edx,0x21250
+    401000065cf5:	add    rdx,QWORD PTR [rcx+rax*8]
+    401000065cf9:	mov    rbx,QWORD PTR [rdx]
+    401000065cfc:	test   rbx,rbx
+    401000065cff:	je     0x401000065dd8
+    401000065d05:	mov    DWORD PTR [rbx+0x50],0x4d2
+    401000065d0c:	lea    rcx,[rbp-0x10]
+    401000065d10:	call   0x401000065b50
+    401000065d15:	cmp    rax,0x1
+    401000065d19:	jne    0x401000065d25
+    401000065d1b:	cmp    QWORD PTR [rbp-0x10],0x3b9aca00
+    401000065d23:	je     0x401000065d3b
+    401000065d25:	mov    ecx,0x65
+    401000065d2a:	call   0x401000065c10
+    401000065d2f:	mov    eax,0x1
+    401000065d34:	add    rsp,0x38
+    401000065d38:	pop    rbx
+    401000065d39:	pop    rbp
+    401000065d3a:	ret
+    401000065d3b:	mov    ecx,0x6
+    401000065d40:	call   0x401000065c10
+    401000065d45:	cmp    DWORD PTR [rbx+0x50],0x4d2
+    401000065d4c:	jne    0x401000065dc2
+    401000065d4e:	lea    rcx,[rbp-0x10]
+    401000065d52:	call   0x401000065b50
+    401000065d57:	cmp    rax,0x1
+    401000065d5b:	jne    0x401000065dac
+    401000065d5d:	cmp    QWORD PTR [rbp-0x10],0x3b9aca00
+    401000065d65:	jne    0x401000065dac
+    401000065d67:	cmp    DWORD PTR [rbx+0x50],0x4d2
+    401000065d6e:	jne    0x401000065d96
+    401000065d70:	mov    ecx,0xb
+    401000065d75:	call   0x401000065c10
+    401000065d7a:	nop
+    401000065d7b:	call   0x401000065bc0
+    401000065d80:	mov    ecx,0x69
+    401000065d85:	call   0x401000065c10
+    401000065d8a:	mov    DWORD PTR [rbp-0x14],0x5
+    401000065d91:	mov    eax,DWORD PTR [rbp-0x14]
+    401000065d94:	jmp    0x401000065da5
+    401000065d96:	mov    ecx,0x68
+    401000065d9b:	call   0x401000065c10
+    401000065da0:	mov    eax,0x4
+    401000065da5:	add    rsp,0x38
+    401000065da9:	pop    rbx
+    401000065daa:	pop    rbp
+    401000065dab:	ret
+    401000065dac:	mov    ecx,0x67
+    401000065db1:	call   0x401000065c10
+    401000065db6:	mov    eax,0x3
+    401000065dbb:	add    rsp,0x38
+    401000065dbf:	pop    rbx
+    401000065dc0:	pop    rbp
+    401000065dc1:	ret
+    401000065dc2:	mov    ecx,0x66
+    401000065dc7:	call   0x401000065c10
+    401000065dcc:	mov    eax,0x2
+    401000065dd1:	add    rsp,0x38
+    401000065dd5:	pop    rbx
+    401000065dd6:	pop    rbp
+    401000065dd7:	ret
+    401000065dd8:	mov    rcx,rdx
+    401000065ddb:	lea    rax,[rip+0xffffffffffff9afe]        # 0x40100005f8e0
+    401000065de2:	call   rax
+    401000065de4:	mov    rbx,rax
+    401000065de7:	jmp    0x401000065d05
+    401000065dec:	xor    eax,eax
+    401000065dee:	jmp    0x401000065da5
+    401000065df0:	push   rbp
+    401000065df1:	push   rbx
+    401000065df2:	sub    rsp,0x28
+    401000065df6:	mov    ecx,0xc
+    401000065dfb:	call   0x401000065c10
+    401000065e00:	lea    rax,[rip+0x38]        # 0x401000065e3f
+    401000065e07:	add    rsp,0x28
+    401000065e0b:	pop    rbx
+    401000065e0c:	pop    rbp
+    401000065e0d:	ret
+    401000065e0e:	push   rbp
+    401000065e0f:	push   rbx
+    401000065e10:	sub    rsp,0x28
+    401000065e14:	mov    ecx,0xc
+    401000065e19:	call   0x401000065c10
+    401000065e1e:	nop
+    401000065e1f:	call   0x401000065bc0
+    401000065e24:	mov    ecx,0x5
+    401000065e29:	call   0x401000065c70
+    401000065e2e:	mov    DWORD PTR [rbp-0x14],eax
+    401000065e31:	lea    rax,[rip+0xffffffffffffff59]        # 0x401000065d91
+    401000065e38:	add    rsp,0x28
+    401000065e3c:	pop    rbx
+    401000065e3d:	pop    rbp
+    401000065e3e:	ret
+    401000065e3f:	call   0x40100005db90
+    401000065e44:	cmp    eax,0x4d2
+    401000065e49:	jne    0x401000065e63
+    401000065e4b:	mov    ecx,0xd
+    401000065e50:	call   0x401000065c10
+    401000065e55:	lea    rax,[rip+0xffffffffffffff90]        # 0x401000065dec
+    401000065e5c:	add    rsp,0x28
+    401000065e60:	pop    rbx
+    401000065e61:	pop    rbp
+    401000065e62:	ret
+    401000065e63:	mov    ecx,0x6
+    401000065e68:	call   0x401000065c70
+    401000065e6d:	mov    DWORD PTR [rbp-0x14],eax
+    401000065e70:	lea    rax,[rip+0xffffffffffffff1a]        # 0x401000065d91
+    401000065e77:	add    rsp,0x28
+    401000065e7b:	pop    rbx
+    401000065e7c:	pop    rbp
+    401000065e7d:	ret
+    401000065e7e:	nop
+    401000065e7f:	nop

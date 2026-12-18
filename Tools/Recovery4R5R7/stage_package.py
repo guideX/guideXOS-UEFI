@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
-out = root / 'out/recovery4r5r7/package-final'
+out = root / 'out/recovery4r5r7/package-qualified-2'
 if out.exists():
     raise SystemExit('Refusing to replace an existing package')
 out.mkdir(parents=True)
@@ -23,7 +23,7 @@ for key, name in [('sourceImage', 'guideXOS.Phase26ManagedProof.exe'),
 loader = esp / 'EFI/BOOT/BOOTX64.EFI'
 loader.parent.mkdir(parents=True)
 shutil.copyfile(root / 'out/recovery4r5r6/ESP/EFI/BOOT/BOOTX64.EFI', loader)
-shutil.copyfile(root / 'out/recovery4r5r7/kernel-final/kernel.elf', esp / 'kernel.elf')
+shutil.copyfile(root / 'out/recovery4r5r7/kernel-qualified-3/kernel.elf', esp / 'kernel.elf')
 configuration = json.loads((root / 'Tools/Recovery4R5R7/experimental-resolver.json').read_text())
 (esp / 'experimental-resolver.json').write_text(json.dumps(configuration, indent=2) + '\n')
 

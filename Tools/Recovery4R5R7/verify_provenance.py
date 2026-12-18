@@ -75,8 +75,8 @@ def main():
     kernel = a.kernel
     paths = [source, core, package, rsp, core_refs[0], exe, kernel,
              next(a.proof.rglob('link.rsp')),
-             root / 'out/recovery4r5r7/final-image/guideXOS.ExperimentalResolver.exe',
-             root / 'out/recovery4r5r7/final-image/guideXOS.ExperimentalResolver.gxmi',
+             root / 'out/recovery4r5r7/qualified-image/guideXOS.ExperimentalResolver.exe',
+             root / 'out/recovery4r5r7/qualified-image/guideXOS.ExperimentalResolver.gxmi',
              root / 'Tools/Recovery4R5R7/instrument_corelib.py',
              root / 'Tools/Phase26/phase26_resolver_v2.transform.json',
              root / 'Tests/Phase26/ExperimentalResolver/Program.cs',

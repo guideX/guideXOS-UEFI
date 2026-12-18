@@ -1,9 +1,9 @@
 {
   "schema": "APP_MODEL_EXPERIMENTAL_ADMISSION/v1",
   "status": "proposed-unapproved",
-  "imageSha256": "395955F9C619C09AD7782817C2EA0DA6490B750E1259ACB1B79FCA545109F139",
-  "descriptorSha256": "B9D22D28C0F12423D9E23ACCD67D161AFAA644EF0F4107B1D3E824EE9088664B",
+  "imageSha256": "F697FEA7E7093950F088F12F95657BE2C423E827372CE6E9897770D687D330E7",
+  "descriptorSha256": "8293247F1A7AAA9F733D9839CF7BDA81A4171C57D1A755372A1272DF300B1595",
   "flags": 31,
-  "sourceImage": "out/recovery4r5r7/final-image/guideXOS.ExperimentalResolver.exe",
-  "sourceDescriptor": "out/recovery4r5r7/final-image/guideXOS.ExperimentalResolver.gxmi"
+  "sourceImage": "out/recovery4r5r7/qualified-image/guideXOS.ExperimentalResolver.exe",
+  "sourceDescriptor": "out/recovery4r5r7/qualified-image/guideXOS.ExperimentalResolver.gxmi"
 }

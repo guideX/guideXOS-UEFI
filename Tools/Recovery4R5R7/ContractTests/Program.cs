@@ -3,7 +3,7 @@ using guideXOS.Misc;
 
 internal static unsafe class Program {
     private static int Main() {
-        uint[] good = { 0x52543731, 13, 0, 0, 1, 2, 3, 4, 5, 6, 11, 7, 8, 9, 10, 12, 13 };
+        uint[] good = { 0x52543731, 18, 0, 0, 1, 2, 3, 4, 5, 6, 11, 7, 8, 9, 10, 12, 7, 8, 9, 10, 12, 13 };
         int checks = 0;
         fixed (uint* p = good) {
             if (!ResolverEvidenceContract.Matches(p)) return 1;

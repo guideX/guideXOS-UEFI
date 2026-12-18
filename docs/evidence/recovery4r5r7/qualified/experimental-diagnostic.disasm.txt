@@ -1,0 +1,268 @@
+
+D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5r7\kernel-qualified-3\bin\Release\net7.0\win-x64\native\guideXOS.exe:     file format pei-x86-64
+
+
+Disassembly of section .managed:
+
+00000000100450b0 <.managed+0x400b0>:
+    100450b0:	55                   	push   rbp
+    100450b1:	41 57                	push   r15
+    100450b3:	41 56                	push   r14
+    100450b5:	41 55                	push   r13
+    100450b7:	41 54                	push   r12
+    100450b9:	57                   	push   rdi
+    100450ba:	56                   	push   rsi
+    100450bb:	53                   	push   rbx
+    100450bc:	48 81 ec 98 00 00 00 	sub    rsp,0x98
+    100450c3:	48 8d ac 24 d0 00 00 	lea    rbp,[rsp+0xd0]
+    100450ca:	00 
+    100450cb:	33 c0                	xor    eax,eax
+    100450cd:	48 89 45 c0          	mov    QWORD PTR [rbp-0x40],rax
+    100450d1:	48 89 45 b8          	mov    QWORD PTR [rbp-0x48],rax
+    100450d5:	48 8d 4d 90          	lea    rcx,[rbp-0x70]
+    100450d9:	e8 6e 8d fc ff       	call   0x1000de4c
+    100450de:	e8 dd c7 fb ff       	call   0x100018c0
+    100450e3:	48 8d 4d 90          	lea    rcx,[rbp-0x70]
+    100450e7:	e8 64 8d fc ff       	call   0x1000de50
+    100450ec:	48 8d 0d b5 9c 0e 00 	lea    rcx,[rip+0xe9cb5]        # 0x1012eda8
+    100450f3:	e8 4c 03 00 00       	call   0x10045444
+    100450f8:	33 c9                	xor    ecx,ecx
+    100450fa:	89 4c 24 20          	mov    DWORD PTR [rsp+0x20],ecx
+    100450fe:	89 4c 24 28          	mov    DWORD PTR [rsp+0x28],ecx
+    10045102:	89 4c 24 30          	mov    DWORD PTR [rsp+0x30],ecx
+    10045106:	89 4c 24 38          	mov    DWORD PTR [rsp+0x38],ecx
+    1004510a:	89 4c 24 40          	mov    DWORD PTR [rsp+0x40],ecx
+    1004510e:	89 4c 24 48          	mov    DWORD PTR [rsp+0x48],ecx
+    10045112:	48 8d 4d c0          	lea    rcx,[rbp-0x40]
+    10045116:	48 89 4c 24 50       	mov    QWORD PTR [rsp+0x50],rcx
+    1004511b:	48 8d 4d b8          	lea    rcx,[rbp-0x48]
+    1004511f:	48 89 4c 24 58       	mov    QWORD PTR [rsp+0x58],rcx
+    10045124:	33 c9                	xor    ecx,ecx
+    10045126:	33 d2                	xor    edx,edx
+    10045128:	41 b8 01 00 00 00    	mov    r8d,0x1
+    1004512e:	45 33 c9             	xor    r9d,r9d
+    10045131:	e8 8e 42 01 00       	call   0x100593c4
+    10045136:	85 c0                	test   eax,eax
+    10045138:	74 07                	je     0x10045141
+    1004513a:	48 83 7d c0 00       	cmp    QWORD PTR [rbp-0x40],0x0
+    1004513f:	75 28                	jne    0x10045169
+    10045141:	48 8d 0d 98 9d 0e 00 	lea    rcx,[rip+0xe9d98]        # 0x1012eee0
+    10045148:	e8 f7 02 00 00       	call   0x10045444
+    1004514d:	48 8d 4d 90          	lea    rcx,[rbp-0x70]
+    10045151:	e8 f6 8c fc ff       	call   0x1000de4c
+    10045156:	e8 67 c7 fb ff       	call   0x100018c2
+    1004515b:	48 8d 4d 90          	lea    rcx,[rbp-0x70]
+    1004515f:	e8 ec 8c fc ff       	call   0x1000de50
+    10045164:	e9 c4 02 00 00       	jmp    0x1004542d
+    10045169:	48 8b 55 c0          	mov    rdx,QWORD PTR [rbp-0x40]
+    1004516d:	48 8b 52 18          	mov    rdx,QWORD PTR [rdx+0x18]
+    10045171:	48 85 d2             	test   rdx,rdx
+    10045174:	74 12                	je     0x10045188
+    10045176:	48 8b 52 10          	mov    rdx,QWORD PTR [rdx+0x10]
+    1004517a:	48 8b 4a 08          	mov    rcx,QWORD PTR [rdx+0x8]
+    1004517e:	8b 52 2c             	mov    edx,DWORD PTR [rdx+0x2c]
+    10045181:	e8 fa f9 ff ff       	call   0x10044b80
+    10045186:	eb 02                	jmp    0x1004518a
+    10045188:	33 c0                	xor    eax,eax
+    1004518a:	40 0f b6 f0          	rex movzx esi,al
+    1004518e:	85 f6                	test   esi,esi
+    10045190:	74 33                	je     0x100451c5
+    10045192:	48 8b 4d c0          	mov    rcx,QWORD PTR [rbp-0x40]
+    10045196:	48 8b 49 18          	mov    rcx,QWORD PTR [rcx+0x18]
+    1004519a:	39 09                	cmp    DWORD PTR [rcx],ecx
+    1004519c:	e8 23 b7 00 00       	call   0x100508c4
+    100451a1:	85 c0                	test   eax,eax
+    100451a3:	74 20                	je     0x100451c5
+    100451a5:	48 8b 4d c0          	mov    rcx,QWORD PTR [rbp-0x40]
+    100451a9:	48 8b 49 18          	mov    rcx,QWORD PTR [rcx+0x18]
+    100451ad:	39 09                	cmp    DWORD PTR [rcx],ecx
+    100451af:	e8 84 b6 00 00       	call   0x10050838
+    100451b4:	85 c0                	test   eax,eax
+    100451b6:	74 0d                	je     0x100451c5
+    100451b8:	48 8b 4d c0          	mov    rcx,QWORD PTR [rbp-0x40]
+    100451bc:	39 09                	cmp    DWORD PTR [rcx],ecx
+    100451be:	e8 59 4c 01 00       	call   0x10059e1c
+    100451c3:	eb 02                	jmp    0x100451c7
+    100451c5:	33 c0                	xor    eax,eax
+    100451c7:	40 0f b6 f8          	rex movzx edi,al
+    100451cb:	85 ff                	test   edi,edi
+    100451cd:	74 17                	je     0x100451e6
+    100451cf:	48 8d 4d 90          	lea    rcx,[rbp-0x70]
+    100451d3:	e8 74 8c fc ff       	call   0x1000de4c
+    100451d8:	e8 e5 c6 fb ff       	call   0x100018c2
+    100451dd:	48 8d 4d 90          	lea    rcx,[rbp-0x70]
+    100451e1:	e8 6a 8c fc ff       	call   0x1000de50
+    100451e6:	33 db                	xor    ebx,ebx
+    100451e8:	eb 1a                	jmp    0x10045204
+    100451ea:	48 8d 4d 90          	lea    rcx,[rbp-0x70]
+    100451ee:	e8 59 8c fc ff       	call   0x1000de4c
+    100451f3:	e8 c6 c6 fb ff       	call   0x100018be
+    100451f8:	48 8d 4d 90          	lea    rcx,[rbp-0x70]
+    100451fc:	e8 4f 8c fc ff       	call   0x1000de50
+    10045201:	41 8b de             	mov    ebx,r14d
+    10045204:	85 ff                	test   edi,edi
+    10045206:	74 1d                	je     0x10045225
+    10045208:	48 8b 4d c0          	mov    rcx,QWORD PTR [rbp-0x40]
+    1004520c:	39 09                	cmp    DWORD PTR [rcx],ecx
+    1004520e:	e8 09 40 01 00       	call   0x1005921c
+    10045213:	85 c0                	test   eax,eax
+    10045215:	75 0e                	jne    0x10045225
+    10045217:	8d 4b 01             	lea    ecx,[rbx+0x1]
+    1004521a:	44 8b f1             	mov    r14d,ecx
+    1004521d:	81 fb 00 09 3d 00    	cmp    ebx,0x3d0900
+    10045223:	7c c5                	jl     0x100451ea
+    10045225:	48 8d 4d 90          	lea    rcx,[rbp-0x70]
+    10045229:	e8 1e 8c fc ff       	call   0x1000de4c
+    1004522e:	e8 8d c6 fb ff       	call   0x100018c0
+    10045233:	48 8d 4d 90          	lea    rcx,[rbp-0x70]
+    10045237:	e8 14 8c fc ff       	call   0x1000de50
+    1004523c:	48 8b 4d c0          	mov    rcx,QWORD PTR [rbp-0x40]
+    10045240:	39 09                	cmp    DWORD PTR [rcx],ecx
+    10045242:	e8 d5 3f 01 00       	call   0x1005921c
+    10045247:	8b d8                	mov    ebx,eax
+    10045249:	85 db                	test   ebx,ebx
+    1004524b:	74 4f                	je     0x1004529c
+    1004524d:	48 8b 4d c0          	mov    rcx,QWORD PTR [rbp-0x40]
+    10045251:	39 09                	cmp    DWORD PTR [rcx],ecx
+    10045253:	e8 4c 4d 01 00       	call   0x10059fa4
+    10045258:	85 c0                	test   eax,eax
+    1004525a:	74 40                	je     0x1004529c
+    1004525c:	48 8b 4d c0          	mov    rcx,QWORD PTR [rbp-0x40]
+    10045260:	0f b6 89 84 00 00 00 	movzx  ecx,BYTE PTR [rcx+0x84]
+    10045267:	83 f9 03             	cmp    ecx,0x3
+    1004526a:	74 05                	je     0x10045271
+    1004526c:	83 f9 04             	cmp    ecx,0x4
+    1004526f:	75 2b                	jne    0x1004529c
+    10045271:	48 8b 4d c0          	mov    rcx,QWORD PTR [rbp-0x40]
+    10045275:	83 79 60 00          	cmp    DWORD PTR [rcx+0x60],0x0
+    10045279:	75 21                	jne    0x1004529c
+    1004527b:	48 8b 4d c0          	mov    rcx,QWORD PTR [rbp-0x40]
+    1004527f:	83 b9 80 00 00 00 00 	cmp    DWORD PTR [rcx+0x80],0x0
+    10045286:	75 14                	jne    0x1004529c
+    10045288:	48 8b 4d c0          	mov    rcx,QWORD PTR [rbp-0x40]
+    1004528c:	48 83 b9 98 00 00 00 	cmp    QWORD PTR [rcx+0x98],0x0
+    10045293:	00 
+    10045294:	0f 94 c1             	sete   cl
+    10045297:	0f b6 c9             	movzx  ecx,cl
+    1004529a:	eb 02                	jmp    0x1004529e
+    1004529c:	33 c9                	xor    ecx,ecx
+    1004529e:	44 0f b6 f1          	movzx  r14d,cl
+    100452a2:	48 8b 4d c0          	mov    rcx,QWORD PTR [rbp-0x40]
+    100452a6:	83 79 68 00          	cmp    DWORD PTR [rcx+0x68],0x0
+    100452aa:	7e 1a                	jle    0x100452c6
+    100452ac:	48 8b 4d c0          	mov    rcx,QWORD PTR [rbp-0x40]
+    100452b0:	80 b9 86 00 00 00 00 	cmp    BYTE PTR [rcx+0x86],0x0
+    100452b7:	74 0d                	je     0x100452c6
+    100452b9:	48 8b 4d c0          	mov    rcx,QWORD PTR [rbp-0x40]
+    100452bd:	0f b6 89 87 00 00 00 	movzx  ecx,BYTE PTR [rcx+0x87]
+    100452c4:	eb 02                	jmp    0x100452c8
+    100452c6:	33 c9                	xor    ecx,ecx
+    100452c8:	44 0f b6 f9          	movzx  r15d,cl
+    100452cc:	48 8b 4d c0          	mov    rcx,QWORD PTR [rbp-0x40]
+    100452d0:	48 8b 49 18          	mov    rcx,QWORD PTR [rcx+0x18]
+    100452d4:	48 85 c9             	test   rcx,rcx
+    100452d7:	74 06                	je     0x100452df
+    100452d9:	4c 8b 61 48          	mov    r12,QWORD PTR [rcx+0x48]
+    100452dd:	eb 03                	jmp    0x100452e2
+    100452df:	45 33 e4             	xor    r12d,r12d
+    100452e2:	4d 85 e4             	test   r12,r12
+    100452e5:	74 0d                	je     0x100452f4
+    100452e7:	49 8d 8c 24 00 01 00 	lea    rcx,[r12+0x100]
+    100452ee:	00 
+    100452ef:	e8 c8 fb ff ff       	call   0x10044ebc
+    100452f4:	85 db                	test   ebx,ebx
+    100452f6:	74 14                	je     0x1004530c
+    100452f8:	4d 85 e4             	test   r12,r12
+    100452fb:	74 0f                	je     0x1004530c
+    100452fd:	49 8d 8c 24 00 01 00 	lea    rcx,[r12+0x100]
+    10045304:	00 
+    10045305:	e8 e6 01 00 00       	call   0x100454f0
+    1004530a:	eb 02                	jmp    0x1004530e
+    1004530c:	33 c0                	xor    eax,eax
+    1004530e:	44 0f b6 e0          	movzx  r12d,al
+    10045312:	85 ff                	test   edi,edi
+    10045314:	0f 94 c1             	sete   cl
+    10045317:	0f b6 c9             	movzx  ecx,cl
+    1004531a:	0b cb                	or     ecx,ebx
+    1004531c:	74 0d                	je     0x1004532b
+    1004531e:	48 8b 4d c0          	mov    rcx,QWORD PTR [rbp-0x40]
+    10045322:	39 09                	cmp    DWORD PTR [rcx],ecx
+    10045324:	e8 a7 55 01 00       	call   0x1005a8d0
+    10045329:	eb 02                	jmp    0x1004532d
+    1004532b:	33 c0                	xor    eax,eax
+    1004532d:	0f b6 d8             	movzx  ebx,al
+    10045330:	85 db                	test   ebx,ebx
+    10045332:	74 28                	je     0x1004535c
+    10045334:	48 8b 4d c0          	mov    rcx,QWORD PTR [rbp-0x40]
+    10045338:	80 b9 84 00 00 00 04 	cmp    BYTE PTR [rcx+0x84],0x4
+    1004533f:	75 1b                	jne    0x1004535c
+    10045341:	48 8b 4d c0          	mov    rcx,QWORD PTR [rbp-0x40]
+    10045345:	48 8b 89 90 00 00 00 	mov    rcx,QWORD PTR [rcx+0x90]
+    1004534c:	e8 2b 3d 01 00       	call   0x1005907c
+    10045351:	48 85 c0             	test   rax,rax
+    10045354:	0f 94 c1             	sete   cl
+    10045357:	0f b6 c9             	movzx  ecx,cl
+    1004535a:	eb 02                	jmp    0x1004535e
+    1004535c:	33 c9                	xor    ecx,ecx
+    1004535e:	44 0f b6 e9          	movzx  r13d,cl
+    10045362:	85 f6                	test   esi,esi
+    10045364:	75 09                	jne    0x1004536f
+    10045366:	48 8d 0d fb 9c 0e 00 	lea    rcx,[rip+0xe9cfb]        # 0x1012f068
+    1004536d:	eb 07                	jmp    0x10045376
+    1004536f:	48 8d 0d 42 9d 0e 00 	lea    rcx,[rip+0xe9d42]        # 0x1012f0b8
+    10045376:	e8 c9 00 00 00       	call   0x10045444
+    1004537b:	41 85 ff             	test   r15d,edi
+    1004537e:	75 09                	jne    0x10045389
+    10045380:	48 8d 0d 21 9e 0e 00 	lea    rcx,[rip+0xe9e21]        # 0x1012f1a8
+    10045387:	eb 07                	jmp    0x10045390
+    10045389:	48 8d 0d 68 9e 0e 00 	lea    rcx,[rip+0xe9e68]        # 0x1012f1f8
+    10045390:	e8 af 00 00 00       	call   0x10045444
+    10045395:	45 85 e4             	test   r12d,r12d
+    10045398:	75 09                	jne    0x100453a3
+    1004539a:	48 8d 0d 97 9b 0e 00 	lea    rcx,[rip+0xe9b97]        # 0x1012ef38
+    100453a1:	eb 07                	jmp    0x100453aa
+    100453a3:	48 8d 0d de 9b 0e 00 	lea    rcx,[rip+0xe9bde]        # 0x1012ef88
+    100453aa:	e8 95 00 00 00       	call   0x10045444
+    100453af:	45 85 f6             	test   r14d,r14d
+    100453b2:	75 09                	jne    0x100453bd
+    100453b4:	48 8d 0d 1d 9c 0e 00 	lea    rcx,[rip+0xe9c1d]        # 0x1012efd8
+    100453bb:	eb 07                	jmp    0x100453c4
+    100453bd:	48 8d 0d 5c 9c 0e 00 	lea    rcx,[rip+0xe9c5c]        # 0x1012f020
+    100453c4:	e8 7b 00 00 00       	call   0x10045444
+    100453c9:	41 85 dd             	test   r13d,ebx
+    100453cc:	75 09                	jne    0x100453d7
+    100453ce:	48 8d 0d 1b 9a 0e 00 	lea    rcx,[rip+0xe9a1b]        # 0x1012edf0
+    100453d5:	eb 07                	jmp    0x100453de
+    100453d7:	48 8d 0d 62 9a 0e 00 	lea    rcx,[rip+0xe9a62]        # 0x1012ee40
+    100453de:	e8 61 00 00 00       	call   0x10045444
+    100453e3:	23 f7                	and    esi,edi
+    100453e5:	41 23 f7             	and    esi,r15d
+    100453e8:	41 23 f4             	and    esi,r12d
+    100453eb:	41 23 f6             	and    esi,r14d
+    100453ee:	23 f3                	and    esi,ebx
+    100453f0:	41 85 f5             	test   r13d,esi
+    100453f3:	75 09                	jne    0x100453fe
+    100453f5:	48 8d 0d 0c 9d 0e 00 	lea    rcx,[rip+0xe9d0c]        # 0x1012f108
+    100453fc:	eb 07                	jmp    0x10045405
+    100453fe:	48 8d 0d 53 9d 0e 00 	lea    rcx,[rip+0xe9d53]        # 0x1012f158
+    10045405:	e8 3a 00 00 00       	call   0x10045444
+    1004540a:	48 8d 0d 7f 9a 0e 00 	lea    rcx,[rip+0xe9a7f]        # 0x1012ee90
+    10045411:	e8 2e 00 00 00       	call   0x10045444
+    10045416:	48 8d 4d 90          	lea    rcx,[rbp-0x70]
+    1004541a:	e8 2d 8a fc ff       	call   0x1000de4c
+    1004541f:	e8 9e c4 fb ff       	call   0x100018c2
+    10045424:	48 8d 4d 90          	lea    rcx,[rbp-0x70]
+    10045428:	e8 23 8a fc ff       	call   0x1000de50
+    1004542d:	90                   	nop
+    1004542e:	48 81 c4 98 00 00 00 	add    rsp,0x98
+    10045435:	5b                   	pop    rbx
+    10045436:	5e                   	pop    rsi
+    10045437:	5f                   	pop    rdi
+    10045438:	41 5c                	pop    r12
+    1004543a:	41 5d                	pop    r13
+    1004543c:	41 5e                	pop    r14
+    1004543e:	41 5f                	pop    r15
+    10045440:	5d                   	pop    rbp
+    10045441:	c3                   	ret
+    10045442:	90                   	nop
+    10045443:	90                   	nop

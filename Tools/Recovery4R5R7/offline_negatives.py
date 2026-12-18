@@ -13,7 +13,7 @@ root = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(root / 'Tools/Recovery4R5R6'))
 import qualify_package as q
 
-out = root / 'out/recovery4r5r7/package-final'
+out = root / 'out/recovery4r5r7/package-qualified-2'
 esp = out / 'ESP'
 admission = json.loads((root / 'Tools/Recovery4R5R7/admission.json').read_text(encoding='utf-8-sig'))
 record = json.loads((out / 'package-evidence.json').read_text())
@@ -48,7 +48,7 @@ for name in record['espFiles']:
     files[name] = q.sha(change((esp / name).read_bytes()))
     rejects('changed ESP file ' + name, lambda: q.check_files(files, record['espFiles']))
 
-pack = next((root / 'out/recovery4r5r7/runtime-pack-5/packages').glob('runtime.guidexos-x64*.nupkg'))
+pack = next((root / 'out/recovery4r5r7/runtime-pack-6/packages').glob('runtime.guidexos-x64*.nupkg'))
 with zipfile.ZipFile(pack) as z:
     core = z.read('sdk/System.Private.CoreLib.dll')
 expected = q.sha(core)

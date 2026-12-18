@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[2]
-out = root / "out/recovery4r5r7/kernel-final"
+out = root / "out/recovery4r5r7/kernel-qualified-3"
 production = "--production" in sys.argv
 if production:
     pe_path = root / "out/recovery4r5r7/production-phase26/bin/Release/net7.0/win-x64/native/guideXOS.exe"

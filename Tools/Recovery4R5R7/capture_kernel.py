@@ -40,7 +40,7 @@ def disassemble(pe, entries, suffix, label):
 
 
 record = {'schema': 'APP_MODEL_EXPERIMENTAL_KERNEL_BUILD/v1', 'status': 'unapproved'}
-for mode in ('kernel-final', 'production-phase26'):
+for mode in ('kernel-qualified-3', 'production-phase26'):
     directory = out / mode
     pe = directory / 'bin/Release/net7.0/win-x64/native/guideXOS.exe'
     entries = symbols(directory / 'Kernel.map')
@@ -48,7 +48,7 @@ for mode in ('kernel-final', 'production-phase26'):
     link = directory / 'obj/native/link.rsp'
     if re.search(r'(?i)(?:^|\s)[/-]force(?:[:\s]|$)', link.read_text(encoding='utf-8-sig')):
         raise ValueError('Forced unresolved linking is forbidden')
-    if mode == 'kernel-final':
+    if mode == 'kernel-qualified-3':
         identity = symbol(entries, 'ExperimentalResolverIdentity__Matches')
         diagnostic = disassemble(pe, entries, 'Ring3Proof__RunExperimentalResolver', 'experimental-diagnostic')
         contract = symbol(entries, 'ResolverEvidenceContract__Matches')

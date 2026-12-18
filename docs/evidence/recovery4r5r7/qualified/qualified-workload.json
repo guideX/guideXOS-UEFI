@@ -1,0 +1,8 @@
+{
+  "imageSha256": "F697FEA7E7093950F088F12F95657BE2C423E827372CE6E9897770D687D330E7",
+  "mainAddress": "0x401000065c90",
+  "rangeEnd": "0x401000065e80",
+  "missingImportCallTarget": "0x401000065bc0",
+  "catchHandlersCallingSameImport": 2,
+  "scope": "static disassembly only"
+}

@@ -49,6 +49,8 @@ internal static unsafe class Program
         catch (EntryPointNotFoundException)
         {
             Observe(12);
+            try { Missing(); return Fail(5); }
+            catch (EntryPointNotFoundException) { Observe(12); }
             if (Marshal.GetLastPInvokeError() != 1234) return Fail(6);
             Observe(13);
         }

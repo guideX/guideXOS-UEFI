@@ -23,7 +23,7 @@ jobs = [
                  '-p:Configuration=Release', '-p:TargetOS=guidexos', '-p:TargetArchitecture=x64',
                  '-p:TargetsWindows=true', '-p:TargetsGuidexos=true', '-p:BuildArchitecture=x64',
                  '-p:HostOS=windows', '-p:Platform=x64', '-p:CoreCLRConfiguration=Release',
-                 f'-p:RuntimeBinDir={out / "runtime-pack-5/_phase26-build/corelib-output"}\\',
+                 f'-p:RuntimeBinDir={out / "runtime-pack-6/_phase26-build/corelib-output"}\\',
                  f'-p:IntermediatesDir={runtime / "artifacts/obj/coreclr/guidexos.x64.Release"}'], runtime)]
 for label, args, cwd in jobs:
     if '--kernel-only' in sys.argv and label != 'kernel' or '--corelib-only' in sys.argv and label != 'corelib':
