@@ -1,0 +1,140 @@
+
+out\recovery4r5r7\final-image\guideXOS.ExperimentalResolver.exe:     file format pei-x86-64
+
+
+Disassembly of section .__manag:
+
+0000401000060fa0 <.__manag+0x1ffa0>:
+    401000060fa0:	41 56                	push   r14
+    401000060fa2:	57                   	push   rdi
+    401000060fa3:	56                   	push   rsi
+    401000060fa4:	55                   	push   rbp
+    401000060fa5:	53                   	push   rbx
+    401000060fa6:	48 83 ec 20          	sub    rsp,0x20
+    401000060faa:	48 8b f1             	mov    rsi,rcx
+    401000060fad:	48 8b da             	mov    rbx,rdx
+    401000060fb0:	48 8b 7b 08          	mov    rdi,QWORD PTR [rbx+0x8]
+    401000060fb4:	48 8b cf             	mov    rcx,rdi
+    401000060fb7:	e8 c4 fd ff ff       	call   0x401000060d80
+    401000060fbc:	8b e8                	mov    ebp,eax
+    401000060fbe:	48 83 fe 01          	cmp    rsi,0x1
+    401000060fc2:	0f 85 52 01 00 00    	jne    0x40100006111a
+    401000060fc8:	85 ed                	test   ebp,ebp
+    401000060fca:	0f 8e 23 01 00 00    	jle    0x4010000610f3
+    401000060fd0:	48 8b cf             	mov    rcx,rdi
+    401000060fd3:	8b d5                	mov    edx,ebp
+    401000060fd5:	e8 c6 fe ff ff       	call   0x401000060ea0
+    401000060fda:	8b f0                	mov    esi,eax
+    401000060fdc:	85 f6                	test   esi,esi
+    401000060fde:	74 2a                	je     0x40100006100a
+    401000060fe0:	b9 02 00 00 00       	mov    ecx,0x2
+    401000060fe5:	b8 07 00 00 00       	mov    eax,0x7
+    401000060fea:	83 fe 01             	cmp    esi,0x1
+    401000060fed:	0f 45 c8             	cmovne ecx,eax
+    401000060ff0:	e8 4b ff ff ff       	call   0x401000060f40
+    401000060ff5:	b9 03 00 00 00       	mov    ecx,0x3
+    401000060ffa:	b8 08 00 00 00       	mov    eax,0x8
+    401000060fff:	83 fe 01             	cmp    esi,0x1
+    401000061002:	0f 45 c8             	cmovne ecx,eax
+    401000061005:	e8 36 ff ff ff       	call   0x401000060f40
+    40100006100a:	48 8b d7             	mov    rdx,rdi
+    40100006100d:	b9 01 00 00 00       	mov    ecx,0x1
+    401000061012:	e8 e1 0a fa ff       	call   0x401000001af8
+    401000061017:	4c 8b f0             	mov    r14,rax
+    40100006101a:	85 f6                	test   esi,esi
+    40100006101c:	74 27                	je     0x401000061045
+    40100006101e:	83 fe 01             	cmp    esi,0x1
+    401000061021:	75 0c                	jne    0x40100006102f
+    401000061023:	4d 85 f6             	test   r14,r14
+    401000061026:	74 13                	je     0x40100006103b
+    401000061028:	b9 04 00 00 00       	mov    ecx,0x4
+    40100006102d:	eb 11                	jmp    0x401000061040
+    40100006102f:	4d 85 f6             	test   r14,r14
+    401000061032:	75 07                	jne    0x40100006103b
+    401000061034:	b9 09 00 00 00       	mov    ecx,0x9
+    401000061039:	eb 05                	jmp    0x401000061040
+    40100006103b:	b9 63 00 00 00       	mov    ecx,0x63
+    401000061040:	e8 fb fe ff ff       	call   0x401000060f40
+    401000061045:	4d 85 f6             	test   r14,r14
+    401000061048:	74 28                	je     0x401000061072
+    40100006104a:	4c 89 33             	mov    QWORD PTR [rbx],r14
+    40100006104d:	85 f6                	test   esi,esi
+    40100006104f:	74 15                	je     0x401000061066
+    401000061051:	b9 05 00 00 00       	mov    ecx,0x5
+    401000061056:	b8 63 00 00 00       	mov    eax,0x63
+    40100006105b:	83 fe 01             	cmp    esi,0x1
+    40100006105e:	0f 45 c8             	cmovne ecx,eax
+    401000061061:	e8 da fe ff ff       	call   0x401000060f40
+    401000061066:	90                   	nop
+    401000061067:	48 83 c4 20          	add    rsp,0x20
+    40100006106b:	5b                   	pop    rbx
+    40100006106c:	5d                   	pop    rbp
+    40100006106d:	5e                   	pop    rsi
+    40100006106e:	5f                   	pop    rdi
+    40100006106f:	41 5e                	pop    r14
+    401000061071:	c3                   	ret
+    401000061072:	85 f6                	test   esi,esi
+    401000061074:	74 15                	je     0x40100006108b
+    401000061076:	b9 0a 00 00 00       	mov    ecx,0xa
+    40100006107b:	b8 63 00 00 00       	mov    eax,0x63
+    401000061080:	83 fe 02             	cmp    esi,0x2
+    401000061083:	0f 45 c8             	cmovne ecx,eax
+    401000061086:	e8 b5 fe ff ff       	call   0x401000060f40
+    40100006108b:	48 8d 05 66 8b 05 00 	lea    rax,[rip+0x58b66]        # 0x4010000b9bf8
+    401000061092:	48 83 78 f8 00       	cmp    QWORD PTR [rax-0x8],0x0
+    401000061097:	74 05                	je     0x40100006109e
+    401000061099:	e8 f3 00 fa ff       	call   0x401000001191
+    40100006109e:	48 8b 0d 93 64 04 00 	mov    rcx,QWORD PTR [rip+0x46493]        # 0x4010000a7538
+    4010000610a5:	48 8b 49 08          	mov    rcx,QWORD PTR [rcx+0x8]
+    4010000610a9:	48 8b d7             	mov    rdx,rdi
+    4010000610ac:	44 8b c5             	mov    r8d,ebp
+    4010000610af:	39 09                	cmp    DWORD PTR [rcx],ecx
+    4010000610b1:	e8 4a 45 ff ff       	call   0x401000055600
+    4010000610b6:	48 8b d8             	mov    rbx,rax
+    4010000610b9:	48 8d 0d b0 9d 05 00 	lea    rcx,[rip+0x59db0]        # 0x4010000bae70
+    4010000610c0:	e8 bb 31 fa ff       	call   0x401000004280
+    4010000610c5:	48 8b f0             	mov    rsi,rax
+    4010000610c8:	e8 13 b2 fe ff       	call   0x40100004c2e0
+    4010000610cd:	48 8b c8             	mov    rcx,rax
+    4010000610d0:	48 8b d3             	mov    rdx,rbx
+    4010000610d3:	4c 8d 05 ae 42 05 00 	lea    r8,[rip+0x542ae]        # 0x4010000b5388
+    4010000610da:	e8 41 ac fe ff       	call   0x40100004bd20
+    4010000610df:	48 8b d0             	mov    rdx,rax
+    4010000610e2:	48 8b ce             	mov    rcx,rsi
+    4010000610e5:	e8 f6 6f fe ff       	call   0x4010000480e0
+    4010000610ea:	48 8b ce             	mov    rcx,rsi
+    4010000610ed:	e8 0e 37 fa ff       	call   0x401000004800
+    4010000610f2:	cc                   	int3
+    4010000610f3:	48 8d 0d 76 9d 05 00 	lea    rcx,[rip+0x59d76]        # 0x4010000bae70
+    4010000610fa:	e8 81 31 fa ff       	call   0x401000004280
+    4010000610ff:	48 8b d8             	mov    rbx,rax
+    401000061102:	48 8b cb             	mov    rcx,rbx
+    401000061105:	48 8d 15 a4 42 05 00 	lea    rdx,[rip+0x542a4]        # 0x4010000b53b0
+    40100006110c:	e8 cf 6f fe ff       	call   0x4010000480e0
+    401000061111:	48 8b cb             	mov    rcx,rbx
+    401000061114:	e8 e7 36 fa ff       	call   0x401000004800
+    401000061119:	cc                   	int3
+    40100006111a:	48 8d 0d 1f a2 05 00 	lea    rcx,[rip+0x5a21f]        # 0x4010000bb340
+    401000061121:	e8 5a 31 fa ff       	call   0x401000004280
+    401000061126:	48 8b d8             	mov    rbx,rax
+    401000061129:	48 8b cb             	mov    rcx,rbx
+    40100006112c:	48 8d 15 2d 43 05 00 	lea    rdx,[rip+0x5432d]        # 0x4010000b5460
+    401000061133:	e8 18 75 fe ff       	call   0x401000048650
+    401000061138:	48 8b cb             	mov    rcx,rbx
+    40100006113b:	e8 c0 36 fa ff       	call   0x401000004800
+    401000061140:	cc                   	int3
+    401000061141:	90                   	nop
+    401000061142:	90                   	nop
+    401000061143:	90                   	nop
+    401000061144:	90                   	nop
+    401000061145:	90                   	nop
+    401000061146:	90                   	nop
+    401000061147:	90                   	nop
+    401000061148:	90                   	nop
+    401000061149:	90                   	nop
+    40100006114a:	90                   	nop
+    40100006114b:	90                   	nop
+    40100006114c:	90                   	nop
+    40100006114d:	90                   	nop
+    40100006114e:	90                   	nop
+    40100006114f:	90                   	nop

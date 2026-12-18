@@ -1,0 +1,369 @@
+
+D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5r7\kernel-final\bin\Release\net7.0\win-x64\native\guideXOS.exe:     file format pei-x86-64
+
+
+Disassembly of section .managed:
+
+000000001004cfd0 <.managed+0x47fd0>:
+    1004cfd0:	57                   	push   rdi
+    1004cfd1:	56                   	push   rsi
+    1004cfd2:	48 83 ec 28          	sub    rsp,0x28
+    1004cfd6:	48 8b f1             	mov    rsi,rcx
+    1004cfd9:	48 85 f6             	test   rsi,rsi
+    1004cfdc:	0f 84 15 06 00 00    	je     0x1004d5f7
+    1004cfe2:	8b 4e 08             	mov    ecx,DWORD PTR [rsi+0x8]
+    1004cfe5:	83 f9 20             	cmp    ecx,0x20
+    1004cfe8:	0f 85 09 06 00 00    	jne    0x1004d5f7
+    1004cfee:	f6 c2 40             	test   dl,0x40
+    1004cff1:	0f 84 c4 00 00 00    	je     0x1004d0bb
+    1004cff7:	48 8b ce             	mov    rcx,rsi
+    1004cffa:	33 d2                	xor    edx,edx
+    1004cffc:	e8 7f 08 00 00       	call   0x1004d880
+    1004d001:	3d a0 fe 36 33       	cmp    eax,0x3336fea0
+    1004d006:	0f 85 eb 05 00 00    	jne    0x1004d5f7
+    1004d00c:	48 8b ce             	mov    rcx,rsi
+    1004d00f:	ba 04 00 00 00       	mov    edx,0x4
+    1004d014:	e8 67 08 00 00       	call   0x1004d880
+    1004d019:	3d 8a ff 2f 4e       	cmp    eax,0x4e2fff8a
+    1004d01e:	0f 85 d3 05 00 00    	jne    0x1004d5f7
+    1004d024:	48 8b ce             	mov    rcx,rsi
+    1004d027:	ba 08 00 00 00       	mov    edx,0x8
+    1004d02c:	e8 4f 08 00 00       	call   0x1004d880
+    1004d031:	3d a6 10 a5 ea       	cmp    eax,0xeaa510a6
+    1004d036:	0f 85 bb 05 00 00    	jne    0x1004d5f7
+    1004d03c:	48 8b ce             	mov    rcx,rsi
+    1004d03f:	ba 0c 00 00 00       	mov    edx,0xc
+    1004d044:	e8 37 08 00 00       	call   0x1004d880
+    1004d049:	3d 5a 23 af 32       	cmp    eax,0x32af235a
+    1004d04e:	0f 85 a3 05 00 00    	jne    0x1004d5f7
+    1004d054:	48 8b ce             	mov    rcx,rsi
+    1004d057:	ba 10 00 00 00       	mov    edx,0x10
+    1004d05c:	e8 1f 08 00 00       	call   0x1004d880
+    1004d061:	3d 18 10 e4 6e       	cmp    eax,0x6ee41018
+    1004d066:	0f 85 8b 05 00 00    	jne    0x1004d5f7
+    1004d06c:	48 8b ce             	mov    rcx,rsi
+    1004d06f:	ba 14 00 00 00       	mov    edx,0x14
+    1004d074:	e8 07 08 00 00       	call   0x1004d880
+    1004d079:	3d e2 0d d6 d3       	cmp    eax,0xd3d60de2
+    1004d07e:	0f 85 73 05 00 00    	jne    0x1004d5f7
+    1004d084:	48 8b ce             	mov    rcx,rsi
+    1004d087:	ba 18 00 00 00       	mov    edx,0x18
+    1004d08c:	e8 ef 07 00 00       	call   0x1004d880
+    1004d091:	3d a3 64 82 41       	cmp    eax,0x418264a3
+    1004d096:	0f 85 5b 05 00 00    	jne    0x1004d5f7
+    1004d09c:	48 8b ce             	mov    rcx,rsi
+    1004d09f:	ba 1c 00 00 00       	mov    edx,0x1c
+    1004d0a4:	e8 d7 07 00 00       	call   0x1004d880
+    1004d0a9:	3d db 6f 0a 11       	cmp    eax,0x110a6fdb
+    1004d0ae:	40 0f 94 c7          	sete   dil
+    1004d0b2:	40 0f b6 ff          	movzx  edi,dil
+    1004d0b6:	e9 31 05 00 00       	jmp    0x1004d5ec
+    1004d0bb:	f6 c2 20             	test   dl,0x20
+    1004d0be:	0f 84 c4 00 00 00    	je     0x1004d188
+    1004d0c4:	48 8b ce             	mov    rcx,rsi
+    1004d0c7:	33 d2                	xor    edx,edx
+    1004d0c9:	e8 b2 07 00 00       	call   0x1004d880
+    1004d0ce:	3d fd 5d 7d 68       	cmp    eax,0x687d5dfd
+    1004d0d3:	0f 85 1e 05 00 00    	jne    0x1004d5f7
+    1004d0d9:	48 8b ce             	mov    rcx,rsi
+    1004d0dc:	ba 04 00 00 00       	mov    edx,0x4
+    1004d0e1:	e8 9a 07 00 00       	call   0x1004d880
+    1004d0e6:	3d b0 fe 5e 21       	cmp    eax,0x215efeb0
+    1004d0eb:	0f 85 06 05 00 00    	jne    0x1004d5f7
+    1004d0f1:	48 8b ce             	mov    rcx,rsi
+    1004d0f4:	ba 08 00 00 00       	mov    edx,0x8
+    1004d0f9:	e8 82 07 00 00       	call   0x1004d880
+    1004d0fe:	3d d6 32 b0 d0       	cmp    eax,0xd0b032d6
+    1004d103:	0f 85 ee 04 00 00    	jne    0x1004d5f7
+    1004d109:	48 8b ce             	mov    rcx,rsi
+    1004d10c:	ba 0c 00 00 00       	mov    edx,0xc
+    1004d111:	e8 6a 07 00 00       	call   0x1004d880
+    1004d116:	3d f6 54 36 0d       	cmp    eax,0xd3654f6
+    1004d11b:	0f 85 d6 04 00 00    	jne    0x1004d5f7
+    1004d121:	48 8b ce             	mov    rcx,rsi
+    1004d124:	ba 10 00 00 00       	mov    edx,0x10
+    1004d129:	e8 52 07 00 00       	call   0x1004d880
+    1004d12e:	3d 54 4a 5b 90       	cmp    eax,0x905b4a54
+    1004d133:	0f 85 be 04 00 00    	jne    0x1004d5f7
+    1004d139:	48 8b ce             	mov    rcx,rsi
+    1004d13c:	ba 14 00 00 00       	mov    edx,0x14
+    1004d141:	e8 3a 07 00 00       	call   0x1004d880
+    1004d146:	3d 7e 96 af a0       	cmp    eax,0xa0af967e
+    1004d14b:	0f 85 a6 04 00 00    	jne    0x1004d5f7
+    1004d151:	48 8b ce             	mov    rcx,rsi
+    1004d154:	ba 18 00 00 00       	mov    edx,0x18
+    1004d159:	e8 22 07 00 00       	call   0x1004d880
+    1004d15e:	3d d2 23 c3 e1       	cmp    eax,0xe1c323d2
+    1004d163:	0f 85 8e 04 00 00    	jne    0x1004d5f7
+    1004d169:	48 8b ce             	mov    rcx,rsi
+    1004d16c:	ba 1c 00 00 00       	mov    edx,0x1c
+    1004d171:	e8 0a 07 00 00       	call   0x1004d880
+    1004d176:	3d 34 10 88 b4       	cmp    eax,0xb4881034
+    1004d17b:	40 0f 94 c7          	sete   dil
+    1004d17f:	40 0f b6 ff          	movzx  edi,dil
+    1004d183:	e9 64 04 00 00       	jmp    0x1004d5ec
+    1004d188:	f7 c2 00 04 00 00    	test   edx,0x400
+    1004d18e:	0f 84 c4 00 00 00    	je     0x1004d258
+    1004d194:	48 8b ce             	mov    rcx,rsi
+    1004d197:	33 d2                	xor    edx,edx
+    1004d199:	e8 e2 06 00 00       	call   0x1004d880
+    1004d19e:	3d 13 15 21 75       	cmp    eax,0x75211513
+    1004d1a3:	0f 85 4e 04 00 00    	jne    0x1004d5f7
+    1004d1a9:	48 8b ce             	mov    rcx,rsi
+    1004d1ac:	ba 04 00 00 00       	mov    edx,0x4
+    1004d1b1:	e8 ca 06 00 00       	call   0x1004d880
+    1004d1b6:	3d bc 0e 7f e8       	cmp    eax,0xe87f0ebc
+    1004d1bb:	0f 85 36 04 00 00    	jne    0x1004d5f7
+    1004d1c1:	48 8b ce             	mov    rcx,rsi
+    1004d1c4:	ba 08 00 00 00       	mov    edx,0x8
+    1004d1c9:	e8 b2 06 00 00       	call   0x1004d880
+    1004d1ce:	3d 51 7e 73 e3       	cmp    eax,0xe3737e51
+    1004d1d3:	0f 85 1e 04 00 00    	jne    0x1004d5f7
+    1004d1d9:	48 8b ce             	mov    rcx,rsi
+    1004d1dc:	ba 0c 00 00 00       	mov    edx,0xc
+    1004d1e1:	e8 9a 06 00 00       	call   0x1004d880
+    1004d1e6:	3d 73 95 18 94       	cmp    eax,0x94189573
+    1004d1eb:	0f 85 06 04 00 00    	jne    0x1004d5f7
+    1004d1f1:	48 8b ce             	mov    rcx,rsi
+    1004d1f4:	ba 10 00 00 00       	mov    edx,0x10
+    1004d1f9:	e8 82 06 00 00       	call   0x1004d880
+    1004d1fe:	3d d8 71 4b e9       	cmp    eax,0xe94b71d8
+    1004d203:	0f 85 ee 03 00 00    	jne    0x1004d5f7
+    1004d209:	48 8b ce             	mov    rcx,rsi
+    1004d20c:	ba 14 00 00 00       	mov    edx,0x14
+    1004d211:	e8 6a 06 00 00       	call   0x1004d880
+    1004d216:	3d bd f1 fd 10       	cmp    eax,0x10fdf1bd
+    1004d21b:	0f 85 d6 03 00 00    	jne    0x1004d5f7
+    1004d221:	48 8b ce             	mov    rcx,rsi
+    1004d224:	ba 18 00 00 00       	mov    edx,0x18
+    1004d229:	e8 52 06 00 00       	call   0x1004d880
+    1004d22e:	3d 5e 42 ce 3d       	cmp    eax,0x3dce425e
+    1004d233:	0f 85 be 03 00 00    	jne    0x1004d5f7
+    1004d239:	48 8b ce             	mov    rcx,rsi
+    1004d23c:	ba 1c 00 00 00       	mov    edx,0x1c
+    1004d241:	e8 3a 06 00 00       	call   0x1004d880
+    1004d246:	3d d7 92 ec 96       	cmp    eax,0x96ec92d7
+    1004d24b:	40 0f 94 c7          	sete   dil
+    1004d24f:	40 0f b6 ff          	movzx  edi,dil
+    1004d253:	e9 94 03 00 00       	jmp    0x1004d5ec
+    1004d258:	f7 c2 00 02 00 00    	test   edx,0x200
+    1004d25e:	0f 84 c4 00 00 00    	je     0x1004d328
+    1004d264:	48 8b ce             	mov    rcx,rsi
+    1004d267:	33 d2                	xor    edx,edx
+    1004d269:	e8 12 06 00 00       	call   0x1004d880
+    1004d26e:	3d cb e0 10 11       	cmp    eax,0x1110e0cb
+    1004d273:	0f 85 7e 03 00 00    	jne    0x1004d5f7
+    1004d279:	48 8b ce             	mov    rcx,rsi
+    1004d27c:	ba 04 00 00 00       	mov    edx,0x4
+    1004d281:	e8 fa 05 00 00       	call   0x1004d880
+    1004d286:	3d 3b 11 6e b8       	cmp    eax,0xb86e113b
+    1004d28b:	0f 85 66 03 00 00    	jne    0x1004d5f7
+    1004d291:	48 8b ce             	mov    rcx,rsi
+    1004d294:	ba 08 00 00 00       	mov    edx,0x8
+    1004d299:	e8 e2 05 00 00       	call   0x1004d880
+    1004d29e:	3d 22 69 14 d6       	cmp    eax,0xd6146922
+    1004d2a3:	0f 85 4e 03 00 00    	jne    0x1004d5f7
+    1004d2a9:	48 8b ce             	mov    rcx,rsi
+    1004d2ac:	ba 0c 00 00 00       	mov    edx,0xc
+    1004d2b1:	e8 ca 05 00 00       	call   0x1004d880
+    1004d2b6:	3d 04 55 81 68       	cmp    eax,0x68815504
+    1004d2bb:	0f 85 36 03 00 00    	jne    0x1004d5f7
+    1004d2c1:	48 8b ce             	mov    rcx,rsi
+    1004d2c4:	ba 10 00 00 00       	mov    edx,0x10
+    1004d2c9:	e8 b2 05 00 00       	call   0x1004d880
+    1004d2ce:	3d db 7c 21 96       	cmp    eax,0x96217cdb
+    1004d2d3:	0f 85 1e 03 00 00    	jne    0x1004d5f7
+    1004d2d9:	48 8b ce             	mov    rcx,rsi
+    1004d2dc:	ba 14 00 00 00       	mov    edx,0x14
+    1004d2e1:	e8 9a 05 00 00       	call   0x1004d880
+    1004d2e6:	3d d0 dd 8f d6       	cmp    eax,0xd68fddd0
+    1004d2eb:	0f 85 06 03 00 00    	jne    0x1004d5f7
+    1004d2f1:	48 8b ce             	mov    rcx,rsi
+    1004d2f4:	ba 18 00 00 00       	mov    edx,0x18
+    1004d2f9:	e8 82 05 00 00       	call   0x1004d880
+    1004d2fe:	3d 5d 83 ee 79       	cmp    eax,0x79ee835d
+    1004d303:	0f 85 ee 02 00 00    	jne    0x1004d5f7
+    1004d309:	48 8b ce             	mov    rcx,rsi
+    1004d30c:	ba 1c 00 00 00       	mov    edx,0x1c
+    1004d311:	e8 6a 05 00 00       	call   0x1004d880
+    1004d316:	3d a8 67 0c 79       	cmp    eax,0x790c67a8
+    1004d31b:	40 0f 94 c7          	sete   dil
+    1004d31f:	40 0f b6 ff          	movzx  edi,dil
+    1004d323:	e9 c4 02 00 00       	jmp    0x1004d5ec
+    1004d328:	f7 c2 00 01 00 00    	test   edx,0x100
+    1004d32e:	0f 84 c4 00 00 00    	je     0x1004d3f8
+    1004d334:	48 8b ce             	mov    rcx,rsi
+    1004d337:	33 d2                	xor    edx,edx
+    1004d339:	e8 42 05 00 00       	call   0x1004d880
+    1004d33e:	3d cc 95 aa ba       	cmp    eax,0xbaaa95cc
+    1004d343:	0f 85 ae 02 00 00    	jne    0x1004d5f7
+    1004d349:	48 8b ce             	mov    rcx,rsi
+    1004d34c:	ba 04 00 00 00       	mov    edx,0x4
+    1004d351:	e8 2a 05 00 00       	call   0x1004d880
+    1004d356:	3d 46 51 2c e2       	cmp    eax,0xe22c5146
+    1004d35b:	0f 85 96 02 00 00    	jne    0x1004d5f7
+    1004d361:	48 8b ce             	mov    rcx,rsi
+    1004d364:	ba 08 00 00 00       	mov    edx,0x8
+    1004d369:	e8 12 05 00 00       	call   0x1004d880
+    1004d36e:	3d ee 57 01 67       	cmp    eax,0x670157ee
+    1004d373:	0f 85 7e 02 00 00    	jne    0x1004d5f7
+    1004d379:	48 8b ce             	mov    rcx,rsi
+    1004d37c:	ba 0c 00 00 00       	mov    edx,0xc
+    1004d381:	e8 fa 04 00 00       	call   0x1004d880
+    1004d386:	3d 9d dc 4c 56       	cmp    eax,0x564cdc9d
+    1004d38b:	0f 85 66 02 00 00    	jne    0x1004d5f7
+    1004d391:	48 8b ce             	mov    rcx,rsi
+    1004d394:	ba 10 00 00 00       	mov    edx,0x10
+    1004d399:	e8 e2 04 00 00       	call   0x1004d880
+    1004d39e:	3d 0d cb 35 cf       	cmp    eax,0xcf35cb0d
+    1004d3a3:	0f 85 4e 02 00 00    	jne    0x1004d5f7
+    1004d3a9:	48 8b ce             	mov    rcx,rsi
+    1004d3ac:	ba 14 00 00 00       	mov    edx,0x14
+    1004d3b1:	e8 ca 04 00 00       	call   0x1004d880
+    1004d3b6:	3d 49 fe 4f 65       	cmp    eax,0x654ffe49
+    1004d3bb:	0f 85 36 02 00 00    	jne    0x1004d5f7
+    1004d3c1:	48 8b ce             	mov    rcx,rsi
+    1004d3c4:	ba 18 00 00 00       	mov    edx,0x18
+    1004d3c9:	e8 b2 04 00 00       	call   0x1004d880
+    1004d3ce:	3d 41 0d 18 be       	cmp    eax,0xbe180d41
+    1004d3d3:	0f 85 1e 02 00 00    	jne    0x1004d5f7
+    1004d3d9:	48 8b ce             	mov    rcx,rsi
+    1004d3dc:	ba 1c 00 00 00       	mov    edx,0x1c
+    1004d3e1:	e8 9a 04 00 00       	call   0x1004d880
+    1004d3e6:	3d 9b f7 dd d3       	cmp    eax,0xd3ddf79b
+    1004d3eb:	40 0f 94 c7          	sete   dil
+    1004d3ef:	40 0f b6 ff          	movzx  edi,dil
+    1004d3f3:	e9 f4 01 00 00       	jmp    0x1004d5ec
+    1004d3f8:	f6 c2 80             	test   dl,0x80
+    1004d3fb:	0f 84 c4 00 00 00    	je     0x1004d4c5
+    1004d401:	48 8b ce             	mov    rcx,rsi
+    1004d404:	33 d2                	xor    edx,edx
+    1004d406:	e8 75 04 00 00       	call   0x1004d880
+    1004d40b:	3d fa ff 05 8a       	cmp    eax,0x8a05fffa
+    1004d410:	0f 85 e1 01 00 00    	jne    0x1004d5f7
+    1004d416:	48 8b ce             	mov    rcx,rsi
+    1004d419:	ba 04 00 00 00       	mov    edx,0x4
+    1004d41e:	e8 5d 04 00 00       	call   0x1004d880
+    1004d423:	3d c9 5e 6a 2b       	cmp    eax,0x2b6a5ec9
+    1004d428:	0f 85 c9 01 00 00    	jne    0x1004d5f7
+    1004d42e:	48 8b ce             	mov    rcx,rsi
+    1004d431:	ba 08 00 00 00       	mov    edx,0x8
+    1004d436:	e8 45 04 00 00       	call   0x1004d880
+    1004d43b:	3d 24 bb a0 20       	cmp    eax,0x20a0bb24
+    1004d440:	0f 85 b1 01 00 00    	jne    0x1004d5f7
+    1004d446:	48 8b ce             	mov    rcx,rsi
+    1004d449:	ba 0c 00 00 00       	mov    edx,0xc
+    1004d44e:	e8 2d 04 00 00       	call   0x1004d880
+    1004d453:	3d 46 64 4c 28       	cmp    eax,0x284c6446
+    1004d458:	0f 85 99 01 00 00    	jne    0x1004d5f7
+    1004d45e:	48 8b ce             	mov    rcx,rsi
+    1004d461:	ba 10 00 00 00       	mov    edx,0x10
+    1004d466:	e8 15 04 00 00       	call   0x1004d880
+    1004d46b:	3d 71 77 88 6c       	cmp    eax,0x6c887771
+    1004d470:	0f 85 81 01 00 00    	jne    0x1004d5f7
+    1004d476:	48 8b ce             	mov    rcx,rsi
+    1004d479:	ba 14 00 00 00       	mov    edx,0x14
+    1004d47e:	e8 fd 03 00 00       	call   0x1004d880
+    1004d483:	3d 76 24 83 c1       	cmp    eax,0xc1832476
+    1004d488:	0f 85 69 01 00 00    	jne    0x1004d5f7
+    1004d48e:	48 8b ce             	mov    rcx,rsi
+    1004d491:	ba 18 00 00 00       	mov    edx,0x18
+    1004d496:	e8 e5 03 00 00       	call   0x1004d880
+    1004d49b:	3d 91 33 4c 3e       	cmp    eax,0x3e4c3391
+    1004d4a0:	0f 85 51 01 00 00    	jne    0x1004d5f7
+    1004d4a6:	48 8b ce             	mov    rcx,rsi
+    1004d4a9:	ba 1c 00 00 00       	mov    edx,0x1c
+    1004d4ae:	e8 cd 03 00 00       	call   0x1004d880
+    1004d4b3:	3d d3 55 52 84       	cmp    eax,0x845255d3
+    1004d4b8:	40 0f 94 c7          	sete   dil
+    1004d4bc:	40 0f b6 ff          	movzx  edi,dil
+    1004d4c0:	e9 27 01 00 00       	jmp    0x1004d5ec
+    1004d4c5:	f7 c2 00 f8 ff ff    	test   edx,0xfffff800
+    1004d4cb:	74 0e                	je     0x1004d4db
+    1004d4cd:	48 8b ce             	mov    rcx,rsi
+    1004d4d0:	48 83 c4 28          	add    rsp,0x28
+    1004d4d4:	5e                   	pop    rsi
+    1004d4d5:	5f                   	pop    rdi
+    1004d4d6:	e9 d1 de 01 00       	jmp    0x1006b3ac
+    1004d4db:	f6 c2 10             	test   dl,0x10
+    1004d4de:	74 0e                	je     0x1004d4ee
+    1004d4e0:	48 8b ce             	mov    rcx,rsi
+    1004d4e3:	48 83 c4 28          	add    rsp,0x28
+    1004d4e7:	5e                   	pop    rsi
+    1004d4e8:	5f                   	pop    rdi
+    1004d4e9:	e9 92 76 ff ff       	jmp    0x10044b80
+    1004d4ee:	80 7e 10 c8          	cmp    BYTE PTR [rsi+0x10],0xc8
+    1004d4f2:	0f 85 ff 00 00 00    	jne    0x1004d5f7
+    1004d4f8:	80 7e 11 d6          	cmp    BYTE PTR [rsi+0x11],0xd6
+    1004d4fc:	0f 85 f5 00 00 00    	jne    0x1004d5f7
+    1004d502:	80 7e 12 0a          	cmp    BYTE PTR [rsi+0x12],0xa
+    1004d506:	0f 85 eb 00 00 00    	jne    0x1004d5f7
+    1004d50c:	80 7e 13 be          	cmp    BYTE PTR [rsi+0x13],0xbe
+    1004d510:	0f 85 e1 00 00 00    	jne    0x1004d5f7
+    1004d516:	80 7e 14 6d          	cmp    BYTE PTR [rsi+0x14],0x6d
+    1004d51a:	0f 85 d7 00 00 00    	jne    0x1004d5f7
+    1004d520:	80 7e 15 91          	cmp    BYTE PTR [rsi+0x15],0x91
+    1004d524:	0f 85 cd 00 00 00    	jne    0x1004d5f7
+    1004d52a:	80 7e 16 91          	cmp    BYTE PTR [rsi+0x16],0x91
+    1004d52e:	0f 85 c3 00 00 00    	jne    0x1004d5f7
+    1004d534:	80 7e 17 7f          	cmp    BYTE PTR [rsi+0x17],0x7f
+    1004d538:	0f 85 b9 00 00 00    	jne    0x1004d5f7
+    1004d53e:	80 7e 18 4e          	cmp    BYTE PTR [rsi+0x18],0x4e
+    1004d542:	0f 85 af 00 00 00    	jne    0x1004d5f7
+    1004d548:	80 7e 19 23          	cmp    BYTE PTR [rsi+0x19],0x23
+    1004d54c:	0f 85 a5 00 00 00    	jne    0x1004d5f7
+    1004d552:	80 7e 1a 6f          	cmp    BYTE PTR [rsi+0x1a],0x6f
+    1004d556:	0f 85 9b 00 00 00    	jne    0x1004d5f7
+    1004d55c:	80 7e 1b 43          	cmp    BYTE PTR [rsi+0x1b],0x43
+    1004d560:	0f 85 91 00 00 00    	jne    0x1004d5f7
+    1004d566:	80 7e 1c 5a          	cmp    BYTE PTR [rsi+0x1c],0x5a
+    1004d56a:	0f 85 87 00 00 00    	jne    0x1004d5f7
+    1004d570:	80 7e 1d 8c          	cmp    BYTE PTR [rsi+0x1d],0x8c
+    1004d574:	0f 85 7d 00 00 00    	jne    0x1004d5f7
+    1004d57a:	80 7e 1e 2d          	cmp    BYTE PTR [rsi+0x1e],0x2d
+    1004d57e:	75 77                	jne    0x1004d5f7
+    1004d580:	80 7e 1f 42          	cmp    BYTE PTR [rsi+0x1f],0x42
+    1004d584:	75 71                	jne    0x1004d5f7
+    1004d586:	80 7e 20 72          	cmp    BYTE PTR [rsi+0x20],0x72
+    1004d58a:	75 6b                	jne    0x1004d5f7
+    1004d58c:	80 7e 21 38          	cmp    BYTE PTR [rsi+0x21],0x38
+    1004d590:	75 65                	jne    0x1004d5f7
+    1004d592:	80 7e 22 6c          	cmp    BYTE PTR [rsi+0x22],0x6c
+    1004d596:	75 5f                	jne    0x1004d5f7
+    1004d598:	80 7e 23 ec          	cmp    BYTE PTR [rsi+0x23],0xec
+    1004d59c:	75 59                	jne    0x1004d5f7
+    1004d59e:	80 7e 24 83          	cmp    BYTE PTR [rsi+0x24],0x83
+    1004d5a2:	75 53                	jne    0x1004d5f7
+    1004d5a4:	80 7e 25 0c          	cmp    BYTE PTR [rsi+0x25],0xc
+    1004d5a8:	75 4d                	jne    0x1004d5f7
+    1004d5aa:	80 7e 26 07          	cmp    BYTE PTR [rsi+0x26],0x7
+    1004d5ae:	75 47                	jne    0x1004d5f7
+    1004d5b0:	80 7e 27 af          	cmp    BYTE PTR [rsi+0x27],0xaf
+    1004d5b4:	75 41                	jne    0x1004d5f7
+    1004d5b6:	80 7e 28 a6          	cmp    BYTE PTR [rsi+0x28],0xa6
+    1004d5ba:	75 3b                	jne    0x1004d5f7
+    1004d5bc:	80 7e 29 91          	cmp    BYTE PTR [rsi+0x29],0x91
+    1004d5c0:	75 35                	jne    0x1004d5f7
+    1004d5c2:	80 7e 2a 89          	cmp    BYTE PTR [rsi+0x2a],0x89
+    1004d5c6:	75 2f                	jne    0x1004d5f7
+    1004d5c8:	80 7e 2b 7a          	cmp    BYTE PTR [rsi+0x2b],0x7a
+    1004d5cc:	75 29                	jne    0x1004d5f7
+    1004d5ce:	80 7e 2c 23          	cmp    BYTE PTR [rsi+0x2c],0x23
+    1004d5d2:	75 23                	jne    0x1004d5f7
+    1004d5d4:	80 7e 2d da          	cmp    BYTE PTR [rsi+0x2d],0xda
+    1004d5d8:	75 1d                	jne    0x1004d5f7
+    1004d5da:	80 7e 2e 19          	cmp    BYTE PTR [rsi+0x2e],0x19
+    1004d5de:	75 17                	jne    0x1004d5f7
+    1004d5e0:	80 7e 2f 5a          	cmp    BYTE PTR [rsi+0x2f],0x5a
+    1004d5e4:	40 0f 94 c7          	sete   dil
+    1004d5e8:	40 0f b6 ff          	movzx  edi,dil
+    1004d5ec:	40 0f b6 c7          	movzx  eax,dil
+    1004d5f0:	48 83 c4 28          	add    rsp,0x28
+    1004d5f4:	5e                   	pop    rsi
+    1004d5f5:	5f                   	pop    rdi
+    1004d5f6:	c3                   	ret
+    1004d5f7:	33 c0                	xor    eax,eax
+    1004d5f9:	48 83 c4 28          	add    rsp,0x28
+    1004d5fd:	5e                   	pop    rsi
+    1004d5fe:	5f                   	pop    rdi
+    1004d5ff:	c3                   	ret

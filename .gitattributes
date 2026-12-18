@@ -1,0 +1,4 @@
+# Preserve measured bytes in the experimental evidence and generated inputs.
+docs/evidence/recovery4r5r7/** -text
+Tools/Recovery4R5R7/** -text
+Tests/Phase26/ExperimentalResolver/** -text

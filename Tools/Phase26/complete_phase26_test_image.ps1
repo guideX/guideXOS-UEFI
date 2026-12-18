@@ -1,13 +1,24 @@
 [CmdletBinding()]
-param([Parameter(Mandatory=$true)][string]$Image)
+param(
+    [Parameter(Mandatory=$true)][string]$Image,
+    [switch]$ExperimentalRecovery4R5R7,
+    [string]$Map = ''
+)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 # Apply the Phase 26 post-link adaptations to a private copy of an unpatched image.
 $artifact = Get-Item -LiteralPath $Image
-$recoveryRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\out\recovery4r5r3'))
+$outputName = if ($ExperimentalRecovery4R5R7) { 'recovery4r5r7' } else { 'recovery4r5r3' }
+$recoveryRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot "..\..\out\$outputName"))
 $allowedPrefix = $recoveryRoot + [IO.Path]::DirectorySeparatorChar
 if ($artifact.PSIsContainer -or -not $artifact.FullName.StartsWith($allowedPrefix, [StringComparison]::OrdinalIgnoreCase)) {
-    throw 'The test image must be a private file under out/recovery4r5r3.'
+    throw "The test image must be a private file under out/$outputName."
+}
+if ($ExperimentalRecovery4R5R7) {
+    if ([string]::IsNullOrWhiteSpace($Map)) { throw 'The experimental image requires its linker map.' }
+    & python -B (Join-Path $PSScriptRoot '..\Recovery4R5R7\verify_managed_range.py') $artifact.FullName $Map
+    if ($LASTEXITCODE -ne 0) { throw 'Experimental native bootstrap verification failed.' }
+    return
 }
 # The accepted Phase 23 runtime is built from the Windows NativeAOT sources,
 # including ThreadStore::SaveCurrentThreadOffsetForDAC.  GUIDEXOS keeps the

@@ -114,6 +114,14 @@
 		<Compile Include="../Tools/Recovery4R5R6/ExperimentalResolverIdentity.g.cs" />
 		<Compile Include="../Tools/Recovery4R5R6/ExperimentalResolverDiagnostic.cs" />
 	</ItemGroup>
+	<PropertyGroup Condition="'$(UefiDiagnosticMode)' == 'ExperimentalResolverEvidence'">
+		<DefineConstants>$(DefineConstants);EXPERIMENTAL_RESOLVER_ADMISSION;EXPERIMENTAL_RESOLVER_EVIDENCE</DefineConstants>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(UefiDiagnosticMode)' == 'ExperimentalResolverEvidence'">
+		<Compile Include="../Tools/Recovery4R5R7/ExperimentalResolverIdentity.g.cs" />
+		<Compile Include="../Tools/Recovery4R5R7/ExperimentalResolverDiagnostic.cs" />
+		<Compile Include="../Tools/Recovery4R5R7/ResolverEvidenceContract.cs" />
+	</ItemGroup>
 	<PropertyGroup Condition="'$(UefiDiagnosticMode)' == 'Ring3Phase26'">
 		<DefineConstants>$(DefineConstants);UEFI_DIAGNOSTIC_RING3_PHASE26</DefineConstants>
 	</PropertyGroup>

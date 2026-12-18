@@ -1,0 +1,26 @@
+{
+  "schema": "APP_MODEL_RUNTIME_REPLAY_COMPARISON/v1",
+  "count": 59324,
+  "inventorySha256": "2F45E7F251173B6D02DDA44EACB5902CC3D7F90F8CDD423D3888CC982279DD23",
+  "missing": [],
+  "verifiedBuildAdaptations": [
+    {
+      "path": "src/coreclr/nativeaot/System.Private.CoreLib/src/Internal/Runtime/CompilerHelpers/StartupCode/StartupCodeHelpers.Extensions.cs",
+      "replaySha256": "0977413E792E80E3CA2ADFB42D83BFCA99EE3EF01F5C88F8A539975017D727AD",
+      "builtSha256": "52C3B66281FE372D83FE411D09FAB039625BE7ECAD51924800F75CF058DC8ADF"
+    },
+    {
+      "path": "src/coreclr/nativeaot/System.Private.CoreLib/src/System/Threading/Thread.NativeAot.Windows.cs",
+      "replaySha256": "62EC6A6C781F77305AA14AD70C50ACDD8171F404AB51592FB545D4A377419809",
+      "builtSha256": "C7D810BBB1B7A590128E4B2C3BA5BE236722CA980D0403B65A44364BBB3E6A19"
+    }
+  ],
+  "differences": [
+    {
+      "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/ObjectWriter/ObjectWriter.cs",
+      "replaySha256": "BF54FF10DAA919C7688E079D2DE5930991F21ECCF4E9F54676E8D65DBAA0C4AF",
+      "builtSha256": "C9A882471875EFD2E92E6805A3AECC184F85A87C5B616FE956BCA4A69254DBAC",
+      "lineEndingsOnly": false
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "schema": "APP_MODEL_RETAINED_GENERATED_INPUTS/v1",
+  "status": "provisional-unapproved",
+  "scope": "Retained generated CoreLib files, native overlays, package and response inputs",
+  "limitations": "Compiler source-to-binary reproduction and complete transitive native include closure remain unverified",
+  "files": [
+    {
+      "path": "guideXOS/cpuid_safe.obj",
+      "sha256": "A4D085107429EEFD5D6F8A7A9B1A986CD9609613B23CF4424125C00276C26E91"
+    },
+    {
+      "path": "guideXOS/native_stubs.obj",
+      "sha256": "3CE5E2A9EAFA0254A03D0FCEE2AD1A0DDF8834102B883F62B1CF48496C9D5B25"
+    },
+    {
+      "path": "out/recovery4r5r7/kernel-final/obj/native/guideXOS.obj",
+      "sha256": "F21B9BEA2C1ACFF9AB889067CAA96FADE43196FCD29E687B363B6EB0A2EC57AE"
+    },
+    {
+      "path": "out/recovery4r5r7/kernel-final/obj/native/link.rsp",
+      "sha256": "F4812FA22BB8729905FFB6089247633904EA9F4D6A612B71156F6EF1945F1014"
+    },
+    {
+      "path": "out/recovery4r5r7/managed-proof-5/obj/Release/net9.0/guidexos-x64/native/guideXOS.ExperimentalResolver.obj",
+      "sha256": "3892E5FADA45BAC6CFDF02C1BB3B2749922D635D1F8199715F981B10BF824DB9"
+    },
+    {
+      "path": "out/recovery4r5r7/managed-proof-5/obj/Release/net9.0/guidexos-x64/native/link.rsp",
+      "sha256": "1DA6F41C3A2C4735F6BA27AD8E67FA0AE0CC50429E90D7C7A7FBD30499BB1B3E"
+    },
+    {
+      "path": "out/recovery4r5r7/managed-proof-5/packages-cache/microsoft.aspnetcore.app.ref/9.0.23/microsoft.aspnetcore.app.ref.9.0.23.nupkg",
+      "sha256": "A0B462512A220BAA0030E121CBA1A2BEF04548A5D049729F1EDE95CA129DED81"
+    },
+    {
+      "path": "out/recovery4r5r7/managed-proof-5/packages-cache/microsoft.dotnet.ilcompiler/9.0.0/microsoft.dotnet.ilcompiler.9.0.0.nupkg",
+      "sha256": "52EE093CAFFD0F5261B816DFF655BB6A60678EB8F207B48E2EFDB35CEFD65520"
+    },
+    {
+      "path": "out/recovery4r5r7/managed-proof-5/packages-cache/microsoft.dotnet.ilcompiler/9.0.0/tools/ilc.exe",
+      "sha256": "268E0499447281B75ACBB6935DA5E710190D84285D16E38AF96E610786F1775D"
+    },
+    {
+      "path": "out/recovery4r5r7/managed-proof-5/packages-cache/microsoft.net.illink.tasks/9.0.0/microsoft.net.illink.tasks.9.0.0.nupkg",
+      "sha256": "DB7FA5C47A71561ECC7BDE369928C7C5021D47A6A45F4E99280529DE8CE227EC"
+    },
+    {
+      "path": "out/recovery4r5r7/managed-proof-5/packages-cache/microsoft.netcore.app.ref/9.0.23/microsoft.netcore.app.ref.9.0.23.nupkg",
+      "sha256": "3C0154C2B9F39E94D4735474B48E574485DB325FA9160D052BA163A782763E57"
+    },
+    {
+      "path": "out/recovery4r5r7/managed-proof-5/packages-cache/microsoft.windowsdesktop.app.ref/9.0.23/microsoft.windowsdesktop.app.ref.9.0.23.nupkg",
+      "sha256": "DC7E82E2E22DE62A15194BD347DC26FC0D4F8C791717A4558E139A1053F11CBC"
+    },
+    {
+      "path": "out/recovery4r5r7/managed-proof-5/packages-cache/runtime.guidexos-x64.microsoft.dotnet.ilcompiler/9.0.0/runtime.guidexos-x64.microsoft.dotnet.ilcompiler.9.0.0.nupkg",
+      "sha256": "71C078D4A4E2F0FCD075E21C501120AF039178E3E0B8976748304883D248D9BF"
+    },
+    {
+      "path": "out/recovery4r5r7/managed-proof-5/packages-cache/runtime.guidexos-x64.microsoft.dotnet.ilcompiler/9.0.0/sdk/Runtime.VxsortDisabled.lib",
+      "sha256": "958E6C76874359D9907FD56968084833EEC1CF1C06EAC2FB8A95792ED03EB576"
+    },
+    {
+      "path": "out/recovery4r5r7/managed-proof-5/packages-cache/runtime.guidexos-x64.microsoft.dotnet.ilcompiler/9.0.0/sdk/Runtime.WorkstationGC.lib",
+      "sha256": "3DF37157558ACBA900DEC2976BFE5F255F56D6F8C02A44B24969E39004FCBE01"
+    },
+    {
+      "path": "out/recovery4r5r7/managed-proof-5/packages-cache/runtime.guidexos-x64.microsoft.dotnet.ilcompiler/9.0.0/sdk/bootstrapper.obj",
+      "sha256": "59293B28978D3F4D55DFE44AB6F46B4B5B17F4786A2AE02DD02E962AC6B3A8CA"
+    },
+    {
+      "path": "out/recovery4r5r7/managed-proof-5/packages-cache/runtime.guidexos-x64.microsoft.dotnet.ilcompiler/9.0.0/sdk/guidexos_link_shim.obj",
+      "sha256": "125AECCA67F478809184FC34245FF2AD70DCCB50187C31FC01ED70D8E6120124"
+    },
+    {
+      "path": "out/recovery4r5r7/managed-proof-5/packages-cache/runtime.guidexos-x64.microsoft.dotnet.ilcompiler/9.0.0/sdk/guidexos_nativeaot_pal_contract.obj",
+      "sha256": "6279A142AF686A58978BFA2A74CC981883FCF9219039A20759525A047120A9AC"
+    },
+    {
+      "path": "out/recovery4r5r7/managed-proof-5/packages-cache/runtime.guidexos-x64.microsoft.dotnet.ilcompiler/9.0.0/sdk/guidexos_phase26_syscall.obj",
+      "sha256": "40CC21E3C2388063710597503B71859D8CE8EDB4E6A3539C78FA4C9862E8DCB6"
+    },
+    {
+      "path": "out/recovery4r5r7/managed-proof-5/packages-cache/runtime.guidexos-x64.microsoft.dotnet.ilcompiler/9.0.0/sdk/standalonegc-disabled.lib",
+      "sha256": "80B60AFA773A9892EA87E1EB15F74C8603AC7CCAC84E57CC46D185C5CD2F4CA8"
+    },
+    {
+      "path": "out/recovery4r5r7/managed-proof-5/packages-cache/runtime.guidexos-x64.microsoft.dotnet.ilcompiler/9.0.0/sdk/zlibstatic.lib",
+      "sha256": "22949134BB9020C0C8451CEE5D2CAAE7588227E6C4C48E27393B614D1449C7BB"
+    },
+    {
+      "path": "out/recovery4r5r7/managed-proof-5/packages-cache/runtime.win-x64.microsoft.dotnet.ilcompiler/9.0.0/runtime.win-x64.microsoft.dotnet.ilcompiler.9.0.0.nupkg",
+      "sha256": "BD16433283A6A81EB2AB824ACD3468958AFCAA2D1D9E68BE6C6F845583981C18"
+    },
+    {
+      "path": "out/recovery4r5r7/managed-proof-5/packages-cache/runtime.win-x64.microsoft.dotnet.ilcompiler/9.0.0/tools/ilc.exe",
+      "sha256": "268E0499447281B75ACBB6935DA5E710190D84285D16E38AF96E610786F1775D"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-pack-5/_phase26-build/CoffNativeCodeManager.phase26.cpp",
+      "sha256": "867ABAFD8430253358C4792DD6D53523D984F878260C38676C69F99EA04836E5"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-pack-5/_phase26-build/CoffNativeCodeManager.phase26.obj",
+      "sha256": "191B2F6E3C344C3B1E21518D9E78F5361FBF9DC5EFFCF00A698D418AC84D1083"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-pack-5/_phase26-build/GCHelpers.phase26.cpp",
+      "sha256": "F58B2F136FEE0D0445ECB8A1A58F2C74B2B91ACF510C9A76346461EA416F7612"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-pack-5/_phase26-build/GCHelpers.phase26.obj",
+      "sha256": "CABD759901EBFFBAE0CEF851D5BC9AFC9B893100426FCFED27FFF4F0BF379398"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-pack-5/_phase26-build/RuntimeInstance.phase26.cpp",
+      "sha256": "E65306D911B9BFA4C89AB007581EC26D5E30B08D31536D69ABBD84A6AB6E769A"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-pack-5/_phase26-build/RuntimeInstance.phase26.obj",
+      "sha256": "BE9A59643FD5DDDBD6E06C274D759C8D595DDF95CAB04F65327102DBFD65FE2C"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-pack-5/_phase26-build/StackFrameIterator.phase26.cpp",
+      "sha256": "6A29A4DC9640D851934D5170843DD3A8B4EF61EE7556B36E7BF22B8ED979278E"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-pack-5/_phase26-build/StackFrameIterator.phase26.obj",
+      "sha256": "5DE808671A60258FB9BD6BF293C04A78C768DCDD9570BBB55A6F1DF1F2982F31"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-pack-5/_phase26-build/gcenv.guidexos.phase26.cpp",
+      "sha256": "C384CCDAA53E3604ECF9640C8FC7B1CE1BCF967FE18AEE20B7E79263FEFD219E"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-pack-5/_phase26-build/gcenv.guidexos.phase26.obj",
+      "sha256": "6B56D543CD605813E73BD6C9C54F98CD39D86D7DEC701D6AA8CCFF66EA9692C3"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-pack-5/_phase26-build/guidexos_link_shim.obj",
+      "sha256": "125AECCA67F478809184FC34245FF2AD70DCCB50187C31FC01ED70D8E6120124"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-pack-5/_phase26-build/guidexos_nativeaot_pal_contract.obj",
+      "sha256": "6279A142AF686A58978BFA2A74CC981883FCF9219039A20759525A047120A9AC"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-pack-5/_phase26-build/guidexos_phase26_syscall.obj",
+      "sha256": "40CC21E3C2388063710597503B71859D8CE8EDB4E6A3539C78FA4C9862E8DCB6"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-pack-5/_phase26-build/startup.phase26.cpp",
+      "sha256": "AF67361A582A20C8C029DC579987D7482422BC809F607916173AC6BB2D340028"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-pack-5/_phase26-build/startup.phase26.obj",
+      "sha256": "DFD01F22C16CEAA8A72A8038B39D82B24046CA5F5A817D28244D4EC6F0613C00"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-source/artifacts/obj/_version.h",
+      "sha256": "40F18ED6838B0198E2577D163DEBAE59859D5F40210763DA11CEA1C08FFC7204"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-source/artifacts/obj/coreclr/guidexos.x64.Release/compile_commands.json",
+      "sha256": "6AD0F7F9144972109811BBC873DCCD702095956B82498D6AEDFCB8BFC3239F5B"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-source/artifacts/obj/coreclr/guidexos.x64.Release/nativeaot/Runtime/Full/AsmOffsets.cs",
+      "sha256": "250067F1EF0FD4450523C1D00481AEDDD97699B46A397584FBA0BE20C53DC5A4"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-source/artifacts/obj/coreclr/windows.x64.Release/compile_commands.json",
+      "sha256": "E789EB863E90683BF491AC30EBAAAF61491B4F798D3DC7DBDB9360B9F07ADE1D"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-source/artifacts/obj/runtime_version.h",
+      "sha256": "505D2341EC690D18A5D9015DD6487369029FDC3A7238BE922DC9765FA9AF59C6"
+    },
+    {
+      "path": "out/recovery4r5r7/runtime-source/global.json",
+      "sha256": "1759842FAC7F7DB16FCF0D01354068AA8C712C74C1568E8EF7871DDF29824195"
+    }
+  ]
+}

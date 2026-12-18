@@ -1,0 +1,30 @@
+{
+  "schema": "APP_MODEL_RECOVERY4R5_PHASE26_COMPILED_PATH/v1",
+  "image": "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7\\final-image\\guideXOS.ExperimentalResolver.exe",
+  "imageSha256": "395955F9C619C09AD7782817C2EA0DA6490B750E1259ACB1B79FCA545109F139",
+  "map": "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7\\managed-proof-5\\guidexos.map",
+  "mapSha256": "14C3200CE193E4B1D9795E0A67F04F81AD761001FD4F270A5E534F95229C7E6C",
+  "fixupMethodCell": {
+    "symbol": "S_P_CoreLib_Internal_Runtime_CompilerHelpers_InteropHelpers__FixupMethodCell",
+    "virtualAddress": "0x0000401000060FA0"
+  },
+  "palResolver": {
+    "symbol": "PalGetProcAddress",
+    "virtualAddress": "0x0000401000001AF8"
+  },
+  "fixupRangeEnd": "0x0000401000061150",
+  "resolvePInvokeSlow": {
+    "symbol": "S_P_CoreLib_Internal_Runtime_CompilerHelpers_InteropHelpers__ResolvePInvokeSlow",
+    "virtualAddress": "0x0000401000060DB0"
+  },
+  "directPalCallVerified": true,
+  "normalAndExceptionalErrorRestoreVerified": true,
+  "nativeErrorRestoreStoreCount": 2,
+  "reachableWindowsFallbacks": [],
+  "nativeDllImports": [],
+  "compiledPathVerified": true,
+  "disassembly": "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7\\compiled-path\\FixupMethodCell.disasm.txt",
+  "resolvePInvokeSlowDisassembly": "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7\\compiled-path\\ResolvePInvokeSlow.disasm.txt",
+  "disassemblySha256": "86D18995141AB7E87388698DE7B2B5A75ABCE7D0B809DCC8482553905C0E8011",
+  "resolvePInvokeSlowDisassemblySha256": "A0241F71E796BBC4E60432DB2C0D584BA3C3E204D63E5672B2A07B8C07E76156"
+}

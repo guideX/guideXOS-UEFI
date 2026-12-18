@@ -1,0 +1,37 @@
+{
+  "schema": "APP_MODEL_RUNTIME_SOURCE_EVIDENCE/v1",
+  "status": "provisional-unapproved",
+  "upstreamCommit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "upstreamBlob": "6b246e4ee4567e2ff813bf26de6fbaa89ac2b34e",
+  "upstreamSha256": "6C1BEB27D5BEB17A97A5A2B39F149C8131E0A254F7A845EFE7C6E059E0EDED50",
+  "orderedPatchFiles": {
+    "Tools/Phase21/apply_phase21_patch.ps1": "069F38F74C5CC47D465701D5A83D47C8DA7496EC45FF3C1D04DA69744E0064EB",
+    "Tools/Phase22/apply_phase22_patch.ps1": "573C6E35D43C7151B6EEBE137B1805F35F21FC7A2DF01697F8FB45E546B4672E",
+    "Tools/Phase23/apply_phase23_ilc_patch.ps1": "A40664B56853F4D6795BE215CF16DB50315DA37DDF5BDDE9C93A8FEB1D78169D"
+  },
+  "v2SourceSha256": "C257C30E1D8EF76508F200421F775B9C8C54CCABCD8F8F9CC82542E4D4623D4D",
+  "instrumentedSourceSha256": "65E39A87B7B437D8621CDC7553C73DC4D28F963C9B51788FC0C5C655F645D8BB",
+  "files": {
+    "out/recovery4r5r7/runtime-source/src/coreclr/nativeaot/System.Private.CoreLib/src/Internal/Runtime/CompilerHelpers/InteropHelpers.cs": "65E39A87B7B437D8621CDC7553C73DC4D28F963C9B51788FC0C5C655F645D8BB",
+    "out/recovery4r5r7/runtime-pack-5/_phase26-build/corelib-output/aotsdk/System.Private.CoreLib.dll": "D487E4A050DCEE35B7E34B37EA8CEE2863FA869071462C624D96253F53AD09F7",
+    "out/recovery4r5r7/runtime-pack-5/packages/runtime.guidexos-x64.microsoft.dotnet.ilcompiler.9.0.0.nupkg": "71C078D4A4E2F0FCD075E21C501120AF039178E3E0B8976748304883D248D9BF",
+    "out/recovery4r5r7/managed-proof-5/obj/Release/net9.0/guidexos-x64/native/guideXOS.ExperimentalResolver.ilc.rsp": "119B7FD08EF52A2267DF1593BC7DB9A3F1E037286C71E6E093D8957C18BEA704",
+    "out/recovery4r5r7/managed-proof-5/packages-cache/runtime.guidexos-x64.microsoft.dotnet.ilcompiler/9.0.0/sdk/System.Private.CoreLib.dll": "D487E4A050DCEE35B7E34B37EA8CEE2863FA869071462C624D96253F53AD09F7",
+    "out/recovery4r5r7/managed-proof-5/publish/guideXOS.ExperimentalResolver.exe": "395955F9C619C09AD7782817C2EA0DA6490B750E1259ACB1B79FCA545109F139",
+    "out/recovery4r5r7/kernel-final/kernel.elf": "E81A555D09800F831B874AB450237C84174AE49EABAB7AAC05E1CA7795E706F6",
+    "out/recovery4r5r7/managed-proof-5/obj/Release/net9.0/guidexos-x64/native/link.rsp": "1DA6F41C3A2C4735F6BA27AD8E67FA0AE0CC50429E90D7C7A7FBD30499BB1B3E",
+    "out/recovery4r5r7/final-image/guideXOS.ExperimentalResolver.exe": "395955F9C619C09AD7782817C2EA0DA6490B750E1259ACB1B79FCA545109F139",
+    "out/recovery4r5r7/final-image/guideXOS.ExperimentalResolver.gxmi": "B9D22D28C0F12423D9E23ACCD67D161AFAA644EF0F4107B1D3E824EE9088664B",
+    "Tools/Recovery4R5R7/instrument_corelib.py": "C6329D0ECF2F1F62A419E36B5122E32E5529EAC9C6EE65CA1E01DC8739C0409E",
+    "Tools/Phase26/phase26_resolver_v2.transform.json": "2644DD4080365786ACA2F3E4F3970CB074C0D8BE6F317909366F2B9540BBE304",
+    "Tests/Phase26/ExperimentalResolver/Program.cs": "30FB3B530DEDEEE75AF6854AF271D548CBFF471AE9113D7E902DB6BF008E8357",
+    "Tests/Phase26/ExperimentalResolver/guideXOS.ExperimentalResolver.csproj": "08BC7BD238FB9EB9F8F0CB556654B3DDB8AC40EC626514FE73A700BE843EE8C3",
+    "Tools/Phase26/complete_phase26_test_image.ps1": "114EF2652C632193DAA1192C3EBD6B7F1BBAC52BC06734F4F0D66E8C7D7B03FC"
+  },
+  "limitations": [
+    "Patch files verified, complete independent Phase 21\u201323 replay not established",
+    "Complete runtime/generated input closure and independent binary rebuild not established",
+    "Selected CoreLib and native package members match the measured build outputs",
+    "No owner-approved trust root or guest execution"
+  ]
+}

@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <RuntimeIdentifier>guidexos-x64</RuntimeIdentifier>
+    <RuntimeFrameworkVersion>9.0.0</RuntimeFrameworkVersion>
+    <TargetLatestRuntimePatch>false</TargetLatestRuntimePatch>
+    <UseAppHost>false</UseAppHost>
+    <RuntimeIdentifierGraphPath>$(MSBuildProjectDirectory)\..\..\..\Tools\Phase22\runtime-identifier.graph.json</RuntimeIdentifierGraphPath>
+    <PlatformTarget>x64</PlatformTarget>
+    <PublishAot>true</PublishAot>
+    <SelfContained>true</SelfContained>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TrimMode>link</TrimMode>
+    <IlcOptimizationPreference>Size</IlcOptimizationPreference>
+    <IlcGenerateMapFile>true</IlcGenerateMapFile>
+    <IlcDisableReflection>true</IlcDisableReflection>
+    <DebugType>None</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <StripSymbols>true</StripSymbols>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
+    <IlcUseEnvironmentalTools>true</IlcUseEnvironmentalTools>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateTargetFrameworkAttribute>false</GenerateTargetFrameworkAttribute>
+    <ErrorOnDuplicatePublishOutputFiles>false</ErrorOnDuplicatePublishOutputFiles>
+  </PropertyGroup>
+  <ItemGroup>
+    <KnownILCompilerPack Update="Microsoft.DotNet.ILCompiler">
+      <ILCompilerRuntimeIdentifiers>%(ILCompilerRuntimeIdentifiers);guidexos-x64</ILCompilerRuntimeIdentifiers>
+    </KnownILCompilerPack>
+    <KnownRuntimePack Update="Microsoft.NETCore.App">
+      <RuntimePackRuntimeIdentifiers>%(RuntimePackRuntimeIdentifiers);guidexos-x64</RuntimePackRuntimeIdentifiers>
+    </KnownRuntimePack>
+    <LinkerArg Include="/base:0x0000401000000000" />
+    <LinkerArg Include="/fixed" />
+    <PackageReference Include="Microsoft.DotNet.ILCompiler" Version="9.0.0" />
+  </ItemGroup>
+  <Target Name="RejectHostFallback" BeforeTargets="Publish">
+    <Error Condition="'$(RuntimeIdentifier)' != 'guidexos-x64' or '$(UseAppHost)' == 'true'" Text="Experimental resolver requires GUIDEXOS." />
+  </Target>
+</Project>
