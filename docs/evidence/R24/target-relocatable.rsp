@@ -1,0 +1,21 @@
+"C:\Users\guideX\.codex\worktrees\build-infra-r24\guideXOSUEFI_BUILD_INFRA_R24\out\r24\baseline\target-proof.obj"
+/OUT:"C:\Users\guideX\.codex\worktrees\build-infra-r24\guideXOSUEFI_BUILD_INFRA_R24\out\r24\baseline\target-probe.exe"
+/DEF:"C:\Users\guideX\.codex\worktrees\build-infra-r24\guideXOSUEFI_BUILD_INFRA_R24\out\r24\baseline\target-proof.def"
+/base:0x0000401000000000
+/fixed:no
+/dynamicbase
+"D:\dev\guideXOSUEFI_BUILD_INFRA_R18\out\dotnet\phase23-user-managed-proof\packages-cache\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\9.0.0\sdk\bootstrapper.obj"
+"D:\dev\guideXOSUEFI_BUILD_INFRA_R18\out\dotnet\phase23-user-managed-proof\packages-cache\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\9.0.0\sdk\Runtime.WorkstationGC.lib"
+"D:\dev\guideXOSUEFI_BUILD_INFRA_R18\out\dotnet\phase23-user-managed-proof\packages-cache\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\9.0.0\sdk\Runtime.VxsortDisabled.lib"
+"D:\dev\guideXOSUEFI_BUILD_INFRA_R18\out\dotnet\phase23-user-managed-proof\packages-cache\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\9.0.0\sdk\standalonegc-disabled.lib"
+"D:\dev\guideXOSUEFI_BUILD_INFRA_R18\out\dotnet\phase23-user-managed-proof\packages-cache\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\9.0.0\sdk\guidexos_nativeaot_pal_contract.obj"
+"D:\dev\guideXOSUEFI_BUILD_INFRA_R18\out\dotnet\phase23-user-managed-proof\packages-cache\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\9.0.0\sdk\guidexos_link_shim.obj"
+"D:\dev\guideXOSUEFI_BUILD_INFRA_R18\out\dotnet\phase23-user-managed-proof\packages-cache\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\9.0.0\sdk\zlibstatic.lib"
+/NOLOGO /MANIFEST:NO /NODEFAULTLIB
+/MERGE:.managedcode=.text /MERGE:hydrated=.bss
+/INCREMENTAL:NO
+/SUBSYSTEM:CONSOLE /ENTRY:wmain /NOEXP /NOIMPLIB /STACK:1572864
+/include:g_guidexos_tls_anchor
+/MAP:"C:\Users\guideX\.codex\worktrees\build-infra-r24\guideXOSUEFI_BUILD_INFRA_R24\out\r24\baseline\target-probe.map"
+/IGNORE:4104
+/OPT:REF /OPT:ICF

@@ -1,0 +1,16 @@
+{
+  "runtimeCommit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "runtimeStatusEntries": 53,
+  "runtimeStatusUnchanged": true,
+  "linkExit": 1120,
+  "fixedLinkExit": 1120,
+  "targetImageProduced": false,
+  "inputs": {
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-private-ilc\\ilc-published\\ilc.exe": "268E0499447281B75ACBB6935DA5E710190D84285D16E38AF96E610786F1775D",
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-user-managed-proof\\obj\\Release\\net9.0\\guidexos-x64\\native\\guideXOS.UserManagedProof.obj": "E9A9FA3183A8EA2209964C3491D76C2327B93B1EEF7EACEA0FCB46667DA9363E",
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-runtime-pack\\guidexos-runtime-pack.manifest.json": "13DB3AB60EE4419BBD3EC73E684E8F773ADB4AB37DD20C722C3E251770F2C77D",
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-user-managed-proof\\obj\\Release\\net9.0\\guidexos-x64\\native\\link.rsp": "4A4081A097542A7B0745A367CD9D79F59D87C8C809BACDA8775D5F9AE303A490",
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-user-managed-proof\\obj\\Release\\net9.0\\guidexos-x64\\native\\guideXOS.UserManagedProof.ilc.rsp": "B95D0D317D94A1812A362907C43C9B581C69C814F4834DD72C3ABCF88CC9257E"
+  },
+  "objectSha256": "E9A9FA3183A8EA2209964C3491D76C2327B93B1EEF7EACEA0FCB46667DA9363E"
+}

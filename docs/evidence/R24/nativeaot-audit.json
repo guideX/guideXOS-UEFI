@@ -1,0 +1,685 @@
+{
+  "scope": "Target COFF object and separate Windows-hosted NativeAOT PE; no GUIDEXOS PE",
+  "sha256": {
+    "targetObject": "E9A9FA3183A8EA2209964C3491D76C2327B93B1EEF7EACEA0FCB46667DA9363E",
+    "hostedImage": "D11E4039C8ED04A34F08A9194705551238B9D3868AB8F2182CC48101AB5D736C",
+    "hostedMap": "E899932A23FDB250B767F8EFB4FEC485934E0F0B0B45E2F528A553AE1F38C7D2",
+    "targetIlcMap": "E23C3999FF1AB89815A7B3E5BCA3A65401BAADFED3FBF67A68B6879CBE7F1C66"
+  },
+  "targetCoff": {
+    "machine": "0x8664",
+    "sections": {
+      ".text": {
+        "count": 1,
+        "bytes": 912,
+        "relocations": 99
+      },
+      ".managedcode$I": {
+        "count": 1,
+        "bytes": 0,
+        "relocations": 0
+      },
+      ".pdata": {
+        "count": 1,
+        "bytes": 16668,
+        "relocations": 4167
+      },
+      ".rdata": {
+        "count": 116,
+        "bytes": 131388,
+        "relocations": 2695
+      },
+      ".data": {
+        "count": 1,
+        "bytes": 1916,
+        "relocations": 147
+      },
+      ".unbox$M": {
+        "count": 1,
+        "bytes": 489,
+        "relocations": 41
+      },
+      "hydrated": {
+        "count": 1,
+        "bytes": 65808,
+        "relocations": 0
+      },
+      ".modules$I": {
+        "count": 1,
+        "bytes": 8,
+        "relocations": 1
+      },
+      ".bss": {
+        "count": 1,
+        "bytes": 2824,
+        "relocations": 0
+      },
+      ".tls$": {
+        "count": 1,
+        "bytes": 24,
+        "relocations": 0
+      },
+      ".__managedcode": {
+        "count": 1,
+        "bytes": 236683,
+        "relocations": 3987
+      },
+      ".xdata": {
+        "count": 1389,
+        "bytes": 43377,
+        "relocations": 66
+      }
+    },
+    "metadataSymbols": {
+      "__ehinfo_": 58,
+      "_unwind": 1389
+    }
+  },
+  "targetIlcMapNodeCounts": {
+    "Metadata": 1,
+    "ResourceData": 1,
+    "ResourceIndex": 1,
+    "TypeMetadataMap": 1,
+    "ClassConstructorContextMap": 1,
+    "ReflectionInvokeMap": 1,
+    "DelegateMarshallingStubMap": 1,
+    "StructMarshallingStubMap": 1,
+    "ArrayMap": 1,
+    "PointerTypeMap": 1,
+    "ByRefTypeMap": 1,
+    "FunctionPointerMap": 1,
+    "ReflectionFieldMap": 1,
+    "NativeLayoutInfo": 1,
+    "ExactMethodInstantiations": 1,
+    "GenericTypesHashtable": 1,
+    "GenericMethodsHashtable": 1,
+    "GenericVirtualMethodTable": 1,
+    "InterfaceGenericVirtualMethodTable": 1,
+    "GenericMethodsTemplateMap": 1,
+    "GenericTypesTemplateMap": 1,
+    "StaticsInfoHashtable": 1,
+    "ReflectionVirtualInvokeMap": 1,
+    "ArrayOfEmbeddedPointers": 2,
+    "ExternalReferencesTable": 3,
+    "StackTraceMethodMapping": 1,
+    "ArrayOfEmbeddedData": 1,
+    "TypeManagerIndirection": 1,
+    "UnboxingStub": 41,
+    "ArrayOfFrozenObjects": 1,
+    "PInvokeMethodFixup": 39,
+    "MethodGenericDictionary": 18,
+    "ModulesSection": 1,
+    "NonGCStatics": 32,
+    "TlsRoot": 1,
+    "ReadyToRunHelper": 32,
+    "GenericComposition": 11,
+    "GCStatics": 42,
+    "Blob": 70,
+    "GenericDefinitionEEType": 47,
+    "TypeThreadStaticIndex": 11,
+    "WritableData": 353,
+    "GenericVariance": 6,
+    "InterfaceDispatchCellSection": 1,
+    "FieldRvaData": 33,
+    "TentativeMethod": 1,
+    "RuntimeConfigurationBlob": 2,
+    "MethodExceptionHandlingInfo": 58,
+    "ModuleInitializerList": 1,
+    "TentativeInstanceMethod": 14,
+    "PInvokeModuleFixup": 4,
+    "ConstructedEEType": 300,
+    "MethodReadOnlyData": 52,
+    "MethodCode": 1304,
+    "GCInfo": 1304,
+    "InterfaceDispatchMap": 32,
+    "TypeGenericDictionary": 20,
+    "ReadyToRunGenericLookupFromType": 2,
+    "MethodAssociatedData": 8,
+    "GCStaticsPreInitData": 15,
+    "GCStaticEEType": 9,
+    "EEType": 6,
+    "SealedVTable": 8,
+    "DehydratedData": 1,
+    "ReadyToRunHeader": 1
+  },
+  "targetPInvokeFixups": {
+    "PInvokeModuleFixup": [
+      "__nativemodule_S_P_CoreLib__Module__BCrypt_dll_2050",
+      "__nativemodule_S_P_CoreLib__Module__advapi32_dll_2050",
+      "__nativemodule_S_P_CoreLib__Module__kernel32_dll_2050",
+      "__nativemodule_S_P_CoreLib__Module__ole32_dll_2050"
+    ],
+    "PInvokeMethodFixup": [
+      "__pinvoke_S_P_CoreLib__Module__BCrypt_dll_2050__BCryptGenRandom",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__CloseHandle",
+      "__pinvoke_S_P_CoreLib__Module__ole32_dll_2050__CoGetApartmentType",
+      "__pinvoke_S_P_CoreLib__Module__ole32_dll_2050__CoInitializeEx",
+      "__pinvoke_S_P_CoreLib__Module__ole32_dll_2050__CoUninitialize",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__CreateEventExW",
+      "__pinvoke_S_P_CoreLib__Module__advapi32_dll_2050__DeregisterEventSource",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__DuplicateHandle",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__FormatMessageW",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__FreeLibrary",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetConsoleOutputCP",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetCurrentProcess",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetCurrentProcessorNumberEx",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetCurrentThread",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetEnvironmentVariableW",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetLastError",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetModuleFileNameW",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetProcAddress",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetStdHandle",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetThreadPriority",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetTickCount64",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__IsDebuggerPresent",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__LoadLibraryExW",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__LocalFree",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__MultiByteToWideChar",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__QueryPerformanceCounter",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__QueryPerformanceFrequency",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__RaiseFailFastException",
+      "__pinvoke_S_P_CoreLib__Module__advapi32_dll_2050__RegisterEventSourceW",
+      "__pinvoke_S_P_CoreLib__Module__advapi32_dll_2050__ReportEventW",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__SetEvent",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__SetLastError",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__SetThreadErrorMode",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__Sleep",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__VirtualAlloc",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__VirtualFree",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__WaitForMultipleObjectsEx",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__WideCharToMultiByte",
+      "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__WriteFile"
+    ]
+  },
+  "hosted": {
+    "imageBase": "0x0000401000000000",
+    "entryRva": "0x000987f0",
+    "imageSize": 999424,
+    "sectionAlignment": 4096,
+    "fileAlignment": 512,
+    "sections": [
+      {
+        "index": 0,
+        "name": ".text",
+        "virtualAddress": 4096,
+        "virtualSize": 642456,
+        "rawPointer": 1024,
+        "rawSize": 642560,
+        "characteristics": "0x60000020",
+        "permissions": "RX",
+        "containsCode": true,
+        "initializedData": false,
+        "uninitializedData": false,
+        "zeroFillBytes": 0
+      },
+      {
+        "index": 1,
+        "name": ".rdata",
+        "virtualAddress": 647168,
+        "virtualSize": 207186,
+        "rawPointer": 643584,
+        "rawSize": 207360,
+        "characteristics": "0x40000040",
+        "permissions": "R",
+        "containsCode": false,
+        "initializedData": true,
+        "uninitializedData": false,
+        "zeroFillBytes": 0
+      },
+      {
+        "index": 2,
+        "name": ".data",
+        "virtualAddress": 856064,
+        "virtualSize": 103264,
+        "rawPointer": 850944,
+        "rawSize": 4096,
+        "characteristics": "0xc0000040",
+        "permissions": "RW",
+        "containsCode": false,
+        "initializedData": true,
+        "uninitializedData": false,
+        "zeroFillBytes": 99168
+      },
+      {
+        "index": 3,
+        "name": ".pdata",
+        "virtualAddress": 962560,
+        "virtualSize": 30408,
+        "rawPointer": 855040,
+        "rawSize": 30720,
+        "characteristics": "0x40000040",
+        "permissions": "R",
+        "containsCode": false,
+        "initializedData": true,
+        "uninitializedData": false,
+        "zeroFillBytes": 0
+      },
+      {
+        "index": 4,
+        "name": ".rsrc",
+        "virtualAddress": 995328,
+        "virtualSize": 1318,
+        "rawPointer": 885760,
+        "rawSize": 1536,
+        "characteristics": "0x40000040",
+        "permissions": "R",
+        "containsCode": false,
+        "initializedData": true,
+        "uninitializedData": false,
+        "zeroFillBytes": 0
+      }
+    ],
+    "directories": [
+      {
+        "index": 0,
+        "rva": 849968,
+        "size": 112
+      },
+      {
+        "index": 1,
+        "rva": 850080,
+        "size": 240
+      },
+      {
+        "index": 2,
+        "rva": 995328,
+        "size": 1318
+      },
+      {
+        "index": 3,
+        "rva": 962560,
+        "size": 30408
+      },
+      {
+        "index": 4,
+        "rva": 0,
+        "size": 0
+      },
+      {
+        "index": 5,
+        "rva": 0,
+        "size": 0
+      },
+      {
+        "index": 6,
+        "rva": 788208,
+        "size": 56
+      },
+      {
+        "index": 7,
+        "rva": 0,
+        "size": 0
+      },
+      {
+        "index": 8,
+        "rva": 0,
+        "size": 0
+      },
+      {
+        "index": 9,
+        "rva": 788736,
+        "size": 40
+      },
+      {
+        "index": 10,
+        "rva": 787888,
+        "size": 320
+      },
+      {
+        "index": 11,
+        "rva": 0,
+        "size": 0
+      },
+      {
+        "index": 12,
+        "rva": 647168,
+        "size": 1144
+      },
+      {
+        "index": 13,
+        "rva": 0,
+        "size": 0
+      },
+      {
+        "index": 14,
+        "rva": 0,
+        "size": 0
+      },
+      {
+        "index": 15,
+        "rva": 0,
+        "size": 0
+      }
+    ],
+    "relocations": {
+      "present": false,
+      "types": [],
+      "blockCount": 0,
+      "directoryRva": "0x00000000",
+      "directorySize": 0
+    },
+    "tls": {
+      "present": true,
+      "start": "0x00004010000c1e50",
+      "end": "0x00004010000c1f60",
+      "index": "0x00004010000dad1c",
+      "callbacks": 0
+    },
+    "imports": [
+      {
+        "dll": "ADVAPI32.dll",
+        "names": [
+          "RegisterEventSourceW",
+          "ReportEventW",
+          "OpenProcessToken",
+          "AdjustTokenPrivileges",
+          "LookupPrivilegeValueW",
+          "DeregisterEventSource"
+        ]
+      },
+      {
+        "dll": "bcrypt.dll",
+        "names": [
+          "BCryptGenRandom"
+        ]
+      },
+      {
+        "dll": "KERNEL32.dll",
+        "names": [
+          "EncodePointer",
+          "FlsFree",
+          "CloseHandle",
+          "CreateEventExW",
+          "DuplicateHandle",
+          "FormatMessageW",
+          "GetConsoleOutputCP",
+          "GetCurrentProcess",
+          "GetCurrentProcessorNumberEx",
+          "GetCurrentThread",
+          "GetEnvironmentVariableW",
+          "GetLastError",
+          "GetModuleFileNameW",
+          "GetStdHandle",
+          "GetThreadPriority",
+          "GetTickCount64",
+          "IsDebuggerPresent",
+          "LocalFree",
+          "MultiByteToWideChar",
+          "QueryPerformanceCounter",
+          "QueryPerformanceFrequency",
+          "RaiseFailFastException",
+          "SetEvent",
+          "SetLastError",
+          "Sleep",
+          "VirtualAlloc",
+          "VirtualFree",
+          "WaitForMultipleObjectsEx",
+          "WideCharToMultiByte",
+          "WriteFile",
+          "FlushProcessWriteBuffers",
+          "WaitForSingleObjectEx",
+          "AddVectoredExceptionHandler",
+          "GetModuleHandleW",
+          "GetProcAddress",
+          "RtlVirtualUnwind",
+          "RtlCaptureContext",
+          "RtlRestoreContext",
+          "VerSetConditionMask",
+          "FlsAlloc",
+          "FlsGetValue",
+          "FlsSetValue",
+          "CreateEventW",
+          "SwitchToThread",
+          "CreateThread",
+          "GetCurrentThreadId",
+          "SetThreadPriority",
+          "SuspendThread",
+          "ResumeThread",
+          "GetThreadContext",
+          "SetThreadContext",
+          "CreateMemoryResourceNotification",
+          "QueryInformationJobObject",
+          "GetModuleHandleExW",
+          "LoadLibraryExW",
+          "GetProcessAffinityMask",
+          "VerifyVersionInfoW",
+          "InitializeContext",
+          "GetEnabledXStateFeatures",
+          "SetXStateFeaturesMask",
+          "VirtualQuery",
+          "GetSystemTimeAsFileTime",
+          "DeleteCriticalSection",
+          "EnterCriticalSection",
+          "InitializeCriticalSectionEx",
+          "LeaveCriticalSection",
+          "ResetEvent",
+          "SleepEx",
+          "DebugBreak",
+          "InitializeCriticalSection",
+          "WaitForSingleObject",
+          "GetCurrentProcessId",
+          "GlobalMemoryStatusEx",
+          "GetSystemInfo",
+          "GetLogicalProcessorInformation",
+          "GetLogicalProcessorInformationEx",
+          "GetLargePageMinimum",
+          "VirtualUnlock",
+          "VirtualAllocExNuma",
+          "IsProcessInJob",
+          "GetNumaHighestNodeNumber",
+          "GetProcessGroupAffinity",
+          "K32GetProcessMemoryInfo",
+          "RaiseException",
+          "RtlPcToFileHeader",
+          "RtlUnwindEx",
+          "IsProcessorFeaturePresent",
+          "SetUnhandledExceptionFilter",
+          "InitializeSListHead"
+        ]
+      },
+      {
+        "dll": "ole32.dll",
+        "names": [
+          "CoWaitForMultipleHandles",
+          "CoUninitialize",
+          "CoInitializeEx",
+          "CoGetApartmentType"
+        ]
+      },
+      {
+        "dll": "api-ms-win-crt-string-l1-1-0.dll",
+        "names": [
+          "strcpy_s",
+          "strcmp",
+          "_stricmp"
+        ]
+      },
+      {
+        "dll": "api-ms-win-crt-convert-l1-1-0.dll",
+        "names": [
+          "strtoull"
+        ]
+      },
+      {
+        "dll": "api-ms-win-crt-runtime-l1-1-0.dll",
+        "names": [
+          "terminate",
+          "_configure_wide_argv",
+          "_initialize_wide_environment",
+          "_get_initial_wide_environment",
+          "_initterm",
+          "_set_app_type",
+          "_seh_filter_exe",
+          "exit",
+          "_exit",
+          "__p___argc",
+          "__p___wargv",
+          "_cexit",
+          "_c_exit",
+          "_register_thread_local_exe_atexit_callback",
+          "_initterm_e",
+          "abort",
+          "_crt_atexit",
+          "_initialize_onexit_table",
+          "_register_onexit_function"
+        ]
+      },
+      {
+        "dll": "api-ms-win-crt-math-l1-1-0.dll",
+        "names": [
+          "__setusermatherr"
+        ]
+      },
+      {
+        "dll": "api-ms-win-crt-stdio-l1-1-0.dll",
+        "names": [
+          "_set_fmode",
+          "__p__commode"
+        ]
+      },
+      {
+        "dll": "api-ms-win-crt-locale-l1-1-0.dll",
+        "names": [
+          "_configthreadlocale"
+        ]
+      },
+      {
+        "dll": "api-ms-win-crt-heap-l1-1-0.dll",
+        "names": [
+          "free",
+          "calloc",
+          "_set_new_mode",
+          "malloc",
+          "_callnewh"
+        ]
+      }
+    ],
+    "mapRanges": {
+      "__managedcode_a@@": {
+        "symbol": "?__managedcode_a@@YAPEAXXZ",
+        "rva": 4096
+      },
+      "__managedcode_z@@": {
+        "symbol": "?__managedcode_z@@YAPEAXXZ",
+        "rva": 231280
+      },
+      "__unbox_a@@": {
+        "symbol": "?__unbox_a@@YAPEAXXZ",
+        "rva": 646032
+      },
+      "__unbox_z@@": {
+        "symbol": "?__unbox_z@@YAPEAXXZ",
+        "rva": 646544
+      },
+      "c_classlibFunctions@@": {
+        "symbol": "?c_classlibFunctions@@3QBQ6AXXZB",
+        "rva": 773024
+      },
+      "__modules_a": {
+        "symbol": "__modules_a",
+        "rva": 648528
+      },
+      "__modules_z": {
+        "symbol": "__modules_z",
+        "rva": 648544
+      }
+    },
+    "classlibCallbacks": [
+      {
+        "slot": 0,
+        "rva": 25936,
+        "symbols": [
+          "GetRuntimeException",
+          "S_P_CoreLib_System_RuntimeExceptionHelpers__GetRuntimeException"
+        ]
+      },
+      {
+        "slot": 1,
+        "rva": 26912,
+        "symbols": [
+          "RuntimeFailFast",
+          "S_P_CoreLib_System_RuntimeExceptionHelpers__RuntimeFailFast"
+        ]
+      },
+      {
+        "slot": 2,
+        "rva": null,
+        "symbols": []
+      },
+      {
+        "slot": 3,
+        "rva": 24592,
+        "symbols": [
+          "AppendExceptionStackFrame",
+          "S_P_CoreLib_System_Exception__AppendExceptionStackFrame"
+        ]
+      },
+      {
+        "slot": 4,
+        "rva": null,
+        "symbols": []
+      },
+      {
+        "slot": 5,
+        "rva": 18976,
+        "symbols": [
+          "GetSystemArrayEEType",
+          "S_P_CoreLib_System_Array__GetSystemArrayEEType"
+        ]
+      },
+      {
+        "slot": 6,
+        "rva": 8992,
+        "symbols": [
+          "OnFirstChanceException",
+          "S_P_CoreLib_System_AppContext__OnFirstChanceException"
+        ]
+      },
+      {
+        "slot": 7,
+        "rva": 9136,
+        "symbols": [
+          "OnUnhandledException",
+          "S_P_CoreLib_System_AppContext__OnUnhandledException"
+        ]
+      },
+      {
+        "slot": 8,
+        "rva": 132752,
+        "symbols": [
+          "IDynamicCastableIsInterfaceImplemented",
+          "S_P_CoreLib_Internal_Runtime_IDynamicCastableSupport__IDynamicCastableIsInterfaceImplemented"
+        ]
+      },
+      {
+        "slot": 9,
+        "rva": 132784,
+        "symbols": [
+          "IDynamicCastableGetInterfaceImplementation",
+          "S_P_CoreLib_Internal_Runtime_IDynamicCastableSupport__IDynamicCastableGetInterfaceImplementation"
+        ]
+      },
+      {
+        "slot": 10,
+        "rva": null,
+        "symbols": []
+      },
+      {
+        "slot": 11,
+        "rva": null,
+        "symbols": []
+      },
+      {
+        "slot": 12,
+        "rva": null,
+        "symbols": []
+      },
+      {
+        "slot": 13,
+        "rva": null,
+        "symbols": []
+      }
+    ],
+    "ehSymbolCount": 56
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "outcome": "R19_REGISTRATION_CONTRACT_BLOCKED",
+  "scope": "source-contract audit only; no provider or runtime behavior is tested",
+  "runtimeCommit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "caller": {
+    "symbol": "RhRegisterOSModule",
+    "linkage": "extern C",
+    "returnType": "bool",
+    "parameters": [
+      "void* moduleBase",
+      "void* managedCodeStart",
+      "uint32_t managedCodeSize",
+      "void* unboxingStubStart",
+      "uint32_t unboxingStubSize",
+      "void** classlibFunctionTable",
+      "uint32_t classlibFunctionCount"
+    ],
+    "callingConvention": "Microsoft x64 ABI; caller declares no stdcall/cdecl modifier",
+    "startupOrder": [
+      "RhInitialize",
+      "RhRegisterOSModule",
+      "InitializeModules"
+    ],
+    "registrationFailure": "returns -1 from InitializeRuntime before InitializeModules",
+    "managedCodeRange": "[__managedcode_a, __managedcode_z)",
+    "unboxingStubRange": "[__unbox_a, __unbox_z)",
+    "moduleHandle": "PalGetModuleHandleFromPointer(&NATIVEAOT_ENTRYPOINT)",
+    "classlibFunctionCount": 14,
+    "classlibTableVariants": {
+      "objc_disabled": [
+        "GetRuntimeException",
+        "RuntimeFailFast",
+        "nullptr",
+        "AppendExceptionStackFrame",
+        "nullptr",
+        "GetSystemArrayEEType",
+        "OnFirstChanceException",
+        "OnUnhandledException",
+        "IDynamicCastableIsInterfaceImplemented",
+        "IDynamicCastableGetInterfaceImplementation",
+        "nullptr",
+        "nullptr",
+        "nullptr",
+        "nullptr"
+      ],
+      "objc_enabled": [
+        "GetRuntimeException",
+        "RuntimeFailFast",
+        "nullptr",
+        "AppendExceptionStackFrame",
+        "nullptr",
+        "GetSystemArrayEEType",
+        "OnFirstChanceException",
+        "OnUnhandledException",
+        "IDynamicCastableIsInterfaceImplemented",
+        "IDynamicCastableGetInterfaceImplementation",
+        "ObjectiveCMarshalTryGetTaggedMemory",
+        "ObjectiveCMarshalGetIsTrackedReferenceCallback",
+        "ObjectiveCMarshalGetOnEnteredFinalizerQueueCallback",
+        "ObjectiveCMarshalGetUnhandledExceptionPropagationHandler"
+      ]
+    }
+  },
+  "separateRuntimeOperation": "RhpRegisterOsModule(HANDLE) only adds an OS-module-list entry and returns the handle",
+  "unmetRuntimePrerequisites": {
+    "guidexosCmakeIncludesCoffManager": false,
+    "coffManagerUsesUnboundedRtlVirtualUnwind": true,
+    "codeManagerStorageIsSinglePerRuntimeInstance": true,
+    "managerRegistrationCanFail": false,
+    "unboxingRegistrationAllocatesAndCanFailAfterManagerPublication": true,
+    "gcEnumerationHasStatusReturn": false,
+    "runtimeBehaviorQualified": false
+  }
+}
