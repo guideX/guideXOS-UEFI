@@ -27,6 +27,8 @@ files = {
     'production-phase26-reader.disasm.txt': 'production-reader.disasm.txt',
     'qualified-workload.disasm.txt': 'qualified-workload.disasm.txt',
     'qualified-workload.json': 'qualified-workload.json',
+    'inherited-shim.disasm.txt': 'inherited-shim.disasm.txt',
+    'inherited-shim-review.json': 'inherited-shim-review.json',
 }
 for source, target in files.items():
     shutil.copyfile(out / source, dest / target)

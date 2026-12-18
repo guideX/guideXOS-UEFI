@@ -1,0 +1,13 @@
+{
+  "status": "review-required",
+  "imageSha256": "F697FEA7E7093950F088F12F95657BE2C423E827372CE6E9897770D687D330E7",
+  "source": "Tools/Phase23/guidexos_link_shim.cpp",
+  "sourceSha256": "FCE3F0566FDC415B6622AC33D67B18677539C133AF7D619DE26C2F3AE1D9D46D",
+  "symbols": {
+    "__security_check_cookie": "0x4010000018b0",
+    "__report_rangecheckfailure": "0x4010000018b0",
+    "__GSHandlerCheck": "0x401000001f1c"
+  },
+  "finding": "Inherited source defines no-op security cookie and range failure handlers. Linker folding aliases addresses. Full reachability and security impact require review.",
+  "scope": "Static source and compiled symbol inspection only"
+}

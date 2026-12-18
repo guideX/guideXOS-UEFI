@@ -1,0 +1,54 @@
+__security_check_cookie
+
+D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5r7\qualified-image\guideXOS.ExperimentalResolver.exe:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+00004010000018b0 <.text+0x8b0>:
+    4010000018b0:	c2 00 00             	ret    0x0
+    4010000018b3:	cc                   	int3
+    4010000018b4:	4d 85 c9             	test   r9,r9
+    4010000018b7:	74 07                	je     0x4010000018c0
+    4010000018b9:	49 c7 01 00 00 00 00 	mov    QWORD PTR [r9],0x0
+    4010000018c0:	33 c0                	xor    eax,eax
+    4010000018c2:	c3                   	ret
+    4010000018c3:	cc                   	int3
+    4010000018c4:	48 83 c8 ff          	or     rax,0xffffffffffffffff
+
+__report_rangecheckfailure
+
+D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5r7\qualified-image\guideXOS.ExperimentalResolver.exe:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+00004010000018b0 <.text+0x8b0>:
+    4010000018b0:	c2 00 00             	ret    0x0
+    4010000018b3:	cc                   	int3
+    4010000018b4:	4d 85 c9             	test   r9,r9
+    4010000018b7:	74 07                	je     0x4010000018c0
+    4010000018b9:	49 c7 01 00 00 00 00 	mov    QWORD PTR [r9],0x0
+    4010000018c0:	33 c0                	xor    eax,eax
+    4010000018c2:	c3                   	ret
+    4010000018c3:	cc                   	int3
+    4010000018c4:	48 83 c8 ff          	or     rax,0xffffffffffffffff
+
+__GSHandlerCheck
+
+D:\dev\guideXOSUEFI_APP_MODEL\out\recovery4r5r7\qualified-image\guideXOS.ExperimentalResolver.exe:     file format pei-x86-64
+
+
+Disassembly of section .text:
+
+0000401000001f1c <.text+0xf1c>:
+    401000001f1c:	48 8b c4             	mov    rax,rsp
+    401000001f1f:	48 89 48 08          	mov    QWORD PTR [rax+0x8],rcx
+    401000001f23:	48 89 50 10          	mov    QWORD PTR [rax+0x10],rdx
+    401000001f27:	4c 89 40 18          	mov    QWORD PTR [rax+0x18],r8
+    401000001f2b:	4c 89 48 20          	mov    QWORD PTR [rax+0x20],r9
+    401000001f2f:	c3                   	ret
+    401000001f30:	e9                   	.byte 0xe9
+    401000001f31:	d7                   	xlat   BYTE PTR [rbx]
+    401000001f32:	03 00                	add    eax,DWORD PTR [rax]
+
