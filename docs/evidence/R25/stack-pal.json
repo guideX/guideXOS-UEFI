@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "generatedBy": "Tools/Phase23/run_stack_bounds_unsupported_tests.ps1",
+  "sourceRoot": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\out\\r25\\stack-reproduced",
+  "runtimeObject": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\out\\r25\\stack-reproduced\\artifacts\\obj\\coreclr\\guidexos.x64.Release\\nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\guidexos\\PalRedhawkStackBounds.cpp.obj",
+  "testSource": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\Tests\\NativeAotUnwind\\stack_bounds_unsupported_tests.cpp",
+  "testObject": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\out\\r25\\stack-reproduced\\hosted\\stack_bounds_unsupported_tests.obj",
+  "executable": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\out\\r25\\stack-reproduced\\hosted\\stack_bounds_unsupported_tests.exe",
+  "executableSha256": "1299F1CFA0555E48AA2D95DE44D053031976C56361B6BC7BE5BE43D70E46FEED",
+  "cases": 4,
+  "passed": 4,
+  "failed": 0,
+  "providerBehavior": "unsupported; outputs cleared and false returned"
+}

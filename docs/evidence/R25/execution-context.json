@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "generatedBy": "Tools/Phase23/run_execution_context_capture_tests.ps1",
+  "cppSource": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\Tests\\ExecutionContextCapture\\execution_context_contract_tests.cpp",
+  "cppSourceSha256": "B42CC7859A9076E51E1F1F724DE69DED4D0A076365A955BC81022D201705B594",
+  "cppContract": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\Tools\\Phase23\\execution_context_contract.h",
+  "cppContractSha256": "16936EEC1FD602DDF0A50B2EC73496CE4771F9443FB4686B019BBE89A4631648",
+  "cppExecutable": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\out\\r25\\extra\\context\\execution_context_contract_tests.exe",
+  "cppExecutableSha256": "4A650ABC01269DBA0CCD48E2F5FB2F6DC631E9C606022A01781A848502C83F50",
+  "cppPassed": 29,
+  "cppFailed": 0,
+  "csharpProject": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\Tests\\ExecutionContextCapture\\ExecutionContextCapture.Tests.csproj",
+  "csharpProductionSource": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\Kernel\\Misc\\ExecutionContextCapture.cs",
+  "csharpProductionSourceSha256": "D1FCD64F5990ED968DB7F45D830D72E9425038C89F29E03616E67E6AFB765E6D",
+  "csharpPassed": 14,
+  "csharpFailed": 0,
+  "scope": "Hosted contract and frame-normalization qualification; no asynchronous NativeAOT suspension, ThreadStore attachment, or UEFI target execution claim."
+}

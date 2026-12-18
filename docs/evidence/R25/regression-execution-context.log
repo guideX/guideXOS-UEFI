@@ -1,0 +1,7 @@
+execution_context_contract_tests.cpp
+C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\include\yvals_core.h(927): error C2338: static assertion failed: 'error STL1001: Unexpected compiler version, expected MSVC Compiler 19.52 or newer.'
+Exception: C:\Users\guideX\.codex\worktrees\build-infra-r25\guideXOSUEFI_BUILD_INFRA_R25\Tools\Phase23\run_execution_context_capture_tests.ps1:50
+Line |
+  50 |      throw "C++ execution-context contract tests failed with exit code …
+     |      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | C++ execution-context contract tests failed with exit code 2.

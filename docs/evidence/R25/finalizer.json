@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "generatedBy": "Tools/Phase23/run_hosted_finalizer_context_tests.ps1",
+  "testSource": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\Tests\\NativeAotUnwind\\hosted_finalizer_context_tests.cpp",
+  "testSourceSha256": "763362418495DA32344E6943163880D422D841F0F7F5B452653C8938A99C6594",
+  "asmSource": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\Tests\\NativeAotUnwind\\hosted_finalizer_context_worker.asm",
+  "executable": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\out\\r25\\regressions\\finalizer\\hosted_finalizer_context_tests.exe",
+  "executableSha256": "DF7F3B2103E053DFC354F5B5DD7916C85C1A4E179CC7C03F4EAC4D1322DAE182",
+  "passed": 20,
+  "failed": 0,
+  "scope": "Hosted Windows fiber and OS stack ownership qualification only; no NativeAOT ThreadStore attachment and no production UEFI PAL claim."
+}

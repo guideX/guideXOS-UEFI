@@ -1,0 +1,6 @@
+Exception: C:\Users\guideX\.codex\worktrees\build-infra-r25\guideXOSUEFI_BUILD_INFRA_R25\Tools\Phase23\run_stack_bounds_unsupported_tests.ps1:25
+Line |
+  25 |          throw "Required stack-bounds test input is absent: $path"
+     |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Required stack-bounds test input is absent:
+     | D:\dev\guideXOSUEFI_BUILD_INFRA_R18\out\rt\artifacts\obj\coreclr\guidexos.x64.Release\nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\guidexos\PalRedhawkStackBounds.cpp.obj

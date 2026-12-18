@@ -1,0 +1,14 @@
+elf_loader_capture_integration_tests.cpp
+C:\Users\guideX\.codex\worktrees\build-infra-r25\guideXOSUEFI_BUILD_INFRA_R25\edk2-master\MdePkg\Include\Base.h(314): warning C4005: 'NULL': macro redefinition
+C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\include\vcruntime.h(228): note: see previous definition of 'NULL'
+elf.cpp
+C:\Users\guideX\.codex\worktrees\build-infra-r25\guideXOSUEFI_BUILD_INFRA_R25\edk2-master\MdePkg\Include\Base.h(1340): warning C4162: '_ReturnAddress': no function with C linkage found
+Generating Code...
+RESULT passed=15 failed=0 (production LoadElf with simulated firmware)
+elf_loader_capture_integration_tests.cpp
+C:\Users\guideX\.codex\worktrees\build-infra-r25\guideXOSUEFI_BUILD_INFRA_R25\edk2-master\MdePkg\Include\Base.h(314): warning C4005: 'NULL': macro redefinition
+C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\include\vcruntime.h(228): note: see previous definition of 'NULL'
+elf.cpp
+C:\Users\guideX\.codex\worktrees\build-infra-r25\guideXOSUEFI_BUILD_INFRA_R25\edk2-master\MdePkg\Include\Base.h(1340): warning C4162: '_ReturnAddress': no function with C linkage found
+Generating Code...
+RESULT passed=15 failed=0 (production LoadElf with simulated firmware)

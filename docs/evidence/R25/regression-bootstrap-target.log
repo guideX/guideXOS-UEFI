@@ -1,0 +1,2 @@
+fatal: cannot change to 'D:\dev\guideXOSUEFI_P23R8_RUNTIME_STAGING': No such file or directory
+run_bootstrap_hijack_target_contract_tests.ps1: You cannot call a method on a null-valued expression.

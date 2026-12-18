@@ -1,0 +1,5 @@
+bootstrap_hijack_windows_host_tests.cpp
+WINDOWS_CPU_CET_SS=unsupported
+WINDOWS_CET_POLICY=disabled SSP_ACTIVE=inactive QueueUserAPC2=available RtlTarget=available
+CET_RETURN_TARGET_BEHAVIOR=UNVERIFIED (host process shadow stacks are disabled)
+RESULT assertions=15 failures=0

@@ -1,0 +1,38 @@
+ Assembling: C:\Users\guideX\.codex\worktrees\build-infra-r25\guideXOSUEFI_BUILD_INFRA_R25\Tests\NativeAotUnwind\hosted_finalizer_context_worker.asm
+hosted_finalizer_context_tests.cpp
+Microsoft (R) Incremental Linker Version 14.52.37032.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+PASS host PAL returns current bootstrap execution bounds
+PASS invalid PAL request clears outputs and fails closed
+PASS host OS creates a dedicated worker thread
+PASS worker entry and exit complete under owner control
+PASS worker has an independent native execution identity
+PASS worker thread-local state is separate from bootstrap thread
+PASS dedicated finalizer fiber reaches its controlled entry
+PASS finalizer entry observes Windows x64 stack alignment
+PASS finalizer and worker root stacks have independent bounds
+PASS return to worker root restores its original stack bounds
+PASS fiber stack descriptor uses OS-backed accessible pages
+PASS stack descriptor records owner, generation, and backing identity
+PASS truncated bounds and cross-owner descriptor selection fail
+PASS worker PAL bounds request clears output on invalid arguments
+PASS owner retires the fiber only after returning to its root stack
+PASS bootstrap thread cannot borrow retired worker bounds
+PASS a later worker context also completes and retires safely
+PASS retired execution identity cannot be reused without a new generation
+PASS failed worker activation leaves no active worker or live stack
+PASS OS stack creation failure publishes no worker and cleans up
+RESULT passed=20 failed=0
+{
+  "schema": 1,
+  "generatedBy": "Tools/Phase23/run_hosted_finalizer_context_tests.ps1",
+  "testSource": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\Tests\\NativeAotUnwind\\hosted_finalizer_context_tests.cpp",
+  "testSourceSha256": "763362418495DA32344E6943163880D422D841F0F7F5B452653C8938A99C6594",
+  "asmSource": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\Tests\\NativeAotUnwind\\hosted_finalizer_context_worker.asm",
+  "executable": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\out\\r25\\regressions\\finalizer\\hosted_finalizer_context_tests.exe",
+  "executableSha256": "DF7F3B2103E053DFC354F5B5DD7916C85C1A4E179CC7C03F4EAC4D1322DAE182",
+  "passed": 20,
+  "failed": 0,
+  "scope": "Hosted Windows fiber and OS stack ownership qualification only; no NativeAOT ThreadStore attachment and no production UEFI PAL claim."
+}

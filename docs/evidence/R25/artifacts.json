@@ -1,0 +1,57 @@
+{
+  "artifacts": [
+    {
+      "path": "out/r25/baseline/target-proof.obj",
+      "bytes": 977725,
+      "sha256": "E9A9FA3183A8EA2209964C3491D76C2327B93B1EEF7EACEA0FCB46667DA9363E"
+    },
+    {
+      "path": "out/r25/baseline/target-proof.map.xml",
+      "bytes": 697290,
+      "sha256": "E23C3999FF1AB89815A7B3E5BCA3A65401BAADFED3FBF67A68B6879CBE7F1C66"
+    },
+    {
+      "path": "out/r25/runtime-qualified/RuntimeInstance.cpp.obj",
+      "bytes": 102796,
+      "sha256": "A20AA8532CF5EA19DC511CDF4DE9F14C54D8EED806208E89239B3267C2D5290D"
+    },
+    {
+      "path": "out/r25/runtime-overlay-qualified/RuntimeInstance.h",
+      "bytes": 4451,
+      "sha256": "CBEEDBC5EF72C05D6A325D590A93FD5E4335F3966C55904F5D89543C4378446B"
+    },
+    {
+      "path": "out/r25/runtime-overlay-qualified/RuntimeInstance.cpp",
+      "bytes": 13178,
+      "sha256": "C375529EC0EC74F4420CB0A2D2349E143FA8CDAEB990873D1E33F84B80E852AF"
+    },
+    {
+      "path": "out/r25/runtime-overlay-qualified/guidexos/code_registration_r25.h",
+      "bytes": 5968,
+      "sha256": "8760A713F749A8F1B284FADC4700EF8AD1AB652D3D160522D191B11E2862F2A6"
+    },
+    {
+      "path": "out/r25/runtime-overlay-qualified/guidexos/bounded_eh_r25.h",
+      "bytes": 8117,
+      "sha256": "42FD6353B04F87C2203BF72F8D2512B5EAC2E2E64561C1BC87FF99EB0C3E2D1D"
+    },
+    {
+      "path": "out/r25/regressions/pe/native-relocation-fixture.exe",
+      "bytes": 3584,
+      "sha256": "055AD3A88B3A3E756FB0B1E87820B772EAEF57B1E0D7A338D919F4DE42AD1BCA"
+    },
+    {
+      "path": "out/r25/extra/efi/bin/guideXOSBootLoader.exe",
+      "bytes": 52224,
+      "sha256": "57000787806D6CBA804DCFFCA89F9F344035288F418C9082FA259560A135457B"
+    },
+    {
+      "path": "out/r25/stack-reproduced/artifacts/obj/coreclr/guidexos.x64.Release/nativeaot/Runtime/Full/CMakeFiles/Runtime.WorkstationGC.dir/__/guidexos/PalRedhawkStackBounds.cpp.obj",
+      "bytes": 31120,
+      "sha256": "15E9CF1F542536B4D6EFD8BCDFAC9860300CC8D9DE43E0F41A01D346E668E0A2"
+    }
+  ],
+  "targetPe": null,
+  "targetExecution": false,
+  "scope": "Local artifact paths relative to R25 checkout"
+}

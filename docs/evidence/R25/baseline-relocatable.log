@@ -1,0 +1,2 @@
+bootstrapper.obj : error LNK2019: unresolved external symbol RhRegisterOSModule referenced in function wmain
+C:\Users\guideX\.codex\worktrees\build-infra-r25\guideXOSUEFI_BUILD_INFRA_R25\out\r25\baseline\target-probe.exe : fatal error LNK1120: 1 unresolved externals

@@ -1,0 +1,57 @@
+[
+  {
+    "name": "pe",
+    "exit": 0,
+    "log": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\out\\r25\\regressions\\pe.log"
+  },
+  {
+    "name": "r24",
+    "exit": 0,
+    "log": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\out\\r25\\regressions\\r24.log"
+  },
+  {
+    "name": "unwind",
+    "exit": 0,
+    "log": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\out\\r25\\regressions\\unwind.log"
+  },
+  {
+    "name": "r21",
+    "exit": 0,
+    "log": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\out\\r25\\regressions\\r21.log"
+  },
+  {
+    "name": "elf-capture",
+    "exit": 0,
+    "log": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\out\\r25\\regressions\\elf-capture.log"
+  },
+  {
+    "name": "elf-integration",
+    "exit": 0,
+    "log": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\out\\r25\\regressions\\elf-integration.log"
+  },
+  {
+    "name": "gc-eh",
+    "exit": 0,
+    "log": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\out\\r25\\regressions\\gc-eh.log"
+  },
+  {
+    "name": "finalizer",
+    "exit": 0,
+    "log": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\out\\r25\\regressions\\finalizer.log"
+  },
+  {
+    "name": "stack-pal",
+    "exit": 1,
+    "log": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\out\\r25\\regressions\\stack-pal.log"
+  },
+  {
+    "name": "execution-context",
+    "exit": 1,
+    "log": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\out\\r25\\regressions\\execution-context.log"
+  },
+  {
+    "name": "bootstrap-target",
+    "exit": 1,
+    "log": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r25\\guideXOSUEFI_BUILD_INFRA_R25\\out\\r25\\regressions\\bootstrap-target.log"
+  }
+]

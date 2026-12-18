@@ -1,0 +1,704 @@
+{
+  "scope": "ILC lazy fixups, not linker unresolved symbols",
+  "sourceCommit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "methods": [
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__BCrypt_dll_2050__BCryptGenRandom",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "BCrypt.dll!BCryptGenRandom",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/BCrypt/Interop.BCryptGenRandom.cs:14"
+      ],
+      "shimNameMappingLines": [
+        316,
+        384
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__CloseHandle",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!CloseHandle",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.CloseHandle.cs:13",
+        "src/libraries/System.Private.CoreLib/src/System/Runtime/InteropServices/CriticalHandle.cs:98"
+      ],
+      "shimNameMappingLines": [
+        302,
+        370
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__ole32_dll_2050__CoGetApartmentType",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "ole32.dll!CoGetApartmentType",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Ole32/Interop.CoGetApartmentType.cs:33"
+      ],
+      "shimNameMappingLines": [],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "No name mapping found",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__ole32_dll_2050__CoInitializeEx",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "ole32.dll!CoInitializeEx",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Ole32/Interop.CoInitializeEx.cs:16"
+      ],
+      "shimNameMappingLines": [],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "No name mapping found",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__ole32_dll_2050__CoUninitialize",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "ole32.dll!CoUninitialize",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Ole32/Interop.CoUninitialize.cs:13"
+      ],
+      "shimNameMappingLines": [],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "No name mapping found",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__CreateEventExW",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!CreateEventExW",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.EventWaitHandle.cs:23"
+      ],
+      "shimNameMappingLines": [
+        318,
+        386
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__advapi32_dll_2050__DeregisterEventSource",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "advapi32.dll!DeregisterEventSource",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Advapi32/Interop.DeregisterEventSource.cs:13"
+      ],
+      "shimNameMappingLines": [],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "No name mapping found",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__DuplicateHandle",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!DuplicateHandle",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.DuplicateHandle_SafeAccessTokenHandle.cs:14",
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.DuplicateHandle_SafeFileHandle.cs:14",
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.DuplicateHandle_SafePipeHandle.cs:14",
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.DuplicateHandle_SafeWaitHandle.cs:14",
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.Threading.cs:45"
+      ],
+      "shimNameMappingLines": [],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "No name mapping found",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__FormatMessageW",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!FormatMessageW",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.FormatMessage.cs:18",
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.FormatMessage_SafeLibraryHandle.cs:16"
+      ],
+      "shimNameMappingLines": [
+        320,
+        388
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__FreeLibrary",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!FreeLibrary",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Unix/System.Native/Interop.DynamicLoad.cs:24",
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.FreeLibrary.cs:13"
+      ],
+      "shimNameMappingLines": [
+        308,
+        376
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetConsoleOutputCP",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!GetConsoleOutputCP",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.GetConsoleOutputCP.cs:11"
+      ],
+      "shimNameMappingLines": [
+        322,
+        390
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetCurrentProcess",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!GetCurrentProcess",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.GetCurrentProcess.cs:12"
+      ],
+      "shimNameMappingLines": [
+        298,
+        366
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetCurrentProcessorNumberEx",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!GetCurrentProcessorNumberEx",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.GetCurrentProcessorNumberEx.cs:21"
+      ],
+      "shimNameMappingLines": [
+        324,
+        392
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetCurrentThread",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!GetCurrentThread",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.GetCurrentThread.cs:12",
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.Threading.cs:39"
+      ],
+      "shimNameMappingLines": [
+        300,
+        368
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetEnvironmentVariableW",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!GetEnvironmentVariableW",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.GetEnvironmentVariable.cs:11"
+      ],
+      "shimNameMappingLines": [
+        292,
+        360
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetLastError",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!GetLastError",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.GetLastError.cs:12"
+      ],
+      "shimNameMappingLines": [
+        282,
+        354
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetModuleFileNameW",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!GetModuleFileNameW",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.GetModuleFileName.cs:13"
+      ],
+      "shimNameMappingLines": [
+        286,
+        358
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetProcAddress",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!GetProcAddress",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Unix/System.Native/Interop.DynamicLoad.cs:18",
+        "src/libraries/Common/src/Interop/Unix/System.Native/Interop.DynamicLoad.cs:21",
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.DynamicLoad.cs:14",
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.DynamicLoad.cs:17",
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.GetProcAddress.cs:14",
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.GetProcAddress.cs:17"
+      ],
+      "shimNameMappingLines": [
+        288
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetStdHandle",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!GetStdHandle",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.GetStdHandle.cs:15"
+      ],
+      "shimNameMappingLines": [
+        326,
+        394
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetThreadPriority",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!GetThreadPriority",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.GetThreadPriority.cs:12",
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.Threading.cs:68"
+      ],
+      "shimNameMappingLines": [
+        328,
+        396
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__GetTickCount64",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!GetTickCount64",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.GetTickCount64.cs:14"
+      ],
+      "shimNameMappingLines": [],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "No name mapping found",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__IsDebuggerPresent",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!IsDebuggerPresent",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.IsDebuggerPresent.cs:13"
+      ],
+      "shimNameMappingLines": [
+        330,
+        398
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__LoadLibraryExW",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!LoadLibraryExW",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.LoadLibraryEx.cs:17",
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.LoadLibraryEx_IntPtr.cs:14"
+      ],
+      "shimNameMappingLines": [
+        290
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__LocalFree",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!LocalFree",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.LocalFree.cs:13"
+      ],
+      "shimNameMappingLines": [
+        332,
+        400
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__MultiByteToWideChar",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!MultiByteToWideChar",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.MultiByteToWideChar.cs:11"
+      ],
+      "shimNameMappingLines": [
+        334,
+        402
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__QueryPerformanceCounter",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!QueryPerformanceCounter",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.QueryPerformanceCounter.cs:20"
+      ],
+      "shimNameMappingLines": [
+        294,
+        362
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__QueryPerformanceFrequency",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!QueryPerformanceFrequency",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.QueryPerformanceFrequency.cs:19"
+      ],
+      "shimNameMappingLines": [
+        296,
+        364
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__RaiseFailFastException",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!RaiseFailFastException",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.RaiseFailFastException.cs:12",
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.RaiseFailFastException.cs:14"
+      ],
+      "shimNameMappingLines": [],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "No name mapping found",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__advapi32_dll_2050__RegisterEventSourceW",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "advapi32.dll!RegisterEventSourceW",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Advapi32/Interop.RegisterEventSource.cs:11",
+        "src/libraries/Common/src/Interop/Windows/Advapi32/Interop.RegisterEventSource_IntPtr.cs:11"
+      ],
+      "shimNameMappingLines": [],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "No name mapping found",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__advapi32_dll_2050__ReportEventW",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "advapi32.dll!ReportEventW",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Advapi32/Interop.ReportEvent.cs:12",
+        "src/libraries/Common/src/Interop/Windows/Advapi32/Interop.ReportEvent_IntPtr.cs:11"
+      ],
+      "shimNameMappingLines": [],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "No name mapping found",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__SetEvent",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!SetEvent",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.EventWaitHandle.cs:17"
+      ],
+      "shimNameMappingLines": [
+        304,
+        372
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__SetLastError",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!SetLastError",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.SetLastError.cs:12"
+      ],
+      "shimNameMappingLines": [
+        284,
+        356
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__SetThreadErrorMode",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!SetThreadErrorMode",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.SetThreadErrorMode.cs:13"
+      ],
+      "shimNameMappingLines": [],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "No name mapping found",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__Sleep",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!Sleep",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.Sleep.cs:12"
+      ],
+      "shimNameMappingLines": [
+        336,
+        404
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__VirtualAlloc",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!VirtualAlloc",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.VirtualAlloc.cs:12",
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.VirtualAlloc_Ptr.cs:12"
+      ],
+      "shimNameMappingLines": [
+        310,
+        378
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__VirtualFree",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!VirtualFree",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.VirtualFree.cs:13"
+      ],
+      "shimNameMappingLines": [
+        312,
+        380
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__WaitForMultipleObjectsEx",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!WaitForMultipleObjectsEx",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.Threading.cs:15"
+      ],
+      "shimNameMappingLines": [
+        338,
+        406
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__WideCharToMultiByte",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!WideCharToMultiByte",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.WideCharToMultiByte.cs:12"
+      ],
+      "shimNameMappingLines": [
+        342,
+        410
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    },
+    {
+      "symbol": "__pinvoke_S_P_CoreLib__Module__kernel32_dll_2050__WriteFile",
+      "referencingObject": "target-proof.obj (ILC PInvokeMethodFixup)",
+      "expectedProvider": "kernel32.dll!WriteFile",
+      "abi": "Microsoft x64, Windows declaration",
+      "sourceDeclarationCandidates": [
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.WriteFile_IntPtr.cs:11",
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.WriteFile_SafeHandle_IntPtr.cs:19",
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.WriteFile_SafeHandle_NativeOverlapped.cs:19",
+        "src/libraries/Common/src/Interop/Windows/Kernel32/Interop.WriteFile_SafeHandle_NativeOverlapped.cs:27"
+      ],
+      "shimNameMappingLines": [
+        340,
+        408
+      ],
+      "prerequisites": "A real module resolver and a provider with the declared API semantics",
+      "transitiveDependencies": "PalGetProcAddress and module ownership/lifetime",
+      "osAssumptions": "Windows DLL and its service contract",
+      "guidexosImplementation": "Name mapping only; semantics unqualified",
+      "integration": "Qualify a bounded GUIDEXOS service or remove the reachable dependency at source"
+    }
+  ],
+  "modules": [
+    "__nativemodule_S_P_CoreLib__Module__BCrypt_dll_2050",
+    "__nativemodule_S_P_CoreLib__Module__advapi32_dll_2050",
+    "__nativemodule_S_P_CoreLib__Module__kernel32_dll_2050",
+    "__nativemodule_S_P_CoreLib__Module__ole32_dll_2050"
+  ]
+}
