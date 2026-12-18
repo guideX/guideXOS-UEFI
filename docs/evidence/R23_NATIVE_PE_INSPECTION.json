@@ -1,0 +1,85 @@
+{
+  "sha256": "055AD3A88B3A3E756FB0B1E87820B772EAEF57B1E0D7A338D919F4DE42AD1BCA",
+  "fileBytes": 3584,
+  "policy": "relocatable",
+  "firstFailure": "Ok",
+  "machine": "0x8664",
+  "subsystem": 1,
+  "preferredBase": "0x180000000",
+  "imageBytes": 24576,
+  "requiredPages": 6,
+  "headersBytes": 1024,
+  "sectionAlignment": 4096,
+  "fileAlignment": 512,
+  "entryRva": "0x1030",
+  "characteristics": "0x22",
+  "dllCharacteristics": "0x160",
+  "runtimeFunctions": 1,
+  "relocationBlocks": 1,
+  "dir64": 1,
+  "absolute": 1,
+  "sections": [
+    {
+      "name": ".text",
+      "rva": 4096,
+      "virtualSize": 100,
+      "rawOffset": 1024,
+      "rawSize": 512,
+      "flags": "0x60000020"
+    },
+    {
+      "name": ".rdata",
+      "rva": 8192,
+      "virtualSize": 260,
+      "rawOffset": 1536,
+      "rawSize": 512,
+      "flags": "0x40000040"
+    },
+    {
+      "name": ".data",
+      "rva": 12288,
+      "virtualSize": 16,
+      "rawOffset": 2048,
+      "rawSize": 512,
+      "flags": "0xc0000040"
+    },
+    {
+      "name": ".pdata",
+      "rva": 16384,
+      "virtualSize": 12,
+      "rawOffset": 2560,
+      "rawSize": 512,
+      "flags": "0x40000040"
+    },
+    {
+      "name": ".reloc",
+      "rva": 20480,
+      "virtualSize": 12,
+      "rawOffset": 3072,
+      "rawSize": 512,
+      "flags": "0x42000040"
+    }
+  ],
+  "directories": [
+    {
+      "index": 3,
+      "rva": 16384,
+      "size": 12
+    },
+    {
+      "index": 5,
+      "rva": 20480,
+      "size": 12
+    },
+    {
+      "index": 6,
+      "rva": 8192,
+      "size": 56
+    }
+  ],
+  "staging": {
+    "base": "0x180100000",
+    "firstFailure": "Ok",
+    "sha256": "B5FD146E1DBC6F21F8298061B7FE45FE921F318E6E9040B74E06723200F14FE3"
+  }
+}
