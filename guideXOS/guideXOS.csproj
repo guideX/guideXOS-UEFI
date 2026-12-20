@@ -119,7 +119,7 @@
 	</PropertyGroup>
 	<ItemGroup Condition="'$(UefiDiagnosticMode)' == 'ExperimentalResolverEvidence'">
 		<Compile Include="../Tools/Recovery4R5R7/ExperimentalResolverIdentity.g.cs" />
-		<Compile Include="../Tools/Recovery4R5R7/ExperimentalResolverDiagnostic.cs" />
+		<Compile Include="../Tools/Recovery4R5R7R1/ExperimentalResolverDiagnostic.cs" />
 		<Compile Include="../Tools/Recovery4R5R7/ResolverEvidenceContract.cs" />
 	</ItemGroup>
 	<PropertyGroup Condition="'$(UefiDiagnosticMode)' == 'Ring3Phase26'">
