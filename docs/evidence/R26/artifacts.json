@@ -1,0 +1,477 @@
+[
+  {
+    "path": "out/r26-evidence/baseline/probe.json",
+    "bytes": 1353,
+    "sha256": "E9DAE2DC23303C9FDD5DE5D06304B5EF1C2726751CAB26356A28BE47D6D37A66"
+  },
+  {
+    "path": "out/r26-evidence/baseline/target-fixed.log",
+    "bytes": 278,
+    "sha256": "4BCDDF9230FDBFEE6C188720DC68C476E5AC217D1F64DD6FA2FC767D9A3F54E4"
+  },
+  {
+    "path": "out/r26-evidence/baseline/target-fixed.map",
+    "bytes": 0,
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "path": "out/r26-evidence/baseline/target-fixed.rsp",
+    "bytes": 2003,
+    "sha256": "8A85ABFCF6DDDC887ACCC3B07EB8F3EB3D8D14379BD10CEAEECDA966432B66BE"
+  },
+  {
+    "path": "out/r26-evidence/baseline/target-probe.log",
+    "bytes": 278,
+    "sha256": "410D873BE6909D0D6F61CA29071A6E764D96F3B31DA1E247774EC921D9D75F28"
+  },
+  {
+    "path": "out/r26-evidence/baseline/target-probe.map",
+    "bytes": 0,
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "path": "out/r26-evidence/baseline/target-probe.rsp",
+    "bytes": 2020,
+    "sha256": "BA1DBF545F35F9B2964177DEA8DDAC704915382A6F46A4FC5CA5444B5BB4F257"
+  },
+  {
+    "path": "out/r26-evidence/baseline/target-proof.def",
+    "bytes": 38,
+    "sha256": "B951A919384D9F5C229268C6D9204766C0FE07552420AFE73364BF446B125A5F"
+  },
+  {
+    "path": "out/r26-evidence/baseline/target-proof.ilc.rsp",
+    "bytes": 6065,
+    "sha256": "D408C1E7A3A727AB96DB6773A4710BA6D68F1B92399AF0B9217D4B9B0B313823"
+  },
+  {
+    "path": "out/r26-evidence/baseline/target-proof.map.xml",
+    "bytes": 697290,
+    "sha256": "E23C3999FF1AB89815A7B3E5BCA3A65401BAADFED3FBF67A68B6879CBE7F1C66"
+  },
+  {
+    "path": "out/r26-evidence/baseline/target-proof.obj",
+    "bytes": 977725,
+    "sha256": "E9A9FA3183A8EA2209964C3491D76C2327B93B1EEF7EACEA0FCB46667DA9363E"
+  },
+  {
+    "path": "out/r26-evidence/eh/bounded_eh_r25_tests.obj",
+    "bytes": 670146,
+    "sha256": "98C3D688AC172D01DA5E616595E01DA9741BF094BCA86E3CF22E6802383F3714"
+  },
+  {
+    "path": "out/r26-evidence/eh/eh-Debug.exe",
+    "bytes": 1853440,
+    "sha256": "EF3016F6B323817253E0F680D5BE02F4C791B8E7F21E23DDC1C42C98C62D06EE"
+  },
+  {
+    "path": "out/r26-evidence/eh/eh-Debug.ilk",
+    "bytes": 7822092,
+    "sha256": "E331B93D03F425DA3430C03B78942F3C4929E27DE8CAD466F067EDD912B4D5F1"
+  },
+  {
+    "path": "out/r26-evidence/eh/eh-Debug.pdb",
+    "bytes": 15257600,
+    "sha256": "1A527B2C5B9AFE4B7E11F366655559383D0C1C8AE1FFB0935B8081CEEF20AB2E"
+  },
+  {
+    "path": "out/r26-evidence/eh/eh-Release.exe",
+    "bytes": 323584,
+    "sha256": "34994514A6A2CAE0A93A602E33414CBC2EDBB7B7B364B38A598D69F8AF7FC833"
+  },
+  {
+    "path": "out/r26-evidence/eh/run-Debug.cmd",
+    "bytes": 1191,
+    "sha256": "A0D4DE51C2088D23AC8397FA1B68E81DF0A89408DBEEBB2EADB2D88C811CA9B1"
+  },
+  {
+    "path": "out/r26-evidence/eh/run-Release.cmd",
+    "bytes": 1200,
+    "sha256": "F67A517F7E2A6B6AA52A15FCA5D5FF0568BBF7D15D19B72C1596AA204EFA3556"
+  },
+  {
+    "path": "out/r26-evidence/eh/tests-Debug.log",
+    "bytes": 121,
+    "sha256": "3528D3D27405C0C0EB45DC0F0BACD522D3A194494FA6B1A8D22ACB8331E3EE23"
+  },
+  {
+    "path": "out/r26-evidence/eh/tests-Release.log",
+    "bytes": 121,
+    "sha256": "3528D3D27405C0C0EB45DC0F0BACD522D3A194494FA6B1A8D22ACB8331E3EE23"
+  },
+  {
+    "path": "out/r26-evidence/eh/vc140.pdb",
+    "bytes": 569344,
+    "sha256": "E4599302C073A8D58A4FAFF661CB3DDF15BD35245C487DB41B1C9CFA760CFA47"
+  },
+  {
+    "path": "out/r26-evidence/elf-capture/elf-allocation-debug.exe",
+    "bytes": 102456,
+    "sha256": "1DF158978CE563C19B6824659B58D1D2D784D38E91C2D0A67FD67B0FCA8CAFE6"
+  },
+  {
+    "path": "out/r26-evidence/elf-capture/elf-allocation-release.exe",
+    "bytes": 92055,
+    "sha256": "F85231BC6CBBA31C9A5D2E9D05B7506023F94B5BB376E1F3727A15FB53F593A8"
+  },
+  {
+    "path": "out/r26-evidence/elf-integration/debug.cmd",
+    "bytes": 1092,
+    "sha256": "8BD6175385CCC8216B8BC15BC702ECDA5B6551ADCA9685718853B38CFBF0FFD6"
+  },
+  {
+    "path": "out/r26-evidence/elf-integration/debug.exe",
+    "bytes": 794112,
+    "sha256": "31339C287CF1B22F1DCA3127CA1D72CB5A724D62D81AF7AEDA05E3AB7256B83B"
+  },
+  {
+    "path": "out/r26-evidence/elf-integration/debug.ilk",
+    "bytes": 3629862,
+    "sha256": "F8CFACC94C3B6B3B2D54D01911C1C1F769812C9C9639DE86748B2508074C7805"
+  },
+  {
+    "path": "out/r26-evidence/elf-integration/debug.pdb",
+    "bytes": 7843840,
+    "sha256": "1F37733DF1E9D1E31233E4F2A8DE72916157A8AD4016EFD927D65BF1ED93271C"
+  },
+  {
+    "path": "out/r26-evidence/elf-integration/elf_loader_capture_integration_tests.obj",
+    "bytes": 53595,
+    "sha256": "2148AC5275A8604B36E60445A3E79258A203A94DB1D223AE45BF203DB70B6605"
+  },
+  {
+    "path": "out/r26-evidence/elf-integration/elf.obj",
+    "bytes": 29297,
+    "sha256": "2EDEB0EA68FF9A70464314D471042B91BE2D3313328D5248834816F455ABABB9"
+  },
+  {
+    "path": "out/r26-evidence/elf-integration/release.cmd",
+    "bytes": 1101,
+    "sha256": "575C9C4A0528A2712BB2B14DA81271AAAAA28CA4E4E73A4E0BD15E1A3D716DE3"
+  },
+  {
+    "path": "out/r26-evidence/elf-integration/release.exe",
+    "bytes": 161280,
+    "sha256": "385CA81FC7BFDFADCAE7DABE4FAC8129581A7F2CE42B9E72A984FC414CB2F1E9"
+  },
+  {
+    "path": "out/r26-evidence/elf-integration/vc140.pdb",
+    "bytes": 167936,
+    "sha256": "C9F80F799E18490749D01F1D6A84CDA3564DDAD88555758DB6CC1E26F3FEE11E"
+  },
+  {
+    "path": "out/r26-evidence/finalizer/build_and_run.cmd",
+    "bytes": 1760,
+    "sha256": "3581637D7EA3BE018E857B6182D1FE4C447D47C678857F9CF0F0D05D0A2B003C"
+  },
+  {
+    "path": "out/r26-evidence/finalizer/hosted_finalizer_context_tests.exe",
+    "bytes": 146944,
+    "sha256": "EFB88D0BC614D4B14E015240A6522AB28652E2CC0C3CF296BC38D2831AF086C8"
+  },
+  {
+    "path": "out/r26-evidence/finalizer/hosted_finalizer_context_tests.obj",
+    "bytes": 23126,
+    "sha256": "C7585C08DA1D3DB3746CD043E6F35AADB04DB554B353E15B5E98CC330DA638F3"
+  },
+  {
+    "path": "out/r26-evidence/finalizer/hosted_finalizer_context_worker.obj",
+    "bytes": 619,
+    "sha256": "DD8E5E04B26C97D766CC35E9D7E738D5A2D99B1B07C9AABACA8773344F4E5612"
+  },
+  {
+    "path": "out/r26-evidence/finalizer/hosted-finalizer-context-test-record.json",
+    "bytes": 957,
+    "sha256": "3B850430E6B282F074D1AB9E3AB234955089F46776CA7A7B5C4A7D41B3F12ED6"
+  },
+  {
+    "path": "out/r26-evidence/gc-eh/code_manager_consumer_tests.exe",
+    "bytes": 386048,
+    "sha256": "916A73529FA75416E9DFCE7EE3204E5CA9364B2EF47BEB57BC0BB23F3DEBA3EB"
+  },
+  {
+    "path": "out/r26-evidence/gc-eh/code_manager_consumer_tests.obj",
+    "bytes": 793428,
+    "sha256": "FCC9FD94E05599417D5CEF275FEFBC94937E8F967A16F6738152A1472591D633"
+  },
+  {
+    "path": "out/r26-evidence/gc-eh/code-manager-consumer-result.json",
+    "bytes": 3520,
+    "sha256": "F65BD49B78696767E6BD1EC44975575B1858B6ECB79A37CAE8742BF81988F7A4"
+  },
+  {
+    "path": "out/r26-evidence/gc-eh/compile.cmd",
+    "bytes": 394,
+    "sha256": "3516878CA09282897F02EBA1DFC14C82E68839FFAF3BB78DA1ECAC62C836945C"
+  },
+  {
+    "path": "out/r26-evidence/gc-eh/compile.rsp",
+    "bytes": 671,
+    "sha256": "13D47E92082ADF35D018B42C6CF264E2D959A9455F9703F0057E9BC88D165967"
+  },
+  {
+    "path": "out/r26-evidence/gc-eh/run.log",
+    "bytes": 1053,
+    "sha256": "FB015D10651C606A755B69F5E110C7B9B0871FF5D7D1FE991CEB9D2B1BCF037B"
+  },
+  {
+    "path": "out/r26-evidence/gc-gap/gc-gap-Debug.exe",
+    "bytes": 48128,
+    "sha256": "78122BAEE7C4DC0BB881ADBE2C55DA783B8FD0BB76FCB12AB08C8AC4D3846961"
+  },
+  {
+    "path": "out/r26-evidence/gc-gap/gc-gap-Debug.ilk",
+    "bytes": 381172,
+    "sha256": "BFA02EB1C25065EE1EB14053C2B3120BE1AF6E3ABD1DD5778AD0163BF0D52321"
+  },
+  {
+    "path": "out/r26-evidence/gc-gap/gc-gap-Debug.pdb",
+    "bytes": 716800,
+    "sha256": "4FE836CAFC819108D3CEAECE7049788FB2FA2EB6CFC76C8BC3ACB48500E085D5"
+  },
+  {
+    "path": "out/r26-evidence/gc-gap/gc-gap-Release.exe",
+    "bytes": 15872,
+    "sha256": "6DB17D8E6F249090D42C8BFB20BD3F568BCDBC70B2B694D28000A6FB26F77F95"
+  },
+  {
+    "path": "out/r26-evidence/gc-gap/r26_gc_envelope_gap.obj",
+    "bytes": 17962,
+    "sha256": "859ECF4C9EC633A0C4E5DFAB49D0BFBFD4301E84BA880376C4A9CAB9751BD7AA"
+  },
+  {
+    "path": "out/r26-evidence/gc-gap/run-Debug.cmd",
+    "bytes": 746,
+    "sha256": "5966CA150C456C6694A3C4109EB4BD4C43DA5B5E07434DCFFC7A301346E649AB"
+  },
+  {
+    "path": "out/r26-evidence/gc-gap/run-Release.cmd",
+    "bytes": 754,
+    "sha256": "099BF3B7E30FA4A3F77327966B580A211ABB769ABC6D9419E2D4FFA30478FF2E"
+  },
+  {
+    "path": "out/r26-evidence/gc-gap/tests-Debug.log",
+    "bytes": 122,
+    "sha256": "61F959C202ED86B8F20F4F936D5EE2CE0E94AB4932D6593A33CACC4C546806CB"
+  },
+  {
+    "path": "out/r26-evidence/gc-gap/tests-Release.log",
+    "bytes": 122,
+    "sha256": "61F959C202ED86B8F20F4F936D5EE2CE0E94AB4932D6593A33CACC4C546806CB"
+  },
+  {
+    "path": "out/r26-evidence/gc-gap/vc140.pdb",
+    "bytes": 126976,
+    "sha256": "AFE4F15492655BC96219BB0C88A436003342E5708821BCDE42742332CCED854D"
+  },
+  {
+    "path": "out/r26-evidence/links/fixed.log",
+    "bytes": 268,
+    "sha256": "AE1E2336E5B181E4F8FFB0A5AF6302A61DDE52EF1BD00980B95F2E76BC0C0864"
+  },
+  {
+    "path": "out/r26-evidence/links/fixed.map",
+    "bytes": 0,
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "path": "out/r26-evidence/links/fixed.rsp",
+    "bytes": 2113,
+    "sha256": "DA9ED26C602271100D388E595A38B736D06C366919F024C9D0107A91A4C0A7FA"
+  },
+  {
+    "path": "out/r26-evidence/links/link-results.json",
+    "bytes": 343,
+    "sha256": "7422DB0E4BEB46569C864DB0C33D07557068BFE12D869DA3E1F75CC19B62EE68"
+  },
+  {
+    "path": "out/r26-evidence/links/relocatable.log",
+    "bytes": 274,
+    "sha256": "68156CB9A32823EA1F31E4213EA7021FD8AAC4C8FC7CE2CDF5442D80609FAAB3"
+  },
+  {
+    "path": "out/r26-evidence/links/relocatable.map",
+    "bytes": 0,
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "path": "out/r26-evidence/links/relocatable.rsp",
+    "bytes": 2142,
+    "sha256": "3E80BEB8D66DD6E02F49E006A95A9555DD7CE9F9006EE1500C587CB5F46A0C72"
+  },
+  {
+    "path": "out/r26-evidence/overlay/guidexos/bounded_eh_r25.h",
+    "bytes": 8117,
+    "sha256": "42FD6353B04F87C2203BF72F8D2512B5EAC2E2E64561C1BC87FF99EB0C3E2D1D"
+  },
+  {
+    "path": "out/r26-evidence/overlay/guidexos/code_registration_r25.h",
+    "bytes": 5968,
+    "sha256": "8760A713F749A8F1B284FADC4700EF8AD1AB652D3D160522D191B11E2862F2A6"
+  },
+  {
+    "path": "out/r26-evidence/overlay/RuntimeInstance.cpp",
+    "bytes": 13178,
+    "sha256": "C375529EC0EC74F4420CB0A2D2349E143FA8CDAEB990873D1E33F84B80E852AF"
+  },
+  {
+    "path": "out/r26-evidence/overlay/RuntimeInstance.h",
+    "bytes": 4451,
+    "sha256": "CBEEDBC5EF72C05D6A325D590A93FD5E4335F3966C55904F5D89543C4378446B"
+  },
+  {
+    "path": "out/r26-evidence/pe/native-fixture.obj",
+    "bytes": 1282,
+    "sha256": "14F49B9BC1AC325C4D919DEC3C6CC20495E4ECF8FA20D178BD71DE8424E408DA"
+  },
+  {
+    "path": "out/r26-evidence/pe/native-inspection.json",
+    "bytes": 1786,
+    "sha256": "35BA9CD99C254FCCE297E02E045C0DBBF7A092CFC32CF0B1BD33DA37A5CA1198"
+  },
+  {
+    "path": "out/r26-evidence/pe/native-relocation-fixture.exe",
+    "bytes": 3584,
+    "sha256": "055AD3A88B3A3E756FB0B1E87820B772EAEF57B1E0D7A338D919F4DE42AD1BCA"
+  },
+  {
+    "path": "out/r26-evidence/pe/pe-contract-debug.dll",
+    "bytes": 72616,
+    "sha256": "99DB4BAFFC88DA36888648444902C356642CA950F7023012A00A0F256020780A"
+  },
+  {
+    "path": "out/r26-evidence/pe/pe-contract-release.dll",
+    "bytes": 51255,
+    "sha256": "D08683826A92902DAF92E2B8361926EF74D0653ABAE068CD8CC4EDA94BAF53F6"
+  },
+  {
+    "path": "out/r26-evidence/pe/pe-tests-debug.log",
+    "bytes": 4970,
+    "sha256": "BE3865C3A1C090D3CFD6AF5A50C436DB5D85D5E3E93B2BAF303D2493F3CEEF20"
+  },
+  {
+    "path": "out/r26-evidence/pe/pe-tests-release.log",
+    "bytes": 4970,
+    "sha256": "6175E7DEF29CFA217F91E86D5BC1F38F71812537F5BCF0ED47921FB262F0A0CD"
+  },
+  {
+    "path": "out/r26-evidence/pe/sha256.json",
+    "bytes": 1068,
+    "sha256": "FB60B87E2676F324275BF7445E999B6B30AB05535692BEA9BC5931C8665C3E0B"
+  },
+  {
+    "path": "out/r26-evidence/provider/code_registration_r25_tests.obj",
+    "bytes": 99147,
+    "sha256": "CA9937C072A775EB441DDFF6E50EFCBB60116D9AF82396F6CB85FE29BA0B9F54"
+  },
+  {
+    "path": "out/r26-evidence/provider/registration-Debug.exe",
+    "bytes": 75264,
+    "sha256": "73030022DC620339074D7350D6A5CBA86512A2225BCB9A4AC6EE8B9A7E470E5D"
+  },
+  {
+    "path": "out/r26-evidence/provider/registration-Debug.ilk",
+    "bytes": 588032,
+    "sha256": "259DCB4EF0ABAF9428F9581F2BD2844FF6E6B0BE19696DD45B1830E2B68AA526"
+  },
+  {
+    "path": "out/r26-evidence/provider/registration-Debug.pdb",
+    "bytes": 995328,
+    "sha256": "884562681FAB0A196DEECBB1B72E0B72FB85666880FFD953D5AAC5C71852DAD4"
+  },
+  {
+    "path": "out/r26-evidence/provider/registration-Release.exe",
+    "bytes": 26112,
+    "sha256": "B608A847A1A486F71BAFA16A36AE98ADEA22F4138D3492EEEC776D87931AD04B"
+  },
+  {
+    "path": "out/r26-evidence/provider/run-Debug.cmd",
+    "bytes": 772,
+    "sha256": "91608EEFA1EC4D16DD0C69F05ED0DC3573BA362ED79E2A1CC5A398E416FA0069"
+  },
+  {
+    "path": "out/r26-evidence/provider/run-Release.cmd",
+    "bytes": 780,
+    "sha256": "51D7F91766CBD956F9F6242DE9651C6E14C450EEA65ECC141D604AB75C20E6A9"
+  },
+  {
+    "path": "out/r26-evidence/provider/tests-Debug.log",
+    "bytes": 70,
+    "sha256": "85115532E9A76986E7BC2C545502556A3D3653A5ADBF9733F090F5498CFDD2E3"
+  },
+  {
+    "path": "out/r26-evidence/provider/tests-Release.log",
+    "bytes": 70,
+    "sha256": "85115532E9A76986E7BC2C545502556A3D3653A5ADBF9733F090F5498CFDD2E3"
+  },
+  {
+    "path": "out/r26-evidence/provider/vc140.pdb",
+    "bytes": 208896,
+    "sha256": "B26FEDEBC4036825144794C3926BE9F7E42929F0F4ED5D650E05CF2288D4CC1F"
+  },
+  {
+    "path": "out/r26-evidence/r21/loader_image_contract_tests-debug.exe",
+    "bytes": 107585,
+    "sha256": "EDB84CB79F79FD8AE88BF6B28B0AFBF25F5F790D917295CC2C68960DA6989298"
+  },
+  {
+    "path": "out/r26-evidence/r21/loader_image_contract_tests-release.exe",
+    "bytes": 95576,
+    "sha256": "9D792BF6E8479DB5006F9A35F40C23EDEA0D4628953F4862350FE80193CDEBD9"
+  },
+  {
+    "path": "out/r26-evidence/r21/r21_stack_contract_tests-debug.exe",
+    "bytes": 108178,
+    "sha256": "46EBACDAF7A368221AAE24EF9A9BAA5242C8FE7D494D6699480A7286B36D939D"
+  },
+  {
+    "path": "out/r26-evidence/r21/r21_stack_contract_tests-release.exe",
+    "bytes": 93490,
+    "sha256": "7CE31370BBA488BDC55ABA24DCD633F681A5610639B52B16EF225EE9F5317253"
+  },
+  {
+    "path": "out/r26-evidence/r24/registration-debug.dll",
+    "bytes": 80519,
+    "sha256": "5DCBA22F0074260FC42B6AC3F0E9A38EB02BB5E5FBD4A1CF0F6DCAC629F22D6A"
+  },
+  {
+    "path": "out/r26-evidence/r24/registration-release.dll",
+    "bytes": 54811,
+    "sha256": "221BF3AAEC107F1794EB66FF603F53BED193F11A7EE75AAE10599B153F77DB99"
+  },
+  {
+    "path": "out/r26-evidence/r24/tests-debug.log",
+    "bytes": 117,
+    "sha256": "0636C3019B9899D183E14E18BB71EAA44FB2836A70D1AA133347593CCFFC4694"
+  },
+  {
+    "path": "out/r26-evidence/r24/tests-release.log",
+    "bytes": 117,
+    "sha256": "004E8D70E4E90E1051519F41C79E6E011B88AD162D68F7F6C4366CD751AAF05B"
+  },
+  {
+    "path": "out/r26-evidence/runtime-overlay-files.json",
+    "bytes": 10668,
+    "sha256": "ADD700C218342D55CCC14B80850AC9311BF247FFA4498CA315609E2B6C61E64D"
+  },
+  {
+    "path": "out/r26-evidence/runtime/compile.cmd",
+    "bytes": 3233,
+    "sha256": "265B7F7C1FC7B598D771CDFFB53DE5045C59068DB2354D3C678B93526415DB38"
+  },
+  {
+    "path": "out/r26-evidence/runtime/compile.log",
+    "bytes": 21,
+    "sha256": "FB405BF21FD7E8866A2ECAAA5E3C4E1809A53FEA6A471C7C2841F3AA26312C6F"
+  },
+  {
+    "path": "out/r26-evidence/runtime/RuntimeInstance.cpp.obj",
+    "bytes": 102756,
+    "sha256": "116354C3B37C0C9C76152CAF75E64F8E3045ED8BA02ABB2CAA51BC45307DAB85"
+  },
+  {
+    "path": "out/r26-evidence/runtime/RuntimeInstance.pdb",
+    "bytes": 200704,
+    "sha256": "C7D1189CD6AF4BB1946EBFFCE15C763DECF9F9CB7DC6042E153573DDF5C30422"
+  }
+]

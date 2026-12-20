@@ -1,0 +1,277 @@
+[
+  {
+    "path": "src/coreclr/gc/env/gcenv.guidexos.inl",
+    "bytes": 511,
+    "sha256": "92B6CA5FFAB107280407AD601800BFD1445B4A5ACAD6AB9BC9ACB55394B525F8"
+  },
+  {
+    "path": "src/coreclr/gc/guidexos/gcenv.guidexos.cpp",
+    "bytes": 9101,
+    "sha256": "7156A75D08C166E552309EA389D1BD779837BE1D2A9114C8A1B50EF994D7E5B0"
+  },
+  {
+    "path": "src/coreclr/nativeaot/Runtime/guidexos/AsmOffsets.cpp",
+    "bytes": 970,
+    "sha256": "331B89BBB0EB107905B492FB6763AC471FB30AF0B833D77CD0BD1A6462D216D8"
+  },
+  {
+    "path": "src/coreclr/nativeaot/Runtime/guidexos/GuidexosGcPal.h",
+    "bytes": 638,
+    "sha256": "9EDD03ADE8AD7F09B4E916349907ED2568B7C6708CAE57F7823B2D1AF6CAEE4F"
+  },
+  {
+    "path": "src/coreclr/nativeaot/Runtime/guidexos/PalRedhawkInline.h",
+    "bytes": 3823,
+    "sha256": "95D3F033EAADA7B2860294744E54F4FB8665189D43AA522CBB716A4FDDE25447"
+  },
+  {
+    "path": "Directory.Build.props",
+    "bytes": 40839,
+    "sha256": "7AF5F1F893672C9B38803A22431BB4029BE94BFA0F825D74EE9E6C2EDB9A045A"
+  },
+  {
+    "path": "eng/build.ps1",
+    "bytes": 17799,
+    "sha256": "CECF3204FEC1A25AB79C455D33456E0B60408F3A84D454270421B47C4060A673"
+  },
+  {
+    "path": "eng/native/configurecompiler.cmake",
+    "bytes": 54265,
+    "sha256": "E194024A1171FE156EA53917730E563BBA60EF209DE6AAA88E29B4D1132D9BF6"
+  },
+  {
+    "path": "eng/native/configureplatform.cmake",
+    "bytes": 21006,
+    "sha256": "0D56E0BEE50C2227D728607A98CB7A8F10AA92290EFFB7DA55E45D49B9B0A2DF"
+  },
+  {
+    "path": "src/coreclr/CMakeLists.txt",
+    "bytes": 10580,
+    "sha256": "5D956C8A62854C5BBD59436750F109BE4A4D10A820A80CB2CC8256B2BC03C4F4"
+  },
+  {
+    "path": "src/coreclr/clrdefinitions.cmake",
+    "bytes": 13621,
+    "sha256": "F8B19C1917436BB066095A3B3F80D154CE5B46162E86590155089A359EF03076"
+  },
+  {
+    "path": "src/coreclr/gc/env/gcenv.base.h",
+    "bytes": 15892,
+    "sha256": "8241C4EA5033E643B96678F1B4545272F5640C162C250F88E523AE1E47CE59DA"
+  },
+  {
+    "path": "src/coreclr/gc/env/gcenv.structs.h",
+    "bytes": 2795,
+    "sha256": "4FB525CBB9193040352C5694D841BE5ADE9F0CF43116450536B4E61D5ED021FF"
+  },
+  {
+    "path": "src/coreclr/inc/daccess.h",
+    "bytes": 97843,
+    "sha256": "F0B90719CD30202BB40432F971AE4E68DCEFF284B3474D4E5D62D8FE4EAF12B5"
+  },
+  {
+    "path": "src/coreclr/nativeaot/CMakeLists.txt",
+    "bytes": 1381,
+    "sha256": "B0A92A5DB923DABAB3EAE0B3347E6A3C63C0904A7854C6A02E4620CD6114740E"
+  },
+  {
+    "path": "src/coreclr/nativeaot/Directory.Build.props",
+    "bytes": 6461,
+    "sha256": "3197D96AE515E73AF07B690517744D11C61A3957EDA662AAD98A9FF942490DB9"
+  },
+  {
+    "path": "src/coreclr/nativeaot/Runtime/CMakeLists.txt",
+    "bytes": 9831,
+    "sha256": "37A9C70CC54EB3B1056CB649E7DDE08EB84D203AB58E97BBC0E428CB0C2C810E"
+  },
+  {
+    "path": "src/coreclr/nativeaot/Runtime/Full/CMakeLists.txt",
+    "bytes": 6713,
+    "sha256": "3F407748492BF618028B81DE75590636EA0E953FCC0C7B6EAABC7ABBDD618BA5"
+  },
+  {
+    "path": "src/coreclr/nativeaot/Runtime/PalRedhawk.h",
+    "bytes": 25168,
+    "sha256": "38470147C888EB9DF3A47B1EE56A3DD84C3FBCDC32BCBB3255540058DC2626F2"
+  },
+  {
+    "path": "src/coreclr/nativeaot/Runtime/gcenv.h",
+    "bytes": 2549,
+    "sha256": "74F00DD7582D7304DA6F5F8059CCD8B7A9B5136BC6C41C3991583211F7D3A3A8"
+  },
+  {
+    "path": "src/coreclr/nativeaot/Runtime/regdisplay.h",
+    "bytes": 7971,
+    "sha256": "77DC977CC391FB10845A34ECDA384ADC709413F238D5581849B1D84D67FA8E63"
+  },
+  {
+    "path": "src/coreclr/nativeaot/Runtime/startup.cpp",
+    "bytes": 11636,
+    "sha256": "AF67361A582A20C8C029DC579987D7482422BC809F607916173AC6BB2D340028"
+  },
+  {
+    "path": "src/coreclr/tools/Common/CommandLineHelpers.cs",
+    "bytes": 17981,
+    "sha256": "7AA1D6A2CD98155D88137902C0CD5F58F0AB491C333F1A3C3CA3EB74C7261F98"
+  },
+  {
+    "path": "src/coreclr/tools/Common/Compiler/DependencyAnalysis/Target_X64/TargetRegisterMap.cs",
+    "bytes": 1315,
+    "sha256": "1E69C90639CB70540A38CB27BB7186DEFD25BEF10E0BD9279E19A94390F9C3F8"
+  },
+  {
+    "path": "src/coreclr/tools/Common/JitInterface/CorInfoImpl.cs",
+    "bytes": 192289,
+    "sha256": "104B0C51260ECF7D7ED1A4FA2450B08741371557F41391878A020BFB7C4418EE"
+  },
+  {
+    "path": "src/coreclr/tools/Common/JitInterface/JitConfigProvider.cs",
+    "bytes": 7201,
+    "sha256": "50EF6EB503F2FC3961C248B626C9B94919A111A5A7E3653EA96676DFACCA2730"
+  },
+  {
+    "path": "src/coreclr/tools/Common/TypeSystem/Common/TargetDetails.cs",
+    "bytes": 12488,
+    "sha256": "804F4F369749A1B5357DB56264DC48EF7BF8EAF9F7B3D982113911AD516EF1CA"
+  },
+  {
+    "path": "src/coreclr/tools/Common/TypeSystem/Interop/UnmanagedCallingConventions.cs",
+    "bytes": 13112,
+    "sha256": "AD16F4EB976EBA509E15F323C6DA785AB6C24B23088773D51CD54953E2D85E2D"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/DictionaryLayoutNode.cs",
+    "bytes": 12153,
+    "sha256": "322D4A094B1DB982FB8E886398615307592D652B99EDA9B318B1E6566F3E2E59"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/EETypeNode.cs",
+    "bytes": 69984,
+    "sha256": "B15F9DD987BCE771C0E1B5E82A4D93E2DFE59A6F9AD65ABFB336CF37BD17411A"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/ExternalReferencesTableNode.cs",
+    "bytes": 5453,
+    "sha256": "DBBD7FD17732AB45FE342E6AEC20880A078998E9788F7B80C6BB7E37653522DB"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/FatFunctionPointerNode.cs",
+    "bytes": 4854,
+    "sha256": "439633506504C9609D3CE2D041FBCBF4DB4644C0467F788CD02CBEC6237F5F48"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/GCStaticEETypeNode.cs",
+    "bytes": 4749,
+    "sha256": "840B415294C8D5EDE4855E7FB172EAE4E4B493D9C7E7B43F9112720B778BC112"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/GCStaticsPreInitDataNode.cs",
+    "bytes": 4120,
+    "sha256": "E7FBC95EB4CA1CBEAF1A76301D8A135C703602030F6DD2B0645A3FCD0B2BD798"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/GenericCompositionNode.cs",
+    "bytes": 3607,
+    "sha256": "AC79DAC2F4BF6CA7CA0F47A40FD41855C5F7679EA5F573F0D74C6669F2DBBAD2"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/GenericVarianceNode.cs",
+    "bytes": 4752,
+    "sha256": "C5DD9BFC28845A5CB685A914082419D8579DF544F8C48C2EB9335B3757D4129B"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/InterfaceDispatchMapNode.cs",
+    "bytes": 19053,
+    "sha256": "5169956A65ABEB3F8ACA5DB989E7F0F96EA2614CB0F76AFC3D42281AAC80921A"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/MethodExceptionHandlingInfoNode.cs",
+    "bytes": 2027,
+    "sha256": "93D901EA0D7D07275D997FE89F227097511047F8C9577AD7FA0C51F49FDB38A8"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/ModulesSectionNode.cs",
+    "bytes": 1834,
+    "sha256": "6B9431D8CA7F22A73FC694A198C77985EEEEB87478102F13587A73D9BE6E9207"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/NativeLayoutSignatureNode.cs",
+    "bytes": 5347,
+    "sha256": "ADD797F6ADDA8F243397B057DDDDF9C649085A82B67A4EF7A4AC73CEC66BBD84"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/ReadyToRunHeaderNode.cs",
+    "bytes": 4273,
+    "sha256": "629A25052138C8AFEA59535AFEC33324993FC8E562020E63AB7145B13C67C4E2"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/RuntimeFieldHandleNode.cs",
+    "bytes": 2869,
+    "sha256": "FF27A58D68262569D1AC8A086964597581972E7AAD620C8A763E1CCAEBEBB637"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/RuntimeMethodHandleNode.cs",
+    "bytes": 4090,
+    "sha256": "E23EC5FD86FD82FFF09872D743DCE3CEEB559F05CCFE21AD362AF801B8C902D4"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/SealedVTableNode.cs",
+    "bytes": 17607,
+    "sha256": "B9FF7D0B6B172A395C1AEE5B4F3CD94BEA6C7B7482F4220B0392896381A69904"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/TypeThreadStaticIndexNode.cs",
+    "bytes": 4218,
+    "sha256": "38297833EB5907634C2476F3CCE79CE4905A559D692293BFA8D9B1826C26EA25"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/UnboxingStubNode.cs",
+    "bytes": 2127,
+    "sha256": "4307BCA847B86E964763B2E3C7722113DBAAFA4DC085045A6EE5CCF4D59B64ED"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/ExportsFileWriter.cs",
+    "bytes": 2836,
+    "sha256": "5D95B7CB3A1750EE1BC13AD23452494456AE372EE6FE15ADB148001E590A39CB"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/ObjectWriter/ObjectWriter.cs",
+    "bytes": 25408,
+    "sha256": "BF54FF10DAA919C7688E079D2DE5930991F21ECCF4E9F54676E8D65DBAA0C4AF"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/RuntimeConfigurationRootProvider.cs",
+    "bytes": 5278,
+    "sha256": "71A3777DE083B68EBBBFBEB6941BD76F15F6380EB22BB4CFE703328B6F57A6E3"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/UserDefinedTypeDescriptor.cs",
+    "bytes": 38528,
+    "sha256": "FC6C3F399E7094E29B2EEFE16F4C1A65E8823B29D57486BDFD47ED7278B70421"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.RyuJit/Compiler/RyuJitCompilationBuilder.cs",
+    "bytes": 5595,
+    "sha256": "B016EABDF23D16E2C8C306229EC246D419CE9CBDD4A8C519F9B889B184C188F6"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler.RyuJit/JitInterface/CorInfoImpl.RyuJit.cs",
+    "bytes": 120161,
+    "sha256": "42183D631C046674E7A58E363533AD3EAEB8D419FDF05B36480E2BD9286E8B0B"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler/ILCompilerRootCommand.cs",
+    "bytes": 26818,
+    "sha256": "0F37F21BF88BD0EE809C7820B031C4CDB7BD82AF2A0C60988648C555D8B369C5"
+  },
+  {
+    "path": "src/coreclr/tools/aot/ILCompiler/Program.cs",
+    "bytes": 40663,
+    "sha256": "5B7ADF9214DBB91E3EAF29D69931C160E3759C6245C1F5DFA73F4737A66A1CE3"
+  },
+  {
+    "path": "src/native/libs/CMakeLists.txt",
+    "bytes": 6886,
+    "sha256": "38F955AB3B78391F53359C910C65D9C9974B79066CBD1C6D0434816659E16D31"
+  }
+]
