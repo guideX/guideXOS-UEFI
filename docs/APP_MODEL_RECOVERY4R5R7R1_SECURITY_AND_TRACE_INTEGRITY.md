@@ -66,3 +66,26 @@ The proposed `APP_MODEL_RUNTIME_SOURCE_EVIDENCE/v1` remains unapproved. No histo
 ## Remaining decision and next bounded phase
 
 Experimental admission is **not ready for owner approval**. Owner review may consider this blocker report and the narrow containment only. The smallest next phase is to specify and independently review the cookie initialization/check, range failure and unwind ABI plus all other relevant inherited stubs; implement an isolated experimental correction or stop if required runtime operations cannot be supported. In parallel as a subsequent design activity, define an observer with a genuinely privileged resolver-origin boundary and explicit process/executable/lifetime semantics. Only after these prerequisites are implemented should the dependency graph be rebuilt, identities regenerated, a fresh package audited and all requested negative tests run. Actual execution and independent provenance are separate later gates. No production approval, signing, push, QAC access, QEMU or hardware execution occurred.
+
+## Supplemental linked-handler audit
+
+The checkout at the start of this follow-up was `8ebcdbc4dfcb5fb6a3c07f1e40c4b2e12643d594` on `APP_MODEL`, a descendant of the requested `2d1cc3189c0be948ecaacfb8b015be9bdd736fbf` baseline. The earlier implementation and report were already committed. The audit below uses the retained R7 image and build inputs. It does not establish execution of any code path.
+
+`python -B Tools/Recovery4R5R7R1/audit_security_references.py` measures the exact retained image and writes `out/recovery4r5r7r1/security-reference-audit-v2.json`. The earlier `security-reference-audit.json` is superseded because its disassembly parser omitted the hexadecimal prefix when counting calls. Use the v2 record for call counts.
+
+| Observation | Result |
+|---|---|
+| Linked executable | SHA-256 `F697FEA7E7093950F088F12F95657BE2C423E827372CE6E9897770D687D330E7` |
+| Initial cookie | Eight zero bytes in the mapped image. No initialization was established. |
+| Folded handlers | `__security_check_cookie` and `__report_rangecheckfailure` share `0x4010000018b0`, containing `ret 0`. The disassembler found 145 direct calls to that address. Folding prevents attribution of those calls to individual handlers. |
+| Unwind handler | 22 linked exception-directory entries refer to `__GSHandlerCheck`. The handler returns without validating a cookie. |
+| Runtime archive | `Runtime.WorkstationGC.lib` contains 33 cookie-check, 31 cookie, 31 GS-handler and one range-failure relocation. These counts include archive members not necessarily selected by the linker. |
+| Generated workload object | 103 cookie relocations. These show use of the cookie symbol and do not prove runtime execution of a particular check. |
+
+The kernel ABI also exposes `FlsCleanup` as an unconditional success at `Kernel/Misc/Ring3Abi.cs` and ignores the cleanup callback passed to `guidexos_pal_fls_alloc` in the Phase 26 PAL. FLS allocation and values reside in a process-writable page. The kernel frees the page during image cleanup, but the ABI does not run registered callbacks. The intended single-process lifetime does not establish callback correctness. This is an unresolved runtime contract, not evidence of kernel privilege escalation.
+
+`TryVmProtect` changes pages as it walks the requested range and updates its bookkeeping afterward. A later missing page can leave earlier permissions changed while the method returns failure. This affects process-owned VM reservations and requires a separate atomicity or rollback correction before relying on protection transitions. The existing production implementation was left unchanged. The kernel also supports executable VM reservations, so a future observer cannot authenticate resolver origin from an instruction address alone without proving the corresponding code identity and execution boundary.
+
+The outcome remains `RECOVERY4R5R7R1_SECURITY_BLOCKED`. No trusted resolver-origin channel or safe complete runtime contract has been established in the retained generation. The fail-closed diagnostic prevents qualification, and no replacement candidate was authorized or packaged. Independent provenance and guest execution remain pending.
+
+The follow-up reran the 15 focused Phase 26 tests, both retained compiled identity predicates (36 cases each), the compiled marker and mode checks, and the R7 package verifier. All passed. The package verifier measured 595 RDSK entries and the same ESP tree hash recorded above. These checks apply to the retained artifacts, not any concurrent working-tree changes.
