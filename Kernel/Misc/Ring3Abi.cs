@@ -470,6 +470,9 @@ namespace guideXOS.Misc {
 
                 case MonotonicFrequency:
                     stack->rs.rax = 1000000000UL;
+#if EXPERIMENTAL_RESOLVER_R2
+                    ResolverSites.RecordFrequency(process);
+#endif
                     break;
 
                 case SystemTimeNs:

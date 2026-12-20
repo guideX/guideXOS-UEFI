@@ -228,6 +228,10 @@ namespace guideXOS.Misc {
     }
 
     public unsafe sealed class Ring3Process {
+#if EXPERIMENTAL_RESOLVER_R2
+        internal int ResolverSiteIndex;
+        internal bool ResolverSiteInvalid;
+#endif
         public const ulong UserCodeStart = 0x0000400000000000UL;
         public const ulong UserDataStart = UserCodeStart + 0x2000UL;
         public const ulong UserStackStart = 0x00007FFF00000000UL;

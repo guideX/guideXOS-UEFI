@@ -40,4 +40,7 @@
   <Target Name="RejectHostFallback" BeforeTargets="Publish">
     <Error Condition="'$(RuntimeIdentifier)' != 'guidexos-x64' or '$(UseAppHost)' == 'true'" Text="Experimental resolver requires GUIDEXOS." />
   </Target>
+  <PropertyGroup Condition="'$(ExperimentalSecurityEntry)' == 'true'">
+    <EntryPointSymbol>ExperimentalEntry</EntryPointSymbol>
+  </PropertyGroup>
 </Project>

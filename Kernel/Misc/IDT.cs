@@ -1121,6 +1121,13 @@ public static class IDT {
             }
 #endif
 
+#if EXPERIMENTAL_RESOLVER_R2
+            if (irq == 3 && irs != null && (irs->cs & 3UL) == 3UL &&
+                guideXOS.Misc.ResolverSites.TryTrap(stack, irs->rip)) {
+                RestoreInterruptContext(cpuSlot, priorNestingDepth, priorVector);
+                return;
+            }
+#endif
             ulong exceptionSequence = Native.IncrementExceptionSequence();
             SerialWriteExceptionSnapshot(exceptionSequence, irq,
                 actualErrorCode, hasErrorCode, &stack->rs, irs,

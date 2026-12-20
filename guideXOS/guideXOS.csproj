@@ -122,6 +122,17 @@
 		<Compile Include="../Tools/Recovery4R5R7R1/ExperimentalResolverDiagnostic.cs" />
 		<Compile Include="../Tools/Recovery4R5R7/ResolverEvidenceContract.cs" />
 	</ItemGroup>
+	<PropertyGroup Condition="'$(UefiDiagnosticMode)' == 'ExperimentalResolverEvidenceR2'">
+		<DefineConstants>$(DefineConstants);EXPERIMENTAL_RESOLVER_ADMISSION;EXPERIMENTAL_RESOLVER_EVIDENCE;EXPERIMENTAL_RESOLVER_R2</DefineConstants>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(UefiDiagnosticMode)' == 'ExperimentalResolverEvidenceR2'">
+		<Compile Include="../Tools/Recovery4R5R7R2/ExperimentalResolverIdentity.g.cs" />
+		<Compile Include="../Tools/Recovery4R5R7R2/ResolverSites.g.cs" />
+		<Compile Include="../Tools/Recovery4R5R7R2/ResolverSites.cs" />
+		<Compile Include="../Tools/Recovery4R5R7R2/ResolverSiteContract.cs" />
+		<Compile Include="../Tools/Recovery4R5R7R2/ExperimentalResolverDiagnostic.cs" />
+		<Compile Include="../Tools/Recovery4R5R7/ResolverEvidenceContract.cs" />
+	</ItemGroup>
 	<PropertyGroup Condition="'$(UefiDiagnosticMode)' == 'Ring3Phase26'">
 		<DefineConstants>$(DefineConstants);UEFI_DIAGNOSTIC_RING3_PHASE26</DefineConstants>
 	</PropertyGroup>
