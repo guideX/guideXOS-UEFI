@@ -1,0 +1,2062 @@
+{
+  "imageSha256": "F697FEA7E7093950F088F12F95657BE2C423E827372CE6E9897770D687D330E7",
+  "mapSha256": "413460775C9E562630A5770A05920AEC8DF1D62EA91E0DCB05805001D1B6E527",
+  "foldedAliases": [
+    "??1Iterator@ThreadStore@@QEAA@XZ",
+    "?BeforeGcScanRoots@GCToEEInterface@@SAXH_N0@Z",
+    "?DebugBreak@GCToOSInterface@@SAXXZ",
+    "?DiagAddNewRegion@GCToEEInterface@@SAXHPEAE00@Z",
+    "?DiagGCEnd@GCToEEInterface@@SAX_KHH_N@Z",
+    "?DiagGCStart@GCToEEInterface@@SAXH_N@Z",
+    "?DiagGetGCSettings@GCHeap@WKS@@UEAAXPEAUEtwGCSettingsInfo@@@Z",
+    "?DiagTraceGCSegments@GCHeap@WKS@@UEAAXXZ",
+    "?DiagUpdateGenerationBounds@GCToEEInterface@@SAXXZ",
+    "?DiagWalkFReachableObjects@GCToEEInterface@@SAXPEAX@Z",
+    "?DiagWalkSurvivors@GCToEEInterface@@SAXPEAX_N@Z",
+    "?DiagWalkUOHSurvivors@GCToEEInterface@@SAXPEAXH@Z",
+    "?FireBGC1stConEnd@GCToCLREventSink@@UEAAXXZ",
+    "?FireBGC1stNonConEnd@GCToCLREventSink@@UEAAXXZ",
+    "?FireBGC1stSweepEnd@GCToCLREventSink@@UEAAXI@Z",
+    "?FireBGC2ndConBegin@GCToCLREventSink@@UEAAXXZ",
+    "?FireBGC2ndConEnd@GCToCLREventSink@@UEAAXXZ",
+    "?FireBGC2ndNonConBegin@GCToCLREventSink@@UEAAXXZ",
+    "?FireBGC2ndNonConEnd@GCToCLREventSink@@UEAAXXZ",
+    "?FireBGCAllocWaitBegin@GCToCLREventSink@@UEAAXI@Z",
+    "?FireBGCAllocWaitEnd@GCToCLREventSink@@UEAAXI@Z",
+    "?FireBGCBegin@GCToCLREventSink@@UEAAXXZ",
+    "?FireBGCDrainMark@GCToCLREventSink@@UEAAX_K@Z",
+    "?FireBGCOverflow_V1@GCToCLREventSink@@UEAAX_K00II@Z",
+    "?FireBGCRevisit@GCToCLREventSink@@UEAAX_K0I@Z",
+    "?FireDestroyGCHandle@GCToCLREventSink@@UEAAXPEAX@Z",
+    "?FireGCAllocationTick_V1@GCToCLREventSink@@UEAAXII@Z",
+    "?FireGCCreateConcurrentThread_V1@GCToCLREventSink@@UEAAXXZ",
+    "?FireGCCreateSegment_V1@GCToCLREventSink@@UEAAXPEAX_KI@Z",
+    "?FireGCEnd_V1@GCToCLREventSink@@UEAAXII@Z",
+    "?FireGCFitBucketInfo@GCToCLREventSink@@UEAAXG_KGIPEAX@Z",
+    "?FireGCFreeSegment_V1@GCToCLREventSink@@UEAAXPEAX@Z",
+    "?FireGCFullNotify_V1@GCToCLREventSink@@UEAAXII@Z",
+    "?FireGCGenerationRange@GCToCLREventSink@@UEAAXEPEAX_K1@Z",
+    "?FireGCGlobalHeapHistory_V4@GCToCLREventSink@@UEAAX_KHIIIIIIIIIIPEAX@Z",
+    "?FireGCHeapStats_V2@GCToCLREventSink@@UEAAX_K00000000000III@Z",
+    "?FireGCJoin_V2@GCToCLREventSink@@UEAAXIIII@Z",
+    "?FireGCLOHCompact@GCToCLREventSink@@UEAAXGIPEAX@Z",
+    "?FireGCMarkWithType@GCToCLREventSink@@UEAAXII_K@Z",
+    "?FireGCPerHeapHistory_V3@GCToCLREventSink@@UEAAXPEAX00000IIIIII0II0@Z",
+    "?FireGCStart_V2@GCToCLREventSink@@UEAAXIIII@Z",
+    "?FireGCTerminateConcurrentThread_V1@GCToCLREventSink@@UEAAXXZ",
+    "?FireGCTriggered@GCToCLREventSink@@UEAAXI@Z",
+    "?FirePinObjectAtGCTime@GCToCLREventSink@@UEAAXPEAXPEAPEAE@Z",
+    "?FirePinPlugAtGCTime@GCToCLREventSink@@UEAAXPEAE00@Z",
+    "?FirePrvDestroyGCHandle@GCToCLREventSink@@UEAAXPEAX@Z",
+    "?FirePrvSetGCHandle@GCToCLREventSink@@UEAAXPEAX0II@Z",
+    "?FireSetGCHandle@GCToCLREventSink@@UEAAXPEAX0II@Z",
+    "?GcScanDependentHandlesForProfilerAndETW@GCScan@@SAXHPEAUScanContext@@P6AXPEAPEAVObject@@PEAV3@I0_N@Z@Z",
+    "?GcScanHandlesForProfilerAndETW@GCScan@@SAXHPEAUScanContext@@P6AXPEAPEAVObject@@PEAV3@I0_N@Z@Z",
+    "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+    "?HndLogSetEvent@@YAXPEAUOBJECTHANDLE__@@PEAVObject@@@Z",
+    "?InitSupportedInstructionSet@@YAXH@Z",
+    "?InitializeGCEventLock@@YAXXZ",
+    "?LogErrorToHost@GCToEEInterface@@SAXPEBD@Z",
+    "?Shutdown@GCHeap@WKS@@UEAAXXZ",
+    "?SyncBlockCacheDemote@GCToEEInterface@@SAXH@Z",
+    "?SyncBlockCachePromotionsGranted@GCToEEInterface@@SAXH@Z",
+    "?SyncBlockCacheWeakPtrScan@GCToEEInterface@@SAXP6AXPEAPEAVObject@@PEA_K_K2@Z22@Z",
+    "?VerifySyncTableEntry@GCToEEInterface@@SAXXZ",
+    "?do_vxsort_avx2@@YAXPEAPEAE0PEAE1@Z",
+    "?do_vxsort_avx512@@YAXPEAPEAE0PEAE1@Z",
+    "?fire_alloc_wait_event_begin@gc_heap@WKS@@CAXW4alloc_wait_reason@2@@Z",
+    "?fire_alloc_wait_event_end@gc_heap@WKS@@CAXW4alloc_wait_reason@2@@Z",
+    "DeleteCriticalSection",
+    "EnterCriticalSection",
+    "GuidexosSleep",
+    "LeaveCriticalSection",
+    "NativeRuntimeEventSource_LogExceptionThrown",
+    "PalAttachThread",
+    "PalHijack",
+    "PalSleep",
+    "PopulateControlSegmentRegisters",
+    "__report_rangecheckfailure",
+    "__security_check_cookie"
+  ],
+  "inputs": {
+    "Runtime.WorkstationGC.lib": "A2564E0A0FDE44DB15CBA601BB6697A9C3227D5843B0BA4875522AC2099DF460",
+    "guideXOS.ExperimentalResolver.obj": "87E6EAFD8D65C83AE826BE3BE4BAA9C337AC28F6E63BCD0ABBE1B9CF943AC6CA",
+    "bootstrapper.obj": "59293B28978D3F4D55DFE44AB6F46B4B5B17F4786A2AE02DD02E962AC6B3A8CA"
+  },
+  "calls": [
+    {
+      "address": "0x401000002f3a",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?GcScanRoots@Thread@@QEAAXP6AXPEAPEAVObject@@PEAUScanContext@@I@Z1@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\thread.cpp.obj",
+          "sectionOffset": 138
+        }
+      ]
+    },
+    {
+      "address": "0x401000003415",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?HijackCallback@Thread@@CAXPEAU_CONTEXT@@PEAX@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\thread.cpp.obj",
+          "sectionOffset": 389
+        }
+      ]
+    },
+    {
+      "address": "0x4010000038b5",
+      "candidates": [
+        {
+          "symbol": "PalSleep",
+          "function": "RhpReversePInvokeAttachOrTrapThread2",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\thread.cpp.obj",
+          "sectionOffset": 69
+        }
+      ]
+    },
+    {
+      "address": "0x401000003db3",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "RhFindMethodStartAddress",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7\\runtime-pack-6\\_phase26-build\\RuntimeInstance.phase26.obj",
+          "sectionOffset": 99
+        }
+      ]
+    },
+    {
+      "address": "0x401000003f04",
+      "candidates": [
+        {
+          "symbol": "PopulateControlSegmentRegisters",
+          "function": "RhpCopyContextFromExInfo",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\EHHelpers.cpp.obj",
+          "sectionOffset": 36
+        }
+      ]
+    },
+    {
+      "address": "0x40100000782a",
+      "candidates": [
+        {
+          "symbol": "PalAttachThread",
+          "function": "?AttachCurrentThread@ThreadStore@@SAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\threadstore.cpp.obj",
+          "sectionOffset": 58
+        }
+      ]
+    },
+    {
+      "address": "0x4010000078c1",
+      "candidates": [
+        {
+          "symbol": "PalAttachThread",
+          "function": "?AttachCurrentThread@ThreadStore@@SAX_N@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\threadstore.cpp.obj",
+          "sectionOffset": 65
+        }
+      ]
+    },
+    {
+      "address": "0x401000007ccf",
+      "candidates": [
+        {
+          "symbol": "?InitializeGCEventLock@@YAXXZ",
+          "function": "RhInitialize",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7\\runtime-pack-6\\_phase26-build\\startup.phase26.obj",
+          "sectionOffset": 47
+        }
+      ]
+    },
+    {
+      "address": "0x40100000ac45",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?EnumerateLiveSlots@GcInfoDecoder@@QEAA_NPEAUREGDISPLAY@@_NIP6AXPEAXPEAPEAXI@Z2@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7\\runtime-pack-6\\_phase26-build\\CoffNativeCodeManager.phase26.obj",
+          "sectionOffset": 4501
+        }
+      ]
+    },
+    {
+      "address": "0x40100000b0cf",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?GetConservativeUpperBoundForOutgoingArgs@CoffNativeCodeManager@@UEAA_KPEAVMethodInfo@@PEAUREGDISPLAY@@@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7\\runtime-pack-6\\_phase26-build\\CoffNativeCodeManager.phase26.obj",
+          "sectionOffset": 383
+        }
+      ]
+    },
+    {
+      "address": "0x40100000b2a1",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?GetReturnAddressHijackInfo@CoffNativeCodeManager@@UEAA_NPEAVMethodInfo@@PEAUREGDISPLAY@@PEAPEAPEAXPEAW4GCRefKind@@@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7\\runtime-pack-6\\_phase26-build\\CoffNativeCodeManager.phase26.obj",
+          "sectionOffset": 337
+        }
+      ]
+    },
+    {
+      "address": "0x40100000ba3a",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?IsSafePoint@CoffNativeCodeManager@@UEAA_NPEAX@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7\\runtime-pack-6\\_phase26-build\\CoffNativeCodeManager.phase26.obj",
+          "sectionOffset": 250
+        }
+      ]
+    },
+    {
+      "address": "0x40100000c802",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?UnwindStackFrame@CoffNativeCodeManager@@UEAA_NPEAVMethodInfo@@IPEAUREGDISPLAY@@PEAPEAUPInvokeTransitionFrame@@@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7\\runtime-pack-6\\_phase26-build\\CoffNativeCodeManager.phase26.obj",
+          "sectionOffset": 930
+        }
+      ]
+    },
+    {
+      "address": "0x40100000cc6c",
+      "candidates": [
+        {
+          "symbol": "??1Iterator@ThreadStore@@QEAA@XZ",
+          "function": "?GcEnumAllocContexts@GCToEEInterface@@SAXP6AXPEAUgc_alloc_context@@PEAX@Z1@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\gcenv.ee.cpp.obj",
+          "sectionOffset": 76
+        }
+      ]
+    },
+    {
+      "address": "0x40100000cdef",
+      "candidates": [
+        {
+          "symbol": "??1Iterator@ThreadStore@@QEAA@XZ",
+          "function": "?GcScanRoots@GCToEEInterface@@SAXP6AXPEAPEAVObject@@PEAUScanContext@@I@ZHH1@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\gcenv.ee.cpp.obj",
+          "sectionOffset": 367
+        }
+      ]
+    },
+    {
+      "address": "0x40100000d5eb",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?TryGetIntegerValue@Environment@RhConfig@@SA_NPEBDPEA_K_N@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\RhConfig.cpp.obj",
+          "sectionOffset": 251
+        }
+      ]
+    },
+    {
+      "address": "0x40100000e9cf",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?Ref_AgeHandles@@YAXIIPEAUScanContext@@@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\objecthandle.cpp.obj",
+          "sectionOffset": 239
+        }
+      ]
+    },
+    {
+      "address": "0x40100000ebde",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?Ref_CheckReachable@@YAXIIPEAUScanContext@@@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\objecthandle.cpp.obj",
+          "sectionOffset": 238
+        }
+      ]
+    },
+    {
+      "address": "0x40100000ef0e",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?Ref_RejuvenateHandles@@YAXIIPEAUScanContext@@@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\objecthandle.cpp.obj",
+          "sectionOffset": 222
+        }
+      ]
+    },
+    {
+      "address": "0x40100000f940",
+      "candidates": [
+        {
+          "symbol": "?SyncBlockCacheWeakPtrScan@GCToEEInterface@@SAXP6AXPEAPEAVObject@@PEA_K_K2@Z22@Z",
+          "function": "?Ref_UpdatePointers@@YAXIIPEAUScanContext@@P6AXPEAPEAVObject@@0I@Z@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\objecthandle.cpp.obj",
+          "sectionOffset": 64
+        }
+      ]
+    },
+    {
+      "address": "0x40100000fa3a",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?Ref_UpdatePointers@@YAXIIPEAUScanContext@@P6AXPEAPEAVObject@@0I@Z@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\objecthandle.cpp.obj",
+          "sectionOffset": 314
+        }
+      ]
+    },
+    {
+      "address": "0x40100000fb4e",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?Ref_VerifyHandleTable@@YAXIIPEAUScanContext@@@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\objecthandle.cpp.obj",
+          "sectionOffset": 238
+        }
+      ]
+    },
+    {
+      "address": "0x4010000110fc",
+      "candidates": [
+        {
+          "symbol": "__report_rangecheckfailure",
+          "function": "?FireDynamicEvent@GCToCLREventSink@@UEAAXPEBDPEAXI@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\gctoclreventsink.cpp.obj",
+          "sectionOffset": 44
+        }
+      ]
+    },
+    {
+      "address": "0x401000011d6b",
+      "candidates": [
+        {
+          "symbol": "?HndLogSetEvent@@YAXPEAUOBJECTHANDLE__@@PEAVObject@@@Z",
+          "function": "?InterlockedCompareExchangeObjectInHandle@GCHandleManager@@UEAAPEAVObject@@PEAUOBJECTHANDLE__@@PEAV2@1@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gchandletable.cpp.obj",
+          "sectionOffset": 59
+        }
+      ]
+    },
+    {
+      "address": "0x401000011de6",
+      "candidates": [
+        {
+          "symbol": "?HndLogSetEvent@@YAXPEAUOBJECTHANDLE__@@PEAVObject@@@Z",
+          "function": "?StoreObjectInHandle@GCHandleManager@@UEAAXPEAUOBJECTHANDLE__@@PEAVObject@@@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gchandletable.cpp.obj",
+          "sectionOffset": 22
+        }
+      ]
+    },
+    {
+      "address": "0x401000011e4e",
+      "candidates": [
+        {
+          "symbol": "?HndLogSetEvent@@YAXPEAUOBJECTHANDLE__@@PEAVObject@@@Z",
+          "function": "?StoreObjectInHandleIfNull@GCHandleManager@@UEAA_NPEAUOBJECTHANDLE__@@PEAVObject@@@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gchandletable.cpp.obj",
+          "sectionOffset": 62
+        }
+      ]
+    },
+    {
+      "address": "0x401000012327",
+      "candidates": [
+        {
+          "symbol": "?fire_alloc_wait_event_begin@gc_heap@WKS@@CAXW4alloc_wait_reason@2@@Z",
+          "function": "?WaitUntilConcurrentGCComplete@GCHeap@WKS@@UEAAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gceewks.cpp.obj",
+          "sectionOffset": 23
+        }
+      ]
+    },
+    {
+      "address": "0x4010000123d3",
+      "candidates": [
+        {
+          "symbol": "?fire_alloc_wait_event_begin@gc_heap@WKS@@CAXW4alloc_wait_reason@2@@Z",
+          "function": "?background_gc_wait@gc_heap@WKS@@CAIW4alloc_wait_reason@2@H@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gceewks.cpp.obj",
+          "sectionOffset": 19
+        }
+      ]
+    },
+    {
+      "address": "0x4010000123fe",
+      "candidates": [
+        {
+          "symbol": "?fire_alloc_wait_event_end@gc_heap@WKS@@CAXW4alloc_wait_reason@2@@Z",
+          "function": "?background_gc_wait@gc_heap@WKS@@CAIW4alloc_wait_reason@2@H@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gceewks.cpp.obj",
+          "sectionOffset": 62
+        }
+      ]
+    },
+    {
+      "address": "0x40100001269c",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?Alloc@GCHeap@WKS@@UEAAPEAVObject@@PEAUgc_alloc_context@@_KI@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 108
+        }
+      ]
+    },
+    {
+      "address": "0x401000014e9f",
+      "candidates": [
+        {
+          "symbol": "?LogErrorToHost@GCToEEInterface@@SAXPEBD@Z",
+          "function": "?Initialize@GCHeap@WKS@@UEAAHXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 911
+        }
+      ]
+    },
+    {
+      "address": "0x401000014eeb",
+      "candidates": [
+        {
+          "symbol": "?DiagUpdateGenerationBounds@GCToEEInterface@@SAXXZ",
+          "function": "?Initialize@GCHeap@WKS@@UEAAHXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 987
+        }
+      ]
+    },
+    {
+      "address": "0x4010000157d3",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?RegisterForFinalization@CFinalize@WKS@@QEAA_NHPEAVObject@@_K@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 371
+        }
+      ]
+    },
+    {
+      "address": "0x4010000161df",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?ValidateObjectMember@GCHeap@WKS@@UEAAXPEAVObject@@@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 175
+        }
+      ]
+    },
+    {
+      "address": "0x4010000161e9",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?ValidateObjectMember@GCHeap@WKS@@UEAAXPEAVObject@@@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 185
+        }
+      ]
+    },
+    {
+      "address": "0x40100001624a",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?ValidateObjectMember@GCHeap@WKS@@UEAAXPEAVObject@@@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 282
+        }
+      ]
+    },
+    {
+      "address": "0x401000016254",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?ValidateObjectMember@GCHeap@WKS@@UEAAXPEAVObject@@@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 292
+        }
+      ]
+    },
+    {
+      "address": "0x401000017134",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?adjust_limit_clr@gc_heap@WKS@@CAXPEAE_K1PEAUalloc_context@@IPEAVheap_segment@2@HH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 628
+        }
+      ]
+    },
+    {
+      "address": "0x40100001713e",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?adjust_limit_clr@gc_heap@WKS@@CAXPEAE_K1PEAUalloc_context@@IPEAVheap_segment@2@HH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 638
+        }
+      ]
+    },
+    {
+      "address": "0x4010000176e9",
+      "candidates": [
+        {
+          "symbol": "?DiagAddNewRegion@GCToEEInterface@@SAXHPEAE00@Z",
+          "function": "?allocate_for_no_gc_after_gc@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 793
+        }
+      ]
+    },
+    {
+      "address": "0x4010000179ce",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?allocate_in_condemned_generations@gc_heap@WKS@@CAPEAEPEAVgeneration@2@_KHPEAHPEAEPEAVheap_segment@2@3@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 478
+        }
+      ]
+    },
+    {
+      "address": "0x4010000179d8",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?allocate_in_condemned_generations@gc_heap@WKS@@CAPEAEPEAVgeneration@2@_KHPEAHPEAEPEAVheap_segment@2@3@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 488
+        }
+      ]
+    },
+    {
+      "address": "0x401000017c79",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?allocate_in_condemned_generations@gc_heap@WKS@@CAPEAEPEAVgeneration@2@_KHPEAHPEAEPEAVheap_segment@2@3@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1161
+        }
+      ]
+    },
+    {
+      "address": "0x401000017c83",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?allocate_in_condemned_generations@gc_heap@WKS@@CAPEAEPEAVgeneration@2@_KHPEAHPEAEPEAVheap_segment@2@3@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1171
+        }
+      ]
+    },
+    {
+      "address": "0x40100001ac7d",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?background_mark_phase@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1613
+        }
+      ]
+    },
+    {
+      "address": "0x40100001ac87",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?background_mark_phase@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1623
+        }
+      ]
+    },
+    {
+      "address": "0x40100001ad20",
+      "candidates": [
+        {
+          "symbol": "?BeforeGcScanRoots@GCToEEInterface@@SAXH_N0@Z",
+          "function": "?background_mark_phase@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1776
+        }
+      ]
+    },
+    {
+      "address": "0x40100001d08f",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?background_sweep@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 2863
+        }
+      ]
+    },
+    {
+      "address": "0x40100001d099",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?background_sweep@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 2873
+        }
+      ]
+    },
+    {
+      "address": "0x40100001d146",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?background_sweep@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 3046
+        }
+      ]
+    },
+    {
+      "address": "0x40100001d150",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?background_sweep@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 3056
+        }
+      ]
+    },
+    {
+      "address": "0x40100001ea5e",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?check_gen0_bricks@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 94
+        }
+      ]
+    },
+    {
+      "address": "0x401000020dcb",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?copy_from_alloc_list@allocator@WKS@@QEAAXPEAValloc_list@2@@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 43
+        }
+      ]
+    },
+    {
+      "address": "0x401000023b80",
+      "candidates": [
+        {
+          "symbol": "?DiagGCEnd@GCToEEInterface@@SAX_KHH_N@Z",
+          "function": "?do_post_gc@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 80
+        }
+      ]
+    },
+    {
+      "address": "0x401000024cf2",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?enque_pinned_plug@gc_heap@WKS@@CAXPEAEH0@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 162
+        }
+      ]
+    },
+    {
+      "address": "0x401000025294",
+      "candidates": [
+        {
+          "symbol": "?DiagAddNewRegion@GCToEEInterface@@SAXHPEAE00@Z",
+          "function": "?extend_soh_for_no_gc@gc_heap@WKS@@CA_NXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 292
+        }
+      ]
+    },
+    {
+      "address": "0x401000025a8a",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?find_first_valid_region@gc_heap@WKS@@CAPEAVheap_segment@2@PEAV32@_NPEAH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 746
+        }
+      ]
+    },
+    {
+      "address": "0x401000025a9b",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?find_first_valid_region@gc_heap@WKS@@CAPEAVheap_segment@2@PEAV32@_NPEAH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 763
+        }
+      ]
+    },
+    {
+      "address": "0x401000025f8f",
+      "candidates": [
+        {
+          "symbol": "?DiagAddNewRegion@GCToEEInterface@@SAXHPEAE00@Z",
+          "function": "?find_loh_space_for_no_gc@gc_heap@WKS@@CAHXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 623
+        }
+      ]
+    },
+    {
+      "address": "0x401000026587",
+      "candidates": [
+        {
+          "symbol": "?DiagGCStart@GCToEEInterface@@SAXH_N@Z",
+          "function": "?garbage_collect@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 535
+        }
+      ]
+    },
+    {
+      "address": "0x401000026bcd",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?gc1@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 173
+        }
+      ]
+    },
+    {
+      "address": "0x401000026bd7",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?gc1@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 183
+        }
+      ]
+    },
+    {
+      "address": "0x401000028e0e",
+      "candidates": [
+        {
+          "symbol": "?DiagAddNewRegion@GCToEEInterface@@SAXHPEAE00@Z",
+          "function": "?get_segment_for_uoh@gc_heap@WKS@@CAPEAVheap_segment@2@H_K@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 94
+        }
+      ]
+    },
+    {
+      "address": "0x401000029f36",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?init_gc_heap@gc_heap@WKS@@CAHH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1942
+        }
+      ]
+    },
+    {
+      "address": "0x40100002a239",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?init_heap_segment@gc_heap@WKS@@CAXPEAVheap_segment@2@PEAV12@PEAE_KH_N@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 409
+        }
+      ]
+    },
+    {
+      "address": "0x40100002a24a",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?init_heap_segment@gc_heap@WKS@@CAXPEAVheap_segment@2@PEAV12@PEAE_KH_N@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 426
+        }
+      ]
+    },
+    {
+      "address": "0x40100002b343",
+      "candidates": [
+        {
+          "symbol": "?InitSupportedInstructionSet@@YAXH@Z",
+          "function": "?initialize_gc@gc_heap@WKS@@CAH_K00@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1171
+        }
+      ]
+    },
+    {
+      "address": "0x40100002b358",
+      "candidates": [
+        {
+          "symbol": "?LogErrorToHost@GCToEEInterface@@SAXPEBD@Z",
+          "function": "?initialize_gc@gc_heap@WKS@@CAH_K00@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1192
+        }
+      ]
+    },
+    {
+      "address": "0x40100002b370",
+      "candidates": [
+        {
+          "symbol": "?LogErrorToHost@GCToEEInterface@@SAXPEBD@Z",
+          "function": "?initialize_gc@gc_heap@WKS@@CAH_K00@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1216
+        }
+      ]
+    },
+    {
+      "address": "0x40100002b3d6",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?inplace_commit_card_table@gc_heap@WKS@@CA_NPEAE0@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 70
+        }
+      ]
+    },
+    {
+      "address": "0x40100002b508",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?inplace_commit_card_table@gc_heap@WKS@@CA_NPEAE0@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 376
+        }
+      ]
+    },
+    {
+      "address": "0x40100002c546",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?loh_allocate_in_condemned@gc_heap@WKS@@CAPEAE_K@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 342
+        }
+      ]
+    },
+    {
+      "address": "0x40100002c550",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?loh_allocate_in_condemned@gc_heap@WKS@@CAPEAE_K@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 352
+        }
+      ]
+    },
+    {
+      "address": "0x40100002c583",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?loh_allocate_in_condemned@gc_heap@WKS@@CAPEAE_K@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 403
+        }
+      ]
+    },
+    {
+      "address": "0x40100002c58d",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?loh_allocate_in_condemned@gc_heap@WKS@@CAPEAE_K@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 413
+        }
+      ]
+    },
+    {
+      "address": "0x40100002dedb",
+      "candidates": [
+        {
+          "symbol": "?BeforeGcScanRoots@GCToEEInterface@@SAXH_N0@Z",
+          "function": "?mark_phase@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 491
+        }
+      ]
+    },
+    {
+      "address": "0x40100002e21a",
+      "candidates": [
+        {
+          "symbol": "?DiagWalkFReachableObjects@GCToEEInterface@@SAXPEAX@Z",
+          "function": "?mark_phase@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1322
+        }
+      ]
+    },
+    {
+      "address": "0x40100002fe15",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?on_used_changed@gc_heap@WKS@@CA_NPEAE@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 389
+        }
+      ]
+    },
+    {
+      "address": "0x40100003042b",
+      "candidates": [
+        {
+          "symbol": "?do_vxsort_avx512@@YAXPEAPEAE0PEAE1@Z",
+          "function": "?plan_phase@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 427
+        }
+      ]
+    },
+    {
+      "address": "0x401000030446",
+      "candidates": [
+        {
+          "symbol": "?do_vxsort_avx2@@YAXPEAPEAE0PEAE1@Z",
+          "function": "?plan_phase@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 454
+        }
+      ]
+    },
+    {
+      "address": "0x401000032a04",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?plan_phase@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 10116
+        }
+      ]
+    },
+    {
+      "address": "0x401000033134",
+      "candidates": [
+        {
+          "symbol": "?DiagWalkUOHSurvivors@GCToEEInterface@@SAXPEAXH@Z",
+          "function": "?plan_phase@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 11956
+        }
+      ]
+    },
+    {
+      "address": "0x401000033145",
+      "candidates": [
+        {
+          "symbol": "?DiagWalkUOHSurvivors@GCToEEInterface@@SAXPEAXH@Z",
+          "function": "?plan_phase@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 11973
+        }
+      ]
+    },
+    {
+      "address": "0x4010000331eb",
+      "candidates": [
+        {
+          "symbol": "?DiagWalkUOHSurvivors@GCToEEInterface@@SAXPEAXH@Z",
+          "function": "?plan_phase@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 12139
+        }
+      ]
+    },
+    {
+      "address": "0x401000033359",
+      "candidates": [
+        {
+          "symbol": "?DiagWalkSurvivors@GCToEEInterface@@SAXPEAX_N@Z",
+          "function": "?plan_phase@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 12505
+        }
+      ]
+    },
+    {
+      "address": "0x4010000339fa",
+      "candidates": [
+        {
+          "symbol": "?DiagWalkSurvivors@GCToEEInterface@@SAXPEAX_N@Z",
+          "function": "?plan_phase@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 14202
+        }
+      ]
+    },
+    {
+      "address": "0x401000033b1f",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?plan_phase@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 14495
+        }
+      ]
+    },
+    {
+      "address": "0x4010000340a9",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?process_remaining_regions@gc_heap@WKS@@CAXHPEAVgeneration@2@@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 153
+        }
+      ]
+    },
+    {
+      "address": "0x40100003818e",
+      "candidates": [
+        {
+          "symbol": "?DiagAddNewRegion@GCToEEInterface@@SAXHPEAE00@Z",
+          "function": "?soh_try_fit@gc_heap@WKS@@CAHH_KPEAUalloc_context@@IHPEAH2@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1374
+        }
+      ]
+    },
+    {
+      "address": "0x401000038ebd",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?thread_final_regions@gc_heap@WKS@@CAX_N@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1021
+        }
+      ]
+    },
+    {
+      "address": "0x401000039d30",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 256
+        }
+      ]
+    },
+    {
+      "address": "0x401000039d3a",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 266
+        }
+      ]
+    },
+    {
+      "address": "0x401000039d67",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 311
+        }
+      ]
+    },
+    {
+      "address": "0x401000039d71",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 321
+        }
+      ]
+    },
+    {
+      "address": "0x401000039d82",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 338
+        }
+      ]
+    },
+    {
+      "address": "0x401000039d8c",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 348
+        }
+      ]
+    },
+    {
+      "address": "0x401000039db7",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 391
+        }
+      ]
+    },
+    {
+      "address": "0x401000039dc1",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 401
+        }
+      ]
+    },
+    {
+      "address": "0x401000039dd2",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 418
+        }
+      ]
+    },
+    {
+      "address": "0x401000039ddc",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 428
+        }
+      ]
+    },
+    {
+      "address": "0x401000039e3d",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 525
+        }
+      ]
+    },
+    {
+      "address": "0x401000039e47",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 535
+        }
+      ]
+    },
+    {
+      "address": "0x401000039e7c",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 588
+        }
+      ]
+    },
+    {
+      "address": "0x401000039e86",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 598
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a1f0",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 784
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a1fa",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 794
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a208",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 808
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a212",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 818
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a287",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 935
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a291",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 945
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a2c9",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1001
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a2d3",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1011
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a319",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1081
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a323",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1091
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a367",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1159
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a371",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1169
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a444",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1380
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a44e",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1390
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a492",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1458
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a49c",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1468
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a643",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1891
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a64d",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 1901
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a738",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 2136
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a742",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 2146
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a7b3",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 2259
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a7bd",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 2269
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a7f1",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 2321
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a7fb",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 2331
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a81c",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 2364
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a826",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 2374
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a8e7",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 2567
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a8f1",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 2577
+        }
+      ]
+    },
+    {
+      "address": "0x40100003a9a1",
+      "candidates": [
+        {
+          "symbol": "?VerifySyncTableEntry@GCToEEInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 2753
+        }
+      ]
+    },
+    {
+      "address": "0x40100003aa4f",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_soh_segment_list@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 111
+        }
+      ]
+    },
+    {
+      "address": "0x40100003aa59",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_soh_segment_list@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 121
+        }
+      ]
+    },
+    {
+      "address": "0x40100003aabf",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_soh_segment_list@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 223
+        }
+      ]
+    },
+    {
+      "address": "0x40100003aac9",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_soh_segment_list@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 233
+        }
+      ]
+    },
+    {
+      "address": "0x40100003ab2f",
+      "candidates": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_soh_segment_list@gc_heap@WKS@@CAXXZ",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\gcwks.cpp.obj",
+          "sectionOffset": 335
+        }
+      ]
+    },
+    {
+      "address": "0x40100003cce3",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?SegmentResortChains@@YAXPEAUTableSegment@@@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\handletablecore.cpp.obj",
+          "sectionOffset": 1267
+        }
+      ]
+    },
+    {
+      "address": "0x40100003d69a",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?TableFullRebalanceCache@@YAXPEAUHandleTable@@PEAUHandleTypeCache@@IHHPEAPEAUOBJECTHANDLE__@@PEAU3@@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\handletablecache.cpp.obj",
+          "sectionOffset": 762
+        }
+      ]
+    },
+    {
+      "address": "0x40100003df48",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?BlockVerifyAgeMapForBlocks@@YAXPEAUTableSegment@@IIPEAUScanCallbackInfo@@@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\handletablescan.cpp.obj",
+          "sectionOffset": 248
+        }
+      ]
+    },
+    {
+      "address": "0x40100003dfd0",
+      "candidates": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?BlockVerifyAgeMapForBlocks@@YAXPEAUTableSegment@@IIPEAUScanCallbackInfo@@@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\handletablescan.cpp.obj",
+          "sectionOffset": 384
+        }
+      ]
+    },
+    {
+      "address": "0x40100003e3c8",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?TableScanHandles@@YAXPEAUHandleTable@@PEBIIP6APEAUTableSegment@@0PEAU2@PEAVCrstHolderWithState@@@ZP6AX2IIPEAUScanCallbackInfo@@@Z53@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\handletablescan.cpp.obj",
+          "sectionOffset": 312
+        }
+      ]
+    },
+    {
+      "address": "0x40100003e5c7",
+      "candidates": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?xxxTableScanHandlesAsync@@YAXPEAUHandleTable@@PEBIIP6APEAUTableSegment@@0PEAU2@PEAVCrstHolderWithState@@@ZP6AX2IIPEAUScanCallbackInfo@@@Z53@Z",
+          "input": "Runtime.WorkstationGC.lib",
+          "member": "nativeaot\\Runtime\\Full\\CMakeFiles\\Runtime.WorkstationGC.dir\\__\\__\\__\\gc\\handletablescan.cpp.obj",
+          "sectionOffset": 247
+        }
+      ]
+    },
+    {
+      "address": "0x401000045fc7",
+      "candidates": [
+        {
+          "symbol": "NativeRuntimeEventSource_LogExceptionThrown",
+          "function": "S_P_CoreLib_System_Exception__AppendExceptionStackFrame",
+          "input": "guideXOS.ExperimentalResolver.obj",
+          "member": "standalone",
+          "sectionOffset": 20423
+        },
+        {
+          "symbol": "NativeRuntimeEventSource_LogExceptionThrown",
+          "function": "AppendExceptionStackFrame",
+          "input": "guideXOS.ExperimentalResolver.obj",
+          "member": "standalone",
+          "sectionOffset": 20423
+        }
+      ]
+    }
+  ],
+  "gsUnwind": [
+    {
+      "begin": "0x401000002eb0",
+      "end": "0x401000002f4a",
+      "unwind": "0x4010000a37ac",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?GcScanRoots@Thread@@QEAAXP6AXPEAPEAVObject@@PEAUScanContext@@I@Z1@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x401000003290",
+      "end": "0x4010000032c2",
+      "unwind": "0x4010000a36f0",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?HijackCallback@Thread@@CAXPEAU_CONTEXT@@PEAX@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x401000003d50",
+      "end": "0x401000003dc1",
+      "unwind": "0x4010000a384c",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "RhFindMethodStartAddress"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x401000009ab0",
+      "end": "0x401000009b0b",
+      "unwind": "0x4010000a3e44",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?EnumerateLiveSlots@GcInfoDecoder@@QEAA_NPEAUREGDISPLAY@@_NIP6AXPEAXPEAPEAXI@Z2@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x40100000af50",
+      "end": "0x40100000b0e7",
+      "unwind": "0x4010000a3d38",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?GetConservativeUpperBoundForOutgoingArgs@CoffNativeCodeManager@@UEAA_KPEAVMethodInfo@@PEAUREGDISPLAY@@@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x40100000b150",
+      "end": "0x40100000b2b5",
+      "unwind": "0x4010000a3d54",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?GetReturnAddressHijackInfo@CoffNativeCodeManager@@UEAA_NPEAVMethodInfo@@PEAUREGDISPLAY@@PEAPEAPEAXPEAW4GCRefKind@@@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x40100000b940",
+      "end": "0x40100000ba50",
+      "unwind": "0x4010000a3cec",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?IsSafePoint@CoffNativeCodeManager@@UEAA_NPEAX@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x40100000c460",
+      "end": "0x40100000c81e",
+      "unwind": "0x4010000a3d18",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?UnwindStackFrame@CoffNativeCodeManager@@UEAA_NPEAVMethodInfo@@IPEAUREGDISPLAY@@PEAPEAUPInvokeTransitionFrame@@@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x40100000d4f0",
+      "end": "0x40100000d601",
+      "unwind": "0x4010000a4050",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?TryGetIntegerValue@Environment@RhConfig@@SA_NPEBDPEA_K_N@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x40100000e8e0",
+      "end": "0x40100000e9ef",
+      "unwind": "0x4010000a42e8",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?Ref_AgeHandles@@YAXIIPEAUScanContext@@@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x40100000eaf0",
+      "end": "0x40100000ebfb",
+      "unwind": "0x4010000a42c8",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?Ref_CheckReachable@@YAXIIPEAUScanContext@@@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x40100000ee30",
+      "end": "0x40100000ef2b",
+      "unwind": "0x4010000a4308",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?Ref_RejuvenateHandles@@YAXIIPEAUScanContext@@@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x40100000f900",
+      "end": "0x40100000fa53",
+      "unwind": "0x4010000a4260",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?Ref_UpdatePointers@@YAXIIPEAUScanContext@@P6AXPEAPEAVObject@@0I@Z@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x40100000fa60",
+      "end": "0x40100000fb6b",
+      "unwind": "0x4010000a4308",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?Ref_VerifyHandleTable@@YAXIIPEAUScanContext@@@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x40100002b390",
+      "end": "0x40100002b3e3",
+      "unwind": "0x4010000a4fb0",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?inplace_commit_card_table@gc_heap@WKS@@CA_NPEAE0@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x40100002fc90",
+      "end": "0x40100002fed7",
+      "unwind": "0x4010000a4f8c",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?on_used_changed@gc_heap@WKS@@CA_NPEAE@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x401000030280",
+      "end": "0x401000033b4b",
+      "unwind": "0x4010000a5c3c",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?plan_phase@gc_heap@WKS@@CAXH@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x401000038ac0",
+      "end": "0x401000038edb",
+      "unwind": "0x4010000a4b80",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?thread_final_regions@gc_heap@WKS@@CAX_N@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x40100003c7f0",
+      "end": "0x40100003ccf8",
+      "unwind": "0x4010000a652c",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?SegmentResortChains@@YAXPEAUTableSegment@@@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x40100003d3a0",
+      "end": "0x40100003d6b3",
+      "unwind": "0x4010000a6708",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?TableFullRebalanceCache@@YAXPEAUHandleTable@@PEAUHandleTypeCache@@IHHPEAPEAUOBJECTHANDLE__@@PEAU3@@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x40100003e290",
+      "end": "0x40100003e44e",
+      "unwind": "0x4010000a6788",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?TableScanHandles@@YAXPEAUHandleTable@@PEBIIP6APEAUTableSegment@@0PEAU2@PEAVCrstHolderWithState@@@ZP6AX2IIPEAUScanCallbackInfo@@@Z53@Z"
+      ],
+      "flags": 3
+    },
+    {
+      "begin": "0x40100003e4d0",
+      "end": "0x40100003e54e",
+      "unwind": "0x4010000a67a8",
+      "handler": "__GSHandlerCheck",
+      "functions": [
+        "?xxxTableScanHandlesAsync@@YAXPEAUHandleTable@@PEBIIP6APEAUTableSegment@@0PEAU2@PEAVCrstHolderWithState@@@ZP6AX2IIPEAUScanCallbackInfo@@@Z53@Z"
+      ],
+      "flags": 3
+    }
+  ],
+  "limitations": [
+    "COFF candidates require a linked function address and matching PE call target.",
+    "Aliases and folded functions can yield multiple candidates.",
+    "Static sites do not establish execution or complete call graph reachability."
+  ]
+}

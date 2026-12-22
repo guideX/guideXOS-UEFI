@@ -133,6 +133,28 @@
 		<Compile Include="../Tools/Recovery4R5R7R2/ExperimentalResolverDiagnostic.cs" />
 		<Compile Include="../Tools/Recovery4R5R7/ResolverEvidenceContract.cs" />
 	</ItemGroup>
+	<PropertyGroup Condition="'$(UefiDiagnosticMode)' == 'ExperimentalResolverEvidenceR1R1'">
+		<DefineConstants>$(DefineConstants);EXPERIMENTAL_RESOLVER_ADMISSION;EXPERIMENTAL_RESOLVER_EVIDENCE;EXPERIMENTAL_RESOLVER_R2</DefineConstants>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(UefiDiagnosticMode)' == 'ExperimentalResolverEvidenceR1R1'">
+		<Compile Include="../Tools/Recovery4R5R7R1R1/ExperimentalResolverIdentity.g.cs" />
+		<Compile Include="../Tools/Recovery4R5R7R1R1/ResolverSites.g.cs" />
+		<Compile Include="../Tools/Recovery4R5R7R2/ResolverSites.cs" />
+		<Compile Include="../Tools/Recovery4R5R7R2/ResolverSiteContract.cs" />
+		<Compile Include="../Tools/Recovery4R5R7R2/ExperimentalResolverDiagnostic.cs" />
+		<Compile Include="../Tools/Recovery4R5R7/ResolverEvidenceContract.cs" />
+	</ItemGroup>
+	<PropertyGroup Condition="'$(UefiDiagnosticMode)' == 'ExperimentalResolverEvidenceR1R1GS'">
+		<DefineConstants>$(DefineConstants);EXPERIMENTAL_RESOLVER_ADMISSION;EXPERIMENTAL_RESOLVER_EVIDENCE;EXPERIMENTAL_RESOLVER_R2</DefineConstants>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(UefiDiagnosticMode)' == 'ExperimentalResolverEvidenceR1R1GS'">
+		<Compile Include="../Tools/Recovery4R5R7R1R1GS/ExperimentalResolverIdentity.g.cs" />
+		<Compile Include="../Tools/Recovery4R5R7R1R1GS/ResolverSites.g.cs" />
+		<Compile Include="../Tools/Recovery4R5R7R2/ResolverSites.cs" />
+		<Compile Include="../Tools/Recovery4R5R7R2/ResolverSiteContract.cs" />
+		<Compile Include="../Tools/Recovery4R5R7R2/ExperimentalResolverDiagnostic.cs" />
+		<Compile Include="../Tools/Recovery4R5R7/ResolverEvidenceContract.cs" />
+	</ItemGroup>
 	<PropertyGroup Condition="'$(UefiDiagnosticMode)' == 'Ring3Phase26'">
 		<DefineConstants>$(DefineConstants);UEFI_DIAGNOSTIC_RING3_PHASE26</DefineConstants>
 	</PropertyGroup>

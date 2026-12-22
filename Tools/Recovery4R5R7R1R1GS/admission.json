@@ -1,0 +1,9 @@
+{
+  "schema": "APP_MODEL_EXPERIMENTAL_ADMISSION/v1",
+  "status": "proposed-unapproved",
+  "imageSha256": "B1CDA17BF8B383BB20342B37097F8D62DAD8EC9684212EA546E9E9CF345BE18F",
+  "descriptorSha256": "0DFF7D539A3CED0D025EE2B7C2A80D79A14F1332929C353DD810F62D3C451C0E",
+  "flags": 31,
+  "sourceImage": "out/recovery4r5r7r1r1/gs/final-image-4/guideXOS.ExperimentalResolver.exe",
+  "sourceDescriptor": "out/recovery4r5r7r1r1/gs/final-image-4/guideXOS.ExperimentalResolver.gxmi"
+}

@@ -1,0 +1,203 @@
+{
+  "imageSha256": "39DFA63BF745C7241E35B71A3AAE93F885CB7D78E8D39E247F6A5A487584FCB3",
+  "mapSha256": "84B3A0A248E312B28FD21CB1D390D44FF795055F82570E5978502C57240B51D0",
+  "handlers": {
+    "__security_check_cookie": {
+      "address": "0x401000001fd0",
+      "directCalls": [
+        "0x40100000300a",
+        "0x4010000034e5",
+        "0x401000003e83",
+        "0x40100000ad15",
+        "0x40100000b19f",
+        "0x40100000b371",
+        "0x40100000bb0a",
+        "0x40100000c8d2",
+        "0x40100000d6db",
+        "0x40100000eabf",
+        "0x40100000ecce",
+        "0x40100000effe",
+        "0x40100000fb2a",
+        "0x40100000fc3e",
+        "0x40100002b4c6",
+        "0x40100002b5f8",
+        "0x40100002ff05",
+        "0x401000033c0f",
+        "0x401000038fad",
+        "0x40100003cdd3",
+        "0x40100003d78a",
+        "0x40100003e4b8",
+        "0x40100003e6b7"
+      ],
+      "disassembly": "\nD:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7r1r1\\final-image-4\\guideXOS.ExperimentalResolver.exe:     file format pei-x86-64\n\n\nDisassembly of section .text:\n\n0000401000001fd0 <.text+0xfd0>:\n    401000001fd0:\tsub    rsp,0x28\n    401000001fd4:\tmov    rax,QWORD PTR [rip+0xa6b75]        # 0x4010000a8b50\n    401000001fdb:\ttest   rax,rax\n    401000001fde:\tje     0x401000001fea\n    401000001fe0:\tcmp    rcx,rax\n    401000001fe3:\tjne    0x401000001fea\n    401000001fe5:\tadd    rsp,0x28\n    401000001fe9:\tret\n    401000001fea:\tmov    ecx,0xc003\n    401000001fef:\tcall   0x401000002398\n    401000001ff4:\tint3\n    401000001ff5:\tint3\n    401000001ff6:\tint3\n    401000001ff7:\tint3\n"
+    },
+    "__report_rangecheckfailure": {
+      "address": "0x401000001fc0",
+      "directCalls": [
+        "0x4010000111ec"
+      ],
+      "disassembly": "\nD:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7r1r1\\final-image-4\\guideXOS.ExperimentalResolver.exe:     file format pei-x86-64\n\n\nDisassembly of section .text:\n\n0000401000001fc0 <.text+0xfc0>:\n    401000001fc0:\tsub    rsp,0x28\n    401000001fc4:\tmov    ecx,0xc005\n    401000001fc9:\tcall   0x401000002398\n    401000001fce:\tint3\n    401000001fcf:\tint3\n"
+    },
+    "__GSHandlerCheck": {
+      "address": "0x401000001f9c",
+      "directCalls": [],
+      "disassembly": "\nD:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7r1r1\\final-image-4\\guideXOS.ExperimentalResolver.exe:     file format pei-x86-64\n\n\nDisassembly of section .text:\n\n0000401000001f9c <.text+0xf9c>:\n    401000001f9c:\tmov    rax,rsp\n    401000001f9f:\tmov    QWORD PTR [rax+0x8],rcx\n    401000001fa3:\tmov    QWORD PTR [rax+0x10],rdx\n    401000001fa7:\tmov    QWORD PTR [rax+0x18],r8\n    401000001fab:\tmov    QWORD PTR [rax+0x20],r9\n    401000001faf:\tsub    rsp,0x28\n    401000001fb3:\tmov    ecx,0xc004\n    401000001fb8:\tcall   0x401000002398\n    401000001fbd:\tint3\n    401000001fbe:\tint3\n    401000001fbf:\tint3\n"
+    },
+    "?HandleFatalError@GCToEEInterface@@SAXI@Z": {
+      "address": "0x40100000d110",
+      "directCalls": [
+        "0x4010000162d9",
+        "0x401000016344",
+        "0x40100001722e",
+        "0x401000017ac8",
+        "0x401000017d73",
+        "0x40100001ad77",
+        "0x40100001d189",
+        "0x40100001d240",
+        "0x401000024de2",
+        "0x401000026cc7",
+        "0x40100002c640",
+        "0x40100002c67d",
+        "0x401000032af4",
+        "0x401000039e2a",
+        "0x401000039e61",
+        "0x401000039e7c",
+        "0x401000039eb1",
+        "0x401000039ecc",
+        "0x401000039f37",
+        "0x401000039f76",
+        "0x40100003a2ea",
+        "0x40100003a302",
+        "0x40100003a381",
+        "0x40100003a3c3",
+        "0x40100003a413",
+        "0x40100003a461",
+        "0x40100003a53e",
+        "0x40100003a58c",
+        "0x40100003a73d",
+        "0x40100003a832",
+        "0x40100003a8ad",
+        "0x40100003a8eb",
+        "0x40100003a916",
+        "0x40100003a9e1",
+        "0x40100003ab49",
+        "0x40100003abb9",
+        "0x40100003e038",
+        "0x40100003e0c0"
+      ],
+      "disassembly": "\nD:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7r1r1\\final-image-4\\guideXOS.ExperimentalResolver.exe:     file format pei-x86-64\n\n\nDisassembly of section .text:\n\n000040100000d110 <.text+0xc110>:\n    40100000d110:\tsub    rsp,0x28\n    40100000d114:\txor    edx,edx\n    40100000d116:\tcall   0x4010000014ec\n    40100000d11b:\tnop    DWORD PTR [rax+rax*1+0x0]\n    40100000d120:\tjmp    0x40100000d120\n    40100000d122:\tint3\n    40100000d123:\tint3\n    40100000d124:\tint3\n    40100000d125:\tint3\n    40100000d126:\tint3\n    40100000d127:\tint3\n    40100000d128:\tint3\n    40100000d129:\tint3\n    40100000d12a:\tint3\n    40100000d12b:\tint3\n    40100000d12c:\tint3\n    40100000d12d:\tint3\n    40100000d12e:\tint3\n    40100000d12f:\tint3\n"
+    }
+  },
+  "gsUnwind": [
+    {
+      "begin": "0x401000002f80",
+      "end": "0x40100000301a",
+      "info": "0x4010000a37b4"
+    },
+    {
+      "begin": "0x401000003360",
+      "end": "0x401000003392",
+      "info": "0x4010000a36f8"
+    },
+    {
+      "begin": "0x401000003e20",
+      "end": "0x401000003e91",
+      "info": "0x4010000a3854"
+    },
+    {
+      "begin": "0x401000009b80",
+      "end": "0x401000009bdb",
+      "info": "0x4010000a3e4c"
+    },
+    {
+      "begin": "0x40100000b020",
+      "end": "0x40100000b1b7",
+      "info": "0x4010000a3d40"
+    },
+    {
+      "begin": "0x40100000b220",
+      "end": "0x40100000b385",
+      "info": "0x4010000a3d5c"
+    },
+    {
+      "begin": "0x40100000ba10",
+      "end": "0x40100000bb20",
+      "info": "0x4010000a3cf4"
+    },
+    {
+      "begin": "0x40100000c530",
+      "end": "0x40100000c8ee",
+      "info": "0x4010000a3d20"
+    },
+    {
+      "begin": "0x40100000d5e0",
+      "end": "0x40100000d6f1",
+      "info": "0x4010000a4058"
+    },
+    {
+      "begin": "0x40100000e9d0",
+      "end": "0x40100000eadf",
+      "info": "0x4010000a42f0"
+    },
+    {
+      "begin": "0x40100000ebe0",
+      "end": "0x40100000eceb",
+      "info": "0x4010000a42d0"
+    },
+    {
+      "begin": "0x40100000ef20",
+      "end": "0x40100000f01b",
+      "info": "0x4010000a4310"
+    },
+    {
+      "begin": "0x40100000f9f0",
+      "end": "0x40100000fb43",
+      "info": "0x4010000a4268"
+    },
+    {
+      "begin": "0x40100000fb50",
+      "end": "0x40100000fc5b",
+      "info": "0x4010000a4310"
+    },
+    {
+      "begin": "0x40100002b480",
+      "end": "0x40100002b4d3",
+      "info": "0x4010000a4fb8"
+    },
+    {
+      "begin": "0x40100002fd80",
+      "end": "0x40100002ffc7",
+      "info": "0x4010000a4f94"
+    },
+    {
+      "begin": "0x401000030370",
+      "end": "0x401000033c3b",
+      "info": "0x4010000a5c44"
+    },
+    {
+      "begin": "0x401000038bb0",
+      "end": "0x401000038fcb",
+      "info": "0x4010000a4b88"
+    },
+    {
+      "begin": "0x40100003c8e0",
+      "end": "0x40100003cde8",
+      "info": "0x4010000a6534"
+    },
+    {
+      "begin": "0x40100003d490",
+      "end": "0x40100003d7a3",
+      "info": "0x4010000a6710"
+    },
+    {
+      "begin": "0x40100003e380",
+      "end": "0x40100003e53e",
+      "info": "0x4010000a6790"
+    },
+    {
+      "begin": "0x40100003e5c0",
+      "end": "0x40100003e63e",
+      "info": "0x4010000a67b0"
+    }
+  ]
+}

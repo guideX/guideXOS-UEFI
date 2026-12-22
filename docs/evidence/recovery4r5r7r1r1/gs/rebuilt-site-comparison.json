@@ -1,0 +1,1806 @@
+{
+  "calls": [
+    {
+      "originalSite": "0x401000002f3a",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?GcScanRoots@Thread@@QEAAXP6AXPEAPEAVObject@@PEAUScanContext@@I@Z1@Z",
+          "newSite": "0x401000002fea",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000003415",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?HijackCallback@Thread@@CAXPEAU_CONTEXT@@PEAX@Z",
+          "newSite": "0x4010000034c5",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x4010000038b5",
+      "matches": [
+        {
+          "symbol": "PalSleep",
+          "function": "RhpReversePInvokeAttachOrTrapThread2",
+          "newSite": "0x401000003965",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000003db3",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "RhFindMethodStartAddress",
+          "newSite": "0x401000003e63",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000003f04",
+      "matches": [
+        {
+          "symbol": "PopulateControlSegmentRegisters",
+          "function": "RhpCopyContextFromExInfo",
+          "newSite": "0x401000003fb4",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100000782a",
+      "matches": [
+        {
+          "symbol": "PalAttachThread",
+          "function": "?AttachCurrentThread@ThreadStore@@SAXXZ",
+          "newSite": "0x4010000078da",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x4010000078c1",
+      "matches": [
+        {
+          "symbol": "PalAttachThread",
+          "function": "?AttachCurrentThread@ThreadStore@@SAX_N@Z",
+          "newSite": "0x401000007971",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000007ccf",
+      "matches": [
+        {
+          "symbol": "?InitializeGCEventLock@@YAXXZ",
+          "function": "RhInitialize",
+          "newSite": "0x401000007d7f",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100000ac45",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?EnumerateLiveSlots@GcInfoDecoder@@QEAA_NPEAUREGDISPLAY@@_NIP6AXPEAXPEAPEAXI@Z2@Z",
+          "newSite": "0x40100000acf5",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100000b0cf",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?GetConservativeUpperBoundForOutgoingArgs@CoffNativeCodeManager@@UEAA_KPEAVMethodInfo@@PEAUREGDISPLAY@@@Z",
+          "newSite": "0x40100000b17f",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100000b2a1",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?GetReturnAddressHijackInfo@CoffNativeCodeManager@@UEAA_NPEAVMethodInfo@@PEAUREGDISPLAY@@PEAPEAPEAXPEAW4GCRefKind@@@Z",
+          "newSite": "0x40100000b351",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100000ba3a",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?IsSafePoint@CoffNativeCodeManager@@UEAA_NPEAX@Z",
+          "newSite": "0x40100000baea",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100000c802",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?UnwindStackFrame@CoffNativeCodeManager@@UEAA_NPEAVMethodInfo@@IPEAUREGDISPLAY@@PEAPEAUPInvokeTransitionFrame@@@Z",
+          "newSite": "0x40100000c8b2",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100000cc6c",
+      "matches": [
+        {
+          "symbol": "??1Iterator@ThreadStore@@QEAA@XZ",
+          "function": "?GcEnumAllocContexts@GCToEEInterface@@SAXP6AXPEAUgc_alloc_context@@PEAX@Z1@Z",
+          "newSite": "0x40100000cd1c",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100000cdef",
+      "matches": [
+        {
+          "symbol": "??1Iterator@ThreadStore@@QEAA@XZ",
+          "function": "?GcScanRoots@GCToEEInterface@@SAXP6AXPEAPEAVObject@@PEAUScanContext@@I@ZHH1@Z",
+          "newSite": "0x40100000ce9f",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100000d5eb",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?TryGetIntegerValue@Environment@RhConfig@@SA_NPEBDPEA_K_N@Z",
+          "newSite": "0x40100000d6bb",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100000e9cf",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?Ref_AgeHandles@@YAXIIPEAUScanContext@@@Z",
+          "newSite": "0x40100000ecaf",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100000ebde",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?Ref_CheckReachable@@YAXIIPEAUScanContext@@@Z",
+          "newSite": "0x40100000eebe",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100000ef0e",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?Ref_RejuvenateHandles@@YAXIIPEAUScanContext@@@Z",
+          "newSite": "0x40100000f1ee",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100000f940",
+      "matches": [
+        {
+          "symbol": "?SyncBlockCacheWeakPtrScan@GCToEEInterface@@SAXP6AXPEAPEAVObject@@PEA_K_K2@Z22@Z",
+          "function": "?Ref_UpdatePointers@@YAXIIPEAUScanContext@@P6AXPEAPEAVObject@@0I@Z@Z",
+          "newSite": "0x40100000fc20",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100000fa3a",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?Ref_UpdatePointers@@YAXIIPEAUScanContext@@P6AXPEAPEAVObject@@0I@Z@Z",
+          "newSite": "0x40100000fd1a",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100000fb4e",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?Ref_VerifyHandleTable@@YAXIIPEAUScanContext@@@Z",
+          "newSite": "0x40100000fe2e",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x4010000110fc",
+      "matches": [
+        {
+          "symbol": "__report_rangecheckfailure",
+          "function": "?FireDynamicEvent@GCToCLREventSink@@UEAAXPEBDPEAXI@Z",
+          "newSite": "0x4010000113dc",
+          "newDestination": "0x401000001f9c"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000011d6b",
+      "matches": [
+        {
+          "symbol": "?HndLogSetEvent@@YAXPEAUOBJECTHANDLE__@@PEAVObject@@@Z",
+          "function": "?InterlockedCompareExchangeObjectInHandle@GCHandleManager@@UEAAPEAVObject@@PEAUOBJECTHANDLE__@@PEAV2@1@Z",
+          "newSite": "0x40100001204b",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000011de6",
+      "matches": [
+        {
+          "symbol": "?HndLogSetEvent@@YAXPEAUOBJECTHANDLE__@@PEAVObject@@@Z",
+          "function": "?StoreObjectInHandle@GCHandleManager@@UEAAXPEAUOBJECTHANDLE__@@PEAVObject@@@Z",
+          "newSite": "0x4010000120c6",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000011e4e",
+      "matches": [
+        {
+          "symbol": "?HndLogSetEvent@@YAXPEAUOBJECTHANDLE__@@PEAVObject@@@Z",
+          "function": "?StoreObjectInHandleIfNull@GCHandleManager@@UEAA_NPEAUOBJECTHANDLE__@@PEAVObject@@@Z",
+          "newSite": "0x40100001212e",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000012327",
+      "matches": [
+        {
+          "symbol": "?fire_alloc_wait_event_begin@gc_heap@WKS@@CAXW4alloc_wait_reason@2@@Z",
+          "function": "?WaitUntilConcurrentGCComplete@GCHeap@WKS@@UEAAXXZ",
+          "newSite": "0x401000012607",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x4010000123d3",
+      "matches": [
+        {
+          "symbol": "?fire_alloc_wait_event_begin@gc_heap@WKS@@CAXW4alloc_wait_reason@2@@Z",
+          "function": "?background_gc_wait@gc_heap@WKS@@CAIW4alloc_wait_reason@2@H@Z",
+          "newSite": "0x4010000126b3",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x4010000123fe",
+      "matches": [
+        {
+          "symbol": "?fire_alloc_wait_event_end@gc_heap@WKS@@CAXW4alloc_wait_reason@2@@Z",
+          "function": "?background_gc_wait@gc_heap@WKS@@CAIW4alloc_wait_reason@2@H@Z",
+          "newSite": "0x4010000126de",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100001269c",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?Alloc@GCHeap@WKS@@UEAAPEAVObject@@PEAUgc_alloc_context@@_KI@Z",
+          "newSite": "0x40100001297c",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000014e9f",
+      "matches": [
+        {
+          "symbol": "?LogErrorToHost@GCToEEInterface@@SAXPEBD@Z",
+          "function": "?Initialize@GCHeap@WKS@@UEAAHXZ",
+          "newSite": "0x40100001517f",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000014eeb",
+      "matches": [
+        {
+          "symbol": "?DiagUpdateGenerationBounds@GCToEEInterface@@SAXXZ",
+          "function": "?Initialize@GCHeap@WKS@@UEAAHXZ",
+          "newSite": "0x4010000151cb",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x4010000157d3",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?RegisterForFinalization@CFinalize@WKS@@QEAA_NHPEAVObject@@_K@Z",
+          "newSite": "0x401000015ab3",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x4010000161df",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?ValidateObjectMember@GCHeap@WKS@@UEAAXPEAVObject@@@Z",
+          "newSite": "0x4010000164bf",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x4010000161e9",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?ValidateObjectMember@GCHeap@WKS@@UEAAXPEAVObject@@@Z",
+          "newSite": "0x4010000164c9",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100001624a",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?ValidateObjectMember@GCHeap@WKS@@UEAAXPEAVObject@@@Z",
+          "newSite": "0x40100001652a",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000016254",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?ValidateObjectMember@GCHeap@WKS@@UEAAXPEAVObject@@@Z",
+          "newSite": "0x401000016534",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000017134",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?adjust_limit_clr@gc_heap@WKS@@CAXPEAE_K1PEAUalloc_context@@IPEAVheap_segment@2@HH@Z",
+          "newSite": "0x401000017414",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100001713e",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?adjust_limit_clr@gc_heap@WKS@@CAXPEAE_K1PEAUalloc_context@@IPEAVheap_segment@2@HH@Z",
+          "newSite": "0x40100001741e",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x4010000176e9",
+      "matches": [
+        {
+          "symbol": "?DiagAddNewRegion@GCToEEInterface@@SAXHPEAE00@Z",
+          "function": "?allocate_for_no_gc_after_gc@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x4010000179c9",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x4010000179ce",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?allocate_in_condemned_generations@gc_heap@WKS@@CAPEAEPEAVgeneration@2@_KHPEAHPEAEPEAVheap_segment@2@3@Z",
+          "newSite": "0x401000017cae",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x4010000179d8",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?allocate_in_condemned_generations@gc_heap@WKS@@CAPEAEPEAVgeneration@2@_KHPEAHPEAEPEAVheap_segment@2@3@Z",
+          "newSite": "0x401000017cb8",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000017c79",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?allocate_in_condemned_generations@gc_heap@WKS@@CAPEAEPEAVgeneration@2@_KHPEAHPEAEPEAVheap_segment@2@3@Z",
+          "newSite": "0x401000017f59",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000017c83",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?allocate_in_condemned_generations@gc_heap@WKS@@CAPEAEPEAVgeneration@2@_KHPEAHPEAEPEAVheap_segment@2@3@Z",
+          "newSite": "0x401000017f63",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100001ac7d",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?background_mark_phase@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100001af5d",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100001ac87",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?background_mark_phase@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100001af67",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100001ad20",
+      "matches": [
+        {
+          "symbol": "?BeforeGcScanRoots@GCToEEInterface@@SAXH_N0@Z",
+          "function": "?background_mark_phase@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100001b000",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100001d08f",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?background_sweep@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100001d36f",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100001d099",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?background_sweep@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100001d379",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100001d146",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?background_sweep@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100001d426",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100001d150",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?background_sweep@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100001d430",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100001ea5e",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?check_gen0_bricks@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100001ed3e",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000020dcb",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?copy_from_alloc_list@allocator@WKS@@QEAAXPEAValloc_list@2@@Z",
+          "newSite": "0x4010000210ab",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000023b80",
+      "matches": [
+        {
+          "symbol": "?DiagGCEnd@GCToEEInterface@@SAX_KHH_N@Z",
+          "function": "?do_post_gc@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x401000023e60",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000024cf2",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?enque_pinned_plug@gc_heap@WKS@@CAXPEAEH0@Z",
+          "newSite": "0x401000024fd2",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000025294",
+      "matches": [
+        {
+          "symbol": "?DiagAddNewRegion@GCToEEInterface@@SAXHPEAE00@Z",
+          "function": "?extend_soh_for_no_gc@gc_heap@WKS@@CA_NXZ",
+          "newSite": "0x401000025574",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000025a8a",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?find_first_valid_region@gc_heap@WKS@@CAPEAVheap_segment@2@PEAV32@_NPEAH@Z",
+          "newSite": "0x401000025d6a",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000025a9b",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?find_first_valid_region@gc_heap@WKS@@CAPEAVheap_segment@2@PEAV32@_NPEAH@Z",
+          "newSite": "0x401000025d7b",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000025f8f",
+      "matches": [
+        {
+          "symbol": "?DiagAddNewRegion@GCToEEInterface@@SAXHPEAE00@Z",
+          "function": "?find_loh_space_for_no_gc@gc_heap@WKS@@CAHXZ",
+          "newSite": "0x40100002626f",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000026587",
+      "matches": [
+        {
+          "symbol": "?DiagGCStart@GCToEEInterface@@SAXH_N@Z",
+          "function": "?garbage_collect@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x401000026867",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000026bcd",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?gc1@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x401000026ead",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000026bd7",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?gc1@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x401000026eb7",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000028e0e",
+      "matches": [
+        {
+          "symbol": "?DiagAddNewRegion@GCToEEInterface@@SAXHPEAE00@Z",
+          "function": "?get_segment_for_uoh@gc_heap@WKS@@CAPEAVheap_segment@2@H_K@Z",
+          "newSite": "0x4010000290ee",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000029f36",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?init_gc_heap@gc_heap@WKS@@CAHH@Z",
+          "newSite": "0x40100002a216",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100002a239",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?init_heap_segment@gc_heap@WKS@@CAXPEAVheap_segment@2@PEAV12@PEAE_KH_N@Z",
+          "newSite": "0x40100002a519",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100002a24a",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?init_heap_segment@gc_heap@WKS@@CAXPEAVheap_segment@2@PEAV12@PEAE_KH_N@Z",
+          "newSite": "0x40100002a52a",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100002b343",
+      "matches": [
+        {
+          "symbol": "?InitSupportedInstructionSet@@YAXH@Z",
+          "function": "?initialize_gc@gc_heap@WKS@@CAH_K00@Z",
+          "newSite": "0x40100002b623",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100002b358",
+      "matches": [
+        {
+          "symbol": "?LogErrorToHost@GCToEEInterface@@SAXPEBD@Z",
+          "function": "?initialize_gc@gc_heap@WKS@@CAH_K00@Z",
+          "newSite": "0x40100002b638",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100002b370",
+      "matches": [
+        {
+          "symbol": "?LogErrorToHost@GCToEEInterface@@SAXPEBD@Z",
+          "function": "?initialize_gc@gc_heap@WKS@@CAH_K00@Z",
+          "newSite": "0x40100002b650",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100002b3d6",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?inplace_commit_card_table@gc_heap@WKS@@CA_NPEAE0@Z",
+          "newSite": "0x40100002b6b6",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100002b508",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?inplace_commit_card_table@gc_heap@WKS@@CA_NPEAE0@Z",
+          "newSite": "0x40100002b7e8",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100002c546",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?loh_allocate_in_condemned@gc_heap@WKS@@CAPEAE_K@Z",
+          "newSite": "0x40100002c826",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100002c550",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?loh_allocate_in_condemned@gc_heap@WKS@@CAPEAE_K@Z",
+          "newSite": "0x40100002c830",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100002c583",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?loh_allocate_in_condemned@gc_heap@WKS@@CAPEAE_K@Z",
+          "newSite": "0x40100002c863",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100002c58d",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?loh_allocate_in_condemned@gc_heap@WKS@@CAPEAE_K@Z",
+          "newSite": "0x40100002c86d",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100002dedb",
+      "matches": [
+        {
+          "symbol": "?BeforeGcScanRoots@GCToEEInterface@@SAXH_N0@Z",
+          "function": "?mark_phase@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100002e1bb",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100002e21a",
+      "matches": [
+        {
+          "symbol": "?DiagWalkFReachableObjects@GCToEEInterface@@SAXPEAX@Z",
+          "function": "?mark_phase@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100002e4fa",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100002fe15",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?on_used_changed@gc_heap@WKS@@CA_NPEAE@Z",
+          "newSite": "0x4010000300f5",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003042b",
+      "matches": [
+        {
+          "symbol": "?do_vxsort_avx512@@YAXPEAPEAE0PEAE1@Z",
+          "function": "?plan_phase@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003070b",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000030446",
+      "matches": [
+        {
+          "symbol": "?do_vxsort_avx2@@YAXPEAPEAE0PEAE1@Z",
+          "function": "?plan_phase@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x401000030726",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000032a04",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?plan_phase@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x401000032ce4",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000033134",
+      "matches": [
+        {
+          "symbol": "?DiagWalkUOHSurvivors@GCToEEInterface@@SAXPEAXH@Z",
+          "function": "?plan_phase@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x401000033414",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000033145",
+      "matches": [
+        {
+          "symbol": "?DiagWalkUOHSurvivors@GCToEEInterface@@SAXPEAXH@Z",
+          "function": "?plan_phase@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x401000033425",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x4010000331eb",
+      "matches": [
+        {
+          "symbol": "?DiagWalkUOHSurvivors@GCToEEInterface@@SAXPEAXH@Z",
+          "function": "?plan_phase@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x4010000334cb",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000033359",
+      "matches": [
+        {
+          "symbol": "?DiagWalkSurvivors@GCToEEInterface@@SAXPEAX_N@Z",
+          "function": "?plan_phase@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x401000033639",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x4010000339fa",
+      "matches": [
+        {
+          "symbol": "?DiagWalkSurvivors@GCToEEInterface@@SAXPEAX_N@Z",
+          "function": "?plan_phase@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x401000033cda",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000033b1f",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?plan_phase@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x401000033dff",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x4010000340a9",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?process_remaining_regions@gc_heap@WKS@@CAXHPEAVgeneration@2@@Z",
+          "newSite": "0x401000034389",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003818e",
+      "matches": [
+        {
+          "symbol": "?DiagAddNewRegion@GCToEEInterface@@SAXHPEAE00@Z",
+          "function": "?soh_try_fit@gc_heap@WKS@@CAHH_KPEAUalloc_context@@IHPEAH2@Z",
+          "newSite": "0x40100003846e",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000038ebd",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?thread_final_regions@gc_heap@WKS@@CAX_N@Z",
+          "newSite": "0x40100003919d",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000039d30",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100003a010",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000039d3a",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100003a01a",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000039d67",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100003a047",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000039d71",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100003a051",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000039d82",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100003a062",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000039d8c",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100003a06c",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000039db7",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100003a097",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000039dc1",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100003a0a1",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000039dd2",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100003a0b2",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000039ddc",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100003a0bc",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000039e3d",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100003a11d",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000039e47",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100003a127",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000039e7c",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100003a15c",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000039e86",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_free_lists@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100003a166",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a1f0",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003a4d0",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a1fa",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003a4da",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a208",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003a4e8",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a212",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003a4f2",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a287",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003a567",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a291",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003a571",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a2c9",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003a5a9",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a2d3",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003a5b3",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a319",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003a5f9",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a323",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003a603",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a367",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003a647",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a371",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003a651",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a444",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003a724",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a44e",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003a72e",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a492",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003a772",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a49c",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003a77c",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a643",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003a923",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a64d",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003a92d",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a738",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003aa18",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a742",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003aa22",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a7b3",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003aa93",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a7bd",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003aa9d",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a7f1",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003aad1",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a7fb",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003aadb",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a81c",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003aafc",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a826",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003ab06",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a8e7",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003abc7",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a8f1",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003abd1",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003a9a1",
+      "matches": [
+        {
+          "symbol": "?VerifySyncTableEntry@GCToEEInterface@@SAXXZ",
+          "function": "?verify_heap@gc_heap@WKS@@CAXH@Z",
+          "newSite": "0x40100003ac81",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003aa4f",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_soh_segment_list@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100003ad2f",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003aa59",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_soh_segment_list@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100003ad39",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003aabf",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_soh_segment_list@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100003ad9f",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003aac9",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?verify_soh_segment_list@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100003ada9",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003ab2f",
+      "matches": [
+        {
+          "symbol": "?DebugBreak@GCToOSInterface@@SAXXZ",
+          "function": "?verify_soh_segment_list@gc_heap@WKS@@CAXXZ",
+          "newSite": "0x40100003ae0f",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003cce3",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?SegmentResortChains@@YAXPEAUTableSegment@@@Z",
+          "newSite": "0x40100003cfc3",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003d69a",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?TableFullRebalanceCache@@YAXPEAUHandleTable@@PEAUHandleTypeCache@@IHHPEAPEAUOBJECTHANDLE__@@PEAU3@@Z",
+          "newSite": "0x40100003d97a",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003df48",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?BlockVerifyAgeMapForBlocks@@YAXPEAUTableSegment@@IIPEAUScanCallbackInfo@@@Z",
+          "newSite": "0x40100003e228",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003dfd0",
+      "matches": [
+        {
+          "symbol": "?HandleFatalError@GCToEEInterface@@SAXI@Z",
+          "function": "?BlockVerifyAgeMapForBlocks@@YAXPEAUTableSegment@@IIPEAUScanCallbackInfo@@@Z",
+          "newSite": "0x40100003e2b0",
+          "newDestination": "0x40100000d0f0"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003e3c8",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?TableScanHandles@@YAXPEAUHandleTable@@PEBIIP6APEAUTableSegment@@0PEAU2@PEAVCrstHolderWithState@@@ZP6AX2IIPEAUScanCallbackInfo@@@Z53@Z",
+          "newSite": "0x40100003e6a8",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x40100003e5c7",
+      "matches": [
+        {
+          "symbol": "__security_check_cookie",
+          "function": "?xxxTableScanHandlesAsync@@YAXPEAUHandleTable@@PEBIIP6APEAUTableSegment@@0PEAU2@PEAVCrstHolderWithState@@@ZP6AX2IIPEAUScanCallbackInfo@@@Z53@Z",
+          "newSite": "0x40100003e8a7",
+          "newDestination": "0x401000001fac"
+        }
+      ]
+    },
+    {
+      "originalSite": "0x401000045fc7",
+      "matches": [
+        {
+          "symbol": "NativeRuntimeEventSource_LogExceptionThrown",
+          "function": "S_P_CoreLib_System_Exception__AppendExceptionStackFrame",
+          "newSite": "0x401000045fc7",
+          "newDestination": "0x4010000018b0"
+        },
+        {
+          "symbol": "NativeRuntimeEventSource_LogExceptionThrown",
+          "function": "AppendExceptionStackFrame",
+          "newSite": "0x401000045fc7",
+          "newDestination": "0x4010000018b0"
+        }
+      ]
+    }
+  ],
+  "gsFunctions": [
+    {
+      "originalBegin": "0x401000002eb0",
+      "newFunctions": [
+        {
+          "name": "?GcScanRoots@Thread@@QEAAXP6AXPEAPEAVObject@@PEAUScanContext@@I@Z1@Z",
+          "begin": "0x401000002f60"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x401000003290",
+      "newFunctions": [
+        {
+          "name": "?HijackCallback@Thread@@CAXPEAU_CONTEXT@@PEAX@Z",
+          "begin": "0x401000003340"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x401000003d50",
+      "newFunctions": [
+        {
+          "name": "RhFindMethodStartAddress",
+          "begin": "0x401000003e00"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x401000009ab0",
+      "newFunctions": [
+        {
+          "name": "?EnumerateLiveSlots@GcInfoDecoder@@QEAA_NPEAUREGDISPLAY@@_NIP6AXPEAXPEAPEAXI@Z2@Z",
+          "begin": "0x401000009b60"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x40100000af50",
+      "newFunctions": [
+        {
+          "name": "?GetConservativeUpperBoundForOutgoingArgs@CoffNativeCodeManager@@UEAA_KPEAVMethodInfo@@PEAUREGDISPLAY@@@Z",
+          "begin": "0x40100000b000"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x40100000b150",
+      "newFunctions": [
+        {
+          "name": "?GetReturnAddressHijackInfo@CoffNativeCodeManager@@UEAA_NPEAVMethodInfo@@PEAUREGDISPLAY@@PEAPEAPEAXPEAW4GCRefKind@@@Z",
+          "begin": "0x40100000b200"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x40100000b940",
+      "newFunctions": [
+        {
+          "name": "?IsSafePoint@CoffNativeCodeManager@@UEAA_NPEAX@Z",
+          "begin": "0x40100000b9f0"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x40100000c460",
+      "newFunctions": [
+        {
+          "name": "?UnwindStackFrame@CoffNativeCodeManager@@UEAA_NPEAVMethodInfo@@IPEAUREGDISPLAY@@PEAPEAUPInvokeTransitionFrame@@@Z",
+          "begin": "0x40100000c510"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x40100000d4f0",
+      "newFunctions": [
+        {
+          "name": "?TryGetIntegerValue@Environment@RhConfig@@SA_NPEBDPEA_K_N@Z",
+          "begin": "0x40100000d5c0"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x40100000e8e0",
+      "newFunctions": [
+        {
+          "name": "?Ref_AgeHandles@@YAXIIPEAUScanContext@@@Z",
+          "begin": "0x40100000ebc0"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x40100000eaf0",
+      "newFunctions": [
+        {
+          "name": "?Ref_CheckReachable@@YAXIIPEAUScanContext@@@Z",
+          "begin": "0x40100000edd0"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x40100000ee30",
+      "newFunctions": [
+        {
+          "name": "?Ref_RejuvenateHandles@@YAXIIPEAUScanContext@@@Z",
+          "begin": "0x40100000f110"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x40100000f900",
+      "newFunctions": [
+        {
+          "name": "?Ref_UpdatePointers@@YAXIIPEAUScanContext@@P6AXPEAPEAVObject@@0I@Z@Z",
+          "begin": "0x40100000fbe0"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x40100000fa60",
+      "newFunctions": [
+        {
+          "name": "?Ref_VerifyHandleTable@@YAXIIPEAUScanContext@@@Z",
+          "begin": "0x40100000fd40"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x40100002b390",
+      "newFunctions": [
+        {
+          "name": "?inplace_commit_card_table@gc_heap@WKS@@CA_NPEAE0@Z",
+          "begin": "0x40100002b670"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x40100002fc90",
+      "newFunctions": [
+        {
+          "name": "?on_used_changed@gc_heap@WKS@@CA_NPEAE@Z",
+          "begin": "0x40100002ff70"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x401000030280",
+      "newFunctions": [
+        {
+          "name": "?plan_phase@gc_heap@WKS@@CAXH@Z",
+          "begin": "0x401000030560"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x401000038ac0",
+      "newFunctions": [
+        {
+          "name": "?thread_final_regions@gc_heap@WKS@@CAX_N@Z",
+          "begin": "0x401000038da0"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x40100003c7f0",
+      "newFunctions": [
+        {
+          "name": "?SegmentResortChains@@YAXPEAUTableSegment@@@Z",
+          "begin": "0x40100003cad0"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x40100003d3a0",
+      "newFunctions": [
+        {
+          "name": "?TableFullRebalanceCache@@YAXPEAUHandleTable@@PEAUHandleTypeCache@@IHHPEAPEAUOBJECTHANDLE__@@PEAU3@@Z",
+          "begin": "0x40100003d680"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x40100003e290",
+      "newFunctions": [
+        {
+          "name": "?TableScanHandles@@YAXPEAUHandleTable@@PEBIIP6APEAUTableSegment@@0PEAU2@PEAVCrstHolderWithState@@@ZP6AX2IIPEAUScanCallbackInfo@@@Z53@Z",
+          "begin": "0x40100003e570"
+        }
+      ]
+    },
+    {
+      "originalBegin": "0x40100003e4d0",
+      "newFunctions": [
+        {
+          "name": "?xxxTableScanHandlesAsync@@YAXPEAUHandleTable@@PEBIIP6APEAUTableSegment@@0PEAU2@PEAVCrstHolderWithState@@@ZP6AX2IIPEAUScanCallbackInfo@@@Z53@Z",
+          "begin": "0x40100003e7b0"
+        }
+      ]
+    }
+  ],
+  "limits": "Matching call bytes and function offsets establishes static correspondence. GS records require separate PE unwind verification."
+}

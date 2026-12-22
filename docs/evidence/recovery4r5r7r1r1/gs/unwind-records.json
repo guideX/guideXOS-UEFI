@@ -1,0 +1,453 @@
+{
+  "original": {
+    "sha256": "F697FEA7E7093950F088F12F95657BE2C423E827372CE6E9897770D687D330E7",
+    "records": [
+      {
+        "begin": "0x401000002eb0",
+        "info": "0x4010000a37ac",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 5,
+        "headerAndCodes": "191d05000b014c000470036002300000",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "50020000010a04000a540c00"
+      },
+      {
+        "begin": "0x401000003290",
+        "info": "0x4010000a36f0",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 4,
+        "headerAndCodes": "191e04000c014f0005500430",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "50020000210b04000b744e00"
+      },
+      {
+        "begin": "0x401000003d50",
+        "info": "0x4010000a384c",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 2,
+        "headerAndCodes": "1918020009f20230",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "70000000010f06000f640700"
+      },
+      {
+        "begin": "0x401000009ab0",
+        "info": "0x4010000a3e44",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 4,
+        "headerAndCodes": "192304001201890003300250",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "1004000021410c0041f48400"
+      },
+      {
+        "begin": "0x40100000af50",
+        "info": "0x4010000a3d38",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 7,
+        "headerAndCodes": "192107000f34bd000f01b6000870076006500000",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "a0050000192107000f01b600"
+      },
+      {
+        "begin": "0x40100000b150",
+        "info": "0x4010000a3d54",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 7,
+        "headerAndCodes": "192107000f01b60008f006e00470036002300000",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "a0050000010a04000a740200"
+      },
+      {
+        "begin": "0x40100000b940",
+        "info": "0x4010000a3cec",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 5,
+        "headerAndCodes": "191f05000d3424000d01200006700000",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "f00000000115080015012500"
+      },
+      {
+        "begin": "0x40100000c460",
+        "info": "0x4010000a3d18",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 9,
+        "headerAndCodes": "192c09001b34de001b01d6000cf00ae00870076006500000",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "a0060000192107000f34bd00"
+      },
+      {
+        "begin": "0x40100000d4f0",
+        "info": "0x4010000a4050",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 5,
+        "headerAndCodes": "191f05000d3416000d01120006700000",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "8000000001090400093205e0"
+      },
+      {
+        "begin": "0x40100000e8e0",
+        "info": "0x4010000a42e8",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 10,
+        "headerAndCodes": "19260a0017341b0017f210f00ee00cd00ac0087007600650",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "7000000019230a0014341700"
+      },
+      {
+        "begin": "0x40100000eaf0",
+        "info": "0x4010000a42c8",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 10,
+        "headerAndCodes": "19230a001434190014d210f00ee00cd00ac0087007600650",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "6800000019260a0017341b00"
+      },
+      {
+        "begin": "0x40100000ee30",
+        "info": "0x4010000a4308",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 10,
+        "headerAndCodes": "19230a001434170014b210f00ee00cd00ac0087007600650",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "50000000010a05000a4206e0"
+      },
+      {
+        "begin": "0x40100000f900",
+        "info": "0x4010000a4260",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 10,
+        "headerAndCodes": "19260a00140113000df00be009d007c00570046003500230",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "8000000001140a0014341400"
+      },
+      {
+        "begin": "0x40100000fa60",
+        "info": "0x4010000a4308",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 10,
+        "headerAndCodes": "19230a001434170014b210f00ee00cd00ac0087007600650",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "50000000010a05000a4206e0"
+      },
+      {
+        "begin": "0x40100002b390",
+        "info": "0x4010000a4fb0",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 2,
+        "headerAndCodes": "1919020007011d00",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "d80000002122080022e41c00"
+      },
+      {
+        "begin": "0x40100002fc90",
+        "info": "0x4010000a4f8c",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 11,
+        "headerAndCodes": "192b0b00195424001934230019011c0012f010e00ec00c700b600000",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "d80000001919020007011d00"
+      },
+      {
+        "begin": "0x401000030280",
+        "info": "0x4010000a5c3c",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 16,
+        "headerAndCodes": "193b10002a88430025784400216845001d018d000ff00de00bd009c00770066005300450",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "20040000010d07000d4209e0"
+      },
+      {
+        "begin": "0x401000038ac0",
+        "info": "0x4010000a4b80",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 10,
+        "headerAndCodes": "19250a00165414001634130016b212f010e00ec00c700b60",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "58000000011c02001cf215c0"
+      },
+      {
+        "begin": "0x40100003c7f0",
+        "info": "0x4010000a652c",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 6,
+        "headerAndCodes": "1920060012740e0012340d0012920b50",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "400000002111040011740700"
+      },
+      {
+        "begin": "0x40100003d3a0",
+        "info": "0x4010000a6708",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 10,
+        "headerAndCodes": "19260a0014018b000df00be009d007c00570046003500230",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "40040000010d04000db209f0"
+      },
+      {
+        "begin": "0x40100003e290",
+        "info": "0x4010000a6788",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 10,
+        "headerAndCodes": "19230a001434180014d210f00ee00cd00ac0087007600650",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "68000000191b030009013200"
+      },
+      {
+        "begin": "0x40100003e4d0",
+        "info": "0x4010000a67a8",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 3,
+        "headerAndCodes": "191b03000901320002700000",
+        "handler": "0x401000001f1c",
+        "followingBytesPrefix": "700100002108020008643000"
+      }
+    ]
+  },
+  "rebuilt": {
+    "sha256": "B1CDA17BF8B383BB20342B37097F8D62DAD8EC9684212EA546E9E9CF345BE18F",
+    "records": [
+      {
+        "begin": "0x401000002f60",
+        "info": "0x4010000a37ac",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 5,
+        "headerAndCodes": "191d05000b014c000470036002300000",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "50020000010a04000a540c00"
+      },
+      {
+        "begin": "0x401000003340",
+        "info": "0x4010000a36f0",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 4,
+        "headerAndCodes": "191e04000c014f0005500430",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "50020000210b04000b744e00"
+      },
+      {
+        "begin": "0x401000003e00",
+        "info": "0x4010000a384c",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 2,
+        "headerAndCodes": "1918020009f20230",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "70000000010f06000f640700"
+      },
+      {
+        "begin": "0x401000009b60",
+        "info": "0x4010000a3e44",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 4,
+        "headerAndCodes": "192304001201890003300250",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "1004000021410c0041f48400"
+      },
+      {
+        "begin": "0x40100000b000",
+        "info": "0x4010000a3d38",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 7,
+        "headerAndCodes": "192107000f34bd000f01b6000870076006500000",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "a0050000192107000f01b600"
+      },
+      {
+        "begin": "0x40100000b200",
+        "info": "0x4010000a3d54",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 7,
+        "headerAndCodes": "192107000f01b60008f006e00470036002300000",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "a0050000010a04000a740200"
+      },
+      {
+        "begin": "0x40100000b9f0",
+        "info": "0x4010000a3cec",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 5,
+        "headerAndCodes": "191f05000d3424000d01200006700000",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "f00000000115080015012500"
+      },
+      {
+        "begin": "0x40100000c510",
+        "info": "0x4010000a3d18",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 9,
+        "headerAndCodes": "192c09001b34de001b01d6000cf00ae00870076006500000",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "a0060000192107000f34bd00"
+      },
+      {
+        "begin": "0x40100000d5c0",
+        "info": "0x4010000a4050",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 5,
+        "headerAndCodes": "191f05000d3416000d01120006700000",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "8000000001090400093205e0"
+      },
+      {
+        "begin": "0x40100000ebc0",
+        "info": "0x4010000a42fc",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 10,
+        "headerAndCodes": "19260a0017341b0017f210f00ee00cd00ac0087007600650",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "7000000019230a0014341700"
+      },
+      {
+        "begin": "0x40100000edd0",
+        "info": "0x4010000a42dc",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 10,
+        "headerAndCodes": "19230a001434190014d210f00ee00cd00ac0087007600650",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "6800000019260a0017341b00"
+      },
+      {
+        "begin": "0x40100000f110",
+        "info": "0x4010000a431c",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 10,
+        "headerAndCodes": "19230a001434170014b210f00ee00cd00ac0087007600650",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "50000000010a05000a4206e0"
+      },
+      {
+        "begin": "0x40100000fbe0",
+        "info": "0x4010000a4274",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 10,
+        "headerAndCodes": "19260a00140113000df00be009d007c00570046003500230",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "8000000001140a0014341400"
+      },
+      {
+        "begin": "0x40100000fd40",
+        "info": "0x4010000a431c",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 10,
+        "headerAndCodes": "19230a001434170014b210f00ee00cd00ac0087007600650",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "50000000010a05000a4206e0"
+      },
+      {
+        "begin": "0x40100002b670",
+        "info": "0x4010000a4fc8",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 2,
+        "headerAndCodes": "1919020007011d00",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "d80000002122080022e41c00"
+      },
+      {
+        "begin": "0x40100002ff70",
+        "info": "0x4010000a4fa4",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 11,
+        "headerAndCodes": "192b0b00195424001934230019011c0012f010e00ec00c700b600000",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "d80000001919020007011d00"
+      },
+      {
+        "begin": "0x401000030560",
+        "info": "0x4010000a5c54",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 16,
+        "headerAndCodes": "193b10002a88430025784400216845001d018d000ff00de00bd009c00770066005300450",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "20040000010d07000d4209e0"
+      },
+      {
+        "begin": "0x401000038da0",
+        "info": "0x4010000a4b98",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 10,
+        "headerAndCodes": "19250a00165414001634130016b212f010e00ec00c700b60",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "58000000011c02001cf215c0"
+      },
+      {
+        "begin": "0x40100003cad0",
+        "info": "0x4010000a6544",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 6,
+        "headerAndCodes": "1920060012740e0012340d0012920b50",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "400000002111040011740700"
+      },
+      {
+        "begin": "0x40100003d680",
+        "info": "0x4010000a6720",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 10,
+        "headerAndCodes": "19260a0014018b000df00be009d007c00570046003500230",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "40040000010d04000db209f0"
+      },
+      {
+        "begin": "0x40100003e570",
+        "info": "0x4010000a67a0",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 10,
+        "headerAndCodes": "19230a001434180014d210f00ee00cd00ac0087007600650",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "68000000191b030009013200"
+      },
+      {
+        "begin": "0x40100003e7b0",
+        "info": "0x4010000a67c0",
+        "version": 1,
+        "flags": 3,
+        "codeSlots": 3,
+        "headerAndCodes": "191b03000901320002700000",
+        "handler": "0x40100000dfa0",
+        "followingBytesPrefix": "700100002108020008643000"
+      }
+    ]
+  },
+  "note": "Following bytes are a prefix, not a decoded or independently sized GS payload."
+}
