@@ -1,6 +1,8 @@
 #include <windows.h>
 
 #include "../../Tools/Phase23/gc_enum_status_adapter.h"
+#include "../../Tools/Phase23/bounded_gc_bits_r27.h"
+#include "../../Tools/Phase23/gc_metadata_r27.h"
 
 #include <algorithm>
 #include <array>
@@ -419,6 +421,42 @@ int main(int argc, char** argv)
             Require(manager->CoffNativeCodeManager::FindMethodInfo(pc, &info), "COFF code manager did not identify managed method");
             Require(manager->CoffNativeCodeManager::GetMethodStartAddress(&info) == pc, "method start address disagrees with linker symbol");
             Require(FindFunction(image, method.rva) != nullptr, "managed method has no runtime function entry");
+            const auto* rootFunction = FindFunction(image, method.rva);
+            guidexos::registration25::Record record{manager, base, image.bytes.size(),
+                {image.codeStartRva, image.codeSize}, {0, 0}, image.functionTableRva, image.functionCount};
+            Require(guidexos::gc27::ValidateRootDescriptors(record, {rootFunction->BeginAddress,
+                rootFunction->EndAddress, rootFunction->UnwindInfoAddress}), "bounded root descriptor validation failed");
+            uint8_t* gcInfo = nullptr;
+            manager->CoffNativeCodeManager::GetCodeOffset(&info, pc, &gcInfo);
+            Require(gcInfo >= base && gcInfo < base + image.bytes.size(), "GC token outside mapped image");
+            const size_t available = static_cast<size_t>(base + image.bytes.size() - gcInfo);
+            guidexos::gc27::BitReader reader(gcInfo, available);
+            guidexos::gc27::HeaderPrefix prefix{};
+            Require(guidexos::gc27::ReadHeaderPrefix(reader, prefix), "bounded GC prefix rejected authentic metadata");
+            const size_t prefixBytes = (reader.Position() + 7) / 8;
+            for (size_t n = 0; n < prefixBytes; ++n)
+            {
+                guidexos::gc27::BitReader truncated(gcInfo, n);
+                guidexos::gc27::HeaderPrefix unused{};
+                Require(!guidexos::gc27::ReadHeaderPrefix(truncated, unused), "truncated GC prefix accepted");
+            }
+            std::cout << "GC_PREFIX length=" << prefix.CodeLength << " bytes=" << prefixBytes
+                      << " slim=" << prefix.Slim << " truncated_rejected=" << prefixBytes << "\n";
+            guidexos::gc27::BitReader slotsReader(gcInfo, available);
+            guidexos::gc27::SlotCounts counts{};
+            Require(guidexos::gc27::ReadToSlots(slotsReader, prefix) &&
+                    guidexos::gc27::ReadSlotTable(slotsReader, counts), "bounded GC slot table rejected authentic metadata");
+            const size_t slotBytes = (slotsReader.Position() + 7) / 8;
+            for (size_t n = 0; n < slotBytes; ++n)
+            {
+                guidexos::gc27::BitReader truncated(gcInfo, n);
+                guidexos::gc27::HeaderPrefix h{};
+                guidexos::gc27::SlotCounts c{};
+                Require(!(guidexos::gc27::ReadToSlots(truncated, h) &&
+                          guidexos::gc27::ReadSlotTable(truncated, c)), "truncated GC slot table accepted");
+            }
+            std::cout << "GC_SLOTS registers=" << counts.Registers << " stack=" << counts.Stack
+                      << " untracked=" << counts.Untracked << " bytes=" << slotBytes << "\n";
             methods.push_back(method);
             std::cout << "METHOD " << label << " rva=0x" << std::hex << method.rva << std::dec << " identified=1\n";
         }
@@ -440,12 +478,46 @@ int main(int argc, char** argv)
                 if (manager->CoffNativeCodeManager::IsSafePoint(base + function->BeginAddress + offset))
                     safepoints.push_back(offset);
             Require(!safepoints.empty(), "managed fixture method has no decoded GC safepoint");
+            uint8_t* gcInfo = nullptr;
+            manager->CoffNativeCodeManager::GetCodeOffset(&info, base + method.rva, &gcInfo);
+            const size_t gcSize = static_cast<size_t>(base + image.bytes.size() - gcInfo);
+            guidexos::gc27::BitReader slotsReader(gcInfo, gcSize);
+            guidexos::gc27::HeaderPrefix header{};
+            guidexos::gc27::SafePoints points{};
+            guidexos::gc27::SlotCounts slots{};
+            std::array<guidexos::gc27::SlotDescriptor, 4112> descriptors{};
+            Require(guidexos::gc27::ReadToSlots(slotsReader, header, &points) &&
+                    guidexos::gc27::ReadSlotTable(slotsReader, slots, descriptors.data(), descriptors.size()),
+                    "safe point tables invalid");
             for (uint32_t offset : safepoints)
             {
+                std::array<uint8_t, 4112> live{};
+                auto status = offset ? guidexos::gc27::SafePointLive(slotsReader, points, slots,
+                    offset - 1, live.data(), live.size()) : guidexos::gc27::LiveStatus::NoSafePoint;
+                Require(status != guidexos::gc27::LiveStatus::Invalid, "bounded safe point map invalid");
+                if (status == guidexos::gc27::LiveStatus::NoSafePoint)
+                {
+                    guidexos::gc27::BitReader ranges(gcInfo, gcSize);
+                    guidexos::gc27::InterruptiblePosition location{};
+                    Require(guidexos::gc27::ReadToSlots(ranges, header, nullptr, offset, &location) &&
+                            guidexos::gc27::ReadSlotTable(ranges, slots), "interruptible tables invalid");
+                    if (location.Found)
+                    {
+                        status = guidexos::gc27::InterruptibleLive(ranges, location, slots, live.data(), live.size());
+                        Require(status == guidexos::gc27::LiveStatus::Ok, "bounded interruptible map invalid");
+                    }
+                }
                 WalkState walk;
                 RootCapture capture;
                 const uintptr_t pc = reinterpret_cast<uintptr_t>(base + function->BeginAddress + offset);
                 Require(CaptureAt(*manager, info, walk, pc, true, capture), "GC decoder returned a root outside supplied frame storage");
+                if (status == guidexos::gc27::LiveStatus::Ok)
+                {
+                    size_t liveCount = slots.Untracked;
+                    for (size_t i = 0; i < slots.Registers + slots.Stack; ++i) liveCount += live[i];
+                    Require(liveCount == capture.slots.size(), "bounded live count disagrees with native consumer");
+                    std::cout << "GC_LIVE offset=" << offset << " slots=" << liveCount << "\n";
+                }
                 size_t regs = 0, stack = 0;
                 const uintptr_t regStart = reinterpret_cast<uintptr_t>(walk.gprs.data());
                 const uintptr_t regEnd = regStart + sizeof(walk.gprs);
@@ -459,6 +531,18 @@ int main(int argc, char** argv)
                         if (root.address == reinterpret_cast<void**>(&walk.gprs[registerIndex]))
                             registerIndices.push_back(registerIndex);
                 }
+                if (status == guidexos::gc27::LiveStatus::Ok)
+                    for (size_t i = 0; i < slots.Registers; ++i)
+                        if (live[i]) {
+                            std::cerr << "GC_REGISTER encoded=" << descriptors[i].RegisterNumber << " captured=";
+                            for (auto index : registerIndices) std::cerr << index << ",";
+                            std::cerr << "\n";
+                            Require(descriptors[i].Register &&
+                            std::find(registerIndices.begin(), registerIndices.end(),
+                                      descriptors[i].RegisterNumber > 4 ? descriptors[i].RegisterNumber - 1
+                                                                         : descriptors[i].RegisterNumber)
+                                != registerIndices.end(), "bounded register descriptor disagrees with native consumer");
+                        }
                 std::cout << "GC " << (methodIndex == 1 ? "Outer" : "Inner")
                           << " offset=0x" << std::hex << offset << std::dec
                           << " roots=" << capture.slots.size() << " register=" << regs << " stack=" << stack

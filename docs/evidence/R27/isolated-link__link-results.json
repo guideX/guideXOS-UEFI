@@ -1,0 +1,28 @@
+{
+  "ilcExit": 0,
+  "ilc": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r27\\guideXOSUEFI_BUILD_INFRA_R27\\out\\r27\\isolated-build\\ilc\\ilc-published\\ilc.exe",
+  "ilcSha256": "6440FFC241AD0ABFBB5855616F779DBB081911D3F44CB59FBA972A96978BB740",
+  "runtimeLibrary": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r27\\runtime-source\\artifacts\\obj\\coreclr\\guidexos.x64.Release\\nativeaot\\Runtime\\Full\\Runtime.WorkstationGC.lib",
+  "runtimeSha256": "39D3A90C4F55C74A20FFE87308EC9AC1406D3E32E7E199A8405D4E254F943B3A",
+  "links": [
+    {
+      "variant": "fixed",
+      "exit": 1120,
+      "unresolved": [
+        "RhRegisterOSModule",
+        "__imp_RtlVirtualUnwind"
+      ],
+      "imageSha256": null
+    },
+    {
+      "variant": "relocatable",
+      "exit": 1120,
+      "unresolved": [
+        "RhRegisterOSModule",
+        "__imp_RtlVirtualUnwind"
+      ],
+      "imageSha256": null
+    }
+  ],
+  "objectSha256": "E9A9FA3183A8EA2209964C3491D76C2327B93B1EEF7EACEA0FCB46667DA9363E"
+}

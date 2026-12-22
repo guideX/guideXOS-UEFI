@@ -1,0 +1,81 @@
+{
+  "runtimeHead": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "cloneHead": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "runtimeStatusEntries": 53,
+  "runtimeStatusSha256": "536F12AB7BC60196633F468C03235AA59E6B873B334E1F07234B6B53AE9D0537",
+  "verifiedOverlayFiles": 55,
+  "overlayManifestSha256": "ADD700C218342D55CCC14B80850AC9311BF247FFA4498CA315609E2B6C61E64D",
+  "stagedRuntimeFiles": {
+    "RuntimeInstance.cpp": "B4F0C088130B3B25E52B3B7BFFB81A49A1664380974D8D0AA3D20F777A6DCCF6",
+    "RuntimeInstance.h": "CBEEDBC5EF72C05D6A325D590A93FD5E4335F3966C55904F5D89543C4378446B",
+    "guidexos/code_registration_r25.h": "8760A713F749A8F1B284FADC4700EF8AD1AB652D3D160522D191B11E2862F2A6",
+    "guidexos/bounded_eh_r25.h": "42FD6353B04F87C2203BF72F8D2512B5EAC2E2E64561C1BC87FF99EB0C3E2D1D",
+    "guidexos/gc_metadata_r27.h": "F0CF5F914396050EF8422257655CE87C0E7D0C8A81BAA0046599A01B0C28E8B6",
+    "guidexos/bounded_gc_bits_r27.h": "2DD8F9C91E2C6985E96C4240C537006A4084F44C5CAB0B6827DDA2C7CEDB0C53"
+  },
+  "retainedPackManifestSha256": "13DB3AB60EE4419BBD3EC73E684E8F773ADB4AB37DD20C722C3E251770F2C77D",
+  "verifiedRetainedPackAssets": [
+    {
+      "name": "Runtime.WorkstationGC.lib",
+      "sha256": "F20B0BC30FF91A23C1C17E2D0F6D14AE09E99F8093AAADD52F2CA7B87146F0F1"
+    },
+    {
+      "name": "Runtime.VxsortDisabled.lib",
+      "sha256": "F84781916436AAFF4525566F79EC325674E0EA57F4DA7CDA498F23C0CA8F27E9"
+    },
+    {
+      "name": "standalonegc-disabled.lib",
+      "sha256": "CB253807BE84D387939CCEB3695A372875A7863246067C7992250455B539BC9F"
+    },
+    {
+      "name": "zlibstatic.lib",
+      "sha256": "7C66F065ED43B59129CA050BA76B9BB2507A57AC7FDDF23CF30489D06A1FE0FC"
+    },
+    {
+      "name": "guidexos_nativeaot_pal_contract.obj",
+      "sha256": "05B359F7108D7C90B8259B524F4838639CFC09CFB2D449E064B3D1626CBA9B15"
+    },
+    {
+      "name": "guidexos_link_shim.obj",
+      "sha256": "9008CB3B77068FDF5577EDA870FA657AEDEA77EA05EEF6EC108280DA8E055545"
+    },
+    {
+      "name": "bootstrapper.obj",
+      "sha256": "85D00FB9D0C08A1AF63335BDEBF48E820E2486EDCEE162B4FCF8776100AC9EEB"
+    }
+  ],
+  "compiler": {
+    "path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\cl.exe",
+    "sha256": "D8C46A127D398EBA987CAECDA686EC54F8563774535D364A784AAFFAC7DAADEE"
+  },
+  "linker": {
+    "path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+    "sha256": "5AAF9365FABD86EB2A7F3FCCD85C835E1453C462A93D44270058BA583414C276"
+  },
+  "runtimeLibrary": {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r27\\runtime-source\\artifacts\\obj\\coreclr\\guidexos.x64.Release\\nativeaot\\Runtime\\Full\\Runtime.WorkstationGC.lib",
+    "sha256": "39D3A90C4F55C74A20FFE87308EC9AC1406D3E32E7E199A8405D4E254F943B3A"
+  },
+  "checkouts": [
+    {
+      "path": "D:\\dev\\guideXOSUEFI_MODERN_INPUT",
+      "head": "f41a59f3ee3f84d361cd25910398579ab91463d7",
+      "status": ""
+    },
+    {
+      "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA",
+      "head": "6c3e8e5645787f30f015dbbc111289d41f067147",
+      "status": ""
+    },
+    {
+      "path": "D:\\dev\\guideXOSUEFI_APP_MODEL",
+      "head": "7fbb77ff02b19310c8ee84657dd24fb755599a59",
+      "status": "M Tools/Phase35/__pycache__/phase35_flags.cpython-312.pyc\n?? Tests/Phase26/__pycache__/\n?? Tests/Phase35VerifierTests/__pycache__/\n?? Tools/AMCONV2G/__pycache__/\n?? Tools/Phase26/__pycache__/\n?? Tools/Phase35/__pycache__/verify_phase35.cpython-312.pyc\n?? Tools/Recovery4R5R7R1R1/\n?? docs/evidence/recovery4r5r7r1r1/"
+    },
+    {
+      "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r26\\guideXOSUEFI_BUILD_INFRA_R26",
+      "head": "e0aba86136c3a3d374dbe2e7bc9b6ef20e454e59",
+      "status": ""
+    }
+  ]
+}

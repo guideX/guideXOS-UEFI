@@ -1,0 +1,3 @@
+main.cpp.obj : error LNK2019: unresolved external symbol RhRegisterOSModule referenced in function wmain
+CoffNativeCodeManager.obj : error LNK2019: unresolved external symbol __imp_RtlVirtualUnwind referenced in function "public: virtual unsigned __int64 __cdecl CoffNativeCodeManager::GetConservativeUpperBoundForOutgoingArgs(class MethodInfo *,struct REGDISPLAY *)" (?GetConservativeUpperBoundForOutgoingArgs@CoffNativeCodeManager@@UEAA_KPEAVMethodInfo@@PEAUREGDISPLAY@@@Z)
+C:\Users\guideX\.codex\worktrees\build-infra-r27\guideXOSUEFI_BUILD_INFRA_R27\out\r27\qualified-link-attempt\relocatable.exe : fatal error LNK1120: 2 unresolved externals

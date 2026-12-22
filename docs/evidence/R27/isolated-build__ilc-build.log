@@ -1,0 +1,31 @@
+
+  Determining projects to restore...
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\src\tools\illink\src\linker\ref\Mono.Linker.csproj (in 2.53 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\src\tools\illink\src\linker\Mono.Linker.csproj (in 2.53 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\src\coreclr\tools\aot\ILCompiler.TypeSystem\ILCompiler.TypeSystem.csproj (in 2.35 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\src\tools\illink\src\ILLink.Tasks\ILLink.Tasks.csproj (in 2.48 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\src\coreclr\tools\aot\ILCompiler.DependencyAnalysisFramework\ILCompiler.DependencyAnalysisFramework.csproj (in 2.68 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\src\coreclr\tools\aot\ILCompiler.MetadataTransform\ILCompiler.MetadataTransform.csproj (in 2.66 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\src\coreclr\tools\aot\ILCompiler.RyuJit\ILCompiler.RyuJit.csproj (in 2.66 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\src\coreclr\tools\aot\ILCompiler.Compiler\ILCompiler.Compiler.csproj (in 2.66 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\src\coreclr\tools\aot\ILCompiler\ILCompiler.csproj (in 4.33 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\src\tools\illink\src\ILLink.RoslynAnalyzer\ILLink.RoslynAnalyzer.csproj (in 5.39 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\src\tools\illink\src\ILLink.CodeFix\ILLink.CodeFixProvider.csproj (in 5.42 sec).
+  ILCompiler.DependencyAnalysisFramework -> C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\artifacts\bin\ILCompiler.DependencyAnalysisFramework\x64\Release\ILCompiler.DependencyAnalysisFramework.dll
+  ILLink.RoslynAnalyzer -> C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\artifacts\bin\ILLink.RoslynAnalyzer\Release\netstandard2.0\ILLink.RoslynAnalyzer.dll
+  ILLink.CodeFixProvider -> C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\artifacts\bin\ILLink.CodeFixProvider\Release\netstandard2.0\ILLink.CodeFixProvider.dll
+  Mono.Linker -> C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\artifacts\bin\Mono.Linker\ref\Release\net9.0\illink.dll
+  Mono.Linker -> C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\artifacts\bin\Mono.Linker\Release\net9.0\illink.dll
+  ILLink.Tasks -> C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\artifacts\bin\ILLink.Tasks\Release\net9.0\ILLink.Tasks.dll
+  ILCompiler.TypeSystem -> C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\artifacts\bin\ILCompiler.TypeSystem\x64\Release\ILCompiler.TypeSystem.dll
+  ILCompiler.MetadataTransform -> C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\artifacts\bin\ILCompiler.MetadataTransform\x64\Release\ILCompiler.MetadataTransform.dll
+  ILCompiler.Compiler -> C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\artifacts\bin\ILCompiler.Compiler\x64\Release\ILCompiler.Compiler.dll
+  ILCompiler.RyuJit -> C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\artifacts\bin\ILCompiler.RyuJit\x64\Release\ILCompiler.RyuJit.dll
+  ILCompiler -> C:\Users\guideX\.codex\worktrees\build-infra-r27\guideXOSUEFI_BUILD_INFRA_R27\out\r27\isolated-build\ilc\ilc\ilc.dll
+  ILCompiler -> C:\Users\guideX\.codex\worktrees\build-infra-r27\guideXOSUEFI_BUILD_INFRA_R27\out\r27\isolated-build\ilc\ilc-published\
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:01:38.78

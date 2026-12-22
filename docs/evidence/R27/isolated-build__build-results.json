@@ -1,0 +1,8 @@
+{
+  "runtimeCommit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "clone": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r27\\runtime-source",
+  "nativeExit": 1,
+  "ilcExit": 0,
+  "registrationOverlay": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r27\\guideXOSUEFI_BUILD_INFRA_R27\\out\\r27\\registration-overlay-final",
+  "note": "Native build includes staged descriptor checks. COFF integration is not enabled."
+}
