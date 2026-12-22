@@ -1,0 +1,210 @@
+{
+  "imageSha256": "4DFD2B772D9D7A3BF55C9CBE9AE9DCEEC037E0CB60825AD4D041AB167F7F508E",
+  "mapSha256": "18F408148F06F478830DB9C733AC2E22AD20270F1548C6BBB82CE69F7E5AE57B",
+  "handlers": {
+    "__security_check_cookie": {
+      "address": "0x401000001fac",
+      "directCalls": [
+        "0x401000002fea",
+        "0x4010000034c5",
+        "0x401000003e63",
+        "0x40100000acf5",
+        "0x40100000b17f",
+        "0x40100000b351",
+        "0x40100000baea",
+        "0x40100000c8b2",
+        "0x40100000d6bb",
+        "0x40100000ecaf",
+        "0x40100000eebe",
+        "0x40100000f1ee",
+        "0x40100000fd1a",
+        "0x40100000fe2e",
+        "0x40100002b6b6",
+        "0x40100002b7e8",
+        "0x4010000300f5",
+        "0x401000033dff",
+        "0x40100003919d",
+        "0x40100003cfc3",
+        "0x40100003d97a",
+        "0x40100003e6a8",
+        "0x40100003e8a7"
+      ],
+      "disassembly": "\nD:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7r1r1\\gs-protected\\final-image-4\\guideXOS.ExperimentalResolver.exe:     file format pei-x86-64\n\n\nDisassembly of section .text:\n\n0000401000001fac <.text+0xfac>:\n    401000001fac:\tsub    rsp,0x28\n    401000001fb0:\tmov    rax,QWORD PTR [rip+0xa6b99]        # 0x4010000a8b50\n    401000001fb7:\ttest   rax,rax\n    401000001fba:\tje     0x401000001fc6\n    401000001fbc:\tcmp    rcx,rax\n    401000001fbf:\tjne    0x401000001fc6\n    401000001fc1:\tadd    rsp,0x28\n    401000001fc5:\tret\n    401000001fc6:\tmov    ecx,0xc003\n    401000001fcb:\tcall   0x401000002374\n    401000001fd0:\tint3\n    401000001fd1:\tint3\n    401000001fd2:\tint3\n    401000001fd3:\tint3\n"
+    },
+    "__report_rangecheckfailure": {
+      "address": "0x401000001f9c",
+      "directCalls": [
+        "0x4010000113dc"
+      ],
+      "disassembly": "\nD:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7r1r1\\gs-protected\\final-image-4\\guideXOS.ExperimentalResolver.exe:     file format pei-x86-64\n\n\nDisassembly of section .text:\n\n0000401000001f9c <.text+0xf9c>:\n    401000001f9c:\tsub    rsp,0x28\n    401000001fa0:\tmov    ecx,0xc005\n    401000001fa5:\tcall   0x401000002374\n    401000001faa:\tint3\n    401000001fab:\tint3\n"
+    },
+    "__GSHandlerCheck": {
+      "address": "0x40100000dfa0",
+      "directCalls": [],
+      "disassembly": "\nD:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7r1r1\\gs-protected\\final-image-4\\guideXOS.ExperimentalResolver.exe:     file format pei-x86-64\n\n\nDisassembly of section .text:\n\n000040100000dfa0 <.text+0xcfa0>:\n    40100000dfa0:\tsub    rsp,0x28\n    40100000dfa4:\tmov    r8,QWORD PTR [r9+0x38]\n    40100000dfa8:\tmov    rcx,rdx\n    40100000dfab:\tmov    rdx,r9\n    40100000dfae:\tcall   0x40100000dfc0\n    40100000dfb3:\tmov    eax,0x1\n    40100000dfb8:\tadd    rsp,0x28\n    40100000dfbc:\tret\n    40100000dfbd:\tint3\n    40100000dfbe:\tint3\n    40100000dfbf:\tint3\n"
+    },
+    "__GSHandlerCheckCommon": {
+      "address": "0x40100000dfc0",
+      "directCalls": [
+        "0x40100000dfae"
+      ],
+      "disassembly": "\nD:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7r1r1\\gs-protected\\final-image-4\\guideXOS.ExperimentalResolver.exe:     file format pei-x86-64\n\n\nDisassembly of section .text:\n\n000040100000dfc0 <.text+0xcfc0>:\n    40100000dfc0:\tmov    QWORD PTR [rsp+0x18],rsi\n    40100000dfc5:\tpush   rdi\n    40100000dfc6:\tsub    rsp,0x20\n    40100000dfca:\tmov    edi,DWORD PTR [r8]\n    40100000dfcd:\tmov    rsi,rcx\n    40100000dfd0:\ttest   dil,0x4\n    40100000dfd4:\tje     0x40100000dfeb\n    40100000dfd6:\tmov    eax,DWORD PTR [r8+0x8]\n    40100000dfda:\tmovsxd r11,DWORD PTR [r8+0x4]\n    40100000dfde:\tneg    eax\n    40100000dfe0:\tmovsxd r8,eax\n    40100000dfe3:\tadd    r11,rcx\n    40100000dfe6:\tand    r11,r8\n    40100000dfe9:\tjmp    0x40100000dfee\n    40100000dfeb:\tmov    r11,rsi\n    40100000dfee:\tmov    rax,QWORD PTR [rdx+0x10]\n    40100000dff2:\tmov    rdx,QWORD PTR [rdx+0x8]\n    40100000dff6:\tmov    QWORD PTR [rsp+0x30],rbx\n    40100000dffb:\tmov    QWORD PTR [rsp+0x38],rbp\n    40100000e000:\tmov    ecx,DWORD PTR [rax+0x8]\n    40100000e003:\tadd    rdx,rcx\n    40100000e006:\tmovzx  r8d,BYTE PTR [rdx]\n    40100000e00a:\tmovzx  ecx,BYTE PTR [rdx+0x3]\n    40100000e00e:\tmovzx  eax,r8b\n    40100000e012:\tand    al,0x7\n    40100000e014:\tcmp    al,0x3\n    40100000e016:\tjae    0x40100000e025\n    40100000e018:\ttest   cl,0xf\n    40100000e01b:\tje     0x40100000e02c\n    40100000e01d:\tmov    r8d,ecx\n    40100000e020:\tjmp    0x40100000e132\n    40100000e025:\tmov    ebx,ecx\n    40100000e027:\tand    ebx,0x1f\n    40100000e02a:\tjne    0x40100000e034\n    40100000e02c:\txor    r8d,r8d\n    40100000e02f:\tjmp    0x40100000e136\n    40100000e034:\tmov    eax,ebx\n    40100000e036:\ttest   r8b,0x40\n    40100000e03a:\tje     0x40100000e046\n    40100000e03c:\tlea    rdx,[rdx+rbx*2]\n    40100000e040:\tadd    rdx,0x5\n    40100000e044:\tjmp    0x40100000e04d\n    40100000e046:\tadd    rdx,0x4\n    40100000e04a:\tadd    rdx,rax\n    40100000e04d:\tshr    ecx,0x5\n    40100000e050:\ttest   ecx,ecx\n    40100000e052:\tje     0x40100000e093\n    40100000e054:\tnop    DWORD PTR [rax+0x0]\n    40100000e058:\tnop    DWORD PTR [rax+rax*1+0x0]\n    40100000e060:\tmovzx  r9d,BYTE PTR [rdx]\n    40100000e064:\tmov    eax,r9d\n    40100000e067:\tshr    eax,0x3\n    40100000e06a:\ttest   eax,eax\n    40100000e06c:\tje     0x40100000e08a\n    40100000e06e:\tmov    r8d,eax\n    40100000e071:\ttest   r9b,0x2\n    40100000e075:\tje     0x40100000e081\n    40100000e077:\tlea    rdx,[rdx+rax*2]\n    40100000e07b:\tadd    rdx,0x7\n    40100000e07f:\tjmp    0x40100000e08e\n    40100000e081:\tadd    rdx,0x6\n    40100000e085:\tadd    rdx,r8\n    40100000e088:\tjmp    0x40100000e08e\n    40100000e08a:\tadd    rdx,0x3\n    40100000e08e:\tadd    ecx,0xffffffff\n    40100000e091:\tjne    0x40100000e060\n    40100000e093:\txor    r8d,r8d\n    40100000e096:\tmov    r10d,r8d\n    40100000e099:\tcmp    r8d,ebx\n    40100000e09c:\tjae    0x40100000e136\n    40100000e0a2:\tlea    rbp,[rip+0xffffffffffff1f57]        # 0x401000000000\n    40100000e0a9:\tnop    DWORD PTR [rax+0x0]\n    40100000e0b0:\tmovzx  ecx,BYTE PTR [rdx]\n    40100000e0b3:\tcmp    cl,0x3\n    40100000e0b6:\tjbe    0x40100000e0e6\n    40100000e0b8:\tmovzx  r9d,cl\n    40100000e0bc:\tand    r9b,0xf\n    40100000e0c0:\tlea    eax,[r9-0x8]\n    40100000e0c4:\tcmp    al,0x2\n    40100000e0c6:\tjbe    0x40100000e0e2\n    40100000e0c8:\tmovzx  r9d,cl\n    40100000e0cc:\tand    r9b,0x7\n    40100000e0d0:\tlea    eax,[r9-0x4]\n    40100000e0d4:\tcmp    al,0x3\n    40100000e0d6:\tjbe    0x40100000e0e2\n    40100000e0d8:\tand    cl,0x3f\n    40100000e0db:\tcmp    cl,0x20\n    40100000e0de:\tjne    0x40100000e15d\n    40100000e0e0:\tjmp    0x40100000e0ef\n    40100000e0e2:\tmovzx  ecx,r9b\n    40100000e0e6:\ttest   cl,cl\n    40100000e0e8:\tje     0x40100000e12d\n    40100000e0ea:\tcmp    cl,0x20\n    40100000e0ed:\tja     0x40100000e15d\n    40100000e0ef:\tmovzx  eax,cl\n    40100000e0f2:\tmovzx  eax,BYTE PTR [rax+rbp*1+0xe178]\n    40100000e0fa:\tmov    ecx,DWORD PTR [rbp+rax*4+0xe164]\n    40100000e101:\tadd    rcx,rbp\n    40100000e104:\tjmp    rcx\n    40100000e106:\tmov    eax,0x1\n    40100000e10b:\tjmp    0x40100000e120\n    40100000e10d:\tmov    eax,0x2\n    40100000e112:\tjmp    0x40100000e120\n    40100000e114:\tmov    eax,0x3\n    40100000e119:\tjmp    0x40100000e120\n    40100000e11b:\tmov    eax,0x5\n    40100000e120:\tadd    rdx,rax\n    40100000e123:\tinc    r10d\n    40100000e126:\tcmp    r10d,ebx\n    40100000e129:\tjb     0x40100000e0b0\n    40100000e12b:\tjmp    0x40100000e136\n    40100000e12d:\tmovzx  r8d,BYTE PTR [rdx+0x1]\n    40100000e132:\tand    r8,0xfffffffffffffff0\n    40100000e136:\tand    edi,0xfffffff8\n    40100000e139:\tlea    rcx,[rsi+r8*1]\n    40100000e13d:\tmovsxd rax,edi\n    40100000e140:\txor    rcx,QWORD PTR [rax+r11*1]\n    40100000e144:\tmov    rbp,QWORD PTR [rsp+0x38]\n    40100000e149:\tmov    rbx,QWORD PTR [rsp+0x30]\n    40100000e14e:\tmov    rsi,QWORD PTR [rsp+0x40]\n    40100000e153:\tadd    rsp,0x20\n    40100000e157:\tpop    rdi\n    40100000e158:\tjmp    0x401000001fac\n    40100000e15d:\tcall   0x40100000df90\n    40100000e162:\tint3\n    40100000e163:\tnop\n"
+    },
+    "?HandleFatalError@GCToEEInterface@@SAXI@Z": {
+      "address": "0x40100000d0f0",
+      "directCalls": [
+        "0x4010000164c9",
+        "0x401000016534",
+        "0x40100001741e",
+        "0x401000017cb8",
+        "0x401000017f63",
+        "0x40100001af67",
+        "0x40100001d379",
+        "0x40100001d430",
+        "0x401000024fd2",
+        "0x401000026eb7",
+        "0x40100002c830",
+        "0x40100002c86d",
+        "0x401000032ce4",
+        "0x40100003a01a",
+        "0x40100003a051",
+        "0x40100003a06c",
+        "0x40100003a0a1",
+        "0x40100003a0bc",
+        "0x40100003a127",
+        "0x40100003a166",
+        "0x40100003a4da",
+        "0x40100003a4f2",
+        "0x40100003a571",
+        "0x40100003a5b3",
+        "0x40100003a603",
+        "0x40100003a651",
+        "0x40100003a72e",
+        "0x40100003a77c",
+        "0x40100003a92d",
+        "0x40100003aa22",
+        "0x40100003aa9d",
+        "0x40100003aadb",
+        "0x40100003ab06",
+        "0x40100003abd1",
+        "0x40100003ad39",
+        "0x40100003ada9",
+        "0x40100003e228",
+        "0x40100003e2b0"
+      ],
+      "disassembly": "\nD:\\dev\\guideXOSUEFI_APP_MODEL\\out\\recovery4r5r7r1r1\\gs-protected\\final-image-4\\guideXOS.ExperimentalResolver.exe:     file format pei-x86-64\n\n\nDisassembly of section .text:\n\n000040100000d0f0 <.text+0xc0f0>:\n    40100000d0f0:\tsub    rsp,0x28\n    40100000d0f4:\txor    edx,edx\n    40100000d0f6:\tcall   0x4010000014ec\n    40100000d0fb:\tnop    DWORD PTR [rax+rax*1+0x0]\n    40100000d100:\tjmp    0x40100000d100\n    40100000d102:\tint3\n    40100000d103:\tint3\n    40100000d104:\tint3\n    40100000d105:\tint3\n    40100000d106:\tint3\n    40100000d107:\tint3\n    40100000d108:\tint3\n    40100000d109:\tint3\n    40100000d10a:\tint3\n    40100000d10b:\tint3\n    40100000d10c:\tint3\n    40100000d10d:\tint3\n    40100000d10e:\tint3\n    40100000d10f:\tint3\n"
+    }
+  },
+  "gsUnwind": [
+    {
+      "begin": "0x401000002f60",
+      "end": "0x401000002ffa",
+      "info": "0x4010000a37ac"
+    },
+    {
+      "begin": "0x401000003340",
+      "end": "0x401000003372",
+      "info": "0x4010000a36f0"
+    },
+    {
+      "begin": "0x401000003e00",
+      "end": "0x401000003e71",
+      "info": "0x4010000a384c"
+    },
+    {
+      "begin": "0x401000009b60",
+      "end": "0x401000009bbb",
+      "info": "0x4010000a3e44"
+    },
+    {
+      "begin": "0x40100000b000",
+      "end": "0x40100000b197",
+      "info": "0x4010000a3d38"
+    },
+    {
+      "begin": "0x40100000b200",
+      "end": "0x40100000b365",
+      "info": "0x4010000a3d54"
+    },
+    {
+      "begin": "0x40100000b9f0",
+      "end": "0x40100000bb00",
+      "info": "0x4010000a3cec"
+    },
+    {
+      "begin": "0x40100000c510",
+      "end": "0x40100000c8ce",
+      "info": "0x4010000a3d18"
+    },
+    {
+      "begin": "0x40100000d5c0",
+      "end": "0x40100000d6d1",
+      "info": "0x4010000a4050"
+    },
+    {
+      "begin": "0x40100000ebc0",
+      "end": "0x40100000eccf",
+      "info": "0x4010000a42fc"
+    },
+    {
+      "begin": "0x40100000edd0",
+      "end": "0x40100000eedb",
+      "info": "0x4010000a42dc"
+    },
+    {
+      "begin": "0x40100000f110",
+      "end": "0x40100000f20b",
+      "info": "0x4010000a431c"
+    },
+    {
+      "begin": "0x40100000fbe0",
+      "end": "0x40100000fd33",
+      "info": "0x4010000a4274"
+    },
+    {
+      "begin": "0x40100000fd40",
+      "end": "0x40100000fe4b",
+      "info": "0x4010000a431c"
+    },
+    {
+      "begin": "0x40100002b670",
+      "end": "0x40100002b6c3",
+      "info": "0x4010000a4fc8"
+    },
+    {
+      "begin": "0x40100002ff70",
+      "end": "0x4010000301b7",
+      "info": "0x4010000a4fa4"
+    },
+    {
+      "begin": "0x401000030560",
+      "end": "0x401000033e2b",
+      "info": "0x4010000a5c54"
+    },
+    {
+      "begin": "0x401000038da0",
+      "end": "0x4010000391bb",
+      "info": "0x4010000a4b98"
+    },
+    {
+      "begin": "0x40100003cad0",
+      "end": "0x40100003cfd8",
+      "info": "0x4010000a6544"
+    },
+    {
+      "begin": "0x40100003d680",
+      "end": "0x40100003d993",
+      "info": "0x4010000a6720"
+    },
+    {
+      "begin": "0x40100003e570",
+      "end": "0x40100003e72e",
+      "info": "0x4010000a67a0"
+    },
+    {
+      "begin": "0x40100003e7b0",
+      "end": "0x40100003e82e",
+      "info": "0x4010000a67c0"
+    }
+  ]
+}

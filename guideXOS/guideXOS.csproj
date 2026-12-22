@@ -155,6 +155,17 @@
 		<Compile Include="../Tools/Recovery4R5R7R2/ExperimentalResolverDiagnostic.cs" />
 		<Compile Include="../Tools/Recovery4R5R7/ResolverEvidenceContract.cs" />
 	</ItemGroup>
+	<PropertyGroup Condition="'$(UefiDiagnosticMode)' == 'ExperimentalResolverEvidenceR1R1Protected'">
+		<DefineConstants>$(DefineConstants);EXPERIMENTAL_RESOLVER_ADMISSION;EXPERIMENTAL_RESOLVER_EVIDENCE;EXPERIMENTAL_RESOLVER_R2</DefineConstants>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(UefiDiagnosticMode)' == 'ExperimentalResolverEvidenceR1R1Protected'">
+		<Compile Include="../Tools/Recovery4R5R7R1R1Protected/ExperimentalResolverIdentity.g.cs" />
+		<Compile Include="../Tools/Recovery4R5R7R1R1Protected/ResolverSites.g.cs" />
+		<Compile Include="../Tools/Recovery4R5R7R2/ResolverSites.cs" />
+		<Compile Include="../Tools/Recovery4R5R7R2/ResolverSiteContract.cs" />
+		<Compile Include="../Tools/Recovery4R5R7R2/ExperimentalResolverDiagnostic.cs" />
+		<Compile Include="../Tools/Recovery4R5R7/ResolverEvidenceContract.cs" />
+	</ItemGroup>
 	<PropertyGroup Condition="'$(UefiDiagnosticMode)' == 'Ring3Phase26'">
 		<DefineConstants>$(DefineConstants);UEFI_DIAGNOSTIC_RING3_PHASE26</DefineConstants>
 	</PropertyGroup>
