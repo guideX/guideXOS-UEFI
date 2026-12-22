@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "phase": "UEFI_INSTALLER1R4",
+  "outcome": "UEFI_INSTALLER_PARTIAL",
+  "sourceCommit": "7f40d35b604d9f20892268af1c95e5af304cb79f",
+  "branch": "UEFI_INSTALLER",
+  "compiler": "19.52.37032",
+  "linker": "14.52.37032.0",
+  "artifactDirectory": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222",
+  "qac": {
+    "version": "2.0.0",
+    "initial": {
+      "managed": 0,
+      "queued": 0,
+      "blocked": 0,
+      "foreign": 0,
+      "qemu": 0
+    },
+    "attempts": [
+      {
+        "reservation": "0b098522f0e847d080dcecf43e3b9658",
+        "pid": 22804,
+        "exitCode": 1,
+        "released": true,
+        "reason": "read-only IDE rejected before boot"
+      },
+      {
+        "reservation": "03edb71ba07a4ff3b3b95c7944c70691",
+        "pid": 28428,
+        "exitCode": 0,
+        "released": true,
+        "shutdown": "QMP quit after unanswered system_powerdown; guest shutdown unconfirmed"
+      }
+    ],
+    "final": {
+      "managed": 0,
+      "queued": 0,
+      "blocked": 0,
+      "foreign": 0,
+      "qemu": 0
+    }
+  },
+  "gates": {
+    "productionLiveBoot": true,
+    "initialBitmap": true,
+    "trueType18SessionRender": true,
+    "installerUIExercised": false,
+    "installation": false,
+    "installedBoot": false,
+    "writableRoot": false,
+    "fontGateP": "open",
+    "persistentSaveAndColdBoot": false
+  },
+  "regressions": {
+    "candidate": 12,
+    "systemMode": 5,
+    "desktop": 42,
+    "fontSettings": "passed",
+    "compilerContract": "passed on retry",
+    "phase19": "passed on retry; 132 imports, 11 DLLs, 20 PAL symbols",
+    "managedAudit": "41/41 in all four comparisons"
+  },
+  "files": [
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\qac-run.log",
+      "bytes": 901,
+      "sha256": "718801005D60083AC4B791BC6EC2E190346E229A5DE672014E385E7FB402A767"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\qac-run-2.log",
+      "bytes": 770,
+      "sha256": "9E260A24B702ADE73941434A2B3E81ED1E309085B2857255E8EB3C5EA4B2E1F4"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\qac-final-status.log",
+      "bytes": 241,
+      "sha256": "A709013E813FC154123FFE960164757C637E3609DC1CCA2D145D06C4007F2ADF"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\qac-final-list.log",
+      "bytes": 80,
+      "sha256": "152201354443030DB19021C440110A78DCBB8C70A4C6072E6AE09D457827BBC5"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\qac-final-queue.log",
+      "bytes": 24,
+      "sha256": "98763CAF3AA5C68C5453634FA65BEBDB1F984A57FAB0F413D2D9018DACA37CAC"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\guest-serial.log",
+      "bytes": 39412,
+      "sha256": "C2624A01754B2B6438902DCA27F2569A3088E51B49957B5FC2879E483286025F"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\first.png",
+      "bytes": 1400319,
+      "sha256": "7E7A4342876AD4FEAC52D59456B0A0AEE8CB22F3BFFC32A3E6026DCBA20169C6"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\fonts-clean.png",
+      "bytes": 713015,
+      "sha256": "ABB090F2B58682D28F58DC61EE158F5B9A526032DD66C69E0A81A6B85794874C"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\font18-confirm.png",
+      "bytes": 715428,
+      "sha256": "4C843A415B5A4EE3E7B9490AAAC32027FE09CE17C90C705FA8AF39B8F25F3281"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\installer-media.img",
+      "bytes": 536870912,
+      "sha256": "29BDA534D8F023A109CA6B7450F88DC635C65F1FD4988CF5864C5D50C16DFE23"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\install-target.img",
+      "bytes": 536870912,
+      "sha256": "9ACCA8E8C22201155389F65ABBF6BC9723EDC7384EAD80503839F49DCC56D767"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\ovmf-vars.fd",
+      "bytes": 540672,
+      "sha256": "346990932D56967487D3D84EBD5671C1852F968958FCFA317ECC73F006D29E42"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\target-disk-evidence.json",
+      "bytes": 119,
+      "sha256": "891447A8719C7C800687F74E7864EE8E8AA23FA1321C6A926D4D67F65E2A3948"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\candidate-tests.log",
+      "bytes": 2029,
+      "sha256": "1F1C250194AE7BF9984C7EE514CC763B56E59603003321A8FE01F2B54E258F09"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\systemmode-tests.log",
+      "bytes": 45,
+      "sha256": "22F1F0E1203ADD95121259EFDA2717BE3C48A458D34B7D75B724E6418A23B708"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\font-settings-tests.log",
+      "bytes": 988,
+      "sha256": "2ED9CD82C2A302430420F083042F10172678DA6FC6B68F49C81ACFE5F121514B"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\desktop-tests.log",
+      "bytes": 54,
+      "sha256": "9DEF533ECF088351B44AE7BD729826061D42260475FC51C912433F0C7D9CA1BE"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\phase19-retry.log",
+      "bytes": 291,
+      "sha256": "4EF1D0910C38EECDAEA0FC72607DF35B1E9790BFD6242B85CDE5944798FB8BB1"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\phase19-audit.json",
+      "bytes": 7076,
+      "sha256": "3D8BE60BAF051D070887B4E29703E0CC029440D276F27E4F6594A9F77EDA00A5"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\compiler-contract-retry.log",
+      "bytes": 126,
+      "sha256": "A5908A3E3F4946EC6618297A47A1860F61B762753638EFE13AAF29D422F21DA7"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\managed-audit.log",
+      "bytes": 224,
+      "sha256": "847843D3342133AAE4D5177996B295CD0A45B128BF52BE77733D4E07AB8F85AA"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\managed-audit.csv",
+      "bytes": 31623,
+      "sha256": "DFC3FEEFD4B14612842E1E3C6C9AEBAEDEABE18B253101001DD4B2D6DA3B66A1"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\launch.ps1",
+      "bytes": 1072,
+      "sha256": "A837509E43DAEF09E58A27709F1FDA775BE817DE5819F474D57D4CDAC8F1F2A2"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\ui.py",
+      "bytes": 1478,
+      "sha256": "4E762F4454134EE29F967BB804DEF520F050DEC9024FEA9E18F75E1C940CCB1A"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R4-20261222\\run-regressions.ps1",
+      "bytes": 1763,
+      "sha256": "CBF8D83D9B6C752C1773D1ECF854354B395B8884FDA48C269E857E09AFD8FA65"
+    },
+    {
+      "path": "D:\\dev\\GX37032R3\\ESP\\EFI\\BOOT\\BOOTX64.EFI",
+      "bytes": 51712,
+      "sha256": "108BB264B40725710CE5350905B94891967D9EE1C5140D7249941FCA7F9AF6B9"
+    },
+    {
+      "path": "D:\\dev\\GX37032R3\\ESP\\kernel.elf",
+      "bytes": 4792320,
+      "sha256": "D70DB0889675AC5554828F11CB2AA4BABB765C83937D26CF8A90FD7A6E7FD7A1"
+    },
+    {
+      "path": "D:\\dev\\GX37032R3\\ESP\\ramdisk.img",
+      "bytes": 56293606,
+      "sha256": "AB83CC54BA7B6F551A289683B809AEF2CEA61262AD08BED227026DB17B69727B"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER1_ARTIFACTS\\R3-20261217\\qualification-evidence\\sha256-manifest.json",
+      "bytes": 9772,
+      "sha256": "394262282117415291B36ED2478F158CBBC1E87B103406BE2D022A554C0D39D3"
+    },
+    {
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\cl.exe",
+      "bytes": 784232,
+      "sha256": "D8C46A127D398EBA987CAECDA686EC54F8563774535D364A784AAFFAC7DAADEE"
+    },
+    {
+      "path": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+      "bytes": 3592544,
+      "sha256": "5AAF9365FABD86EB2A7F3FCCD85C835E1453C462A93D44270058BA583414C276"
+    }
+  ]
+}
