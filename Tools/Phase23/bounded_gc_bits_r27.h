@@ -171,7 +171,8 @@ inline bool ReadSlotTable(BitReader& r, SlotCounts& out, SlotDescriptor* descrip
         !r.Read(1, present) || (present && (!r.Unsigned(2, stack) || !r.Unsigned(1, untracked))))
         return false;
     // Bound work and avoid overflow before entering descriptor loops.
-    if (regs > 16 || stack > 4096 || untracked > 4096 || stack + untracked > 4096) return false;
+    // A register can have multiple descriptors with different GC flags.
+    if (regs > 64 || stack > 4096 || untracked > 4096 || stack + untracked > 4096) return false;
     if (descriptors && capacity < regs + stack + untracked) return false;
     std::uint64_t reg = 0;
     for (std::uint64_t i = 0; i < regs; ++i) {
@@ -244,12 +245,12 @@ inline bool ReadBitVector(BitReader& r, std::size_t count, std::uint8_t* bits) {
 inline LiveStatus InterruptibleLive(BitReader r, InterruptiblePosition location, SlotCounts slots,
                                     std::uint8_t* output, std::size_t capacity) {
     const std::uint64_t count64 = std::uint64_t(slots.Registers) + slots.Stack;
-    if (!output || count64 > 4112 || capacity < count64) return LiveStatus::Invalid;
+    if (!output || count64 > 4160 || capacity < count64) return LiveStatus::Invalid;
     if (!location.Found) return LiveStatus::NoSafePoint;
     if (location.Offset >= location.Length || location.Length > UINT32_MAX) return LiveStatus::Invalid;
     const std::size_t count = std::size_t(count64);
     if (!count) return LiveStatus::Ok;
-    std::array<std::uint8_t, 4112> live{}, could{};
+    std::array<std::uint8_t, 4160> live{}, could{};
     std::uint64_t width;
     if (!r.Unsigned(3, width) || width > 32) return LiveStatus::Invalid;
     if (width && count) {

@@ -1,0 +1,13 @@
+{
+  "runtimeCommit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "runtime": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\runtime-source",
+  "hostTools": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r27\\runtime-source\\artifacts\\bin\\coreclr\\guidexos.x64.Release",
+  "nativeExit": 1,
+  "packExit": 0,
+  "ilcExit": 1,
+  "runtimeLibrary": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\runtime-source\\artifacts\\obj\\coreclr\\guidexos.x64.Release\\nativeaot\\Runtime\\Full\\Runtime.WorkstationGC.lib",
+  "runtimeSha256": "DFC4D00211B8A3CC0D8C78F8DC30136BA0D81F5CE2E227B42B7A43441876F243",
+  "ilc": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-build\\ilc\\ilc-published\\ilc.exe",
+  "ilcSha256": null,
+  "note": "Focused native pack targets; managed framework inputs are not rebuilt by this script."
+}

@@ -1,0 +1,26 @@
+AUTHENTIC_REGISTRATION managed_metadata=1 callbacks_synthetic=1
+MISMATCH rva=5fa0 phase=2 offset=37 status=0 rsp=2dabefc5b98/2dabefc2088 rip=10100000/10100000
+CODE offset=37 bytes=c2103b480873204a8954c010
+MISMATCH rva=bec0 phase=2 offset=b6 status=0 rsp=2dabefc68a8/2dabefc2088 rip=10100000/10100000
+CODE offset=b6 bytes=c220483bd072e641f6c01074
+MISMATCH rva=dc70 phase=2 offset=1e status=0 rsp=2dabefcadd0/2dabefc2088 rip=10100000/10100000
+CODE offset=1e bytes=c2488d15a2f409004803c20f
+MISMATCH rva=f420 phase=2 offset=25 status=0 rsp=2dabefca5d0/2dabefc2088 rip=10100000/10100000
+CODE offset=25 bytes=c24885c0740c488d0dce690d
+MISMATCH rva=f620 phase=2 offset=66 status=0 rsp=2dabefca468/2dabefc2088 rip=10100000/10100000
+CODE offset=66 bytes=c2e083c39f83fb1977044183
+MISMATCH rva=fac0 phase=2 offset=41 status=0 rsp=2dabefc2088/2dabefc20c0 rip=10100000/10100038
+REG 3 value=2dabefc3080/10100028 location=0000000000000000/000002DABEFC20A8
+REG 6 value=2dabefc3080/10100030 location=0000000000000000/000002DABEFC20B0
+CODE offset=41 bytes=4ec34883c4285b5ec3e8698c
+MISMATCH rva=fd60 phase=2 offset=4e status=0 rsp=2dabefcadd0/2dabefc2088 rip=10100000/10100000
+CODE offset=4e bytes=c2488d0d0a1f0c00488b0948
+MISMATCH rva=14d40 phase=2 offset=201 status=0 rsp=2dabefd2008/2dabefc2088 rip=10100000/10100000
+CODE offset=201 bytes=c280ff000075074488140248
+R28_UNWIND functions=2534 comparisons=5650 handler_comparisons=155 saved_locations=8467 epilogues=1558 skipped=1901 failures=51
+REJECT status=3 count=18
+REJECT status=10 count=4
+REJECT status=12 count=928
+REJECT status=13 count=2
+REJECT status=14 count=2
+FAILURE_ATOMICITY invalid_bounds=1

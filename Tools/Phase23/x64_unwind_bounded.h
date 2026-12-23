@@ -84,6 +84,12 @@ struct ImageView {
     std::uint64_t BaseAddress;
     const std::uint8_t* Data;
     std::size_t Size;
+    // Handler data may be present when the caller requests a virtual frame
+    // walk only. No language handler is returned or invoked.
+    bool IgnoreLanguageHandler = false;
+    // Restrict return encodings to forms recognized by the Windows x64
+    // virtual unwinder. The legacy synthetic evaluator also supports RET imm16.
+    bool WindowsEpiloguesOnly = false;
 };
 
 struct StackView {
@@ -302,8 +308,19 @@ inline Status ParseInfo(const ImageView& image, std::uint32_t unwindRva,
         return Status::InvalidMetadata;
     if ((flags & 4u) != 0)
         return Status::UnsupportedChain;
-    if ((flags & 3u) != 0)
-        return Status::UnsupportedHandler;
+    if ((flags & 3u) != 0) {
+        if (!image.IgnoreLanguageHandler)
+            return Status::UnsupportedHandler;
+        // The handler RVA is after the aligned unwind-code array. Validate
+        // its presence without interpreting language-specific data.
+        const std::uint64_t handlerOffset =
+            (std::uint64_t(unwindRva) + 4 + std::uint64_t(codeSlots) * 2 + 3) & ~std::uint64_t(3);
+        std::uint32_t handlerRva = 0;
+        if (!ReadImage32(image, handlerOffset, &handlerRva))
+            return Status::MetadataOutOfBounds;
+        if (!handlerRva || handlerRva >= image.Size)
+            return Status::InvalidMetadata;
+    }
 
     parsed->PrologSize = prologSize;
     parsed->FrameRegister = frame & 0x0Fu;
@@ -676,6 +693,7 @@ inline Status AddSigned(std::uint64_t base, std::int64_t displacement,
 }
 
 struct EpilogueSequence {
+    std::uint8_t BytesRead;
     bool HasStackRestore;
     bool UsesFrameRegister;
     std::uint64_t StackRestore;
@@ -719,6 +737,8 @@ inline Status ParseReturn(const ImageView& image,
     }
 
     if (opcode == 0xC3 || opcode == 0xC2) {
+        if (image.WindowsEpiloguesOnly && (opcode == 0xC2 || rex != 0))
+            return Status::UnsupportedEpilogueForm;
         *isTailJump = false;
         *returnAdjustment = 0;
         if (opcode == 0xC2) {
@@ -808,6 +828,7 @@ inline Status ParseEpilogue(const ImageView& image,
                 return status;
             sequence->HasReturnAdjustment = retAdjust != 0;
             sequence->ReturnAdjustment = retAdjust;
+            sequence->BytesRead = cursor.BytesRead;
             return Status::Success;
         }
 
@@ -825,9 +846,10 @@ inline Status ParseEpilogue(const ImageView& image,
             status = ParseReturn(image, codeRange, function, &cursor, opcode,
                                  rex, sawInstruction, isTailJump, &retAdjust);
             if (status != Status::Success)
-                return sawInstruction ? status : Status::NoEpilogue;
+                return (sawInstruction || image.WindowsEpiloguesOnly) ? status : Status::NoEpilogue;
             sequence->HasReturnAdjustment = retAdjust != 0;
             sequence->ReturnAdjustment = retAdjust;
+            sequence->BytesRead = cursor.BytesRead;
             return Status::Success;
         }
 
@@ -938,6 +960,7 @@ inline Status ParseEpilogue(const ImageView& image,
             status = ParseReturn(image, codeRange, function, &cursor, opcode,
                                  rex, sawInstruction, isTailJump,
                                  &ignoredAdjustment);
+            if (status == Status::Success) sequence->BytesRead = cursor.BytesRead;
             return status;
         }
 

@@ -1,0 +1,34 @@
+{
+  "runtimeCommit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "verifiedFiles": {
+    "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\ilc-retry\\ilc\\ilc-published\\ilc.exe": "6440FFC241AD0ABFBB5855616F779DBB081911D3F44CB59FBA972A96978BB740",
+    "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib": "4DBEA489B4A0A63C11A7B0F20F9BD22578B8C978D7D081EB7CECC03E5999C2CE",
+    "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-pack\\sdk\\bootstrapper.obj": "13B7AEE4FF40EEB65EA67177284C9168A310FA692CA938887FB99AA5513C37EA",
+    "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-pack\\sdk\\Runtime.VxsortDisabled.lib": "CC40F77C51BF827D4D4165239C23038E1475146FDA9786F0BC5320ABBB03642E",
+    "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-pack\\sdk\\standalonegc-disabled.lib": "9E95D5CCA630ECCA68BE2578F3C85F7433FD7FCD0C3313AF9A5AC63C7024E6F0",
+    "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-pack\\sdk\\zlibstatic.lib": "F74C65E172EA1A66F90E0DC54C05FB3012C594A84E1512500D59290DB23CEF85",
+    "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-pack\\sdk\\guidexos_nativeaot_pal_contract.obj": "BC6FD2831A56A03B54E718CFAA30CDCDE2A1721497EF9F69973E9FD10B466BFD",
+    "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-pack\\sdk\\guidexos_link_shim.obj": "D99EDFF1BE7F54B63CDBEA2F88107C494D799EEF17209152C77F7354B4BAA2AF",
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-user-managed-proof\\obj\\Release\\net9.0\\guidexos-x64\\guideXOS.UserManagedProof.dll": "F7EFA3E68F0D6430317D58679BD7A78D8D2EC97AAD41B096554188AA45E1928E",
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-user-managed-proof\\packages-cache\\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\\9.0.0\\sdk\\System.Private.CoreLib.dll": "BAD35E3A8C882A49EEC31AC2A3E544DFBA1042C9990913B2842BBEE0E121BF0D",
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-user-managed-proof\\packages-cache\\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\\9.0.0\\sdk\\System.Private.DisabledReflection.dll": "F29B852E84EC4EF4B5F0AD7B0A3ED3D0ED1176B01F353E8870C1A70747B50F2F",
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-user-managed-proof\\packages-cache\\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\\9.0.0\\sdk\\System.Private.StackTraceMetadata.dll": "6C04AC18106A2971BEE95783882F8A4B3B0E7ADE8CE5CD8841DF6F2572529AFB",
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-user-managed-proof\\packages-cache\\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\\9.0.0\\sdk\\System.Private.TypeLoader.dll": "238EB0871F26427B2D33845ABE8AF5FE265CC33CFAEC8A517D3FFA22FD25EFE5",
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-user-managed-proof\\packages-cache\\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\\9.0.0\\framework\\System.Runtime.dll": "2FF1309149BBC5F1E68200A9E3D14CD9F10E346E501FCD8DF6AC9956DEA339F1",
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-user-managed-proof\\packages-cache\\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\\9.0.0\\framework\\System.Runtime.Extensions.dll": "8A244088BCEB2DFBA3108FBCC13E596C1410869CD90231BC879955A5AC826B1B",
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-user-managed-proof\\packages-cache\\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\\9.0.0\\framework\\System.Runtime.InteropServices.dll": "B66A9FBC91E7C3EC1499A2517163A8A3A7E9EB353B148EC582C2A97FD09F6916",
+    "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\ilc-retry\\ilc\\ilc-published\\ilc.dll": "7921C0A27E949C192BEA77FE527AC8A5335933CD21F01B1E368E01F0EC58F82F",
+    "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\ilc-retry\\ilc\\ilc-published\\jitinterface_x64.dll": "439A6189D1A20E6834319683ABD5442280F6A64BABFC3DD7A6B1CCFBDB904387",
+    "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\coff-walk-qualified\\CoffNativeCodeManager.obj": "C036ED5FF369EF793CA7E283BA14D8561293B03339BC7399562F4801E32B28EE"
+  },
+  "ordinaryProofObjectSha256": "E9A9FA3183A8EA2209964C3491D76C2327B93B1EEF7EACEA0FCB46667DA9363E",
+  "diagnosticProofObjectSha256": "E9A9FA3183A8EA2209964C3491D76C2327B93B1EEF7EACEA0FCB46667DA9363E",
+  "ordinaryLinkExits": [
+    1120,
+    1120
+  ],
+  "diagnosticLinkExits": [
+    1120,
+    1120
+  ]
+}

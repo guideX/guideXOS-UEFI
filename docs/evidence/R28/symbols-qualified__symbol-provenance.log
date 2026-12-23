@@ -1,0 +1,11 @@
+COFF object
+1E1 00000000 UNDEF  notype       External     | __imp_RtlVirtualUnwind
+252 00000000 SECTB1 notype ()    External     | ?ProbeBoundedDisplay@@YA?AW4Status@unwind@guidexos@@AEBUImageView@23@AEBUExecutableCodeRange@23@AEBUStackView@23@IPEAUREGDISPLAY@@_N@Z (enum guidexos::unwind::Status __cdecl ProbeBoundedDisplay(struct guidexos::unwind::ImageView const &,struct guidexos::unwind::ExecutableCodeRange const &,struct guidexos::unwind::StackView const &,unsigned int,struct REGDISPLAY *,bool))
+254 00000000 SECTB3 notype ()    External     | ?ProbePrepareCoff@@YAPEAUOwned@registration28@guidexos@@UImage@pe27@3@URange@registration25@3@1PEB_K_K@Z (struct guidexos::registration28::Owned * __cdecl ProbePrepareCoff(struct guidexos::pe27::Image,struct guidexos::registration25::Range,struct guidexos::registration25::Range,unsigned __int64 const *,unsigned __int64))
+255 00000000 SECTB5 notype ()    External     | ?ProbePublishCoff@@YA_NAEAVRegistry@registration28@guidexos@@AEAPEAUOwned@23@@Z (bool __cdecl ProbePublishCoff(class guidexos::registration28::Registry &,struct guidexos::registration28::Owned * &))
+553 00000000 SECT1CD notype       Static      | $unwind$?ProbePrepareCoff@@YAPEAUOwned@registration28@guidexos@@UImage@pe27@3@URange@registration25@3@1PEB_K_K@Z
+556 00000000 SECT1CE notype       Static      | $pdata$?ProbePrepareCoff@@YAPEAUOwned@registration28@guidexos@@UImage@pe27@3@URange@registration25@3@1PEB_K_K@Z
+559 00000000 SECT1CF notype       Static      | $unwind$?ProbePublishCoff@@YA_NAEAVRegistry@registration28@guidexos@@AEAPEAUOwned@23@@Z
+55C 00000000 SECT1D0 notype       Static      | $pdata$?ProbePublishCoff@@YA_NAEAVRegistry@registration28@guidexos@@AEAPEAUOwned@23@@Z
+Bootstrap object
+033 00000000 UNDEF  notype ()    External     | RhRegisterOSModule

@@ -1,0 +1,4 @@
+r26_gc_envelope_gap.cpp
+PASS: R25 structural and EH checks accept a root with no GC payload; decoder must not be called
+r26_gc_envelope_gap.cpp
+PASS: R25 structural and EH checks accept a root with no GC payload; decoder must not be called

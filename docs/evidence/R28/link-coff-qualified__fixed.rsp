@@ -1,0 +1,21 @@
+"C:\Users\guideX\.codex\worktrees\build-infra-r28\guideXOSUEFI_BUILD_INFRA_R28\out\r28\link-coff-qualified\target-proof.obj"
+/OUT:"C:\Users\guideX\.codex\worktrees\build-infra-r28\guideXOSUEFI_BUILD_INFRA_R28\out\r28\link-coff-qualified\fixed.exe"
+/DEF:"C:\Users\guideX\.codex\worktrees\build-infra-r28\guideXOSUEFI_BUILD_INFRA_R28\out\r28\link-coff-qualified\target-proof.def"
+/base:0x0000401000000000
+/fixed
+"C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\obj\coreclr\guidexos.x64.Release\nativeaot\Bootstrap\base\CMakeFiles\bootstrapper.dir\__\main.cpp.obj"
+"C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\obj\coreclr\guidexos.x64.Release\nativeaot\Runtime\Full\Runtime.WorkstationGC.lib"
+"C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\obj\coreclr\guidexos.x64.Release\nativeaot\Runtime\Full\Runtime.VxsortDisabled.lib"
+"C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\obj\coreclr\guidexos.x64.Release\nativeaot\Runtime\Full\standalonegc-disabled.lib"
+"C:\Users\guideX\.codex\worktrees\build-infra-r27\guideXOSUEFI_BUILD_INFRA_R27\out\r27\pack-assets\guidexos_nativeaot_pal_contract.obj"
+"C:\Users\guideX\.codex\worktrees\build-infra-r27\guideXOSUEFI_BUILD_INFRA_R27\out\r27\pack-assets\guidexos_link_shim.obj"
+"C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\obj\coreclr\guidexos.x64.Release\_deps\fetchzlibng-build\zlibstatic.lib"
+/NOLOGO /MANIFEST:NO /NODEFAULTLIB
+/MERGE:.managedcode=.text /MERGE:hydrated=.bss
+/INCREMENTAL:NO
+/SUBSYSTEM:CONSOLE /ENTRY:wmain /NOEXP /NOIMPLIB /STACK:1572864
+/include:g_guidexos_tls_anchor
+/MAP:"C:\Users\guideX\.codex\worktrees\build-infra-r28\guideXOSUEFI_BUILD_INFRA_R28\out\r28\link-coff-qualified\fixed.map"
+/IGNORE:4104
+/OPT:REF /OPT:ICF
+"C:\Users\guideX\.codex\worktrees\build-infra-r28\guideXOSUEFI_BUILD_INFRA_R28\out\r28\coff-walk-qualified\CoffNativeCodeManager.obj"

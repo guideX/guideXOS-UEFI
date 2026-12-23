@@ -36,7 +36,7 @@ inline Function ReadFunction(const Record& r, std::uint32_t index) {
 }
 // Requires a readable, stable mapped image of ImageSize bytes. Section
 // permissions, image identity and metadata payloads are checked by the caller.
-inline Status Validate(const Record& r) {
+inline Status Validate(const Record& r, bool managedUnwindOnly = false) {
     auto base = reinterpret_cast<std::uintptr_t>(r.Image);
     if (!r.Manager || !r.Image || !r.ImageSize ||
         r.ImageSize > (std::numeric_limits<std::uintptr_t>::max)() - base)
@@ -66,6 +66,10 @@ inline Status Validate(const Record& r) {
                 return Status::InvalidTable;
         }
         if (Overlaps(function, r.Managed)) managedFound = true;
+        // The PE exception directory also contains native functions. Their
+        // unwind encodings need not satisfy the managed code manager contract.
+        if (managedUnwindOnly && !Overlaps(function, r.Managed) && !Overlaps(function, r.Unboxing))
+            continue;
         if ((f.Unwind & 3) || !Contains(r.ImageSize, f.Unwind, 4))
             return Status::InvalidUnwind;
         const auto* u = r.Image + f.Unwind;

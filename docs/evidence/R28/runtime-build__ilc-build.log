@@ -1,0 +1,33 @@
+[Final 200 lines of original log]
+
+  Determining projects to restore...
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\tools\illink\src\linker\Mono.Linker.csproj (in 1.89 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\tools\illink\src\ILLink.Tasks\ILLink.Tasks.csproj (in 1.82 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\tools\illink\src\linker\ref\Mono.Linker.csproj (in 1.92 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\coreclr\tools\aot\ILCompiler.TypeSystem\ILCompiler.TypeSystem.csproj (in 1.9 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\coreclr\tools\aot\ILCompiler.RyuJit\ILCompiler.RyuJit.csproj (in 2.11 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\coreclr\tools\aot\ILCompiler\ILCompiler.csproj (in 2.14 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\coreclr\tools\aot\ILCompiler.DependencyAnalysisFramework\ILCompiler.DependencyAnalysisFramework.csproj (in 2 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\coreclr\tools\aot\ILCompiler.Compiler\ILCompiler.Compiler.csproj (in 2.1 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\coreclr\tools\aot\ILCompiler.MetadataTransform\ILCompiler.MetadataTransform.csproj (in 2.07 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\tools\illink\src\ILLink.RoslynAnalyzer\ILLink.RoslynAnalyzer.csproj (in 3.71 sec).
+  Restored C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\tools\illink\src\ILLink.CodeFix\ILLink.CodeFixProvider.csproj (in 3.72 sec).
+  ILCompiler.DependencyAnalysisFramework -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\ILCompiler.DependencyAnalysisFramework\x64\Release\ILCompiler.DependencyAnalysisFramework.dll
+  ILLink.RoslynAnalyzer -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\ILLink.RoslynAnalyzer\Release\netstandard2.0\ILLink.RoslynAnalyzer.dll
+  ILLink.CodeFixProvider -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\ILLink.CodeFixProvider\Release\netstandard2.0\ILLink.CodeFixProvider.dll
+  Mono.Linker -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\Mono.Linker\ref\Release\net9.0\illink.dll
+  Mono.Linker -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\Mono.Linker\Release\net9.0\illink.dll
+  ILLink.Tasks -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\ILLink.Tasks\Release\net9.0\ILLink.Tasks.dll
+  ILCompiler.TypeSystem -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\ILCompiler.TypeSystem\x64\Release\ILCompiler.TypeSystem.dll
+  ILCompiler.MetadataTransform -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\ILCompiler.MetadataTransform\x64\Release\ILCompiler.MetadataTransform.dll
+  ILCompiler.Compiler -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\ILCompiler.Compiler\x64\Release\ILCompiler.Compiler.dll
+  ILCompiler.RyuJit -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\ILCompiler.RyuJit\x64\Release\ILCompiler.RyuJit.dll
+C:\Program Files\dotnet\sdk\11.0.101\Microsoft.Common.CurrentVersion.targets(5490,5): error MSB3030: Could not copy the file "C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\artifacts\bin\coreclr\guidexos.x64.Release\jitinterface_x64.dll" because it was not found. [C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\coreclr\tools\aot\ILCompiler\ILCompiler.csproj]
+
+Build FAILED.
+
+C:\Program Files\dotnet\sdk\11.0.101\Microsoft.Common.CurrentVersion.targets(5490,5): error MSB3030: Could not copy the file "C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source\artifacts\bin\coreclr\guidexos.x64.Release\jitinterface_x64.dll" because it was not found. [C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\coreclr\tools\aot\ILCompiler\ILCompiler.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:02:06.94

@@ -1,0 +1,201 @@
+[Final 200 lines of original log]
+-- Performing Test HAVE_SSSE3_INTRIN
+-- Performing Test HAVE_SSSE3_INTRIN - Success
+-- Performing Test HAVE_SSE42_INTRIN
+-- Performing Test HAVE_SSE42_INTRIN - Success
+-- Performing Test HAVE_PCLMULQDQ_INTRIN
+-- Performing Test HAVE_PCLMULQDQ_INTRIN - Success
+-- Performing Test HAVE_AVX2_INTRIN
+-- Performing Test HAVE_AVX2_INTRIN - Success
+-- Performing Test HAVE_AVX512_INTRIN
+-- Performing Test HAVE_AVX512_INTRIN - Success
+-- Performing Test HAVE_AVX512VNNI_INTRIN
+-- Performing Test HAVE_AVX512VNNI_INTRIN - Success
+-- Performing Test HAVE_VPCLMULQDQ_INTRIN
+-- Performing Test HAVE_VPCLMULQDQ_INTRIN - Success
+-- Architecture-specific source files: arch/x86/x86_features.c;arch/x86/chunkset_sse2.c;arch/x86/compare256_sse2.c;arch/x86/slide_hash_sse2.c;arch/x86/adler32_ssse3.c;arch/x86/chunkset_ssse3.c;arch/x86/adler32_sse42.c;arch/x86/crc32_pclmulqdq.c;arch/x86/slide_hash_avx2.c;arch/x86/chunkset_avx2.c;arch/x86/compare256_avx2.c;arch/x86/adler32_avx2.c;arch/x86/adler32_avx512.c;arch/x86/adler32_avx512_vnni.c;arch/x86/crc32_vpclmulqdq.c
+-- The following features have been enabled:
+
+ * CMAKE_BUILD_TYPE, Build type: Release (selected)
+ * XSAVE, Support XSAVE intrinsics using ""
+ * SSSE3_ADLER32, Support SSSE3-accelerated adler32, using ""
+ * SSE42_CRC, Support SSE4.2 optimized adler32 hash generation, using ""
+ * PCLMUL_CRC, Support CRC hash generation using PCLMULQDQ, using " "
+ * AVX2_SLIDEHASH, Support AVX2 optimized slide_hash, using "/arch:AVX2"
+ * AVX2_CHUNKSET, Support AVX2 optimized chunkset, using "/arch:AVX2"
+ * AVX2_COMPARE256, Support AVX2 optimized compare256, using "/arch:AVX2"
+ * AVX2_ADLER32, Support AVX2-accelerated adler32, using "/arch:AVX2"
+ * AVX512_ADLER32, Support AVX512-accelerated adler32, using "/arch:AVX512"
+ * AVX512VNNI_ADLER32, Support AVX512VNNI adler32, using "/arch:AVX512"
+ * VPCLMUL_CRC, Support CRC hash generation using VPCLMULQDQ, using "  /arch:AVX512"
+ * WITH_GZFILEOP, Compile with support for gzFile related functions
+ * ZLIB_COMPAT, Compile with zlib compatible API
+ * WITH_SANITIZER, Enable sanitizer support
+ * WITH_GTEST, Build gtest_zlib
+ * WITH_OPTIM, Build with optimisation
+ * WITH_NEW_STRATEGIES, Use new strategies
+ * WITH_RUNTIME_CPU_DETECTION, Build with runtime CPU detection
+ * WITH_AVX2, Build with AVX2
+ * WITH_AVX512, Build with AVX512
+ * WITH_AVX512VNNI, Build with AVX512 VNNI
+ * WITH_SSE2, Build with SSE2
+ * WITH_SSSE3, Build with SSSE3
+ * WITH_SSE42, Build with SSE42
+ * WITH_PCLMULQDQ, Build with PCLMULQDQ
+ * WITH_VPCLMULQDQ, Build with VPCLMULQDQ
+
+-- The following features have been disabled:
+
+ * ZLIB_SYMBOL_PREFIX, Publicly exported symbols DO NOT have a custom prefix
+ * ZLIB_ENABLE_TESTS, Build test binaries
+ * ZLIBNG_ENABLE_TESTS, Test zlib-ng specific API
+ * WITH_FUZZERS, Build test/fuzz
+ * WITH_BENCHMARKS, Build test/benchmarks
+ * WITH_BENCHMARK_APPS, Build application benchmarks
+ * WITH_NATIVE_INSTRUCTIONS, Instruct the compiler to use the full instruction set on this host (gcc/clang -march=native)
+ * WITH_MAINTAINER_WARNINGS, Build with project maintainer warnings
+ * WITH_CODE_COVERAGE, Enable code coverage reporting
+ * WITH_INFLATE_STRICT, Build with strict inflate distance checking
+ * WITH_INFLATE_ALLOW_INVALID_DIST, Build with zero fill for inflate invalid distances
+ * INSTALL_UTILS, Copy minigzip and minideflate during install
+
+-- Looking for accept4
+-- Looking for accept4 - not found
+-- Looking for sys/socket.h
+-- Looking for sys/socket.h - not found
+-- Looking for include files sys/auxv.h, asm/hwcap.h
+-- Looking for include files sys/auxv.h, asm/hwcap.h - not found
+-- Looking for sysctlbyname
+-- Looking for sysctlbyname - not found
+-- Looking for arc4random_buf
+-- Looking for arc4random_buf - not found
+-- Looking for O_CLOEXEC
+-- Looking for O_CLOEXEC - not found
+-- Looking for clock_gettime_nsec_np
+-- Looking for clock_gettime_nsec_np - not found
+CMake Warning (dev) at nativeaot/Runtime/Full/CMakeLists.txt:99 (add_custom_command):
+  The following keywords are not supported when using
+  add_custom_command(TARGET): DEPENDS.
+
+  Policy CMP0175 is not set: add_custom_command() rejects invalid arguments.
+  Run "cmake --help-policy CMP0175" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at nativeaot/Runtime/Full/CMakeLists.txt:99 (add_custom_command):
+  Exactly one of PRE_BUILD, PRE_LINK, or POST_BUILD must be given.  Assuming
+  POST_BUILD to preserve backward compatibility.
+
+  Policy CMP0175 is not set: add_custom_command() rejects invalid arguments.
+  Run "cmake --help-policy CMP0175" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found Python: C:/Users/guideX/AppData/Local/Programs/Python/Python312/python.exe (found version "3.12.10") found components: Interpreter
+-- Using a stub cDAC contract descriptor
+Read file version from native version header at 'C:/Users/guideX/.codex/worktrees/build-infra-r28/runtime-source/artifacts/obj/_version.h'.
+-- Configuring done (171.4s)
+CMake Warning in C:/Users/guideX/.codex/worktrees/build-infra-r28/runtime-source/src/native/libs/System.IO.Compression.Native/CMakeLists.txt:
+  The object file directory
+
+    C:/Users/guideX/.codex/worktrees/build-infra-r28/runtime-source/artifacts/obj/coreclr/guidexos.x64.Release/libs-native/System.IO.Compression.Native/CMakeFiles/System.IO.Compression.Native-Static.dir/./
+
+  has 201 characters.  The maximum full path to an object file is 250
+  characters (see CMAKE_OBJECT_PATH_MAX).  Object file
+
+    994510935e0e129d609e60336ba24faa/backward_references.c.obj
+
+  cannot be safely placed under this directory.  The build may not work
+  correctly.
+
+
+-- Generating done (11.1s)
+-- Build files have been written to: C:/Users/guideX/.codex/worktrees/build-infra-r28/runtime-source/artifacts/obj/coreclr/guidexos.x64.Release
+running "C:\mingw64\bin\cmake.exe" --build C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\obj\coreclr\guidexos.x64.Release --target  nativeaot --config Release --
+[1/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\generic\adler32_c.c.obj
+[2/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\generic\adler32_fold_c.c.obj
+[3/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\generic\crc32_braid_c.c.obj
+[4/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\generic\slide_hash_c.c.obj
+[5/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\deflate_huff.c.obj
+[6/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\adler32.c.obj
+[7/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\generic\chunkset_c.c.obj
+[8/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\generic\compare256_c.c.obj
+[9/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\compress.c.obj
+[10/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\crc32_braid_comb.c.obj
+[11/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\generic\crc32_fold_c.c.obj
+[12/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\crc32.c.obj
+[13/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\deflate_fast.c.obj
+[14/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\deflate.c.obj
+[15/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\deflate_rle.c.obj
+[16/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\deflate_medium.c.obj
+[17/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\inftrees.c.obj
+[18/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\functable.c.obj
+[19/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\deflate_quick.c.obj
+[20/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\insert_string.c.obj
+[21/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\uncompr.c.obj
+[22/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\zutil.c.obj
+[23/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\insert_string_roll.c.obj
+[24/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\deflate_slow.c.obj
+[25/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\infback.c.obj
+[26/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\deflate_stored.c.obj
+[27/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\cpu_features.c.obj
+[28/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\trees.c.obj
+[29/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\inflate.c.obj
+[30/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\x86\adler32_sse42.c.obj
+[31/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\x86\slide_hash_sse2.c.obj
+[32/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\x86\compare256_sse2.c.obj
+[33/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\x86\chunkset_sse2.c.obj
+[34/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\x86\adler32_avx2.c.obj
+[35/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\x86\adler32_ssse3.c.obj
+[36/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\x86\adler32_avx512.c.obj
+[37/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\x86\compare256_avx2.c.obj
+[38/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\x86\x86_features.c.obj
+[39/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\x86\chunkset_ssse3.c.obj
+[40/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\gzlib.c.obj
+[41/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\x86\crc32_vpclmulqdq.c.obj
+[42/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\x86\adler32_avx512_vnni.c.obj
+[43/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\x86\slide_hash_avx2.c.obj
+[44/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\x86\crc32_pclmulqdq.c.obj
+[45/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\arch\x86\chunkset_avx2.c.obj
+[46/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\gzread.c.obj
+[47/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\f29c83473edb9477a7b5b1eb000e6380\context.c.obj
+[48/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\f29c83473edb9477a7b5b1eb000e6380\constants.c.obj
+[49/267] Generating AsmOffsets.inc
+AsmOffsets.cpp
+[50/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\4eb3a58f827cf74bc7423694d9ccfa96\bit_reader.c.obj
+[51/267] Building C object _deps\fetchzlibng-build\CMakeFiles\zlib.dir\gzwrite.c.obj
+[52/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\4eb3a58f827cf74bc7423694d9ccfa96\huffman.c.obj
+[53/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\f29c83473edb9477a7b5b1eb000e6380\platform.c.obj
+[54/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\547ad704690be6959c4baee4df7928e9\dec\state.c.obj
+[55/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\f29c83473edb9477a7b5b1eb000e6380\shared_dictionary.c.obj
+[56/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\f29c83473edb9477a7b5b1eb000e6380\transform.c.obj
+[57/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\f29c83473edb9477a7b5b1eb000e6380\dictionary.c.obj
+[58/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\pal_zlib.c.obj
+[59/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\994510935e0e129d609e60336ba24faa\dictionary_hash.c.obj
+[60/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\994510935e0e129d609e60336ba24faa\command.c.obj
+[61/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\994510935e0e129d609e60336ba24faa\block_splitter.c.obj
+[62/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\994510935e0e129d609e60336ba24faa\bit_cost.c.obj
+[63/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\994510935e0e129d609e60336ba24faa\cluster.c.obj
+[64/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\994510935e0e129d609e60336ba24faa\compound_dictionary.c.obj
+[65/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\994510935e0e129d609e60336ba24faa\compress_fragment_two_pass.c.obj
+FAILED: [code=1] libs-native/System.IO.Compression.Native/CMakeFiles/System.IO.Compression.Native.Aot.dir/994510935e0e129d609e60336ba24faa/compress_fragment_two_pass.c.obj
+C:\PROGRA~1\MICROS~1\18\COMMUN~1\VC\Tools\MSVC\1452~1.370\bin\Hostx64\x64\cl.exe  /nologo -DHOST_64BIT -DHOST_AMD64 -DHOST_WINDOWS -DNDEBUG -DPALEXPORT=EXTERN_C -DTARGET_64BIT -DTARGET_AMD64 -DTARGET_GUIDEXOS -DURTBLDENV_FRIENDLY=Retail -D_FILE_OFFSET_BITS=64 -D_TIME_BITS=64 -IC:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\obj\coreclr\guidexos.x64.Release\libs-native\System.IO.Compression.Native -IC:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\native\libs\System.IO.Compression.Native -IC:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\native\external\brotli\include -IC:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\native -IC:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\native\inc -IC:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\obj\coreclr\guidexos.x64.Release\_deps\fetchzlibng-build -IC:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\native\external\zlib-ng /DWIN32 /D_WINDOWS /O2 /Ob2 /DNDEBUG -std:c11 -MT /Ox /nologo /W4 /WX /Oi /Oy- /Gm- /Zp8 /Gy /GS /fp:precise /FC /MP /Zm200 /Zc:strictStrings /Zc:wchar_t /Zc:inline /Zc:forScope /wd4065 /wd4100 /wd4127 /wd4131 /wd4189 /wd4200 /wd4201 /wd4206 /wd4239 /wd4245 /wd4291 /wd4310 /wd4324 /wd4366 /wd4456 /wd4457 /wd4458 /wd4459 /wd4463 /wd4505 /wd4702 /wd4706 /wd4733 /wd4815 /wd4838 /wd4918 /wd4960 /wd4961 /wd5105 /wd5205 /we4007 /we4013 /we4102 /we4551 /we4640 /we4806 /we4055 /we4146 /we4242 /we4244 /we4267 /we4302 /we4308 /we4509 /we4510 /we4532 /we4533 /we4610 /we4611 /we4700 /we4701 /we4703 /we4789 /we4995 /we4996 /w34092 /w34121 /w34125 /w34130 /w34132 /w34212 /w34530 /w35038 /w44177 /Zi /ZH:SHA_256 /source-charset:utf-8 /guard:ehcont /showIncludes /Folibs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\994510935e0e129d609e60336ba24faa\compress_fragment_two_pass.c.obj /Fdlibs-native\System.IO.Compression.Native\System.IO.Compression.Native.Aot.pdb /FS -c C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\native\external\brotli\enc\compress_fragment_two_pass.c
+C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\src\native\external\brotli\enc\compress_fragment_two_pass.c : fatal error C1083: Cannot open compiler generated file: '': Invalid argument
+[66/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\994510935e0e129d609e60336ba24faa\backward_references_hq.c.obj
+[67/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\994510935e0e129d609e60336ba24faa\brotli_bit_stream.c.obj
+[68/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\994510935e0e129d609e60336ba24faa\encoder_dict.c.obj
+[69/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\994510935e0e129d609e60336ba24faa\entropy_encode.c.obj
+[70/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\547ad704690be6959c4baee4df7928e9\dec\decode.c.obj
+[71/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\994510935e0e129d609e60336ba24faa\fast_log.c.obj
+[72/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\994510935e0e129d609e60336ba24faa\literal_cost.c.obj
+[73/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\547ad704690be6959c4baee4df7928e9\enc\memory.c.obj
+[74/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\994510935e0e129d609e60336ba24faa\compress_fragment.c.obj
+[75/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\994510935e0e129d609e60336ba24faa\histogram.c.obj
+[76/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\994510935e0e129d609e60336ba24faa\metablock.c.obj
+[77/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\547ad704690be6959c4baee4df7928e9\enc\encode.c.obj
+[78/267] Building C object libs-native\System.IO.Compression.Native\CMakeFiles\System.IO.Compression.Native.Aot.dir\994510935e0e129d609e60336ba24faa\backward_references.c.obj
+ninja: build stopped: subcommand failed.
+BUILD: Error: native component build failed. Refer to the build log files for details.
+    "C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\log\Release\CoreCLR_guidexos__x64__Release__x64.log"
+    "C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\log\Release\CoreCLR_guidexos__x64__Release__x64.wrn"
+    "C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\log\Release\CoreCLR_guidexos__x64__Release__x64.err"

@@ -1,0 +1,62 @@
+{
+  "ilcExit": 0,
+  "ilc": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\ilc-retry\\ilc\\ilc-published\\ilc.exe",
+  "ilcSha256": "6440FFC241AD0ABFBB5855616F779DBB081911D3F44CB59FBA972A96978BB740",
+  "runtimeLibrary": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+  "runtimeSha256": "4DBEA489B4A0A63C11A7B0F20F9BD22578B8C978D7D081EB7CECC03E5999C2CE",
+  "managedInputs": {
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-user-managed-proof\\obj\\Release\\net9.0\\guidexos-x64\\guideXOS.UserManagedProof.dll": "F7EFA3E68F0D6430317D58679BD7A78D8D2EC97AAD41B096554188AA45E1928E",
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-user-managed-proof\\packages-cache\\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\\9.0.0\\sdk\\System.Private.CoreLib.dll": "BAD35E3A8C882A49EEC31AC2A3E544DFBA1042C9990913B2842BBEE0E121BF0D",
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-user-managed-proof\\packages-cache\\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\\9.0.0\\sdk\\System.Private.DisabledReflection.dll": "F29B852E84EC4EF4B5F0AD7B0A3ED3D0ED1176B01F353E8870C1A70747B50F2F",
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-user-managed-proof\\packages-cache\\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\\9.0.0\\sdk\\System.Private.StackTraceMetadata.dll": "6C04AC18106A2971BEE95783882F8A4B3B0E7ADE8CE5CD8841DF6F2572529AFB",
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-user-managed-proof\\packages-cache\\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\\9.0.0\\sdk\\System.Private.TypeLoader.dll": "238EB0871F26427B2D33845ABE8AF5FE265CC33CFAEC8A517D3FFA22FD25EFE5",
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-user-managed-proof\\packages-cache\\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\\9.0.0\\framework\\System.Runtime.dll": "2FF1309149BBC5F1E68200A9E3D14CD9F10E346E501FCD8DF6AC9956DEA339F1",
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-user-managed-proof\\packages-cache\\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\\9.0.0\\framework\\System.Runtime.Extensions.dll": "8A244088BCEB2DFBA3108FBCC13E596C1410869CD90231BC879955A5AC826B1B",
+    "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-user-managed-proof\\packages-cache\\runtime.guidexos-x64.microsoft.dotnet.ilcompiler\\9.0.0\\framework\\System.Runtime.InteropServices.dll": "B66A9FBC91E7C3EC1499A2517163A8A3A7E9EB353B148EC582C2A97FD09F6916"
+  },
+  "assets": {
+    "bootstrapper.obj": {
+      "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-pack\\sdk\\bootstrapper.obj",
+      "sha256": "13B7AEE4FF40EEB65EA67177284C9168A310FA692CA938887FB99AA5513C37EA"
+    },
+    "Runtime.VxsortDisabled.lib": {
+      "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-pack\\sdk\\Runtime.VxsortDisabled.lib",
+      "sha256": "CC40F77C51BF827D4D4165239C23038E1475146FDA9786F0BC5320ABBB03642E"
+    },
+    "standalonegc-disabled.lib": {
+      "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-pack\\sdk\\standalonegc-disabled.lib",
+      "sha256": "9E95D5CCA630ECCA68BE2578F3C85F7433FD7FCD0C3313AF9A5AC63C7024E6F0"
+    },
+    "zlibstatic.lib": {
+      "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-pack\\sdk\\zlibstatic.lib",
+      "sha256": "F74C65E172EA1A66F90E0DC54C05FB3012C594A84E1512500D59290DB23CEF85"
+    },
+    "guidexos_nativeaot_pal_contract.obj": {
+      "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-pack\\sdk\\guidexos_nativeaot_pal_contract.obj",
+      "sha256": "BC6FD2831A56A03B54E718CFAA30CDCDE2A1721497EF9F69973E9FD10B466BFD"
+    },
+    "guidexos_link_shim.obj": {
+      "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-pack\\sdk\\guidexos_link_shim.obj",
+      "sha256": "D99EDFF1BE7F54B63CDBEA2F88107C494D799EEF17209152C77F7354B4BAA2AF"
+    }
+  },
+  "links": [
+    {
+      "variant": "fixed",
+      "exit": 1120,
+      "unresolved": [
+        "RhRegisterOSModule"
+      ],
+      "imageSha256": null
+    },
+    {
+      "variant": "relocatable",
+      "exit": 1120,
+      "unresolved": [
+        "RhRegisterOSModule"
+      ],
+      "imageSha256": null
+    }
+  ],
+  "objectSha256": "E9A9FA3183A8EA2209964C3491D76C2327B93B1EEF7EACEA0FCB46667DA9363E"
+}

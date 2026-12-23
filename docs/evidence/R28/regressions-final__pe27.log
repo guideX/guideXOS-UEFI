@@ -1,0 +1,4 @@
+pe_registration_r27_tests.cpp
+PASS mapped_pe=1 callback_bounds=1 permissions=1 directory=1 overlap=1 truncation=1
+pe_registration_r27_tests.cpp
+PASS mapped_pe=1 callback_bounds=1 permissions=1 directory=1 overlap=1 truncation=1

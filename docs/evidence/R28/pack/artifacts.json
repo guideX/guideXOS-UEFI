@@ -1,0 +1,82 @@
+[
+  {
+    "path": "runtime-pack/pack-r28.json",
+    "bytes": 4317,
+    "sha256": "C2307110901198515E1D0CA9E3596C3BAE2F2279A8D4E80EDD97D820FDAFDAB0"
+  },
+  {
+    "path": "pack-build-identities.json",
+    "bytes": 4862,
+    "sha256": "DC734190C3CB7777D0D91E8F202B6F2D5ED15597BDB82782FB901CD88435B523"
+  },
+  {
+    "path": "pack-link-ordinary/link-results.json",
+    "bytes": 4757,
+    "sha256": "D07D518AF6A8C0DF9B14C299691B7ABD30C8EAC98C8BA5F6BF4D825809A2E8C4"
+  },
+  {
+    "path": "pack-link-ordinary/fixed.log",
+    "bytes": 272,
+    "sha256": "5A1D3B25FF47F24809355FBC08A3E95EC280F452FC4FC9CD3875D118D49989DB"
+  },
+  {
+    "path": "pack-link-ordinary/relocatable.log",
+    "bytes": 278,
+    "sha256": "F2EE5CD14B730220780542327B873D668B04A8CB88E924E20A0AA9480E0AA9D7"
+  },
+  {
+    "path": "pack-link-ordinary/fixed.rsp",
+    "bytes": 1678,
+    "sha256": "F14B7447331E8CA0AEFC9A670539274E7EF793CB66FC559BA86031333ED06B45"
+  },
+  {
+    "path": "pack-link-ordinary/relocatable.rsp",
+    "bytes": 1707,
+    "sha256": "A7244E04EC8AD7254E25AF6A005D38C30E0CB7CDA8076B75E35C38A5DDE17EC3"
+  },
+  {
+    "path": "pack-link-ordinary/target-proof.ilc.rsp",
+    "bytes": 6068,
+    "sha256": "7F60849DAA277452C32DD6C4D6B356F1E43940F388AF0F393C87279F69A5298C"
+  },
+  {
+    "path": "pack-link-ordinary/ilc.log",
+    "bytes": 0,
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  },
+  {
+    "path": "pack-link-coff/link-results.json",
+    "bytes": 5091,
+    "sha256": "52E83C1F383732BF2981B745F9261E8FAABAFF333176C3661AEAA9549D45C58E"
+  },
+  {
+    "path": "pack-link-coff/fixed.log",
+    "bytes": 640,
+    "sha256": "8DBB104F00F190CDB8AE33837D4577FC7F542E108263FA7E6FAB27B6F2EABF10"
+  },
+  {
+    "path": "pack-link-coff/relocatable.log",
+    "bytes": 646,
+    "sha256": "E2545935EAE5510748D53FDEC88FFEE671761CB298B0C81D292CA813B0996679"
+  },
+  {
+    "path": "pack-link-coff/fixed.rsp",
+    "bytes": 1797,
+    "sha256": "4D2704834AFA1DC0B975CE5A0C8BFDFC039966305B41A8454B154C75D3AB7751"
+  },
+  {
+    "path": "pack-link-coff/relocatable.rsp",
+    "bytes": 1826,
+    "sha256": "3860060A20C471976F624F2EC1C7E8E9402FFDD10AFD5C575376D4A0F0A4A9A2"
+  },
+  {
+    "path": "pack-link-coff/target-proof.ilc.rsp",
+    "bytes": 6056,
+    "sha256": "E0811C09DAA17177AD1BBC1199D29B0CB911F52D0955C2052629DC83A501A1D0"
+  },
+  {
+    "path": "pack-link-coff/ilc.log",
+    "bytes": 0,
+    "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+  }
+]

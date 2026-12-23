@@ -1,0 +1,22 @@
+[Final 200 lines of original log]
+
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  ILCompiler.DependencyAnalysisFramework -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\ILCompiler.DependencyAnalysisFramework\x64\Release\ILCompiler.DependencyAnalysisFramework.dll
+  ILLink.RoslynAnalyzer -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\ILLink.RoslynAnalyzer\Release\netstandard2.0\ILLink.RoslynAnalyzer.dll
+  ILLink.CodeFixProvider -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\ILLink.CodeFixProvider\Release\netstandard2.0\ILLink.CodeFixProvider.dll
+  Mono.Linker -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\Mono.Linker\ref\Release\net9.0\illink.dll
+  Mono.Linker -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\Mono.Linker\Release\net9.0\illink.dll
+  ILLink.Tasks -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\ILLink.Tasks\Release\net9.0\ILLink.Tasks.dll
+  ILCompiler.TypeSystem -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\ILCompiler.TypeSystem\x64\Release\ILCompiler.TypeSystem.dll
+  ILCompiler.MetadataTransform -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\ILCompiler.MetadataTransform\x64\Release\ILCompiler.MetadataTransform.dll
+  ILCompiler.Compiler -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\ILCompiler.Compiler\x64\Release\ILCompiler.Compiler.dll
+  ILCompiler.RyuJit -> C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source\artifacts\bin\ILCompiler.RyuJit\x64\Release\ILCompiler.RyuJit.dll
+  ILCompiler -> C:\Users\guideX\.codex\worktrees\build-infra-r28\guideXOSUEFI_BUILD_INFRA_R28\out\r28\ilc-retry\ilc\ilc\ilc.dll
+  ILCompiler -> C:\Users\guideX\.codex\worktrees\build-infra-r28\guideXOSUEFI_BUILD_INFRA_R28\out\r28\ilc-retry\ilc\ilc-published\
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:01:05.03

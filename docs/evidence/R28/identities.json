@@ -1,0 +1,51 @@
+{
+  "baselineCommit": "753c3c858e3a956598a762ff3e1aab425ba73ffe",
+  "runtimeCommit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "originalRuntimeCommit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "originalRuntimeStatusEntries": 53,
+  "originalRuntimeStatusSha256": "536F12AB7BC60196633F468C03235AA59E6B873B334E1F07234B6B53AE9D0537",
+  "matchesR27RecordedStatus": true,
+  "preservedCheckouts": {
+    "main": {
+      "path": "D:\\dev\\guideXOSUEFI",
+      "commit": "4b899bf080ac64e8698459524c79aef53e5a293c",
+      "statusEntries": 2,
+      "statusSha256": "EB61D6D2EF8A938AE244846B7FE73B5230A806D7DF0A6641FF6947E52E4EA4F5"
+    },
+    "MODERN_INPUT": {
+      "path": "D:\\dev\\guideXOSUEFI_MODERN_INPUT",
+      "commit": "f41a59f3ee3f84d361cd25910398579ab91463d7",
+      "statusEntries": 0,
+      "statusSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "APP_MODEL": {
+      "path": "D:\\dev\\guideXOSUEFI_APP_MODEL",
+      "commit": "a2d3626da8cd16c8f892394986ffce2d77bb2ba9",
+      "statusEntries": 6,
+      "statusSha256": "E1C56642B4AA3C82C2E02D29808FBE1AAFE2B72552A7260AB8A0499D56E9D057"
+    },
+    "BUILD_INFRA": {
+      "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA",
+      "commit": "6c3e8e5645787f30f015dbbc111289d41f067147",
+      "statusEntries": 0,
+      "statusSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    "R27": {
+      "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r27\\guideXOSUEFI_BUILD_INFRA_R27",
+      "commit": "753c3c858e3a956598a762ff3e1aab425ba73ffe",
+      "statusEntries": 0,
+      "statusSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    }
+  },
+  "sourceSha256": {
+    "src/coreclr/nativeaot/Bootstrap/main.cpp": "0148E453929A19B85AB2B5777F1A3B452DEAF8E0251C5455AFCF85765A53F21B",
+    "src/coreclr/nativeaot/Runtime/windows/CoffNativeCodeManager.cpp": "867ABAFD8430253358C4792DD6D53523D984F878260C38676C69F99EA04836E5",
+    "src/coreclr/nativeaot/Runtime/windows/CoffNativeCodeManager.h": "908A6C8F1E0C1461BDFEB77481FE10A22409C4503DFAF58C4445A8642733F5AE",
+    "src/coreclr/nativeaot/Runtime/RuntimeInstance.cpp": "F44337587B17FFC0850CA753AE0909AF6218D368651AB2075E1C5C0EA83B35CC",
+    "src/coreclr/nativeaot/Runtime/RuntimeInstance.h": "1C5ECF8EEAC2784AD1F528908476490F8D76B8CE24E21AD645262161A0D1CCDA",
+    "src/coreclr/nativeaot/Runtime/guidexos/owned_registration_r28.h": "0595969CB160A78AA64B458F7EB5F8F241E8159E963ADE1E876991F919867ABE",
+    "src/coreclr/nativeaot/Runtime/guidexos/code_registration_r25.h": "1DF5C248240B93071FC49A791EFA260A1CAB523DBEF0B319507D7C05EF9CDD14",
+    "src/coreclr/nativeaot/Runtime/guidexos/bounded_gc_bits_r27.h": "30BA918213F0BF41AC1F39DC59A22F4244A57B6E33FB165EE27CA36158B8D0B9"
+  },
+  "note": "Log copies are normalized; build logs retain their final 200 lines. Hashes below cover original files."
+}

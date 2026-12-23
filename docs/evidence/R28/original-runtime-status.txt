@@ -1,0 +1,53 @@
+M Directory.Build.props
+ M eng/build.ps1
+ M eng/native/configurecompiler.cmake
+ M eng/native/configureplatform.cmake
+ M src/coreclr/CMakeLists.txt
+ M src/coreclr/clrdefinitions.cmake
+ M src/coreclr/gc/env/gcenv.base.h
+ M src/coreclr/gc/env/gcenv.structs.h
+ M src/coreclr/inc/daccess.h
+ M src/coreclr/nativeaot/CMakeLists.txt
+ M src/coreclr/nativeaot/Directory.Build.props
+ M src/coreclr/nativeaot/Runtime/CMakeLists.txt
+ M src/coreclr/nativeaot/Runtime/Full/CMakeLists.txt
+ M src/coreclr/nativeaot/Runtime/PalRedhawk.h
+ M src/coreclr/nativeaot/Runtime/gcenv.h
+ M src/coreclr/nativeaot/Runtime/regdisplay.h
+ M src/coreclr/nativeaot/Runtime/startup.cpp
+ M src/coreclr/tools/Common/CommandLineHelpers.cs
+ M src/coreclr/tools/Common/Compiler/DependencyAnalysis/Target_X64/TargetRegisterMap.cs
+ M src/coreclr/tools/Common/JitInterface/CorInfoImpl.cs
+ M src/coreclr/tools/Common/JitInterface/JitConfigProvider.cs
+ M src/coreclr/tools/Common/TypeSystem/Common/TargetDetails.cs
+ M src/coreclr/tools/Common/TypeSystem/Interop/UnmanagedCallingConventions.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/DictionaryLayoutNode.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/EETypeNode.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/ExternalReferencesTableNode.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/FatFunctionPointerNode.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/GCStaticEETypeNode.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/GCStaticsPreInitDataNode.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/GenericCompositionNode.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/GenericVarianceNode.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/InterfaceDispatchMapNode.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/MethodExceptionHandlingInfoNode.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/ModulesSectionNode.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/NativeLayoutSignatureNode.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/ReadyToRunHeaderNode.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/RuntimeFieldHandleNode.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/RuntimeMethodHandleNode.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/SealedVTableNode.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/TypeThreadStaticIndexNode.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/DependencyAnalysis/UnboxingStubNode.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/ExportsFileWriter.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/ObjectWriter/ObjectWriter.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/RuntimeConfigurationRootProvider.cs
+ M src/coreclr/tools/aot/ILCompiler.Compiler/Compiler/UserDefinedTypeDescriptor.cs
+ M src/coreclr/tools/aot/ILCompiler.RyuJit/Compiler/RyuJitCompilationBuilder.cs
+ M src/coreclr/tools/aot/ILCompiler.RyuJit/JitInterface/CorInfoImpl.RyuJit.cs
+ M src/coreclr/tools/aot/ILCompiler/ILCompilerRootCommand.cs
+ M src/coreclr/tools/aot/ILCompiler/Program.cs
+ M src/native/libs/CMakeLists.txt
+?? src/coreclr/gc/env/gcenv.guidexos.inl
+?? src/coreclr/gc/guidexos/
+?? src/coreclr/nativeaot/Runtime/guidexos/
