@@ -533,13 +533,10 @@ namespace guideXOS.FS {
 
         private void ReadCluster(uint cluster, byte[] dest, int destOffset) {
             uint firstSec = FirstSectorOfCluster(cluster);
-            for (int i = 0; i < _secPerClus; i++) {
-                var sec = ReadSectorsCached(firstSec + (uint)i, 1);
-                fixed (byte* pSec = sec)
-                fixed (byte* pDest = dest) {
-                    Native.Movsb(pDest + destOffset + i * _bytesPerSec, pSec, (ulong)_bytesPerSec);
-                }
-            }
+            if (disk == null || _stickyIoResult != DiskIoResult.Success) return;
+            fixed (byte* pDest = dest)
+                _stickyIoResult = disk.ReadBlocks(firstSec, _secPerClus, pDest + destOffset,
+                    (ulong)_secPerClus * _bytesPerSec);
         }
 
         private bool ZeroCluster(uint cluster) {
@@ -569,37 +566,54 @@ namespace guideXOS.FS {
                 return FatOperationResult.InvalidRange;
 
             var buf = new byte[(int)bufferBytes];
-            var visited = new List<uint>();
+            // A bitmap keeps verification of large boot files linear. Bound its
+            // allocation for unusually large volumes and retain the list fallback.
+            ulong bitmapBytes = ((ulong)lastValidCluster >> 3) + 1;
+            byte[] visitedBits = bitmapBytes <= 16UL * 1024 * 1024
+                ? new byte[(int)bitmapBytes] : null;
+            var visited = visitedBits == null ? new List<uint>() : null;
             uint cluster = startCluster;
-            int offset = 0;
+            int offset = 0, run = 0;
+            uint runStart = startCluster;
             for (ulong i = 0; i < requiredClusters; i++) {
-                bool repeated = false;
-                for (int visitedIndex = 0; visitedIndex < visited.Count; visitedIndex++) {
-                    if (visited[visitedIndex] == cluster) {
-                        repeated = true;
-                        break;
-                    }
-                }
-                if (cluster < 2 || cluster > lastValidCluster || repeated)
+                if (cluster < 2 || cluster > lastValidCluster)
                     return FatOperationResult.InvalidRange;
-                visited.Add(cluster);
+                if (visitedBits != null) {
+                    int index = (int)(cluster >> 3);
+                    byte mask = (byte)(1 << (int)(cluster & 7));
+                    if ((visitedBits[index] & mask) != 0) return FatOperationResult.InvalidRange;
+                    visitedBits[index] |= mask;
+                } else {
+                    for (int j=0; j<visited.Count; j++)
+                        if (visited[j] == cluster) return FatOperationResult.InvalidRange;
+                    visited.Add(cluster);
+                }
 
-                ReadCluster(cluster, buf, offset);
-                if (_stickyIoResult != DiskIoResult.Success)
-                    return CurrentIoFailure(false);
-                offset += (int)clusterBytes;
-
+                if (run == 0) runStart=cluster;
+                run++;
+                uint next=0;
                 if (i + 1UL < requiredClusters) {
-                    uint next = ReadFatEntry(cluster);
+                    next = ReadFatEntry(cluster);
                     if (_stickyIoResult != DiskIoResult.Success)
                         return CurrentIoFailure(false);
                     if (next < 2 || next > lastValidCluster || IsEOC(next))
                         return FatOperationResult.InvalidRange;
-                    cluster = next;
                 }
+                if (next != cluster+1U || (uint)(run+1)*_secPerClus > 128U) {
+                    uint sectors=(uint)run*_secPerClus;
+                    ulong bytes=(ulong)run*clusterBytes;
+                    fixed (byte* p=buf)
+                        _stickyIoResult=disk.ReadBlocks(FirstSectorOfCluster(runStart),sectors,
+                            p+offset,bytes);
+                    if (_stickyIoResult != DiskIoResult.Success) return CurrentIoFailure(false);
+                    offset+=(int)bytes;
+                    run=0;
+                }
+                cluster=next;
             }
 
             if ((uint)buf.Length == fileSize) {
+                if (visitedBits != null) visitedBits.Dispose();
                 content = buf;
                 return FatOperationResult.Success;
             }
@@ -608,6 +622,8 @@ namespace guideXOS.FS {
             fixed (byte* pDst = content) {
                 Native.Movsb(pDst, pSrc, fileSize);
             }
+            buf.Dispose();
+            if (visitedBits != null) visitedBits.Dispose();
             return FatOperationResult.Success;
         }
 
@@ -930,24 +946,54 @@ namespace guideXOS.FS {
         }
 
         private List<uint> AllocateClustersForSize(uint size) {
-            List<uint> chain = new List<uint>();
-            if (size == 0) return chain;
-            int clustersNeeded = AlignUp((int)size, _secPerClus * _bytesPerSec) / (_secPerClus * _bytesPerSec);
-            uint prev = 0; uint search = 2;
-            for (int i = 0; i < clustersNeeded; i++) {
-                uint c = NextFreeCluster(search); 
-                if (c == 0) {
-                    // Out of space - free what we allocated and return empty chain
-                    if (chain.Count > 0) {
-                        FreeClusterChain(chain[0]);
-                    }
-                    return new List<uint>();
-                }
-                // mark allocated
-                if (!WriteFatEntry(c, EOC())) return new List<uint>();
-                if (prev != 0 && !WriteFatEntry(prev, c)) return new List<uint>();
+            if (size == 0) return new List<uint>(0);
+            ulong clusterBytes = (ulong)_secPerClus * _bytesPerSec;
+            if (clusterBytes == 0) return new List<uint>(0);
+            ulong needed = ((ulong)size + clusterBytes - 1) / clusterBytes;
+            if (needed > _clusterCount || needed > int.MaxValue) return new List<uint>(0);
+            // The kernel's List has fixed capacity. Reserve the complete chain.
+            List<uint> chain = new List<uint>((int)needed);
+            uint search = 2;
+            for (int i = 0; i < (int)needed; i++) {
+                if (search > _clusterCount + 1U) return new List<uint>(0);
+                uint c = NextFreeCluster(search);
+                if (c == 0 || c < search) return new List<uint>(0);
                 chain.Add(c);
-                prev = c; search = c + 1;
+                search = c + 1;
+            }
+            if (_type == FatType.FAT12) {
+                for (int i=0; i<chain.Count; i++)
+                    if (!WriteFatEntry(chain[i], i+1 < chain.Count ? chain[i+1] : EOC()))
+                        return new List<uint>(0);
+                return chain;
+            }
+            // Update each FAT sector once per copy. Large boot files otherwise
+            // require multiple device writes for every cluster.
+            int entryBytes = _type == FatType.FAT16 ? 2 : 4;
+            for (int copy=0; copy<_numFATs; copy++) {
+                uint sector = 0xFFFFFFFF;
+                byte[] data = null;
+                for (int i=0; i<chain.Count; i++) {
+                    uint offset = chain[i] * (uint)entryBytes;
+                    uint current = (uint)(_fatStart + copy * _FATSz) + offset / _bytesPerSec;
+                    if (current != sector) {
+                        if (data != null && WriteSector(sector,data) != DiskIoResult.Success)
+                            return new List<uint>(0);
+                        sector = current;
+                        data = ReadSectorsCached(sector,1);
+                        if (_stickyIoResult != DiskIoResult.Success) return new List<uint>(0);
+                    }
+                    int at = (int)(offset % _bytesPerSec);
+                    uint value = i+1 < chain.Count ? chain[i+1] : EOC();
+                    data[at]=(byte)value;
+                    data[at+1]=(byte)(value >> 8);
+                    if (entryBytes == 4) {
+                        data[at+2]=(byte)(value >> 16);
+                        data[at+3]=(byte)((data[at+3] & 0xF0) | ((value >> 24) & 0x0F));
+                    }
+                }
+                if (data != null && WriteSector(sector,data) != DiskIoResult.Success)
+                    return new List<uint>(0);
             }
             return chain;
         }
@@ -968,29 +1014,34 @@ namespace guideXOS.FS {
         }
 
         private bool WriteDataToChain(List<uint> chain, byte[] content) {
-            int clusterBytes = _secPerClus * _bytesPerSec; int offset = 0; var scratch = new byte[clusterBytes];
-            for (int i = 0; i < chain.Count; i++) {
-                // prepare buffer
-                int remaining = content.Length - offset; if (remaining < 0) remaining = 0; int toCopy = remaining > clusterBytes ? clusterBytes : remaining;
-                // zero scratch
-                for (int k = 0; k < clusterBytes; k++) scratch[k] = 0;
-                if (toCopy > 0) {
-                    fixed (byte* pSrc = content)
-                    fixed (byte* pDst = scratch) {
-                        Native.Movsb(pDst, pSrc + offset, (ulong)toCopy);
+            int clusterBytes = _secPerClus * _bytesPerSec, offset = 0;
+            for (int i=0; i<chain.Count && offset<content.Length;) {
+                int run=1, max=128 / _secPerClus;
+                while (run<max && i+run<chain.Count && chain[i+run]==chain[i]+(uint)run) run++;
+                int full=(content.Length-offset)/clusterBytes;
+                if (full > 0 && run > full) run=full;
+                if (full == 0) run=1;
+                int bytes=run*clusterBytes;
+                uint first=FirstSectorOfCluster(chain[i]);
+                if (bytes <= content.Length-offset) {
+                    fixed (byte* p=content)
+                        _stickyIoResult=disk.WriteBlocks(first,(uint)(run*_secPerClus),p+offset,(ulong)bytes);
+                } else {
+                    // The final cluster is padded without reading beyond the file.
+                    byte[] tail=new byte[clusterBytes];
+                    fixed (byte* src=content) fixed (byte* dst=tail) {
+                        Native.Movsb(dst,src+offset,(ulong)(content.Length-offset));
+                        _stickyIoResult=disk.WriteBlocks(first,_secPerClus,dst,(ulong)clusterBytes);
                     }
+                    tail.Dispose();
+                    bytes=content.Length-offset;
                 }
-                // write sectors
-                uint firstSec = FirstSectorOfCluster(chain[i]);
-                for (int s = 0; s < _secPerClus; s++) {
-                    var slice = new byte[_bytesPerSec];
-                    for (int b = 0; b < _bytesPerSec; b++) slice[b] = scratch[s * _bytesPerSec + b];
-                    if (WriteSector(firstSec + (uint)s, slice) != DiskIoResult.Success) return false;
-                }
-                offset += toCopy;
-                if (offset >= content.Length) break;
+                if (_stickyIoResult != DiskIoResult.Success) return false;
+                for (int s=0; s<run*_secPerClus; s++) InvalidateSector(first+(uint)s);
+                offset+=bytes;
+                i+=run;
             }
-            return true;
+            return offset==content.Length;
         }
 
         private bool WriteDirEntry(EntryLoc slot, string shortName, uint firstCluster, uint fileSize, byte attr) {
@@ -1551,14 +1602,17 @@ namespace guideXOS.FS {
         public override void Format() { TryFormat(); }
 
         /// <summary>Formats this disk and reports each sector-write and final-flush result.</summary>
-        public override FatOperationResult TryFormat() {
+        public override FatOperationResult TryFormat() => TryFormat(false);
+
+        /// <summary>Formats an EFI system volume as FAT32 when requested.</summary>
+        internal FatOperationResult TryFormat(bool efiSystem) {
             Disk target = disk;
             _stickyIoResult = DiskIoResult.Success;
             _pendingMutationResult = FatOperationResult.Success;
             _mounted = false;
             MountResult = DiskIoResult.MediaUnavailable;
             if (target == null) return FinishMutation(FatOperationResult.NotMounted);
-            if (target.BlockSize != SectorSize || target.BlockCount < 4096UL ||
+            if (target.BlockSize != SectorSize || target.BlockCount < (efiSystem ? 70000UL : 32768UL) ||
                 target.BlockCount > 0xFFFFFFFFUL)
                 return FinishMutation(FatOperationResult.Unsupported);
             if ((target.Capabilities & DiskCapabilities.Writable) == 0)
@@ -1571,9 +1625,10 @@ namespace guideXOS.FS {
             ulong totalSectors = target.BlockCount;
             
             // Choose FAT type based on size
-            bool useFAT32 = totalSectors > 65525 * 8; // > ~256MB
+            bool useFAT32 = efiSystem || totalSectors >= 600000UL;
             ushort bytesPerSec = 512;
-            byte secPerClus = 8; // 4KB clusters
+            byte secPerClus = efiSystem ? (byte)2 :
+                (totalSectors >= 520000UL && !useFAT32 ? (byte)16 : (byte)8);
             ushort rsvdSecCnt = (ushort)(useFAT32 ? 32 : 1);
             byte numFATs = 2;
             ushort rootEntCnt = (ushort)(useFAT32 ? 0 : 512);
@@ -1582,7 +1637,7 @@ namespace guideXOS.FS {
             // Calculate FAT size
             ulong tmpVal1 = totalSectors - (ulong)(rsvdSecCnt + rootDirSectors);
             ulong tmpVal2 = (ulong)((useFAT32 ? 128 : 256) * secPerClus) + numFATs;
-            ulong fatSize = (tmpVal1 + tmpVal2 - 1UL) / tmpVal2;
+            ulong fatSize = (tmpVal1 + 2UL + tmpVal2 - 1UL) / tmpVal2;
             if (fatSize == 0 || fatSize > 0xFFFFFFFFUL)
                 return FinishMutation(FatOperationResult.Unsupported);
             uint FATSz = (uint)fatSize;
@@ -1633,6 +1688,14 @@ namespace guideXOS.FS {
                     
                     string fstype = "FAT32   ";
                     for (int i = 0; i < 8; i++) bpb32->FilSysType[i] = (byte)(i < fstype.Length ? fstype[i] : ' ');
+                } else {
+                    p[0x24] = 0x80;
+                    p[0x26] = 0x29;
+                    *(uint*)(p + 0x27) = 0x12345678;
+                    string label = "GUIDEXOS   ";
+                    string type = "FAT16   ";
+                    for (int i=0; i<11; i++) p[0x2B+i] = (byte)label[i];
+                    for (int i=0; i<8; i++) p[0x36+i] = (byte)type[i];
                 }
                 
                 // Boot signature
@@ -1661,17 +1724,24 @@ namespace guideXOS.FS {
                 fsInfo[1] = (byte)'R';
                 fsInfo[2] = (byte)'a';
                 fsInfo[3] = (byte)'A';
-                fsInfo[484] = 0xFF; 
-                fsInfo[485] = 0xFF; 
-                fsInfo[486] = 0xFF; 
-                fsInfo[487] = 0xFF;
+                fsInfo[484] = 0x72;
+                fsInfo[485] = 0x72;
+                fsInfo[486] = 0x41;
+                fsInfo[487] = 0x61;
                 fsInfo[488] = 0xFF; 
                 fsInfo[489] = 0xFF; 
                 fsInfo[490] = 0xFF; 
                 fsInfo[491] = 0xFF;
+                fsInfo[492] = 0xFF;
+                fsInfo[493] = 0xFF;
+                fsInfo[494] = 0xFF;
+                fsInfo[495] = 0xFF;
                 fsInfo[510] = 0x55;
                 fsInfo[511] = 0xAA;
                 if (WriteSector(1, fsInfo) != DiskIoResult.Success)
+                    return FinishMutation(CurrentIoFailure(true));
+                if (WriteSector(6, bootSector) != DiskIoResult.Success ||
+                    WriteSector(7, fsInfo) != DiskIoResult.Success)
                     return FinishMutation(CurrentIoFailure(true));
             }
             

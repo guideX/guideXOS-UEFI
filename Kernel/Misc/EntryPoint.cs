@@ -684,6 +684,15 @@ namespace guideXOS.Misc {
 #endif
             }
 
+            // The RAMDISK remains available for resources until an independently
+            // identified installed root passes the writable-storage probe.
+            if (BootConsole.CurrentMode == guideXOS.BootMode.UEFI) {
+                try { guideXOS.OS.InstalledStorage.Initialize(bootInfo); }
+                catch { BootConsole.WriteLine("[BOOT] Installed root verification failed"); }
+                guideXOS.OS.SystemMode.DetectMode();
+                guideXOS.OS.Configuration.Initialize();
+            }
+
 #if UEFI_DIAGNOSTIC_STORAGE35Q
             if (BootConsole.CurrentMode == guideXOS.BootMode.UEFI) {
                 BootConsole.WriteLine(File.Instance != null &&

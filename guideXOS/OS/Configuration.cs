@@ -102,10 +102,15 @@ namespace guideXOS.OS {
         /// Load UI settings from config file
         /// </summary>
         private static void LoadUISettings() {
-            if (!File.Exists(ConfigFile)) return;
-            
             try {
-                byte[] data = File.ReadAllBytes(ConfigFile);
+                // FAT stores short names in uppercase. Resolve through the
+                // filesystem's case-insensitive lookup used by reads.
+                FatOperationResult result = File.TryReadAllBytes(ConfigFile, out byte[] data);
+                if (result == FatOperationResult.NotFound) return;
+                if (result != FatOperationResult.Success || data == null) {
+                    BootConsole.WriteLine("[CONFIG] UI settings read failed");
+                    return;
+                }
                 string content = GetStringFromBytes(data);
                 data.Dispose();
                 
@@ -259,7 +264,11 @@ namespace guideXOS.OS {
             }
             
             if (endIdx > startIdx) {
-                return content.Substring(startIdx, endIdx - startIdx);
+                char[] value = new char[endIdx - startIdx];
+                for (int i=0; i<value.Length; i++) value[i]=content[startIdx+i];
+                string result = new string(value);
+                value.Dispose();
+                return result;
             }
             
             return null;

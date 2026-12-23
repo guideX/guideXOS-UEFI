@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks><EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <ImplicitUsings>disable</ImplicitUsings><Nullable>disable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="FatStubs.cs" />
+    <Compile Include="../../Kernel/FS/FAT.cs" />
+    <Compile Include="../../Kernel/Misc/SHA256.cs" />
+    <Compile Include="../../Kernel/FS/Disk.cs" />
+    <Compile Include="../../Kernel/FS/PartitionDisk.cs" />
+    <Compile Include="../../Kernel/FS/Gpt.cs" />
+    <Compile Include="../../guideXOS/OS/InstallationPolicy.cs" />
+    <Compile Include="../../guideXOS/OS/InstallMarker.cs" />
+  </ItemGroup>
+</Project>

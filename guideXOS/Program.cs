@@ -846,7 +846,9 @@ unsafe class Program {
             ApplicationModelBootState.ResetForKernelBoot();
 
             BootConsole.WriteLine("[FS] Re-mounting filesystem for UEFI");
-            if (Ramdisk.RawBasePointer != null) {
+            if (File.Instance != null) {
+                BootConsole.WriteLine("[FS] retaining verified boot filesystem");
+            } else if (Ramdisk.RawBasePointer != null) {
                 try {
                     if (Disk.Instance == null) {
                         new Ramdisk((System.IntPtr)Ramdisk.RawBasePointer);

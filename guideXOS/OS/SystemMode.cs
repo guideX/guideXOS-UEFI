@@ -35,14 +35,11 @@ namespace guideXOS.OS {
         public static void DetectMode() {
             if (_detected) return;
             
-            // BootInfo currently carries no EFI boot-device identity, and the
-            // kernel mounts only the loader-provided ramdisk as File.Instance.
-            // Keep settings in LiveMode until both facts are represented and
-            // verified by the boot/storage path.
-            _isLiveMode = true;
-            _bootDevice = LiveBootDevice;
-            BootConsole.WriteLine(
-                "[BOOT] System Mode: LiveMode (installed root not verified)");
+            _isLiveMode = InstalledStorage.Root == null;
+            _bootDevice = _isLiveMode ? LiveBootDevice : InstalledStorage.RootDevice;
+            BootConsole.WriteLine(_isLiveMode
+                ? "[BOOT] System Mode: LiveMode (installed root not verified)"
+                : "[BOOT] System Mode: Installed (writable root verified)");
             _detected = true;
         }
     }

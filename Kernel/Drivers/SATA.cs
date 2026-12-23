@@ -232,6 +232,43 @@ namespace guideXOS.Kernel.Drivers {
             }
             public override bool IsAvailable => _ready && (_port->SataStatus & 0x0FU) == 0x03U;
 
+            /// <summary>Reissues IDENTIFY before an installer write to detect media replacement.</summary>
+            internal bool MatchesIdentity(string serial, string model, ulong blocks, uint blockSize) {
+                if (!IsAvailable || serial != Serial || model != Model ||
+                    blocks != BlockCount || blockSize != BlockSize) return false;
+                byte* identify = stackalloc byte[512];
+                for (int i = 0; i < 512; i++) identify[i] = 0;
+                if (ExecuteCommand(0xEC, 0, 1, false, identify, 512) != DiskIoResult.Success)
+                    return false;
+                ulong count = (ulong)ReadU16(identify, 100) |
+                    ((ulong)ReadU16(identify, 101) << 16) |
+                    ((ulong)ReadU16(identify, 102) << 32) |
+                    ((ulong)ReadU16(identify, 103) << 48);
+                ushort info = ReadU16(identify, 106);
+                uint size = 512;
+                if ((info & 0xC000) == 0x4000 && (info & (1U << 12)) != 0)
+                    size = ((uint)ReadU16(identify, 117) |
+                        ((uint)ReadU16(identify, 118) << 16)) * 2U;
+                return count == blocks && size == blockSize &&
+                    AtaStringEquals(identify, 10, 10, serial) &&
+                    AtaStringEquals(identify, 27, 20, model);
+            }
+
+            private static bool AtaStringEquals(byte* data, int firstWord, int words, string expected) {
+                int index = 0;
+                for (int word=0; word<words; word++) {
+                    int offset=(firstWord+word)*2;
+                    for (int j=1; j>=0; j--) {
+                        char c=(char)data[offset+j];
+                        if (c == '\0') continue;
+                        if (index < expected.Length) {
+                            if (c != expected[index++]) return false;
+                        } else if (c != ' ') return false;
+                    }
+                }
+                return index == expected.Length;
+            }
+
             internal SATADevice(PCIDevice pci, HBA* hba, HBAPort* port, int portIndex) {
                 _pci = pci;
                 _hba = hba;

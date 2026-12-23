@@ -24,6 +24,13 @@ namespace guideXOS.FS {
     }
 }
 
+namespace guideXOS.OS {
+    internal static class InstalledStorage {
+        public static object Root => null;
+        public static string RootDevice => "ramdisk";
+    }
+}
+
 internal static class Program {
     private static int _checks;
 

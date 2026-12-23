@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "task": "UEFI_INSTALLER2",
+  "baseline": "408899e0aa9c2c9b0c3ad0d028bc3d6019f87d55",
+  "initialHead": "408899e0aa9c2c9b0c3ad0d028bc3d6019f87d55",
+  "branch": "UEFI_INSTALLER",
+  "outcome": "NATIVE_UEFI_INSTALLATION_ACCEPTED",
+  "fontGateP": "PASS",
+  "qualificationScope": "QAC 2.0.0, Q35 AHCI, newly created 512 MiB file-backed QEMU disks",
+  "compiler": "MSVC 19.52.37032 (cl 14.52.37032.0)",
+  "sdk": "10.0.401",
+  "ilcompilerAdvisory": "NU1903 GHSA-p3jp-9v83-76w9, Microsoft.DotNet.ILCompiler 9.0.0",
+  "phase19ContractStatus": "CONTRACT_BUILT_SOURCE_RUNTIME_REQUIRED",
+  "managedArtifactAgreement": "41/41",
+  "build": "Authentic production build; final invocation reused staged managed proofs and the bootloader built earlier",
+  "reusedProofs": "Phases 34 and 35 source-matched, hash-verified R3 artifacts with fresh staging validation",
+  "guestReservations": [
+    {
+      "boot": "installer",
+      "id": "965c825505914a49a82807381df95292",
+      "exitCode": 0,
+      "released": true
+    },
+    {
+      "boot": "installed",
+      "id": "054038c7f8a84327add4752bda2a17d5",
+      "exitCode": 0,
+      "released": true
+    },
+    {
+      "boot": "restored",
+      "id": "1b3cb642f9624b18972ee1d162895e87",
+      "exitCode": 0,
+      "released": true
+    }
+  ],
+  "files": [
+    {
+      "path": "D:\\dev\\GXINSTALLER2BUILD\\ESP\\EFI\\BOOT\\BOOTX64.EFI",
+      "bytes": 56320,
+      "sha256": "cb4a845b1172462b675368634908619bd01fa082d4fced1b4215ca28dda97b48"
+    },
+    {
+      "path": "D:\\dev\\GXINSTALLER2BUILD\\ESP\\kernel.elf",
+      "bytes": 4792320,
+      "sha256": "792efc64f3c3d25c38a943bda7abe9574af3a594ff90cd5d989308c4c3752b4f"
+    },
+    {
+      "path": "D:\\dev\\GXINSTALLER2BUILD\\ESP\\ramdisk.img",
+      "bytes": 56293606,
+      "sha256": "ab83cc54ba7b6f551a289683b809aef2cea61262ad08bed227026db17b69727b"
+    },
+    {
+      "path": "D:\\dev\\GXINSTALLER2BUILD\\out\\h2c-managed-artifact-audit.csv",
+      "bytes": 32607,
+      "sha256": "8567873dd6ffe023b05112aa21cf35ebb415f0c1c12fc1915c6ad11fe96a273f"
+    },
+    {
+      "path": "D:\\dev\\GXINSTALLER2BUILD\\out\\dotnet\\phase19-runtime-pack\\toolchain-record.json",
+      "bytes": 2436,
+      "sha256": "73dee2af2c900fb3976dfbd5411eaccca48e90fd368eec501aa6c2a511cd7718"
+    },
+    {
+      "path": "D:\\dev\\GXINSTALLER2BUILD\\out\\dotnet\\phase23-runtime-pack\\guidexos-runtime-pack.manifest.json",
+      "bytes": 6012,
+      "sha256": "0238529382a0ccbf4989d925b5cc921ab2f0c64aacbbbf029a8319cdba10d4a5"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\production-build-final.log",
+      "bytes": 920438,
+      "sha256": "24f33268c1695618c972964a7a2f85f45c46cfa2e7faddbddd07361c23f0f0d1"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\production-build-final-qualified.log",
+      "bytes": 69357,
+      "sha256": "1f9286810647c48564292ef517ba4d5d5a171ab63443138c625d1140f679e71a"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\production-build-final-qualified-exit.txt",
+      "bytes": 3,
+      "sha256": "13bf7b3039c63bf5a50491fa3cfd8eb4e699d1ba1436315aef9cbe5711530354"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\phase19-production-audit.json",
+      "bytes": 14434,
+      "sha256": "27349c735cb9ae8be364112d34ce0c0f750859ff298761b572a8a9fa3ad55cc6"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\phase19-retry.log",
+      "bytes": 291,
+      "sha256": "4ef1d0910c38eecdaea0fc72607df35b1e9790bfd6242b85cde5944798fb8bb1"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\compiler-contract-retry.log",
+      "bytes": 126,
+      "sha256": "a5908a3e3f4946ec6618297a47a1860f61b762753638efe13aaf29d422f21da7"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\boot-sha256-test.log",
+      "bytes": 78,
+      "sha256": "f910239395ab02cfeb0ed65acab2e56fef6e218169118fcdc9054bb3d5835fad"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\final-native.log",
+      "bytes": 887,
+      "sha256": "257e10d9c973477fd22ed7887a3565f430337170aab7add144b1cd9103a3d3e8"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\final-systemmode.log",
+      "bytes": 45,
+      "sha256": "22f1f0e1203add95121259efda2717be3c48a458d34b7d75b724e6418a23b708"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\final-font.log",
+      "bytes": 988,
+      "sha256": "aa1192cc0ca209b68d053df0fc710a50482c385b097a5f62a92284bae3ebec41"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\final-desktop.log",
+      "bytes": 54,
+      "sha256": "9def533ecf088351b44ae7bd729826061d42260475fc51c912433f0c7d9ca1be"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\phase34-reused-proof.json",
+      "bytes": 6185,
+      "sha256": "df45a7322ab1f12bbf4ca12fe1cc86c3454f90cbe1c328d2ffe64e2ed4efef55"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\phase35-reused-proof.json",
+      "bytes": 11131,
+      "sha256": "95b803363655cfff5527a410f20dcb334a78647443336fdea4d8119c0c847798"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\qac-final-status.txt",
+      "bytes": 241,
+      "sha256": "1c80c9dca77950c76633bfb0654bf515ca8cff9a6191d3e0cbb6be71e66a743b"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\install-target.img",
+      "bytes": 536870912,
+      "sha256": "6cf7a9b632fd4939a8f6dcad2bbc436ddfcc3f375e9791919c0c1ffd3fbea25e"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\installer-media.img",
+      "bytes": 536870912,
+      "sha256": "688a783a01ac80a03d2b9833a3869698977162e62ec541d940f7432f8239b31d"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\target-inspection.json",
+      "bytes": 1083,
+      "sha256": "19b1355430c2e7ad0f9b3d107885ec305f410165acc7299971f90180d4056b29"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\installer-serial.log",
+      "bytes": 13643,
+      "sha256": "730a88b49cd4e154293a29ab7d5b59211ed122ef727cfaedde7dd266ff900284"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\installer-qac.log",
+      "bytes": 768,
+      "sha256": "6369a116d738981431090db59405f1cbaa93507654b8c6ce467cb314ed518579"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\installed-serial.log",
+      "bytes": 26975,
+      "sha256": "840097dec8aa6807fc0febe6e3506b403d93c5b957c69e1f36f3732f960ad292"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\installed-qac.log",
+      "bytes": 767,
+      "sha256": "dc471d7ca4ee15b6213a07ff1e20812fb59d3adcb1a318d400658bf681d51ec9"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\restored-serial.log",
+      "bytes": 25636,
+      "sha256": "517cb92ccfe27d3edc2f40cf5254e7e4182d2b44493fe3061482969da04d96ca"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\restored-qac.log",
+      "bytes": 767,
+      "sha256": "5924fb40b82db8234077edb93491c8354c739e3b75f1b96b7d578a28a22d7444"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\installer-ui.png",
+      "bytes": 801803,
+      "sha256": "3fb66eb13ca0949349162d307321893ca6d8ec40babbe968148bbc2623f40fe1"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\installer-confirm.png",
+      "bytes": 803124,
+      "sha256": "359fe6933510c6dcd6956ff49939ed478d5d0e49138aeb77d98f83988040fdf7"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\installer-result.png",
+      "bytes": 797229,
+      "sha256": "d343b179aec73152ff4d46b446e77a23ef67d9546e4b7b8d0122c8b5e0ef2bb8"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\installer-shutdown.png",
+      "bytes": 1098831,
+      "sha256": "06248478088c022c6f2f5656e10f3ff30dadaadbf94daef6d348d86ab3a894ce"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\installed-desktop.png",
+      "bytes": 1185291,
+      "sha256": "4f85b07f7cb227181a732b9d8ed287caf2977adda26f8dfe9b6cbf97dc33169a"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\font-options.png",
+      "bytes": 603330,
+      "sha256": "9fa0d20e3cf026493e04a7e121e8f58ee7c1ad22806186193d0a7f431330b8b6"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\font-truetype.png",
+      "bytes": 606005,
+      "sha256": "85fdaea338da665a2f9801b1d76c35cdf9577854c5175a09f1a568aa1892f402"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\font-save-menu.png",
+      "bytes": 1177152,
+      "sha256": "c1225ddb08ecfa8260be87f82d829361f2b3b4b587866129758b2f440917edcd"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\font-save-result.png",
+      "bytes": 1187742,
+      "sha256": "624b7ecc5ab493109b6bebb59de2ff79c81d7e04816602d95ae0884496272153"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\installed-shutdown.png",
+      "bytes": 1102832,
+      "sha256": "2950c99a5ebeccc4cc76622772bb155a1a80245f9b6c37a8b4515e00491389c7"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\font-restored-desktop.png",
+      "bytes": 1187475,
+      "sha256": "85a2317df12757ff040649b4d81393be2f739b07e37f4ddadfb4e73047a35529"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\font-restored-options.png",
+      "bytes": 605922,
+      "sha256": "d25199097b85e902d23da661fd23d047bd3430ec8fbda3a97298cbb368c551a3"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest\\restored-shutdown.png",
+      "bytes": 1102803,
+      "sha256": "7036a09cee84c0e566b5936ad40a5578bf8bd4ea26154bbeb79f20e5fab476f0"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest-attempt1\\installer-serial.log",
+      "bytes": 17494,
+      "sha256": "c6382b69f5efd2a162f7615840e624098790bee8d9da4f1996f146ddd42423fe"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER2_ARTIFACTS\\guest-attempt2\\restored-serial.log",
+      "bytes": 13820,
+      "sha256": "06437fcc90a4bd6a416af9baa872f0949196ddcbcb345e6249feabd8b236a35d"
+    }
+  ]
+}

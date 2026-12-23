@@ -132,17 +132,17 @@ namespace guideXOS.GUI {
         private static List<int> _customPosX = null;
         private static List<int> _customPosY = null;
         private static bool _uefiImageTileDrawReported;
-        private const int UefiDesktopIconCount = 4;
+        private const int UefiDesktopIconCount = 5;
         private const int UefiDesktopIconMarginX = 48;
         private const int UefiDesktopIconStartY = 96;
         private const int UefiDesktopIconGap = 40;
         private const int UefiDesktopTilePadding = 16;
         private const int UefiDesktopLabelGap = 8;
         private static readonly string[] UefiDesktopLabels = {
-            "FILES", "DOCS", "IMAGES", "AUDIO"
+            "FILES", "DOCS", "IMAGES", "AUDIO", "INSTALL"
         };
         private static readonly uint[] UefiDesktopAccents = {
-            0xFF47D6C8u, 0xFFFFD166u, 0xFFFF6B6Bu, 0xFF9B8AFBu
+            0xFF47D6C8u, 0xFFFFD166u, 0xFFFF6B6Bu, 0xFF9B8AFBu, 0xFF70B7FFu
         };
         private static readonly UefiDesktopIconGeometry[] UefiDesktopGeometry =
             new UefiDesktopIconGeometry[UefiDesktopIconCount];
@@ -690,6 +690,7 @@ namespace guideXOS.GUI {
                 case 1: return documentIcon;
                 case 2: return imageIcon;
                 case 3: return audioIcon;
+                case 4: return folderIcon;
                 default: return null;
             }
         }
@@ -884,10 +885,11 @@ namespace guideXOS.GUI {
                 case 1: target = "Notepad"; break;
                 case 2: target = "Image Viewer"; break;
                 case 3: target = "WAV Player"; break;
+                case 4: target = "Install to Hard Drive"; break;
                 default: return;
             }
             try {
-                OnClick(target, false, x, y);
+                OnClick(target, false, iconId == 4 ? 20 : x, iconId == 4 ? 20 : y);
             } catch {
                 ShowOpenError(x + 60, y + 60,
                     "Unable to open " + target + ".");

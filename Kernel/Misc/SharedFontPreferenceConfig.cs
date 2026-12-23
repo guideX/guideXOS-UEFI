@@ -57,8 +57,13 @@ namespace guideXOS.Misc {
                 while (lineEnd < content.Length && content[lineEnd] != '\n' &&
                         content[lineEnd] != '\r') lineEnd++;
                 int keyEnd = lineStart + key.Length;
-                if (lineEnd >= keyEnd && Matches(content, lineStart, key))
-                    return content.Substring(keyEnd, lineEnd - keyEnd);
+                if (lineEnd >= keyEnd && Matches(content, lineStart, key)) {
+                    // The kernel's legacy two-argument Substring uses an end
+                    // index. Copy explicitly for identical hosted behavior.
+                    char[] value = new char[lineEnd-keyEnd];
+                    for (int i=0; i<value.Length; i++) value[i]=content[keyEnd+i];
+                    return new string(value);
+                }
                 while (lineEnd < content.Length &&
                         (content[lineEnd] == '\n' || content[lineEnd] == '\r'))
                     lineEnd++;

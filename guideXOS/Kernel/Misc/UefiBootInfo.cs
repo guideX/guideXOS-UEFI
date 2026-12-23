@@ -161,6 +161,10 @@ namespace guideXOS.Misc {
 #if UEFI_DIAGNOSTIC_BM1
         public UefiBareMetalRecord Diagnostics;
 #endif
+        public uint BootPartitionIdentityMagic;
+        public fixed byte BootPartitionId[16];
+        public uint BootPartitionReserved;
+        public fixed byte BootAssetHashes[96];
     }
 
 #if UEFI_DIAGNOSTIC_BM1

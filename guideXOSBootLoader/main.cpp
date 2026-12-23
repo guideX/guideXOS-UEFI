@@ -35,6 +35,7 @@ Forbidden:
 #include "bootinfo.h"          // legacy, gradually being phased out
 #include "elf.h"
 #include "guidexOSBootInfo.h"   // canonical BootInfo v1
+#include "boot_sha256.h"
 #include "uefi_shim.h"         // UEFI shims for freestanding environment
 #include "debug_helpers.h"     // Post-ExitBootServices debugging
 #include "paging.h"            // minimal identity page tables
@@ -115,6 +116,45 @@ static void Aida2PrintRawGopEvidence(
 }
 #endif
 
+// Only a GPT hard-drive node identifies the partition that supplied this image.
+// Network, whole-device and unrecognized paths leave the identity absent.
+static void CaptureBootPartition(EFI_HANDLE image, EFI_SYSTEM_TABLE* system) {
+    auto* handoff = guideXOS::paging::GetBootMemoryHandoff();
+    handoff->BootPartitionIdentityMagic = 0;
+    SetMem(handoff->BootPartitionId, 16, 0);
+    EFI_LOADED_IMAGE_PROTOCOL* loaded = nullptr;
+    EFI_GUID pathGuid = { 0x09576e91, 0x6d3f, 0x11d2,
+        { 0x8e, 0x39, 0x00, 0xa0, 0xc9, 0x69, 0x72, 0x3b } };
+    void* path = nullptr;
+    if (EFI_ERROR(system->BootServices->HandleProtocol(image,
+            &gEfiLoadedImageProtocolGuid, (void**)&loaded)) || !loaded ||
+        EFI_ERROR(system->BootServices->HandleProtocol(loaded->DeviceHandle,
+            &pathGuid, &path)) || !path) return;
+    const UINT8* p = (const UINT8*)path;
+    UINT8 id[16] = {};
+    bool found = false;
+    for (UINTN offset = 0; offset + 4 <= 4096;) {
+        const UINT8* node = p + offset;
+        UINTN length = node[2] | ((UINTN)node[3] << 8);
+        if (length < 4 || length > 4096 - offset) return;
+        if (node[0] == 0x7f && node[1] == 0xff) {
+            if (length != 4 || !found) return;
+            UINT8 nonzero = 0;
+            for (UINTN i = 0; i < 16; i++) nonzero |= id[i];
+            if (!nonzero) return;
+            CopyMem(handoff->BootPartitionId, id, 16);
+            handoff->BootPartitionIdentityMagic = 0x32495847; // GXI2
+            return;
+        }
+        if (node[0] == 4 && node[1] == 1) {
+            if (found || length != 42 || node[40] != 2 || node[41] != 2) return;
+            CopyMem(id, node + 24, 16);
+            found = true;
+        }
+        offset += length;
+    }
+}
+
 EFI_STATUS LoadFile(EFI_FILE_PROTOCOL** file, CHAR16* path, EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE* SystemTable) {
     EFI_LOADED_IMAGE_PROTOCOL* LoadedImage;
     EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* FileSystem;
@@ -129,6 +169,52 @@ EFI_STATUS LoadFile(EFI_FILE_PROTOCOL** file, CHAR16* path, EFI_HANDLE ImageHand
         Print((CONST CHAR16*)L"Could not open file: %s\n", path);
     }
     return s;
+}
+
+// Record the source bytes while firmware can still read the boot volume.
+// The installer compares every source file against these boot-time digests.
+static void CaptureBootAssets(EFI_HANDLE image, EFI_SYSTEM_TABLE* system) {
+    auto* handoff = guideXOS::paging::GetBootMemoryHandoff();
+    if (handoff->BootPartitionIdentityMagic == 0) return;
+    EFI_LOADED_IMAGE_PROTOCOL* loaded = nullptr;
+    EFI_SIMPLE_FILE_SYSTEM_PROTOCOL* fs = nullptr;
+    EFI_FILE_PROTOCOL* root = nullptr;
+    void* buffer = nullptr;
+    auto* bs = system->BootServices;
+    if (EFI_ERROR(bs->HandleProtocol(image, &gEfiLoadedImageProtocolGuid, (void**)&loaded)) ||
+        !loaded || EFI_ERROR(bs->HandleProtocol(loaded->DeviceHandle,
+            &gEfiSimpleFileSystemProtocolGuid, (void**)&fs)) || !fs ||
+        EFI_ERROR(fs->OpenVolume(fs, &root)) || !root) {
+        handoff->BootPartitionIdentityMagic = 0;
+        return;
+    }
+    const CHAR16* paths[3] = { (const CHAR16*)L"\\EFI\\BOOT\\BOOTX64.EFI",
+        (const CHAR16*)L"kernel.elf", (const CHAR16*)L"ramdisk.img" };
+    bool valid = !EFI_ERROR(bs->AllocatePool(EfiLoaderData, 65536, &buffer)) && buffer;
+    for (unsigned i=0; valid && i<3; i++) {
+        EFI_FILE_PROTOCOL* file = nullptr;
+        if (EFI_ERROR(root->Open(root, &file, (CHAR16*)paths[i], EFI_FILE_MODE_READ, 0)) || !file) {
+            valid = false;
+            break;
+        }
+        guideXOS::boot_hash::Context hash;
+        guideXOS::boot_hash::Init(&hash);
+        UINT64 total = 0;
+        for (;;) {
+            UINTN size = 65536;
+            if (EFI_ERROR(file->Read(file, &size, buffer)) || size > 65536) { valid=false; break; }
+            if (size == 0) break;
+            total += size;
+            if (total > 512ULL * 1024 * 1024) { valid=false; break; }
+            guideXOS::boot_hash::Update(&hash, (const uint8_t*)buffer, size);
+        }
+        file->Close(file);
+        if (!total) valid = false;
+        if (valid) guideXOS::boot_hash::Final(&hash, handoff->BootAssetHashes[i]);
+    }
+    if (buffer) bs->FreePool(buffer);
+    root->Close(root);
+    if (!valid) handoff->BootPartitionIdentityMagic = 0;
 }
 
 
@@ -1141,6 +1227,8 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE* SystemTable) {
     // mappings, so publish native GOP metadata only after that reset.
     guideXOS::paging::BootMemoryHandoff* gopHandoff =
         guideXOS::paging::GetBootMemoryHandoff();
+    CaptureBootPartition(ImageHandle, SystemTable);
+    CaptureBootAssets(ImageHandle, SystemTable);
     gopHandoff->GopPixelFormat = gopFramebufferLayout.PixelFormat;
     gopHandoff->GopRedMask = gopFramebufferLayout.RedMask;
     gopHandoff->GopGreenMask = gopFramebufferLayout.GreenMask;

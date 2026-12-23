@@ -84,12 +84,17 @@ namespace paging
 #if defined(UEFI_DIAGNOSTIC_BM1)
         BareMetalDiagnosticRecord Diagnostics;
 #endif
+        // GPT partition signature from the loaded image's UEFI device path.
+        UINT32 BootPartitionIdentityMagic;
+        UINT8 BootPartitionId[16];
+        UINT32 BootPartitionReserved;
+        UINT8 BootAssetHashes[3][32];
     };
 
 #if defined(UEFI_DIAGNOSTIC_BM1)
     static_assert(sizeof(BareMetalDiagnosticRecord) == 656,
         "C# and UEFI BM3C diagnostic record layouts must match");
-    static_assert(sizeof(BootMemoryHandoff) == 17080,
+    static_assert(sizeof(BootMemoryHandoff) == 17200,
         "C# and UEFI BM3C handoff layouts must match");
 #endif
 
