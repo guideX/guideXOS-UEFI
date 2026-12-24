@@ -137,6 +137,39 @@ static class Program {
             ResolverObservationContract.Complete(good, Owner, Identity) &&
             !ResolverObservationContract.CanQualify(true, true));
 
+        // These separate names document concrete callers that produce the same
+        // kernel-visible inputs. The contract intentionally cannot distinguish
+        // them; the qualification gate must reject all of them.
+        ResolverTraceState spoof = CompleteTrace();
+        Check("direct jumps to each diagnostic trap site cannot qualify",
+            ResolverObservationContract.Complete(spoof, Owner, Identity) &&
+            !ResolverObservationContract.CanQualify(true, true));
+
+        spoof = CompleteTrace();
+        Check("direct PAL frequency calls without PalGetProcAddress cannot qualify",
+            ResolverObservationContract.Complete(spoof, Owner, Identity) &&
+            !ResolverObservationContract.CanQualify(true, true));
+
+        spoof = CompleteTrace();
+        Check("caller-emitted event sequence without resolver completion cannot qualify",
+            ResolverObservationContract.Complete(spoof, Owner, Identity) &&
+            !ResolverObservationContract.CanQualify(true, true));
+
+        spoof = CompleteTrace();
+        Check("matching caller-supplied result registers cannot qualify",
+            ResolverObservationContract.Complete(spoof, Owner, Identity) &&
+            !ResolverObservationContract.CanQualify(true, true));
+
+        spoof = CompleteTrace();
+        Check("valid executable identity with resolver path bypass cannot qualify",
+            ResolverObservationContract.Complete(spoof, Owner, Identity) &&
+            !ResolverObservationContract.CanQualify(true, true));
+
+        Check("trace state binds a process but has no thread identity",
+            typeof(ResolverTraceState).GetFields(BindingFlags.NonPublic |
+                BindingFlags.Instance).All(f =>
+                    !f.Name.Contains("Thread", StringComparison.OrdinalIgnoreCase)));
+
         Console.WriteLine($"resolver observation contract: {_checks}/{_checks} checks passed");
         return 0;
     }
