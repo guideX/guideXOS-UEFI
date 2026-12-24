@@ -228,7 +228,9 @@ namespace guideXOS.Misc {
     }
 
     public unsafe sealed class Ring3Process {
-#if EXPERIMENTAL_RESOLVER_R2
+#if EXPERIMENTAL_RESOLVER_R1R2
+        internal ResolverTraceState ResolverTrace;
+#elif EXPERIMENTAL_RESOLVER_R2
         internal int ResolverSiteIndex;
         internal bool ResolverSiteInvalid;
 #endif
@@ -1042,6 +1044,9 @@ namespace guideXOS.Misc {
                 Space.Dispose();
                 Space = null;
             }
+#if EXPERIMENTAL_RESOLVER_R1R2
+            ResolverObservationContract.Clear(ref ResolverTrace);
+#endif
             if (_userCodePhysical != 0) {
                 FreePage(ref _userCodePhysical);
                 Ring3ProcessDiagnostics.UserCodePagesReclaimed++;

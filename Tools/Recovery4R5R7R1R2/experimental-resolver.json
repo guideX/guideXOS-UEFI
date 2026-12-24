@@ -1,0 +1,14 @@
+{
+  "schema": "APP_MODEL_EXPERIMENTAL_DIAGNOSTIC/v3",
+  "buildMode": "ExperimentalResolverEvidenceR1R2",
+  "diagnostic": "kernel-owned-resolver-site-and-pal-observation",
+  "status": "proposed-unapproved",
+  "processLifetimes": 1,
+  "expectedReturnCode": 0,
+  "expectedExitCode": 0,
+  "resolverEvidenceRequired": true,
+  "resolverSiteObservationAvailable": true,
+  "kernelPalObservationAvailable": true,
+  "fullResolverQualificationAvailable": false,
+  "guestExecutionAuthorized": false
+}

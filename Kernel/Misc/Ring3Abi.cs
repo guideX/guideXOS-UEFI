@@ -471,7 +471,12 @@ namespace guideXOS.Misc {
                 case MonotonicFrequency:
                     stack->rs.rax = 1000000000UL;
 #if EXPERIMENTAL_RESOLVER_R2
+#if EXPERIMENTAL_RESOLVER_R1R2
+                    ResolverSites.RecordFrequency(process, operation,
+                        stack->rs.rax);
+#else
                     ResolverSites.RecordFrequency(process);
+#endif
 #endif
                     break;
 
@@ -503,6 +508,10 @@ namespace guideXOS.Misc {
                     break;
 
                 default:
+#if EXPERIMENTAL_RESOLVER_R1R2
+                    ResolverSites.RecordUnsupportedOperation(process,
+                        operation);
+#endif
                     stack->rs.rax = InvalidOperation;
                     Marker("RING3_INVALID_OPERATION_REJECTED=1");
                     break;
