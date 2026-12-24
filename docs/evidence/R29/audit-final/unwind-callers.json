@@ -1,14 +1,14 @@
-[
-  {
-    "caller": "?GetConservativeUpperBoundForOutgoingArgs@CoffNativeCodeManager@@UEAA_KPEAVMethodInfo@@PEAUREGDISPLAY@@@Z (public: virtual unsigned __int64 __cdecl CoffNativeCodeManager::GetConservativeUpperBoundForOutgoingArgs(class MethodInfo *,struct REGDISPLAY *))",
-    "instruction": "000000000000014E: call        qword ptr [__imp_RtlVirtualUnwind]"
-  },
-  {
-    "caller": "?GetReturnAddressHijackInfo@CoffNativeCodeManager@@UEAA_NPEAVMethodInfo@@PEAUREGDISPLAY@@PEAPEAPEAXPEAW4GCRefKind@@@Z (public: virtual bool __cdecl CoffNativeCodeManager::GetReturnAddressHijackInfo(class MethodInfo *,struct REGDISPLAY *,void * * *,enum GCRefKind *))",
-    "instruction": "000000000000012B: call        qword ptr [__imp_RtlVirtualUnwind]"
-  },
-  {
-    "caller": "?UnwindStackFrame@CoffNativeCodeManager@@UEAA_NPEAVMethodInfo@@IPEAUREGDISPLAY@@PEAPEAUPInvokeTransitionFrame@@@Z (public: virtual bool __cdecl CoffNativeCodeManager::UnwindStackFrame(class MethodInfo *,unsigned int,struct REGDISPLAY *,struct PInvokeTransitionFrame * *))",
-    "instruction": "000000000000028C: call        qword ptr [__imp_RtlVirtualUnwind]"
-  }
-]
+[
+  {
+    "caller": "?GetConservativeUpperBoundForOutgoingArgs@CoffNativeCodeManager@@UEAA_KPEAVMethodInfo@@PEAUREGDISPLAY@@@Z (public: virtual unsigned __int64 __cdecl CoffNativeCodeManager::GetConservativeUpperBoundForOutgoingArgs(class MethodInfo *,struct REGDISPLAY *))",
+    "instruction": "000000000000014E: call        qword ptr [__imp_RtlVirtualUnwind]"
+  },
+  {
+    "caller": "?GetReturnAddressHijackInfo@CoffNativeCodeManager@@UEAA_NPEAVMethodInfo@@PEAUREGDISPLAY@@PEAPEAPEAXPEAW4GCRefKind@@@Z (public: virtual bool __cdecl CoffNativeCodeManager::GetReturnAddressHijackInfo(class MethodInfo *,struct REGDISPLAY *,void * * *,enum GCRefKind *))",
+    "instruction": "000000000000012B: call        qword ptr [__imp_RtlVirtualUnwind]"
+  },
+  {
+    "caller": "?UnwindStackFrame@CoffNativeCodeManager@@UEAA_NPEAVMethodInfo@@IPEAUREGDISPLAY@@PEAPEAUPInvokeTransitionFrame@@@Z (public: virtual bool __cdecl CoffNativeCodeManager::UnwindStackFrame(class MethodInfo *,unsigned int,struct REGDISPLAY *,struct PInvokeTransitionFrame * *))",
+    "instruction": "000000000000028C: call        qword ptr [__imp_RtlVirtualUnwind]"
+  }
+]

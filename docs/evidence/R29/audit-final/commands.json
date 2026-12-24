@@ -1,155 +1,155 @@
-[
-  {
-    "argv": [
-      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
-      "/nologo",
-      "/symbols",
-      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\bootstrapper.obj"
-    ],
-    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
-    "exit": 0,
-    "log": "bootstrapper.obj.symbols.txt",
-    "sha256": "D129B88FC2F5FB625E1B3B6EB777633AA63883F66FDCA9D997351631FB7CF8C3"
-  },
-  {
-    "argv": [
-      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
-      "/nologo",
-      "/symbols",
-      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.VxsortDisabled.lib"
-    ],
-    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
-    "exit": 0,
-    "log": "Runtime.VxsortDisabled.lib.symbols.txt",
-    "sha256": "A5023E86141C90ABF30BDE436273C4F632A9710D4FBF45FE3931FB0DB49CF3C5"
-  },
-  {
-    "argv": [
-      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
-      "/nologo",
-      "/symbols",
-      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\standalonegc-disabled.lib"
-    ],
-    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
-    "exit": 0,
-    "log": "standalonegc-disabled.lib.symbols.txt",
-    "sha256": "B33B18673BC5F385CC67D133761128C789318E441F23F304328DE52589CE2C01"
-  },
-  {
-    "argv": [
-      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
-      "/nologo",
-      "/symbols",
-      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\zlibstatic.lib"
-    ],
-    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
-    "exit": 0,
-    "log": "zlibstatic.lib.symbols.txt",
-    "sha256": "167A140147E9A56D14BAE8E198E6385145A1AA92A9EEA214BAB3329882DD79B4"
-  },
-  {
-    "argv": [
-      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
-      "/nologo",
-      "/symbols",
-      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\guidexos_nativeaot_pal_contract.obj"
-    ],
-    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
-    "exit": 0,
-    "log": "guidexos_nativeaot_pal_contract.obj.symbols.txt",
-    "sha256": "C5CF97F8A3FD6A0E3C23F7980A30E726707B70B6D7C6471F434552EB48A4FDBD"
-  },
-  {
-    "argv": [
-      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
-      "/nologo",
-      "/symbols",
-      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\guidexos_link_shim.obj"
-    ],
-    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
-    "exit": 0,
-    "log": "guidexos_link_shim.obj.symbols.txt",
-    "sha256": "CE0218C3E6496B8C04ACF5753357821B3BC849E556B13820241C7832F215EFCC"
-  },
-  {
-    "argv": [
-      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
-      "/nologo",
-      "/symbols",
-      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib"
-    ],
-    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
-    "exit": 0,
-    "log": "Runtime.WorkstationGC.lib.symbols.txt",
-    "sha256": "D268F28A6096CA5016AE15D7DDD854700E7441508852299701FA0BDA81DCEFBD"
-  },
-  {
-    "argv": [
-      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
-      "/nologo",
-      "/symbols",
-      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\pack-link-ordinary\\target-proof.obj"
-    ],
-    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
-    "exit": 0,
-    "log": "target-proof.obj.symbols.txt",
-    "sha256": "07EC8C11C2C40BD3C0574A968800541D37BC5799355F5CB53C29EFC568ED44F9"
-  },
-  {
-    "argv": [
-      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
-      "/nologo",
-      "/symbols",
-      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\coff-diagnostic\\CoffNativeCodeManager.obj"
-    ],
-    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
-    "exit": 0,
-    "log": "CoffNativeCodeManager.obj.symbols.txt",
-    "sha256": "18AAE55AC8B8A4F18BFCD7A3F458654B108168CA1B168B5C5DBEF4B76D5EE0A0"
-  },
-  {
-    "argv": [
-      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
-      "/nologo",
-      "/disasm:nobytes",
-      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\coff-diagnostic\\CoffNativeCodeManager.obj"
-    ],
-    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
-    "exit": 0,
-    "log": "coff-disassembly.txt",
-    "sha256": "4BC73F9C97C375FD0A4440BE57ADD762D7A673E18BF0551A68F126838E5A08FE"
-  },
-  {
-    "argv": [
-      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
-      "@C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\pack-link-ordinary\\fixed.rsp",
-      "/verbose:lib"
-    ],
-    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
-    "exit": 1120,
-    "log": "verbose-ordinary.log"
-  },
-  {
-    "argv": [
-      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
-      "@C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\pack-link-coff\\fixed.rsp",
-      "/verbose:lib"
-    ],
-    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
-    "exit": 1120,
-    "log": "verbose-coff.log"
-  },
-  {
-    "argv": [
-      "cmd.exe",
-      "/d",
-      "/s",
-      "/c",
-      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\audit-final\\toolchain.cmd"
-    ],
-    "cwd": "D:\\dev\\BUILD_INFRA_R29_runtime",
-    "exit": 0,
-    "log": "toolchain.log",
-    "sha256": "59384FC2DEFE96A0A2B08626641C59A35AC59BDE1D23202290D4443AC0FDED2C"
-  }
-]
+[
+  {
+    "argv": [
+      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
+      "/nologo",
+      "/symbols",
+      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\bootstrapper.obj"
+    ],
+    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
+    "exit": 0,
+    "log": "bootstrapper.obj.symbols.txt",
+    "sha256": "D129B88FC2F5FB625E1B3B6EB777633AA63883F66FDCA9D997351631FB7CF8C3"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
+      "/nologo",
+      "/symbols",
+      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.VxsortDisabled.lib"
+    ],
+    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
+    "exit": 0,
+    "log": "Runtime.VxsortDisabled.lib.symbols.txt",
+    "sha256": "A5023E86141C90ABF30BDE436273C4F632A9710D4FBF45FE3931FB0DB49CF3C5"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
+      "/nologo",
+      "/symbols",
+      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\standalonegc-disabled.lib"
+    ],
+    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
+    "exit": 0,
+    "log": "standalonegc-disabled.lib.symbols.txt",
+    "sha256": "B33B18673BC5F385CC67D133761128C789318E441F23F304328DE52589CE2C01"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
+      "/nologo",
+      "/symbols",
+      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\zlibstatic.lib"
+    ],
+    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
+    "exit": 0,
+    "log": "zlibstatic.lib.symbols.txt",
+    "sha256": "167A140147E9A56D14BAE8E198E6385145A1AA92A9EEA214BAB3329882DD79B4"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
+      "/nologo",
+      "/symbols",
+      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\guidexos_nativeaot_pal_contract.obj"
+    ],
+    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
+    "exit": 0,
+    "log": "guidexos_nativeaot_pal_contract.obj.symbols.txt",
+    "sha256": "C5CF97F8A3FD6A0E3C23F7980A30E726707B70B6D7C6471F434552EB48A4FDBD"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
+      "/nologo",
+      "/symbols",
+      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\guidexos_link_shim.obj"
+    ],
+    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
+    "exit": 0,
+    "log": "guidexos_link_shim.obj.symbols.txt",
+    "sha256": "CE0218C3E6496B8C04ACF5753357821B3BC849E556B13820241C7832F215EFCC"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
+      "/nologo",
+      "/symbols",
+      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib"
+    ],
+    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
+    "exit": 0,
+    "log": "Runtime.WorkstationGC.lib.symbols.txt",
+    "sha256": "D268F28A6096CA5016AE15D7DDD854700E7441508852299701FA0BDA81DCEFBD"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
+      "/nologo",
+      "/symbols",
+      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\pack-link-ordinary\\target-proof.obj"
+    ],
+    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
+    "exit": 0,
+    "log": "target-proof.obj.symbols.txt",
+    "sha256": "07EC8C11C2C40BD3C0574A968800541D37BC5799355F5CB53C29EFC568ED44F9"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
+      "/nologo",
+      "/symbols",
+      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\coff-diagnostic\\CoffNativeCodeManager.obj"
+    ],
+    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
+    "exit": 0,
+    "log": "CoffNativeCodeManager.obj.symbols.txt",
+    "sha256": "18AAE55AC8B8A4F18BFCD7A3F458654B108168CA1B168B5C5DBEF4B76D5EE0A0"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe",
+      "/nologo",
+      "/disasm:nobytes",
+      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\coff-diagnostic\\CoffNativeCodeManager.obj"
+    ],
+    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
+    "exit": 0,
+    "log": "coff-disassembly.txt",
+    "sha256": "4BC73F9C97C375FD0A4440BE57ADD762D7A673E18BF0551A68F126838E5A08FE"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+      "@C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\pack-link-ordinary\\fixed.rsp",
+      "/verbose:lib"
+    ],
+    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
+    "exit": 1120,
+    "log": "verbose-ordinary.log"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe",
+      "@C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\pack-link-coff\\fixed.rsp",
+      "/verbose:lib"
+    ],
+    "cwd": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29",
+    "exit": 1120,
+    "log": "verbose-coff.log"
+  },
+  {
+    "argv": [
+      "cmd.exe",
+      "/d",
+      "/s",
+      "/c",
+      "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\audit-final\\toolchain.cmd"
+    ],
+    "cwd": "D:\\dev\\BUILD_INFRA_R29_runtime",
+    "exit": 0,
+    "log": "toolchain.log",
+    "sha256": "59384FC2DEFE96A0A2B08626641C59A35AC59BDE1D23202290D4443AC0FDED2C"
+  }
+]

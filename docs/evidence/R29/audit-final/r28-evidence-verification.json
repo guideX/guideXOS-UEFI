@@ -1,404 +1,404 @@
-[
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\powershell-parse-final.json",
-    "expected": "287F13DEAAB9A5CAB21A45731D347C3D2FB3FA2ABB78AC8AD626A4587DB07C06",
-    "actual": "287F13DEAAB9A5CAB21A45731D347C3D2FB3FA2ABB78AC8AD626A4587DB07C06",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\coff-walk-qualified\\probe.json",
-    "expected": "7D3F95FEE895F240211135A2DDA6F693A519759302C0B7C34AFBB88E6C3B336C",
-    "actual": "7D3F95FEE895F240211135A2DDA6F693A519759302C0B7C34AFBB88E6C3B336C",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\coff-walk-qualified\\compile.log",
-    "expected": "A3A9785F0C66DF837A89F0628620CDE24757960E7F24001916FB210DEDA147A5",
-    "actual": "A3A9785F0C66DF837A89F0628620CDE24757960E7F24001916FB210DEDA147A5",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\owned-instance-probe\\owned-record.json",
-    "expected": "6FBF7C835CF538D2625AFE909BEB509A4A5116A3A90ED320C80E3B80A1434685",
-    "actual": "6FBF7C835CF538D2625AFE909BEB509A4A5116A3A90ED320C80E3B80A1434685",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\owned-instance-probe\\compile.log",
-    "expected": "FB405BF21FD7E8866A2ECAAA5E3C4E1809A53FEA6A471C7C2841F3AA26312C6F",
-    "actual": "FB405BF21FD7E8866A2ECAAA5E3C4E1809A53FEA6A471C7C2841F3AA26312C6F",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\owned-registration\\run-Debug.log",
-    "expected": "61B14A4569C3B640154C4D15427478E00A99CBA24E2D48F07260ED99C144CCBB",
-    "actual": "61B14A4569C3B640154C4D15427478E00A99CBA24E2D48F07260ED99C144CCBB",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\owned-registration\\run-Release.log",
-    "expected": "61B14A4569C3B640154C4D15427478E00A99CBA24E2D48F07260ED99C144CCBB",
-    "actual": "61B14A4569C3B640154C4D15427478E00A99CBA24E2D48F07260ED99C144CCBB",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\authentic-final\\run-Debug.log",
-    "expected": "3630A78DE3D228BD95ACC710122E21EB79D3D89D844935D67D1A6DED31999A91",
-    "actual": "3630A78DE3D228BD95ACC710122E21EB79D3D89D844935D67D1A6DED31999A91",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\authentic-final\\run-Release.log",
-    "expected": "3630A78DE3D228BD95ACC710122E21EB79D3D89D844935D67D1A6DED31999A91",
-    "actual": "3630A78DE3D228BD95ACC710122E21EB79D3D89D844935D67D1A6DED31999A91",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\authentic-final\\fixture-audit.json",
-    "expected": "36EE962D0288C20BE2EFE0304E2FC5C29F7078D1F89ECDCFC375D92E95CC2023",
-    "actual": "36EE962D0288C20BE2EFE0304E2FC5C29F7078D1F89ECDCFC375D92E95CC2023",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\authentic-epilogues-diagnose\\run-Debug.log",
-    "expected": "788483BA27C27A9CA39C3EA5D55AB42B6AAC75F25D37C9E35A0D0E9E9E3DDEA8",
-    "actual": "788483BA27C27A9CA39C3EA5D55AB42B6AAC75F25D37C9E35A0D0E9E9E3DDEA8",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-stage.json",
-    "expected": "7F9312E65FB7E2471D27DC9205C1C57C34CF4995320D555010DE9DAEC7B5641B",
-    "actual": "7F9312E65FB7E2471D27DC9205C1C57C34CF4995320D555010DE9DAEC7B5641B",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\owned-stage.json",
-    "expected": "6FBF7C835CF538D2625AFE909BEB509A4A5116A3A90ED320C80E3B80A1434685",
-    "actual": "6FBF7C835CF538D2625AFE909BEB509A4A5116A3A90ED320C80E3B80A1434685",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\refreshed-headers.json",
-    "expected": "F48DF8931FB1136AE2451E0EE551272D9C6ADA0F9C384C7B26EB16231B763211",
-    "actual": "F48DF8931FB1136AE2451E0EE551272D9C6ADA0F9C384C7B26EB16231B763211",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-build\\build-results.json",
-    "expected": "6C0B004BD1CF753E967208804E604C120BFCCF7D75B7F6C192B89945DC4DE4E9",
-    "actual": "6C0B004BD1CF753E967208804E604C120BFCCF7D75B7F6C192B89945DC4DE4E9",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-build\\native-build.log",
-    "expected": "3E82AAC6DB49DAAEFB6A0F84D0C3662C45D41C0B1E738511E046C0397A646613",
-    "actual": "3E82AAC6DB49DAAEFB6A0F84D0C3662C45D41C0B1E738511E046C0397A646613",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-build\\pack-build.log",
-    "expected": "3F778ADF98F4F9F1FB7B840664793CFBC7584885CA553C1BC5890B5BD5B7F44A",
-    "actual": "3F778ADF98F4F9F1FB7B840664793CFBC7584885CA553C1BC5890B5BD5B7F44A",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-build\\ilc-build.log",
-    "expected": "4A1BC8BD9E94E8995FEC35A161BEE846479E5F2D53A55C2451A9113FAD171F57",
-    "actual": "4A1BC8BD9E94E8995FEC35A161BEE846479E5F2D53A55C2451A9113FAD171F57",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\rebuild-focused.log",
-    "expected": "A67DA7D3B2D3100EE17245076C6BEAC18998C40A0011167D54924A1E6AA1E0F9",
-    "actual": "A67DA7D3B2D3100EE17245076C6BEAC18998C40A0011167D54924A1E6AA1E0F9",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\ilc-retry\\ilc-build.log",
-    "expected": "C166197B9E648EB6DCDB824757FE04E4489D4FE14E3CEA8EB73A02D23C9539E3",
-    "actual": "C166197B9E648EB6DCDB824757FE04E4489D4FE14E3CEA8EB73A02D23C9539E3",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\final-build-identities-v2.json",
-    "expected": "23AB73E227677E7926AAA3C4C226543FE0DC38BA7B7C2A8D79E9217A4F0F21FA",
-    "actual": "23AB73E227677E7926AAA3C4C226543FE0DC38BA7B7C2A8D79E9217A4F0F21FA",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-ordinary-final\\link-results.json",
-    "expected": "D817C9AEA86B4F56B789CF15166096820ECBDC5DBF53A26E7D64F8A38F740895",
-    "actual": "D817C9AEA86B4F56B789CF15166096820ECBDC5DBF53A26E7D64F8A38F740895",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-ordinary-final\\fixed.log",
-    "expected": "2E1145AE5CFC26D349818A4A02BE518F5A14C3A3F9F5FED4794FEFF50A5FCDD7",
-    "actual": "2E1145AE5CFC26D349818A4A02BE518F5A14C3A3F9F5FED4794FEFF50A5FCDD7",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-ordinary-final\\relocatable.log",
-    "expected": "2091EBC21D9DB6195C9DA08A731A9E15F81B2B0182F847D2B49988A7F1CBFF52",
-    "actual": "2091EBC21D9DB6195C9DA08A731A9E15F81B2B0182F847D2B49988A7F1CBFF52",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-ordinary-final\\fixed.rsp",
-    "expected": "115CD4DAAA9C6B6829AD3DCAE505A33A1C7393DF8139A12E7B4F7E0A8B16FC80",
-    "actual": "115CD4DAAA9C6B6829AD3DCAE505A33A1C7393DF8139A12E7B4F7E0A8B16FC80",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-ordinary-final\\relocatable.rsp",
-    "expected": "2BCDDC1BD6B6A97E1B064DC562F579A897249F616BC836FB25861787DE743DDA",
-    "actual": "2BCDDC1BD6B6A97E1B064DC562F579A897249F616BC836FB25861787DE743DDA",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-ordinary-final\\target-proof.ilc.rsp",
-    "expected": "2F2523AD2C3FD1D61E3FD4E674BBE94ED729CF14884EBAEA48EC86625FFCEB60",
-    "actual": "2F2523AD2C3FD1D61E3FD4E674BBE94ED729CF14884EBAEA48EC86625FFCEB60",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-ordinary-final\\ilc.log",
-    "expected": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
-    "actual": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-coff-qualified\\link-results.json",
-    "expected": "4E0965877E02E9D3F9ED9123234CBB5995B8CFD556B1E2C641F0CEEDC2E3C289",
-    "actual": "4E0965877E02E9D3F9ED9123234CBB5995B8CFD556B1E2C641F0CEEDC2E3C289",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-coff-qualified\\fixed.log",
-    "expected": "C535FA3E90142779EC2D88B23FA0CE2DB3C07B37DEF363FA28784052ED13093C",
-    "actual": "C535FA3E90142779EC2D88B23FA0CE2DB3C07B37DEF363FA28784052ED13093C",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-coff-qualified\\relocatable.log",
-    "expected": "5C81B70AB132F19AAEDAC9D43745227640B17356905D3E3751CE0CC61A987E68",
-    "actual": "5C81B70AB132F19AAEDAC9D43745227640B17356905D3E3751CE0CC61A987E68",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-coff-qualified\\fixed.rsp",
-    "expected": "6DD427C9A0262418B98E0B3AEBCFF0F939B6B154FFB6DADB2E31F30BF6F80172",
-    "actual": "6DD427C9A0262418B98E0B3AEBCFF0F939B6B154FFB6DADB2E31F30BF6F80172",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-coff-qualified\\relocatable.rsp",
-    "expected": "F17F1A041358B12B31EB3C3D3BE9B78FAE0374BFAE5AB4B393B6413AEA8636BF",
-    "actual": "F17F1A041358B12B31EB3C3D3BE9B78FAE0374BFAE5AB4B393B6413AEA8636BF",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\results.json",
-    "expected": "00D12341178DCBC039285FF577D2A0B29BC4BA204E8E12F3C9E786BED0956318",
-    "actual": "00D12341178DCBC039285FF577D2A0B29BC4BA204E8E12F3C9E786BED0956318",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\r24.log",
-    "expected": "29CA405E6AD74C28D5FF6ACDB90417A30BDE012A45D895AD37F945329C599694",
-    "actual": "29CA405E6AD74C28D5FF6ACDB90417A30BDE012A45D895AD37F945329C599694",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\r25.log",
-    "expected": "34FFE2465B583CBB0D41D88A28344E75BC56007DEDC28353333D091DDDF6B972",
-    "actual": "34FFE2465B583CBB0D41D88A28344E75BC56007DEDC28353333D091DDDF6B972",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\r23-debug.log",
-    "expected": "6DF8E1EDB4878E78C2D653BAE781ED489F8D1ED254EAA4580A081219E2BB8B87",
-    "actual": "6DF8E1EDB4878E78C2D653BAE781ED489F8D1ED254EAA4580A081219E2BB8B87",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\r23-release.log",
-    "expected": "487140247E74BC1FEB1B915C8DF609744C53515B8C0A76DEDFC03C6EDE37D54B",
-    "actual": "487140247E74BC1FEB1B915C8DF609744C53515B8C0A76DEDFC03C6EDE37D54B",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\eh25.log",
-    "expected": "C389AE2A0F09DA4DC54DDF4668C82AA9BC620F50E15F3F4CAB8DDF1DF592E026",
-    "actual": "C389AE2A0F09DA4DC54DDF4668C82AA9BC620F50E15F3F4CAB8DDF1DF592E026",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\r26.log",
-    "expected": "0D7BAEE6397F3FEC779B98EFD0A81F47E7B01EA2C80E139204DE48BC0285A28E",
-    "actual": "0D7BAEE6397F3FEC779B98EFD0A81F47E7B01EA2C80E139204DE48BC0285A28E",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\bits27.log",
-    "expected": "A169A0477139AC81069B6977A7244D73A27EC89033B62196075AF7DA754C8D21",
-    "actual": "A169A0477139AC81069B6977A7244D73A27EC89033B62196075AF7DA754C8D21",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\transaction27.log",
-    "expected": "727647E6ED18B3E8985C4BF5E2445087E0511B3F9C09CCC0C2006DA59B54CE84",
-    "actual": "727647E6ED18B3E8985C4BF5E2445087E0511B3F9C09CCC0C2006DA59B54CE84",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\pe27.log",
-    "expected": "30A9598E3EB348C5D8AA4B46F404B744F1CD94BAA75C72D25868307D45E163B3",
-    "actual": "30A9598E3EB348C5D8AA4B46F404B744F1CD94BAA75C72D25868307D45E163B3",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\consumer27.log",
-    "expected": "AEB578C0F64ADECC7DBCB9C55458C88705DA8C49E942B2CF4E0A5BC8438CF987",
-    "actual": "AEB578C0F64ADECC7DBCB9C55458C88705DA8C49E942B2CF4E0A5BC8438CF987",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\consumer27\\run.log",
-    "expected": "CBFBB5A782B2EA447EDCC5D32CFF3B8EC61952B3321A72BE251E3E0E47DC6419",
-    "actual": "CBFBB5A782B2EA447EDCC5D32CFF3B8EC61952B3321A72BE251E3E0E47DC6419",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\ManagedArtifacts.log",
-    "expected": "CF50AF36C42C1D707D472D2616E86CBC515AB469B8E6180506771CB4A81B8065",
-    "actual": "CF50AF36C42C1D707D472D2616E86CBC515AB469B8E6180506771CB4A81B8065",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\Phase19BuildPrerequisites.log",
-    "expected": "3EE5960E8831457B65C283E1229200021CC3C22A73F58CD5B2FC8072C709E29E",
-    "actual": "3EE5960E8831457B65C283E1229200021CC3C22A73F58CD5B2FC8072C709E29E",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\Phase22BuildPrerequisites.log",
-    "expected": "354C3D828ACDA6A2A7353175AF6F47B9A6ADE35A84756CA5433E46F76B8D8B55",
-    "actual": "354C3D828ACDA6A2A7353175AF6F47B9A6ADE35A84756CA5433E46F76B8D8B55",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\x64-unwind-regression.log",
-    "expected": "0F269D30683D3A84C9AE3CC9C507630633522340361FEB69936E34617056898D",
-    "actual": "0F269D30683D3A84C9AE3CC9C507630633522340361FEB69936E34617056898D",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\x64-unwind-final.log",
-    "expected": "83C0DD34BB5D20FD811D9F44E20CC2D6A831F28D05C350E826E9B1FD0AA0CD0D",
-    "actual": "83C0DD34BB5D20FD811D9F44E20CC2D6A831F28D05C350E826E9B1FD0AA0CD0D",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\symbols-qualified\\symbol-provenance.log",
-    "expected": "D7DA41DEF1AFD2FFB0C95A671FD5B8BA2CD0D17C4EF463A5776BE000103D1389",
-    "actual": "D7DA41DEF1AFD2FFB0C95A671FD5B8BA2CD0D17C4EF463A5776BE000103D1389",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-pack\\pack-r28.json",
-    "expected": "C2307110901198515E1D0CA9E3596C3BAE2F2279A8D4E80EDD97D820FDAFDAB0",
-    "actual": "C2307110901198515E1D0CA9E3596C3BAE2F2279A8D4E80EDD97D820FDAFDAB0",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-build-identities.json",
-    "expected": "DC734190C3CB7777D0D91E8F202B6F2D5ED15597BDB82782FB901CD88435B523",
-    "actual": "DC734190C3CB7777D0D91E8F202B6F2D5ED15597BDB82782FB901CD88435B523",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-ordinary\\link-results.json",
-    "expected": "D07D518AF6A8C0DF9B14C299691B7ABD30C8EAC98C8BA5F6BF4D825809A2E8C4",
-    "actual": "D07D518AF6A8C0DF9B14C299691B7ABD30C8EAC98C8BA5F6BF4D825809A2E8C4",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-ordinary\\fixed.log",
-    "expected": "5A1D3B25FF47F24809355FBC08A3E95EC280F452FC4FC9CD3875D118D49989DB",
-    "actual": "5A1D3B25FF47F24809355FBC08A3E95EC280F452FC4FC9CD3875D118D49989DB",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-ordinary\\relocatable.log",
-    "expected": "F2EE5CD14B730220780542327B873D668B04A8CB88E924E20A0AA9480E0AA9D7",
-    "actual": "F2EE5CD14B730220780542327B873D668B04A8CB88E924E20A0AA9480E0AA9D7",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-ordinary\\fixed.rsp",
-    "expected": "F14B7447331E8CA0AEFC9A670539274E7EF793CB66FC559BA86031333ED06B45",
-    "actual": "F14B7447331E8CA0AEFC9A670539274E7EF793CB66FC559BA86031333ED06B45",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-ordinary\\relocatable.rsp",
-    "expected": "A7244E04EC8AD7254E25AF6A005D38C30E0CB7CDA8076B75E35C38A5DDE17EC3",
-    "actual": "A7244E04EC8AD7254E25AF6A005D38C30E0CB7CDA8076B75E35C38A5DDE17EC3",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-ordinary\\target-proof.ilc.rsp",
-    "expected": "7F60849DAA277452C32DD6C4D6B356F1E43940F388AF0F393C87279F69A5298C",
-    "actual": "7F60849DAA277452C32DD6C4D6B356F1E43940F388AF0F393C87279F69A5298C",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-ordinary\\ilc.log",
-    "expected": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
-    "actual": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-coff\\link-results.json",
-    "expected": "52E83C1F383732BF2981B745F9261E8FAABAFF333176C3661AEAA9549D45C58E",
-    "actual": "52E83C1F383732BF2981B745F9261E8FAABAFF333176C3661AEAA9549D45C58E",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-coff\\fixed.log",
-    "expected": "8DBB104F00F190CDB8AE33837D4577FC7F542E108263FA7E6FAB27B6F2EABF10",
-    "actual": "8DBB104F00F190CDB8AE33837D4577FC7F542E108263FA7E6FAB27B6F2EABF10",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-coff\\relocatable.log",
-    "expected": "E2545935EAE5510748D53FDEC88FFEE671761CB298B0C81D292CA813B0996679",
-    "actual": "E2545935EAE5510748D53FDEC88FFEE671761CB298B0C81D292CA813B0996679",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-coff\\fixed.rsp",
-    "expected": "4D2704834AFA1DC0B975CE5A0C8BFDFC039966305B41A8454B154C75D3AB7751",
-    "actual": "4D2704834AFA1DC0B975CE5A0C8BFDFC039966305B41A8454B154C75D3AB7751",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-coff\\relocatable.rsp",
-    "expected": "3860060A20C471976F624F2EC1C7E8E9402FFDD10AFD5C575376D4A0F0A4A9A2",
-    "actual": "3860060A20C471976F624F2EC1C7E8E9402FFDD10AFD5C575376D4A0F0A4A9A2",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-coff\\target-proof.ilc.rsp",
-    "expected": "E0811C09DAA17177AD1BBC1199D29B0CB911F52D0955C2052629DC83A501A1D0",
-    "actual": "E0811C09DAA17177AD1BBC1199D29B0CB911F52D0955C2052629DC83A501A1D0",
-    "match": true
-  },
-  {
-    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-coff\\ilc.log",
-    "expected": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
-    "actual": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
-    "match": true
-  }
-]
+[
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\powershell-parse-final.json",
+    "expected": "287F13DEAAB9A5CAB21A45731D347C3D2FB3FA2ABB78AC8AD626A4587DB07C06",
+    "actual": "287F13DEAAB9A5CAB21A45731D347C3D2FB3FA2ABB78AC8AD626A4587DB07C06",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\coff-walk-qualified\\probe.json",
+    "expected": "7D3F95FEE895F240211135A2DDA6F693A519759302C0B7C34AFBB88E6C3B336C",
+    "actual": "7D3F95FEE895F240211135A2DDA6F693A519759302C0B7C34AFBB88E6C3B336C",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\coff-walk-qualified\\compile.log",
+    "expected": "A3A9785F0C66DF837A89F0628620CDE24757960E7F24001916FB210DEDA147A5",
+    "actual": "A3A9785F0C66DF837A89F0628620CDE24757960E7F24001916FB210DEDA147A5",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\owned-instance-probe\\owned-record.json",
+    "expected": "6FBF7C835CF538D2625AFE909BEB509A4A5116A3A90ED320C80E3B80A1434685",
+    "actual": "6FBF7C835CF538D2625AFE909BEB509A4A5116A3A90ED320C80E3B80A1434685",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\owned-instance-probe\\compile.log",
+    "expected": "FB405BF21FD7E8866A2ECAAA5E3C4E1809A53FEA6A471C7C2841F3AA26312C6F",
+    "actual": "FB405BF21FD7E8866A2ECAAA5E3C4E1809A53FEA6A471C7C2841F3AA26312C6F",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\owned-registration\\run-Debug.log",
+    "expected": "61B14A4569C3B640154C4D15427478E00A99CBA24E2D48F07260ED99C144CCBB",
+    "actual": "61B14A4569C3B640154C4D15427478E00A99CBA24E2D48F07260ED99C144CCBB",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\owned-registration\\run-Release.log",
+    "expected": "61B14A4569C3B640154C4D15427478E00A99CBA24E2D48F07260ED99C144CCBB",
+    "actual": "61B14A4569C3B640154C4D15427478E00A99CBA24E2D48F07260ED99C144CCBB",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\authentic-final\\run-Debug.log",
+    "expected": "3630A78DE3D228BD95ACC710122E21EB79D3D89D844935D67D1A6DED31999A91",
+    "actual": "3630A78DE3D228BD95ACC710122E21EB79D3D89D844935D67D1A6DED31999A91",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\authentic-final\\run-Release.log",
+    "expected": "3630A78DE3D228BD95ACC710122E21EB79D3D89D844935D67D1A6DED31999A91",
+    "actual": "3630A78DE3D228BD95ACC710122E21EB79D3D89D844935D67D1A6DED31999A91",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\authentic-final\\fixture-audit.json",
+    "expected": "36EE962D0288C20BE2EFE0304E2FC5C29F7078D1F89ECDCFC375D92E95CC2023",
+    "actual": "36EE962D0288C20BE2EFE0304E2FC5C29F7078D1F89ECDCFC375D92E95CC2023",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\authentic-epilogues-diagnose\\run-Debug.log",
+    "expected": "788483BA27C27A9CA39C3EA5D55AB42B6AAC75F25D37C9E35A0D0E9E9E3DDEA8",
+    "actual": "788483BA27C27A9CA39C3EA5D55AB42B6AAC75F25D37C9E35A0D0E9E9E3DDEA8",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-stage.json",
+    "expected": "7F9312E65FB7E2471D27DC9205C1C57C34CF4995320D555010DE9DAEC7B5641B",
+    "actual": "7F9312E65FB7E2471D27DC9205C1C57C34CF4995320D555010DE9DAEC7B5641B",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\owned-stage.json",
+    "expected": "6FBF7C835CF538D2625AFE909BEB509A4A5116A3A90ED320C80E3B80A1434685",
+    "actual": "6FBF7C835CF538D2625AFE909BEB509A4A5116A3A90ED320C80E3B80A1434685",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\refreshed-headers.json",
+    "expected": "F48DF8931FB1136AE2451E0EE551272D9C6ADA0F9C384C7B26EB16231B763211",
+    "actual": "F48DF8931FB1136AE2451E0EE551272D9C6ADA0F9C384C7B26EB16231B763211",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-build\\build-results.json",
+    "expected": "6C0B004BD1CF753E967208804E604C120BFCCF7D75B7F6C192B89945DC4DE4E9",
+    "actual": "6C0B004BD1CF753E967208804E604C120BFCCF7D75B7F6C192B89945DC4DE4E9",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-build\\native-build.log",
+    "expected": "3E82AAC6DB49DAAEFB6A0F84D0C3662C45D41C0B1E738511E046C0397A646613",
+    "actual": "3E82AAC6DB49DAAEFB6A0F84D0C3662C45D41C0B1E738511E046C0397A646613",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-build\\pack-build.log",
+    "expected": "3F778ADF98F4F9F1FB7B840664793CFBC7584885CA553C1BC5890B5BD5B7F44A",
+    "actual": "3F778ADF98F4F9F1FB7B840664793CFBC7584885CA553C1BC5890B5BD5B7F44A",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-build\\ilc-build.log",
+    "expected": "4A1BC8BD9E94E8995FEC35A161BEE846479E5F2D53A55C2451A9113FAD171F57",
+    "actual": "4A1BC8BD9E94E8995FEC35A161BEE846479E5F2D53A55C2451A9113FAD171F57",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\rebuild-focused.log",
+    "expected": "A67DA7D3B2D3100EE17245076C6BEAC18998C40A0011167D54924A1E6AA1E0F9",
+    "actual": "A67DA7D3B2D3100EE17245076C6BEAC18998C40A0011167D54924A1E6AA1E0F9",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\ilc-retry\\ilc-build.log",
+    "expected": "C166197B9E648EB6DCDB824757FE04E4489D4FE14E3CEA8EB73A02D23C9539E3",
+    "actual": "C166197B9E648EB6DCDB824757FE04E4489D4FE14E3CEA8EB73A02D23C9539E3",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\final-build-identities-v2.json",
+    "expected": "23AB73E227677E7926AAA3C4C226543FE0DC38BA7B7C2A8D79E9217A4F0F21FA",
+    "actual": "23AB73E227677E7926AAA3C4C226543FE0DC38BA7B7C2A8D79E9217A4F0F21FA",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-ordinary-final\\link-results.json",
+    "expected": "D817C9AEA86B4F56B789CF15166096820ECBDC5DBF53A26E7D64F8A38F740895",
+    "actual": "D817C9AEA86B4F56B789CF15166096820ECBDC5DBF53A26E7D64F8A38F740895",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-ordinary-final\\fixed.log",
+    "expected": "2E1145AE5CFC26D349818A4A02BE518F5A14C3A3F9F5FED4794FEFF50A5FCDD7",
+    "actual": "2E1145AE5CFC26D349818A4A02BE518F5A14C3A3F9F5FED4794FEFF50A5FCDD7",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-ordinary-final\\relocatable.log",
+    "expected": "2091EBC21D9DB6195C9DA08A731A9E15F81B2B0182F847D2B49988A7F1CBFF52",
+    "actual": "2091EBC21D9DB6195C9DA08A731A9E15F81B2B0182F847D2B49988A7F1CBFF52",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-ordinary-final\\fixed.rsp",
+    "expected": "115CD4DAAA9C6B6829AD3DCAE505A33A1C7393DF8139A12E7B4F7E0A8B16FC80",
+    "actual": "115CD4DAAA9C6B6829AD3DCAE505A33A1C7393DF8139A12E7B4F7E0A8B16FC80",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-ordinary-final\\relocatable.rsp",
+    "expected": "2BCDDC1BD6B6A97E1B064DC562F579A897249F616BC836FB25861787DE743DDA",
+    "actual": "2BCDDC1BD6B6A97E1B064DC562F579A897249F616BC836FB25861787DE743DDA",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-ordinary-final\\target-proof.ilc.rsp",
+    "expected": "2F2523AD2C3FD1D61E3FD4E674BBE94ED729CF14884EBAEA48EC86625FFCEB60",
+    "actual": "2F2523AD2C3FD1D61E3FD4E674BBE94ED729CF14884EBAEA48EC86625FFCEB60",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-ordinary-final\\ilc.log",
+    "expected": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "actual": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-coff-qualified\\link-results.json",
+    "expected": "4E0965877E02E9D3F9ED9123234CBB5995B8CFD556B1E2C641F0CEEDC2E3C289",
+    "actual": "4E0965877E02E9D3F9ED9123234CBB5995B8CFD556B1E2C641F0CEEDC2E3C289",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-coff-qualified\\fixed.log",
+    "expected": "C535FA3E90142779EC2D88B23FA0CE2DB3C07B37DEF363FA28784052ED13093C",
+    "actual": "C535FA3E90142779EC2D88B23FA0CE2DB3C07B37DEF363FA28784052ED13093C",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-coff-qualified\\relocatable.log",
+    "expected": "5C81B70AB132F19AAEDAC9D43745227640B17356905D3E3751CE0CC61A987E68",
+    "actual": "5C81B70AB132F19AAEDAC9D43745227640B17356905D3E3751CE0CC61A987E68",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-coff-qualified\\fixed.rsp",
+    "expected": "6DD427C9A0262418B98E0B3AEBCFF0F939B6B154FFB6DADB2E31F30BF6F80172",
+    "actual": "6DD427C9A0262418B98E0B3AEBCFF0F939B6B154FFB6DADB2E31F30BF6F80172",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\link-coff-qualified\\relocatable.rsp",
+    "expected": "F17F1A041358B12B31EB3C3D3BE9B78FAE0374BFAE5AB4B393B6413AEA8636BF",
+    "actual": "F17F1A041358B12B31EB3C3D3BE9B78FAE0374BFAE5AB4B393B6413AEA8636BF",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\results.json",
+    "expected": "00D12341178DCBC039285FF577D2A0B29BC4BA204E8E12F3C9E786BED0956318",
+    "actual": "00D12341178DCBC039285FF577D2A0B29BC4BA204E8E12F3C9E786BED0956318",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\r24.log",
+    "expected": "29CA405E6AD74C28D5FF6ACDB90417A30BDE012A45D895AD37F945329C599694",
+    "actual": "29CA405E6AD74C28D5FF6ACDB90417A30BDE012A45D895AD37F945329C599694",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\r25.log",
+    "expected": "34FFE2465B583CBB0D41D88A28344E75BC56007DEDC28353333D091DDDF6B972",
+    "actual": "34FFE2465B583CBB0D41D88A28344E75BC56007DEDC28353333D091DDDF6B972",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\r23-debug.log",
+    "expected": "6DF8E1EDB4878E78C2D653BAE781ED489F8D1ED254EAA4580A081219E2BB8B87",
+    "actual": "6DF8E1EDB4878E78C2D653BAE781ED489F8D1ED254EAA4580A081219E2BB8B87",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\r23-release.log",
+    "expected": "487140247E74BC1FEB1B915C8DF609744C53515B8C0A76DEDFC03C6EDE37D54B",
+    "actual": "487140247E74BC1FEB1B915C8DF609744C53515B8C0A76DEDFC03C6EDE37D54B",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\eh25.log",
+    "expected": "C389AE2A0F09DA4DC54DDF4668C82AA9BC620F50E15F3F4CAB8DDF1DF592E026",
+    "actual": "C389AE2A0F09DA4DC54DDF4668C82AA9BC620F50E15F3F4CAB8DDF1DF592E026",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\r26.log",
+    "expected": "0D7BAEE6397F3FEC779B98EFD0A81F47E7B01EA2C80E139204DE48BC0285A28E",
+    "actual": "0D7BAEE6397F3FEC779B98EFD0A81F47E7B01EA2C80E139204DE48BC0285A28E",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\bits27.log",
+    "expected": "A169A0477139AC81069B6977A7244D73A27EC89033B62196075AF7DA754C8D21",
+    "actual": "A169A0477139AC81069B6977A7244D73A27EC89033B62196075AF7DA754C8D21",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\transaction27.log",
+    "expected": "727647E6ED18B3E8985C4BF5E2445087E0511B3F9C09CCC0C2006DA59B54CE84",
+    "actual": "727647E6ED18B3E8985C4BF5E2445087E0511B3F9C09CCC0C2006DA59B54CE84",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\pe27.log",
+    "expected": "30A9598E3EB348C5D8AA4B46F404B744F1CD94BAA75C72D25868307D45E163B3",
+    "actual": "30A9598E3EB348C5D8AA4B46F404B744F1CD94BAA75C72D25868307D45E163B3",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\consumer27.log",
+    "expected": "AEB578C0F64ADECC7DBCB9C55458C88705DA8C49E942B2CF4E0A5BC8438CF987",
+    "actual": "AEB578C0F64ADECC7DBCB9C55458C88705DA8C49E942B2CF4E0A5BC8438CF987",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\consumer27\\run.log",
+    "expected": "CBFBB5A782B2EA447EDCC5D32CFF3B8EC61952B3321A72BE251E3E0E47DC6419",
+    "actual": "CBFBB5A782B2EA447EDCC5D32CFF3B8EC61952B3321A72BE251E3E0E47DC6419",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\ManagedArtifacts.log",
+    "expected": "CF50AF36C42C1D707D472D2616E86CBC515AB469B8E6180506771CB4A81B8065",
+    "actual": "CF50AF36C42C1D707D472D2616E86CBC515AB469B8E6180506771CB4A81B8065",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\Phase19BuildPrerequisites.log",
+    "expected": "3EE5960E8831457B65C283E1229200021CC3C22A73F58CD5B2FC8072C709E29E",
+    "actual": "3EE5960E8831457B65C283E1229200021CC3C22A73F58CD5B2FC8072C709E29E",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\regressions-final\\Phase22BuildPrerequisites.log",
+    "expected": "354C3D828ACDA6A2A7353175AF6F47B9A6ADE35A84756CA5433E46F76B8D8B55",
+    "actual": "354C3D828ACDA6A2A7353175AF6F47B9A6ADE35A84756CA5433E46F76B8D8B55",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\x64-unwind-regression.log",
+    "expected": "0F269D30683D3A84C9AE3CC9C507630633522340361FEB69936E34617056898D",
+    "actual": "0F269D30683D3A84C9AE3CC9C507630633522340361FEB69936E34617056898D",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\x64-unwind-final.log",
+    "expected": "83C0DD34BB5D20FD811D9F44E20CC2D6A831F28D05C350E826E9B1FD0AA0CD0D",
+    "actual": "83C0DD34BB5D20FD811D9F44E20CC2D6A831F28D05C350E826E9B1FD0AA0CD0D",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\symbols-qualified\\symbol-provenance.log",
+    "expected": "D7DA41DEF1AFD2FFB0C95A671FD5B8BA2CD0D17C4EF463A5776BE000103D1389",
+    "actual": "D7DA41DEF1AFD2FFB0C95A671FD5B8BA2CD0D17C4EF463A5776BE000103D1389",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\runtime-pack\\pack-r28.json",
+    "expected": "C2307110901198515E1D0CA9E3596C3BAE2F2279A8D4E80EDD97D820FDAFDAB0",
+    "actual": "C2307110901198515E1D0CA9E3596C3BAE2F2279A8D4E80EDD97D820FDAFDAB0",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-build-identities.json",
+    "expected": "DC734190C3CB7777D0D91E8F202B6F2D5ED15597BDB82782FB901CD88435B523",
+    "actual": "DC734190C3CB7777D0D91E8F202B6F2D5ED15597BDB82782FB901CD88435B523",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-ordinary\\link-results.json",
+    "expected": "D07D518AF6A8C0DF9B14C299691B7ABD30C8EAC98C8BA5F6BF4D825809A2E8C4",
+    "actual": "D07D518AF6A8C0DF9B14C299691B7ABD30C8EAC98C8BA5F6BF4D825809A2E8C4",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-ordinary\\fixed.log",
+    "expected": "5A1D3B25FF47F24809355FBC08A3E95EC280F452FC4FC9CD3875D118D49989DB",
+    "actual": "5A1D3B25FF47F24809355FBC08A3E95EC280F452FC4FC9CD3875D118D49989DB",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-ordinary\\relocatable.log",
+    "expected": "F2EE5CD14B730220780542327B873D668B04A8CB88E924E20A0AA9480E0AA9D7",
+    "actual": "F2EE5CD14B730220780542327B873D668B04A8CB88E924E20A0AA9480E0AA9D7",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-ordinary\\fixed.rsp",
+    "expected": "F14B7447331E8CA0AEFC9A670539274E7EF793CB66FC559BA86031333ED06B45",
+    "actual": "F14B7447331E8CA0AEFC9A670539274E7EF793CB66FC559BA86031333ED06B45",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-ordinary\\relocatable.rsp",
+    "expected": "A7244E04EC8AD7254E25AF6A005D38C30E0CB7CDA8076B75E35C38A5DDE17EC3",
+    "actual": "A7244E04EC8AD7254E25AF6A005D38C30E0CB7CDA8076B75E35C38A5DDE17EC3",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-ordinary\\target-proof.ilc.rsp",
+    "expected": "7F60849DAA277452C32DD6C4D6B356F1E43940F388AF0F393C87279F69A5298C",
+    "actual": "7F60849DAA277452C32DD6C4D6B356F1E43940F388AF0F393C87279F69A5298C",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-ordinary\\ilc.log",
+    "expected": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "actual": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-coff\\link-results.json",
+    "expected": "52E83C1F383732BF2981B745F9261E8FAABAFF333176C3661AEAA9549D45C58E",
+    "actual": "52E83C1F383732BF2981B745F9261E8FAABAFF333176C3661AEAA9549D45C58E",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-coff\\fixed.log",
+    "expected": "8DBB104F00F190CDB8AE33837D4577FC7F542E108263FA7E6FAB27B6F2EABF10",
+    "actual": "8DBB104F00F190CDB8AE33837D4577FC7F542E108263FA7E6FAB27B6F2EABF10",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-coff\\relocatable.log",
+    "expected": "E2545935EAE5510748D53FDEC88FFEE671761CB298B0C81D292CA813B0996679",
+    "actual": "E2545935EAE5510748D53FDEC88FFEE671761CB298B0C81D292CA813B0996679",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-coff\\fixed.rsp",
+    "expected": "4D2704834AFA1DC0B975CE5A0C8BFDFC039966305B41A8454B154C75D3AB7751",
+    "actual": "4D2704834AFA1DC0B975CE5A0C8BFDFC039966305B41A8454B154C75D3AB7751",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-coff\\relocatable.rsp",
+    "expected": "3860060A20C471976F624F2EC1C7E8E9402FFDD10AFD5C575376D4A0F0A4A9A2",
+    "actual": "3860060A20C471976F624F2EC1C7E8E9402FFDD10AFD5C575376D4A0F0A4A9A2",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-coff\\target-proof.ilc.rsp",
+    "expected": "E0811C09DAA17177AD1BBC1199D29B0CB911F52D0955C2052629DC83A501A1D0",
+    "actual": "E0811C09DAA17177AD1BBC1199D29B0CB911F52D0955C2052629DC83A501A1D0",
+    "match": true
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\pack-link-coff\\ilc.log",
+    "expected": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "actual": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+    "match": true
+  }
+]

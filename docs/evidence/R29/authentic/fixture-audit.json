@@ -1,64 +1,64 @@
-{
-  "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R19\\out\\dotnet\\r19-gc-eh-hosted-withvcvars-retry2\\publish\\guideXOS.NativeAotGcEhFixture.exe",
-  "sha256": "D11E4039C8ED04A34F08A9194705551238B9D3868AB8F2182CC48101AB5D736C",
-  "runtimeFunctions": 2534,
-  "versions": {
-    "1": 2532,
-    "2": 2
-  },
-  "flags": {
-    "0": 2013,
-    "4": 465,
-    "3": 48,
-    "1": 7,
-    "2": 1
-  },
-  "opcodes": {
-    "2": 1552,
-    "0": 4768,
-    "3": 32,
-    "1": 166,
-    "8": 201,
-    "4": 1417,
-    "10": 1,
-    "6": 4
-  },
-  "examplesByFlag": {
-    "0": {
-      "beginRva": "0x1020",
-      "unwindRva": "0xc1f68"
-    },
-    "4": {
-      "beginRva": "0x393b1",
-      "unwindRva": "0xcb354"
-    },
-    "3": {
-      "beginRva": "0x39790",
-      "unwindRva": "0xcb448"
-    },
-    "1": {
-      "beginRva": "0x98670",
-      "unwindRva": "0xcf0e4"
-    },
-    "2": {
-      "beginRva": "0x9b980",
-      "unwindRva": "0xcf4d4"
-    }
-  },
-  "ranges": {
-    "__managedcode": [
-      4096,
-      231280
-    ],
-    "__unbox": [
-      646032,
-      646544
-    ]
-  },
-  "rangeUnwind": {
-    "__managedcode": {
-      "version=1,flags=0": 1284
-    },
-    "__unbox": {}
-  }
-}
+{
+  "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R19\\out\\dotnet\\r19-gc-eh-hosted-withvcvars-retry2\\publish\\guideXOS.NativeAotGcEhFixture.exe",
+  "sha256": "D11E4039C8ED04A34F08A9194705551238B9D3868AB8F2182CC48101AB5D736C",
+  "runtimeFunctions": 2534,
+  "versions": {
+    "1": 2532,
+    "2": 2
+  },
+  "flags": {
+    "0": 2013,
+    "4": 465,
+    "3": 48,
+    "1": 7,
+    "2": 1
+  },
+  "opcodes": {
+    "2": 1552,
+    "0": 4768,
+    "3": 32,
+    "1": 166,
+    "8": 201,
+    "4": 1417,
+    "10": 1,
+    "6": 4
+  },
+  "examplesByFlag": {
+    "0": {
+      "beginRva": "0x1020",
+      "unwindRva": "0xc1f68"
+    },
+    "4": {
+      "beginRva": "0x393b1",
+      "unwindRva": "0xcb354"
+    },
+    "3": {
+      "beginRva": "0x39790",
+      "unwindRva": "0xcb448"
+    },
+    "1": {
+      "beginRva": "0x98670",
+      "unwindRva": "0xcf0e4"
+    },
+    "2": {
+      "beginRva": "0x9b980",
+      "unwindRva": "0xcf4d4"
+    }
+  },
+  "ranges": {
+    "__managedcode": [
+      4096,
+      231280
+    ],
+    "__unbox": [
+      646032,
+      646544
+    ]
+  },
+  "rangeUnwind": {
+    "__managedcode": {
+      "version=1,flags=0": 1284
+    },
+    "__unbox": {}
+  }
+}

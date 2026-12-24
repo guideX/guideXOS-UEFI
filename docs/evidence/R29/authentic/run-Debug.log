@@ -1,7 +1,7 @@
-AUTHENTIC_REGISTRATION managed_metadata=1 callbacks_synthetic=1
-R28_UNWIND functions=2534 comparisons=5255 handler_comparisons=145 saved_locations=7771 epilogues=1163 skipped=2347 failures=0
-REJECT status=3 count=18
-REJECT status=10 count=4
-REJECT status=12 count=928
-REJECT status=13 count=2
-FAILURE_ATOMICITY invalid_bounds=1 missing_function=1
+AUTHENTIC_REGISTRATION managed_metadata=1 callbacks_synthetic=1
+R28_UNWIND functions=2534 comparisons=5255 handler_comparisons=145 saved_locations=7771 epilogues=1163 skipped=2347 failures=0
+REJECT status=3 count=18
+REJECT status=10 count=4
+REJECT status=12 count=928
+REJECT status=13 count=2
+FAILURE_ATOMICITY invalid_bounds=1 missing_function=1

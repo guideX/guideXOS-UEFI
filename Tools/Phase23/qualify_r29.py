@@ -68,6 +68,7 @@ def main():
     s = sub.add_parser('collect')
     s.add_argument('--base', required=True, type=Path)
     s.add_argument('--output', required=True, type=Path)
+    s.add_argument('--refresh', action='store_true')
     s = sub.add_parser('compare')
     s.add_argument('--before', required=True, type=Path)
     s.add_argument('--after', required=True, type=Path)
@@ -118,7 +119,13 @@ def main():
             raise SystemExit('Retained checkout changed; inspect preservation comparison')
     else:
         if a.output.exists():
-            raise SystemExit('Evidence output already exists')
+            if not a.refresh:
+                raise SystemExit('Evidence output already exists')
+            # Refresh only our unchanged, inventoried copies. Never overwrite
+            # an edited evidence file or modify original build outputs.
+            for entry in read(a.output / 'inventory.json'):
+                if sha(a.output / entry['path']) != entry['committedSha256']:
+                    raise SystemExit('Evidence copy was edited: ' + entry['path'])
         inventory = []
         for path in sorted(a.base.rglob('*')):
             if not path.is_file() or path.suffix not in ('.json', '.log', '.rsp', '.cmd', '.txt'):
@@ -133,12 +140,17 @@ def main():
             raw = path.read_bytes()
             encoding = 'utf-16' if raw.startswith((b'\xff\xfe', b'\xfe\xff')) else 'utf-8-sig'
             content = raw.decode(encoding, errors='replace')
+            content = '\n'.join(line.rstrip() for line in content.splitlines()).rstrip('\n') + '\n'
             dest = a.output / relative
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.write_text(content, encoding='utf-8')
+            dest.write_text(content, encoding='utf-8', newline='\n')
             inventory.append({'path': relative.as_posix(), 'bytes': len(raw),
                               'originalSha256': sha(path), 'committedSha256': sha(dest)})
-        write(a.output / 'inventory.json', inventory)
+        if a.refresh:
+            (a.output / 'inventory.json').write_text(json.dumps(inventory, indent=2) + '\n',
+                                                    encoding='utf-8', newline='\n')
+        else:
+            write(a.output / 'inventory.json', inventory)
 
 
 if __name__ == '__main__':

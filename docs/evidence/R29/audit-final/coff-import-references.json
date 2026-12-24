@@ -1,23 +1,23 @@
-{
-  "bootstrapper.obj": [],
-  "Runtime.VxsortDisabled.lib": [],
-  "standalonegc-disabled.lib": [],
-  "zlibstatic.lib": [],
-  "guidexos_nativeaot_pal_contract.obj": [],
-  "guidexos_link_shim.obj": [
-    "__imp_GetEnabledXStateFeatures",
-    "__imp_QueryPerformanceCounter",
-    "__imp_QueryPerformanceFrequency",
-    "__imp_SleepEx"
-  ],
-  "Runtime.WorkstationGC.lib": [
-    "__imp_GetEnabledXStateFeatures",
-    "__imp_QueryPerformanceCounter",
-    "__imp_QueryPerformanceFrequency",
-    "__imp_SleepEx"
-  ],
-  "target-proof.obj": [],
-  "CoffNativeCodeManager.obj": [
-    "__imp_RtlVirtualUnwind"
-  ]
-}
+{
+  "bootstrapper.obj": [],
+  "Runtime.VxsortDisabled.lib": [],
+  "standalonegc-disabled.lib": [],
+  "zlibstatic.lib": [],
+  "guidexos_nativeaot_pal_contract.obj": [],
+  "guidexos_link_shim.obj": [
+    "__imp_GetEnabledXStateFeatures",
+    "__imp_QueryPerformanceCounter",
+    "__imp_QueryPerformanceFrequency",
+    "__imp_SleepEx"
+  ],
+  "Runtime.WorkstationGC.lib": [
+    "__imp_GetEnabledXStateFeatures",
+    "__imp_QueryPerformanceCounter",
+    "__imp_QueryPerformanceFrequency",
+    "__imp_SleepEx"
+  ],
+  "target-proof.obj": [],
+  "CoffNativeCodeManager.obj": [
+    "__imp_RtlVirtualUnwind"
+  ]
+}

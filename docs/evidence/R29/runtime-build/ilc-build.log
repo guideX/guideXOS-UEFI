@@ -1,31 +1,31 @@
-
-  Determining projects to restore...
-  Restored D:\dev\BUILD_INFRA_R29_runtime\src\tools\illink\src\linker\ref\Mono.Linker.csproj (in 4.26 sec).
-  Restored D:\dev\BUILD_INFRA_R29_runtime\src\tools\illink\src\ILLink.Tasks\ILLink.Tasks.csproj (in 4.26 sec).
-  Restored D:\dev\BUILD_INFRA_R29_runtime\src\coreclr\tools\aot\ILCompiler.TypeSystem\ILCompiler.TypeSystem.csproj (in 4.26 sec).
-  Restored D:\dev\BUILD_INFRA_R29_runtime\src\tools\illink\src\linker\Mono.Linker.csproj (in 4.26 sec).
-  Restored D:\dev\BUILD_INFRA_R29_runtime\src\coreclr\tools\aot\ILCompiler.DependencyAnalysisFramework\ILCompiler.DependencyAnalysisFramework.csproj (in 4.33 sec).
-  Restored D:\dev\BUILD_INFRA_R29_runtime\src\coreclr\tools\aot\ILCompiler.MetadataTransform\ILCompiler.MetadataTransform.csproj (in 4.33 sec).
-  Restored D:\dev\BUILD_INFRA_R29_runtime\src\coreclr\tools\aot\ILCompiler.Compiler\ILCompiler.Compiler.csproj (in 4.33 sec).
-  Restored D:\dev\BUILD_INFRA_R29_runtime\src\coreclr\tools\aot\ILCompiler.RyuJit\ILCompiler.RyuJit.csproj (in 4.33 sec).
-  Restored D:\dev\BUILD_INFRA_R29_runtime\src\coreclr\tools\aot\ILCompiler\ILCompiler.csproj (in 4.82 sec).
-  Restored D:\dev\BUILD_INFRA_R29_runtime\src\tools\illink\src\ILLink.RoslynAnalyzer\ILLink.RoslynAnalyzer.csproj (in 6.09 sec).
-  Restored D:\dev\BUILD_INFRA_R29_runtime\src\tools\illink\src\ILLink.CodeFix\ILLink.CodeFixProvider.csproj (in 6.1 sec).
-  ILLink.RoslynAnalyzer -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\ILLink.RoslynAnalyzer\Release\netstandard2.0\ILLink.RoslynAnalyzer.dll
-  ILCompiler.DependencyAnalysisFramework -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\ILCompiler.DependencyAnalysisFramework\x64\Release\ILCompiler.DependencyAnalysisFramework.dll
-  ILLink.CodeFixProvider -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\ILLink.CodeFixProvider\Release\netstandard2.0\ILLink.CodeFixProvider.dll
-  Mono.Linker -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\Mono.Linker\ref\Release\net9.0\illink.dll
-  Mono.Linker -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\Mono.Linker\Release\net9.0\illink.dll
-  ILLink.Tasks -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\ILLink.Tasks\Release\net9.0\ILLink.Tasks.dll
-  ILCompiler.TypeSystem -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\ILCompiler.TypeSystem\x64\Release\ILCompiler.TypeSystem.dll
-  ILCompiler.MetadataTransform -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\ILCompiler.MetadataTransform\x64\Release\ILCompiler.MetadataTransform.dll
-  ILCompiler.Compiler -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\ILCompiler.Compiler\x64\Release\ILCompiler.Compiler.dll
-  ILCompiler.RyuJit -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\ILCompiler.RyuJit\x64\Release\ILCompiler.RyuJit.dll
-  ILCompiler -> C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29\out\r29\runtime-build\ilc\ilc\ilc.dll
-  ILCompiler -> C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29\out\r29\runtime-build\ilc\ilc-published\
-
-Build succeeded.
-    0 Warning(s)
-    0 Error(s)
-
-Time Elapsed 00:01:01.77
+
+  Determining projects to restore...
+  Restored D:\dev\BUILD_INFRA_R29_runtime\src\tools\illink\src\linker\ref\Mono.Linker.csproj (in 4.26 sec).
+  Restored D:\dev\BUILD_INFRA_R29_runtime\src\tools\illink\src\ILLink.Tasks\ILLink.Tasks.csproj (in 4.26 sec).
+  Restored D:\dev\BUILD_INFRA_R29_runtime\src\coreclr\tools\aot\ILCompiler.TypeSystem\ILCompiler.TypeSystem.csproj (in 4.26 sec).
+  Restored D:\dev\BUILD_INFRA_R29_runtime\src\tools\illink\src\linker\Mono.Linker.csproj (in 4.26 sec).
+  Restored D:\dev\BUILD_INFRA_R29_runtime\src\coreclr\tools\aot\ILCompiler.DependencyAnalysisFramework\ILCompiler.DependencyAnalysisFramework.csproj (in 4.33 sec).
+  Restored D:\dev\BUILD_INFRA_R29_runtime\src\coreclr\tools\aot\ILCompiler.MetadataTransform\ILCompiler.MetadataTransform.csproj (in 4.33 sec).
+  Restored D:\dev\BUILD_INFRA_R29_runtime\src\coreclr\tools\aot\ILCompiler.Compiler\ILCompiler.Compiler.csproj (in 4.33 sec).
+  Restored D:\dev\BUILD_INFRA_R29_runtime\src\coreclr\tools\aot\ILCompiler.RyuJit\ILCompiler.RyuJit.csproj (in 4.33 sec).
+  Restored D:\dev\BUILD_INFRA_R29_runtime\src\coreclr\tools\aot\ILCompiler\ILCompiler.csproj (in 4.82 sec).
+  Restored D:\dev\BUILD_INFRA_R29_runtime\src\tools\illink\src\ILLink.RoslynAnalyzer\ILLink.RoslynAnalyzer.csproj (in 6.09 sec).
+  Restored D:\dev\BUILD_INFRA_R29_runtime\src\tools\illink\src\ILLink.CodeFix\ILLink.CodeFixProvider.csproj (in 6.1 sec).
+  ILLink.RoslynAnalyzer -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\ILLink.RoslynAnalyzer\Release\netstandard2.0\ILLink.RoslynAnalyzer.dll
+  ILCompiler.DependencyAnalysisFramework -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\ILCompiler.DependencyAnalysisFramework\x64\Release\ILCompiler.DependencyAnalysisFramework.dll
+  ILLink.CodeFixProvider -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\ILLink.CodeFixProvider\Release\netstandard2.0\ILLink.CodeFixProvider.dll
+  Mono.Linker -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\Mono.Linker\ref\Release\net9.0\illink.dll
+  Mono.Linker -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\Mono.Linker\Release\net9.0\illink.dll
+  ILLink.Tasks -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\ILLink.Tasks\Release\net9.0\ILLink.Tasks.dll
+  ILCompiler.TypeSystem -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\ILCompiler.TypeSystem\x64\Release\ILCompiler.TypeSystem.dll
+  ILCompiler.MetadataTransform -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\ILCompiler.MetadataTransform\x64\Release\ILCompiler.MetadataTransform.dll
+  ILCompiler.Compiler -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\ILCompiler.Compiler\x64\Release\ILCompiler.Compiler.dll
+  ILCompiler.RyuJit -> D:\dev\BUILD_INFRA_R29_runtime\artifacts\bin\ILCompiler.RyuJit\x64\Release\ILCompiler.RyuJit.dll
+  ILCompiler -> C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29\out\r29\runtime-build\ilc\ilc\ilc.dll
+  ILCompiler -> C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29\out\r29\runtime-build\ilc\ilc-published\
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:01:01.77

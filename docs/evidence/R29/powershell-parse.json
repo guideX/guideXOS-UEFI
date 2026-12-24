@@ -1,162 +1,162 @@
-[
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\apply_phase23_ilc_patch.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_coff_probe_r27.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_coff_walk_r28.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_guidexos_link_shim.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_hosted_gc_eh_fixture.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_isolated_r27.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_nativeaot_gc_eh_fixture.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_owned_instance_probe_r28.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_private_ilcompiler.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_registration_r25.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_runtime_r28.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_stack_pal_r25_test.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_user_managed_proof.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\prepare_isolated_r27.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\recover_source_patch_evidence.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_authentic_unwind_r28.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_bootstrap_hijack_target_contract_tests.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_bootstrap_link_partitioning_experiment.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_bootstrap_threadstore_link_probe.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_bounded_eh_r25_tests.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_bounded_gc_r27_tests.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_execution_context_capture_tests.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_gc_eh_consumer_tests.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_hosted_finalizer_context_tests.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_link_r28.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_owned_registration_r28.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_r26_gc_envelope_gap.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_registration_r24_tests.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_registration_r25_tests.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_regressions_r28.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_stack_bounds_descriptor_tests.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_stack_bounds_unsupported_tests.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\stage_guidexos_private_pack.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\trace_coff_r27.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\trace_registration_r25.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\trace_symbols_r28.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tests\\NativeAotUnwind\\run_elf_allocation_capture_tests.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tests\\NativeAotUnwind\\run_elf_loader_capture_integration_tests.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tests\\NativeAotUnwind\\run_r21_contract_tests.ps1",
-    "errors": []
-  },
-  {
-    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tests\\NativeAotUnwind\\run_x64_unwind_tests.ps1",
-    "errors": []
-  }
-]
+[
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\apply_phase23_ilc_patch.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_coff_probe_r27.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_coff_walk_r28.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_guidexos_link_shim.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_hosted_gc_eh_fixture.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_isolated_r27.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_nativeaot_gc_eh_fixture.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_owned_instance_probe_r28.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_private_ilcompiler.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_registration_r25.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_runtime_r28.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_stack_pal_r25_test.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\build_user_managed_proof.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\prepare_isolated_r27.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\recover_source_patch_evidence.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_authentic_unwind_r28.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_bootstrap_hijack_target_contract_tests.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_bootstrap_link_partitioning_experiment.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_bootstrap_threadstore_link_probe.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_bounded_eh_r25_tests.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_bounded_gc_r27_tests.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_execution_context_capture_tests.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_gc_eh_consumer_tests.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_hosted_finalizer_context_tests.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_link_r28.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_owned_registration_r28.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_r26_gc_envelope_gap.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_registration_r24_tests.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_registration_r25_tests.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_regressions_r28.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_stack_bounds_descriptor_tests.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\run_stack_bounds_unsupported_tests.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\stage_guidexos_private_pack.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\trace_coff_r27.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\trace_registration_r25.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tools\\Phase23\\trace_symbols_r28.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tests\\NativeAotUnwind\\run_elf_allocation_capture_tests.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tests\\NativeAotUnwind\\run_elf_loader_capture_integration_tests.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tests\\NativeAotUnwind\\run_r21_contract_tests.ps1",
+    "errors": []
+  },
+  {
+    "file": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tests\\NativeAotUnwind\\run_x64_unwind_tests.ps1",
+    "errors": []
+  }
+]

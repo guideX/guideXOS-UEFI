@@ -1,9 +1,9 @@
-VCToolsVersion=14.52.37025
-WindowsSDKVersion=10.0.26100.0\
-WindowsSdkDir=C:\Program Files (x86)\Windows Kits\10\
-C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\cl.exe
-D:\dev\BUILD_INFRA_R29_runtime\dotnet.cmd
-C:\Program Files\dotnet\dotnet.exe
+VCToolsVersion=14.52.37025
+WindowsSDKVersion=10.0.26100.0\
+WindowsSdkDir=C:\Program Files (x86)\Windows Kits\10\
+C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\cl.exe
+D:\dev\BUILD_INFRA_R29_runtime\dotnet.cmd
+C:\Program Files\dotnet\dotnet.exe
 GET https://dotnet.microsoft.com/download/dotnet/scripts/v1/dotnet-install.ps1
   Attempting to install 'sdk v9.0.100-rc.2.24474.11' from public location.
 dotnet-install: Remote file https://builds.dotnet.microsoft.com/dotnet/Sdk/9.0.100-rc.2.24474.11/dotnet-sdk-9.0.100-rc.2.24474.11-win-x64.zip size is 293493322 bytes.
@@ -15,72 +15,72 @@ dotnet-install: Note that the script does not ensure your Windows version is sup
 dotnet-install: To check the list of supported versions, go to https://learn.microsoft.com/dotnet/core/install/windows#supported-versions
 dotnet-install: Installed version is 9.0.100-rc.2.24474.11
 dotnet-install: Installation finished
-D:\dev\BUILD_INFRA_R29_runtime\.dotnet
-.NET SDK:
- Version:           9.0.100-rc.2.24474.11
- Commit:            315e1305db
- Workload version:  9.0.100-manifests.cea95dba
- MSBuild version:   17.12.0-preview-24473-03+fea15fbd1
-
-Runtime Environment:
- OS Name:     Windows
- OS Version:  10.0.26300
- OS Platform: Windows
- RID:         win-x64
- Base Path:   D:\dev\BUILD_INFRA_R29_runtime\.dotnet\sdk\9.0.100-rc.2.24474.11\
-
-.NET workloads installed:
- [maui-windows]
-   Installation Source: VS 18.13.12511.8
-   Manifest Version:    9.0.0-preview.6.24327.7/9.0.100-preview.6
-   Manifest Path:       D:\dev\BUILD_INFRA_R29_runtime\.dotnet\sdk-manifests\9.0.100-preview.6\microsoft.net.sdk.maui\9.0.0-preview.6.24327.7\WorkloadManifest.json
-   Install Type:        FileBased
-
- [android]
-   Installation Source: VS 18.13.12511.8
-   Manifest Version:    34.99.0-preview.6.340/9.0.100-preview.6
-   Manifest Path:       D:\dev\BUILD_INFRA_R29_runtime\.dotnet\sdk-manifests\9.0.100-preview.6\microsoft.net.sdk.android\34.99.0-preview.6.340\WorkloadManifest.json
-   Install Type:        FileBased
-
- [maccatalyst]
-   Installation Source: VS 18.13.12511.8
-   Manifest Version:    17.2.9714-net9-p6/9.0.100-preview.6
-   Manifest Path:       D:\dev\BUILD_INFRA_R29_runtime\.dotnet\sdk-manifests\9.0.100-preview.6\microsoft.net.sdk.maccatalyst\17.2.9714-net9-p6\WorkloadManifest.json
-   Install Type:        FileBased
-
- [ios]
-   Installation Source: VS 18.13.12511.8
-   Manifest Version:    17.2.9714-net9-p6/9.0.100-preview.6
-   Manifest Path:       D:\dev\BUILD_INFRA_R29_runtime\.dotnet\sdk-manifests\9.0.100-preview.6\microsoft.net.sdk.ios\17.2.9714-net9-p6\WorkloadManifest.json
-   Install Type:        FileBased
-
-Configured to use loose manifests when installing new manifests.
-
-Host:
-  Version:      9.0.0-rc.2.24473.5
-  Architecture: x64
-  Commit:       990ebf52fc
-
-.NET SDKs installed:
-  9.0.100-rc.2.24474.11 [D:\dev\BUILD_INFRA_R29_runtime\.dotnet\sdk]
-
-.NET runtimes installed:
-  Microsoft.AspNetCore.App 9.0.0-rc.2.24474.3 [D:\dev\BUILD_INFRA_R29_runtime\.dotnet\shared\Microsoft.AspNetCore.App]
-  Microsoft.NETCore.App 9.0.0-rc.2.24473.5 [D:\dev\BUILD_INFRA_R29_runtime\.dotnet\shared\Microsoft.NETCore.App]
-  Microsoft.WindowsDesktop.App 9.0.0-rc.2.24474.4 [D:\dev\BUILD_INFRA_R29_runtime\.dotnet\shared\Microsoft.WindowsDesktop.App]
-
-Other architectures found:
-  x86   [C:\Program Files (x86)\dotnet]
-    registered at [HKLM\SOFTWARE\dotnet\Setup\InstalledVersions\x86\InstallLocation]
-
-Environment variables:
-  Not set
-
-global.json file:
-  D:\dev\BUILD_INFRA_R29_runtime\global.json
-
-Learn more:
-  https://aka.ms/dotnet/info
-
-Download .NET:
-  https://aka.ms/dotnet/download
+D:\dev\BUILD_INFRA_R29_runtime\.dotnet
+.NET SDK:
+ Version:           9.0.100-rc.2.24474.11
+ Commit:            315e1305db
+ Workload version:  9.0.100-manifests.cea95dba
+ MSBuild version:   17.12.0-preview-24473-03+fea15fbd1
+
+Runtime Environment:
+ OS Name:     Windows
+ OS Version:  10.0.26300
+ OS Platform: Windows
+ RID:         win-x64
+ Base Path:   D:\dev\BUILD_INFRA_R29_runtime\.dotnet\sdk\9.0.100-rc.2.24474.11\
+
+.NET workloads installed:
+ [maui-windows]
+   Installation Source: VS 18.13.12511.8
+   Manifest Version:    9.0.0-preview.6.24327.7/9.0.100-preview.6
+   Manifest Path:       D:\dev\BUILD_INFRA_R29_runtime\.dotnet\sdk-manifests\9.0.100-preview.6\microsoft.net.sdk.maui\9.0.0-preview.6.24327.7\WorkloadManifest.json
+   Install Type:        FileBased
+
+ [android]
+   Installation Source: VS 18.13.12511.8
+   Manifest Version:    34.99.0-preview.6.340/9.0.100-preview.6
+   Manifest Path:       D:\dev\BUILD_INFRA_R29_runtime\.dotnet\sdk-manifests\9.0.100-preview.6\microsoft.net.sdk.android\34.99.0-preview.6.340\WorkloadManifest.json
+   Install Type:        FileBased
+
+ [maccatalyst]
+   Installation Source: VS 18.13.12511.8
+   Manifest Version:    17.2.9714-net9-p6/9.0.100-preview.6
+   Manifest Path:       D:\dev\BUILD_INFRA_R29_runtime\.dotnet\sdk-manifests\9.0.100-preview.6\microsoft.net.sdk.maccatalyst\17.2.9714-net9-p6\WorkloadManifest.json
+   Install Type:        FileBased
+
+ [ios]
+   Installation Source: VS 18.13.12511.8
+   Manifest Version:    17.2.9714-net9-p6/9.0.100-preview.6
+   Manifest Path:       D:\dev\BUILD_INFRA_R29_runtime\.dotnet\sdk-manifests\9.0.100-preview.6\microsoft.net.sdk.ios\17.2.9714-net9-p6\WorkloadManifest.json
+   Install Type:        FileBased
+
+Configured to use loose manifests when installing new manifests.
+
+Host:
+  Version:      9.0.0-rc.2.24473.5
+  Architecture: x64
+  Commit:       990ebf52fc
+
+.NET SDKs installed:
+  9.0.100-rc.2.24474.11 [D:\dev\BUILD_INFRA_R29_runtime\.dotnet\sdk]
+
+.NET runtimes installed:
+  Microsoft.AspNetCore.App 9.0.0-rc.2.24474.3 [D:\dev\BUILD_INFRA_R29_runtime\.dotnet\shared\Microsoft.AspNetCore.App]
+  Microsoft.NETCore.App 9.0.0-rc.2.24473.5 [D:\dev\BUILD_INFRA_R29_runtime\.dotnet\shared\Microsoft.NETCore.App]
+  Microsoft.WindowsDesktop.App 9.0.0-rc.2.24474.4 [D:\dev\BUILD_INFRA_R29_runtime\.dotnet\shared\Microsoft.WindowsDesktop.App]
+
+Other architectures found:
+  x86   [C:\Program Files (x86)\dotnet]
+    registered at [HKLM\SOFTWARE\dotnet\Setup\InstalledVersions\x86\InstallLocation]
+
+Environment variables:
+  Not set
+
+global.json file:
+  D:\dev\BUILD_INFRA_R29_runtime\global.json
+
+Learn more:
+  https://aka.ms/dotnet/info
+
+Download .NET:
+  https://aka.ms/dotnet/download

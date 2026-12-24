@@ -1,2155 +1,2155 @@
-{
-  "src/coreclr/nativeaot/Bootstrap/main.cpp": {
-    "sha256": "0148E453929A19B85AB2B5777F1A3B452DEAF8E0251C5455AFCF85765A53F21B",
-    "source": [
-      {
-        "line": 95,
-        "text": ""
-      },
-      {
-        "line": 96,
-        "text": "extern \"C\" bool RhInitialize(bool isDll);"
-      },
-      {
-        "line": 97,
-        "text": "extern \"C\" void RhSetRuntimeInitializationCallback(int (*fPtr)());"
-      },
-      {
-        "line": 98,
-        "text": ""
-      },
-      {
-        "line": 99,
-        "text": "extern \"C\" bool RhRegisterOSModule(void * pModule,"
-      },
-      {
-        "line": 100,
-        "text": "    void * pvManagedCodeStartRange, uint32_t cbManagedCodeRange,"
-      },
-      {
-        "line": 101,
-        "text": "    void * pvUnboxingStubsStartRange, uint32_t cbUnboxingStubsRange,"
-      },
-      {
-        "line": 102,
-        "text": "    void ** pClasslibFunctions, uint32_t nClasslibFunctions);"
-      },
-      {
-        "line": 103,
-        "text": ""
-      },
-      {
-        "line": 104,
-        "text": "extern \"C\" void* PalGetModuleHandleFromPointer(void* pointer);"
-      },
-      {
-        "line": 105,
-        "text": ""
-      },
-      {
-        "line": 136,
-        "text": "typedef void (CDECL *pfn)();"
-      },
-      {
-        "line": 137,
-        "text": ""
-      },
-      {
-        "line": 138,
-        "text": "static const pfn c_classlibFunctions[] = {"
-      },
-      {
-        "line": 139,
-        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(GetRuntimeException),"
-      },
-      {
-        "line": 140,
-        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(RuntimeFailFast),"
-      },
-      {
-        "line": 141,
-        "text": "    nullptr, // &UnhandledExceptionHandler,"
-      },
-      {
-        "line": 142,
-        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(AppendExceptionStackFrame),"
-      },
-      {
-        "line": 143,
-        "text": "    nullptr, // &CheckStaticClassConstruction,"
-      },
-      {
-        "line": 144,
-        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(GetSystemArrayEEType),"
-      },
-      {
-        "line": 145,
-        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(OnFirstChanceException),"
-      },
-      {
-        "line": 146,
-        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(OnUnhandledException),"
-      },
-      {
-        "line": 147,
-        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(IDynamicCastableIsInterfaceImplemented),"
-      },
-      {
-        "line": 148,
-        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(IDynamicCastableGetInterfaceImplementation),"
-      },
-      {
-        "line": 149,
-        "text": "#ifdef FEATURE_OBJCMARSHAL"
-      },
-      {
-        "line": 150,
-        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(ObjectiveCMarshalTryGetTaggedMemory),"
-      },
-      {
-        "line": 151,
-        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(ObjectiveCMarshalGetIsTrackedReferenceCallback),"
-      },
-      {
-        "line": 152,
-        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(ObjectiveCMarshalGetOnEnteredFinalizerQueueCallback),"
-      },
-      {
-        "line": 153,
-        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(ObjectiveCMarshalGetUnhandledExceptionPropagationHandler),"
-      },
-      {
-        "line": 154,
-        "text": "#else"
-      },
-      {
-        "line": 155,
-        "text": "    nullptr,"
-      },
-      {
-        "line": 156,
-        "text": "    nullptr,"
-      },
-      {
-        "line": 157,
-        "text": "    nullptr,"
-      },
-      {
-        "line": 158,
-        "text": "    nullptr,"
-      },
-      {
-        "line": 159,
-        "text": "#endif"
-      },
-      {
-        "line": 160,
-        "text": "};"
-      },
-      {
-        "line": 161,
-        "text": ""
-      },
-      {
-        "line": 162,
-        "text": "#ifndef _countof"
-      },
-      {
-        "line": 163,
-        "text": "#define _countof(_array) (sizeof(_array)/sizeof(_array[0]))"
-      },
-      {
-        "line": 164,
-        "text": "#endif"
-      },
-      {
-        "line": 165,
-        "text": ""
-      },
-      {
-        "line": 166,
-        "text": "extern \"C\" void InitializeModules(void* osModule, void ** modules, int count, void ** pClasslibFunctions, int nClasslibFunctions);"
-      },
-      {
-        "line": 179,
-        "text": ""
-      },
-      {
-        "line": 180,
-        "text": "static int InitializeRuntime()"
-      },
-      {
-        "line": 181,
-        "text": "{"
-      },
-      {
-        "line": 182,
-        "text": "    if (!RhInitialize("
-      },
-      {
-        "line": 183,
-        "text": "#ifdef NATIVEAOT_DLL"
-      },
-      {
-        "line": 184,
-        "text": "        /* isDll */ true"
-      },
-      {
-        "line": 185,
-        "text": "#else"
-      },
-      {
-        "line": 186,
-        "text": "        /* isDll */ false"
-      },
-      {
-        "line": 187,
-        "text": "#endif"
-      },
-      {
-        "line": 188,
-        "text": "        ))"
-      },
-      {
-        "line": 189,
-        "text": "        return -1;"
-      },
-      {
-        "line": 190,
-        "text": ""
-      },
-      {
-        "line": 191,
-        "text": "    void * osModule = PalGetModuleHandleFromPointer((void*)&NATIVEAOT_ENTRYPOINT);"
-      },
-      {
-        "line": 192,
-        "text": ""
-      },
-      {
-        "line": 193,
-        "text": "    // TODO: pass struct with parameters instead of the large signature of RhRegisterOSModule"
-      },
-      {
-        "line": 194,
-        "text": "    if (!RhRegisterOSModule("
-      },
-      {
-        "line": 195,
-        "text": "        osModule,"
-      },
-      {
-        "line": 196,
-        "text": "        (void*)&__managedcode_a, (uint32_t)((char *)&__managedcode_z - (char*)&__managedcode_a),"
-      },
-      {
-        "line": 197,
-        "text": "        (void*)&__unbox_a, (uint32_t)((char *)&__unbox_z - (char*)&__unbox_a),"
-      },
-      {
-        "line": 198,
-        "text": "        (void **)&c_classlibFunctions, _countof(c_classlibFunctions)))"
-      },
-      {
-        "line": 199,
-        "text": "    {"
-      },
-      {
-        "line": 200,
-        "text": "        return -1;"
-      },
-      {
-        "line": 201,
-        "text": "    }"
-      },
-      {
-        "line": 202,
-        "text": ""
-      },
-      {
-        "line": 203,
-        "text": "    InitializeModules(osModule, __modules_a, (int)((__modules_z - __modules_a)), (void **)&c_classlibFunctions, _countof(c_classlibFunctions));"
-      },
-      {
-        "line": 204,
-        "text": ""
-      },
-      {
-        "line": 205,
-        "text": "#ifdef NATIVEAOT_DLL"
-      },
-      {
-        "line": 206,
-        "text": "    // Run startup method immediately for a native library"
-      },
-      {
-        "line": 207,
-        "text": "    __managed__Startup();"
-      },
-      {
-        "line": 208,
-        "text": "#endif // NATIVEAOT_DLL"
-      },
-      {
-        "line": 209,
-        "text": ""
-      },
-      {
-        "line": 210,
-        "text": "    return 0;"
-      },
-      {
-        "line": 211,
-        "text": "}"
-      }
-    ]
-  },
-  "src/coreclr/nativeaot/Runtime/CMakeLists.txt": {
-    "sha256": "37A9C70CC54EB3B1056CB649E7DDE08EB84D203AB58E97BBC0E428CB0C2C810E",
-    "source": [
-      {
-        "line": 115,
-        "text": "    ${GC_DIR}/handletablepriv.h"
-      },
-      {
-        "line": 116,
-        "text": "    ${GC_DIR}/objecthandle.h"
-      },
-      {
-        "line": 117,
-        "text": "    ${GC_DIR}/softwarewritewatch.h)"
-      },
-      {
-        "line": 118,
-        "text": ""
-      },
-      {
-        "line": 119,
-        "text": "  include_directories(windows)"
-      },
-      {
-        "line": 120,
-        "text": ""
-      },
-      {
-        "line": 121,
-        "text": "  list(APPEND COMMON_RUNTIME_SOURCES"
-      },
-      {
-        "line": 122,
-        "text": "    windows/PalRedhawkCommon.cpp"
-      },
-      {
-        "line": 123,
-        "text": "    windows/PalRedhawkMinWin.cpp"
-      },
-      {
-        "line": 124,
-        "text": "    ${GC_DIR}/windows/gcenv.windows.cpp"
-      },
-      {
-        "line": 125,
-        "text": "  )"
-      },
-      {
-        "line": 126,
-        "text": ""
-      },
-      {
-        "line": 127,
-        "text": "  list(APPEND FULL_RUNTIME_SOURCES windows/CoffNativeCodeManager.cpp)"
-      },
-      {
-        "line": 128,
-        "text": ""
-      },
-      {
-        "line": 129,
-        "text": "  set(ASM_SUFFIX asm)"
-      },
-      {
-        "line": 130,
-        "text": ""
-      },
-      {
-        "line": 131,
-        "text": "elseif (CLR_CMAKE_TARGET_GUIDEXOS)"
-      },
-      {
-        "line": 132,
-        "text": ""
-      },
-      {
-        "line": 133,
-        "text": "  include_directories(guidexos)"
-      },
-      {
-        "line": 134,
-        "text": ""
-      },
-      {
-        "line": 135,
-        "text": "  set(GC_HEADERS"
-      },
-      {
-        "line": 136,
-        "text": ""
-      },
-      {
-        "line": 137,
-        "text": "    ${GC_DIR}/env/gcenv.guidexos.inl)"
-      },
-      {
-        "line": 138,
-        "text": ""
-      },
-      {
-        "line": 139,
-        "text": "  list(APPEND COMMON_RUNTIME_SOURCES"
-      },
-      {
-        "line": 140,
-        "text": ""
-      },
-      {
-        "line": 141,
-        "text": "    ${GC_DIR}/guidexos/gcenv.guidexos.cpp"
-      },
-      {
-        "line": 142,
-        "text": ""
-      },
-      {
-        "line": 143,
-        "text": "  )"
-      },
-      {
-        "line": 144,
-        "text": ""
-      },
-      {
-        "line": 145,
-        "text": "  if (CLR_CMAKE_HOST_WIN32)"
-      },
-      {
-        "line": 146,
-        "text": ""
-      },
-      {
-        "line": 147,
-        "text": "    set(ASM_SUFFIX asm)"
-      },
-      {
-        "line": 148,
-        "text": ""
-      },
-      {
-        "line": 149,
-        "text": "  else()"
-      },
-      {
-        "line": 150,
-        "text": ""
-      },
-      {
-        "line": 151,
-        "text": "    set(ASM_SUFFIX S)"
-      },
-      {
-        "line": 152,
-        "text": ""
-      },
-      {
-        "line": 153,
-        "text": "  endif()"
-      },
-      {
-        "line": 154,
-        "text": ""
-      },
-      {
-        "line": 155,
-        "text": "else()"
-      },
-      {
-        "line": 156,
-        "text": ""
-      },
-      {
-        "line": 157,
-        "text": "  include_directories(unix)"
-      },
-      {
-        "line": 158,
-        "text": ""
-      },
-      {
-        "line": 159,
-        "text": "  # sal.h, pshpack/poppack.h"
-      },
-      {
-        "line": 160,
-        "text": "  include_directories(../../pal/inc/rt)"
-      },
-      {
-        "line": 161,
-        "text": ""
-      },
-      {
-        "line": 162,
-        "text": "  include(CheckIncludeFiles)"
-      }
-    ]
-  },
-  "src/coreclr/nativeaot/Runtime/RuntimeInstance.cpp": {
-    "sha256": "F44337587B17FFC0850CA753AE0909AF6218D368651AB2075E1C5C0EA83B35CC",
-    "source": [
-      {
-        "line": 98,
-        "text": "//          It is unsafe to use blocking APIs or allocate in this method."
-      },
-      {
-        "line": 99,
-        "text": "//          Please ensure that all methods called by this one also have this warning."
-      },
-      {
-        "line": 100,
-        "text": "bool RuntimeInstance::IsManaged(PTR_VOID pvAddress)"
-      },
-      {
-        "line": 101,
-        "text": "{"
-      },
-      {
-        "line": 102,
-        "text": "#ifdef TARGET_GUIDEXOS"
-      },
-      {
-        "line": 103,
-        "text": "    return m_GuidexosCodeRegistry.ForAddress(dac_cast<TADDR>(pvAddress), false) != NULL;"
-      },
-      {
-        "line": 104,
-        "text": "#else"
-      },
-      {
-        "line": 105,
-        "text": "    return (dac_cast<TADDR>(pvAddress) - dac_cast<TADDR>(m_pvManagedCodeStartRange) < m_cbManagedCodeRange);"
-      },
-      {
-        "line": 106,
-        "text": "#endif"
-      },
-      {
-        "line": 107,
-        "text": "}"
-      },
-      {
-        "line": 108,
-        "text": ""
-      },
-      {
-        "line": 109,
-        "text": "ICodeManager * RuntimeInstance::GetCodeManagerForAddress(PTR_VOID pvAddress)"
-      },
-      {
-        "line": 110,
-        "text": "{"
-      },
-      {
-        "line": 111,
-        "text": "#ifdef TARGET_GUIDEXOS"
-      },
-      {
-        "line": 112,
-        "text": "    const auto* record = m_GuidexosCodeRegistry.ForAddress(dac_cast<TADDR>(pvAddress), false);"
-      },
-      {
-        "line": 113,
-        "text": "    return record ? static_cast<ICodeManager*>(record->Manager) : NULL;"
-      },
-      {
-        "line": 114,
-        "text": "#else"
-      },
-      {
-        "line": 115,
-        "text": "    if (!IsManaged(pvAddress))"
-      },
-      {
-        "line": 116,
-        "text": "    {"
-      },
-      {
-        "line": 117,
-        "text": "        return NULL;"
-      },
-      {
-        "line": 118,
-        "text": "    }"
-      },
-      {
-        "line": 119,
-        "text": ""
-      },
-      {
-        "line": 120,
-        "text": "    return m_CodeManager;"
-      },
-      {
-        "line": 201,
-        "text": "}"
-      },
-      {
-        "line": 202,
-        "text": ""
-      },
-      {
-        "line": 203,
-        "text": "RuntimeInstance::~RuntimeInstance()"
-      },
-      {
-        "line": 204,
-        "text": "{"
-      },
-      {
-        "line": 205,
-        "text": "#ifdef TARGET_GUIDEXOS"
-      },
-      {
-        "line": 206,
-        "text": "    // Runtime destruction requires all code-manager readers to have stopped."
-      },
-      {
-        "line": 207,
-        "text": "    delete m_GuidexosCodeRegistry.DetachAtShutdown();"
-      },
-      {
-        "line": 208,
-        "text": "#endif"
-      },
-      {
-        "line": 209,
-        "text": "    if (NULL != m_pThreadStore)"
-      },
-      {
-        "line": 210,
-        "text": "    {"
-      },
-      {
-        "line": 211,
-        "text": "        delete m_pThreadStore;"
-      },
-      {
-        "line": 212,
-        "text": "        m_pThreadStore = NULL;"
-      },
-      {
-        "line": 213,
-        "text": "    }"
-      },
-      {
-        "line": 214,
-        "text": "}"
-      },
-      {
-        "line": 215,
-        "text": ""
-      },
-      {
-        "line": 216,
-        "text": "HANDLE  RuntimeInstance::GetPalInstance()"
-      },
-      {
-        "line": 217,
-        "text": "{"
-      },
-      {
-        "line": 218,
-        "text": "    return m_hPalInstance;"
-      },
-      {
-        "line": 219,
-        "text": "}"
-      },
-      {
-        "line": 220,
-        "text": ""
-      },
-      {
-        "line": 221,
-        "text": "void RuntimeInstance::EnableConservativeStackReporting()"
-      },
-      {
-        "line": 222,
-        "text": "{"
-      },
-      {
-        "line": 223,
-        "text": "    m_conservativeStackReportingEnabled = true;"
-      },
-      {
-        "line": 224,
-        "text": "}"
-      },
-      {
-        "line": 225,
-        "text": ""
-      },
-      {
-        "line": 226,
-        "text": "#ifdef TARGET_GUIDEXOS"
-      },
-      {
-        "line": 227,
-        "text": "bool RuntimeInstance::RegisterPreparedCodeManager(guidexos::registration28::Owned*& state)"
-      },
-      {
-        "line": 228,
-        "text": "{"
-      },
-      {
-        "line": 229,
-        "text": "    return m_GuidexosCodeRegistry.Publish(state);"
-      },
-      {
-        "line": 230,
-        "text": "}"
-      },
-      {
-        "line": 231,
-        "text": "#endif"
-      },
-      {
-        "line": 232,
-        "text": ""
-      },
-      {
-        "line": 233,
-        "text": "void RuntimeInstance::RegisterCodeManager(ICodeManager * pCodeManager, PTR_VOID pvStartRange, uint32_t cbRange)"
-      },
-      {
-        "line": 234,
-        "text": "{"
-      },
-      {
-        "line": 235,
-        "text": "#ifdef TARGET_GUIDEXOS"
-      },
-      {
-        "line": 236,
-        "text": "    // Separate publication would expose a partially registered module."
-      },
-      {
-        "line": 237,
-        "text": "    RhFailFast();"
-      },
-      {
-        "line": 238,
-        "text": "#else"
-      },
-      {
-        "line": 239,
-        "text": "    _ASSERTE(m_CodeManager == NULL);"
-      },
-      {
-        "line": 240,
-        "text": "    _ASSERTE(pCodeManager != NULL);"
-      },
-      {
-        "line": 241,
-        "text": ""
-      },
-      {
-        "line": 242,
-        "text": "    m_CodeManager = pCodeManager;"
-      },
-      {
-        "line": 243,
-        "text": "    m_pvManagedCodeStartRange = pvStartRange;"
-      },
-      {
-        "line": 244,
-        "text": "    m_cbManagedCodeRange = cbRange;"
-      },
-      {
-        "line": 245,
-        "text": "#endif"
-      },
-      {
-        "line": 246,
-        "text": "}"
-      },
-      {
-        "line": 247,
-        "text": ""
-      },
-      {
-        "line": 248,
-        "text": "extern \"C\" void __stdcall RegisterCodeManager(ICodeManager * pCodeManager, PTR_VOID pvStartRange, uint32_t cbRange)"
-      },
-      {
-        "line": 249,
-        "text": "{"
-      },
-      {
-        "line": 250,
-        "text": "    GetRuntimeInstance()->RegisterCodeManager(pCodeManager, pvStartRange, cbRange);"
-      },
-      {
-        "line": 251,
-        "text": "}"
-      },
-      {
-        "line": 252,
-        "text": ""
-      },
-      {
-        "line": 253,
-        "text": "bool RuntimeInstance::RegisterUnboxingStubs(PTR_VOID pvStartRange, uint32_t cbRange)"
-      },
-      {
-        "line": 254,
-        "text": "{"
-      },
-      {
-        "line": 255,
-        "text": "#ifdef TARGET_GUIDEXOS"
-      },
-      {
-        "line": 256,
-        "text": "    // Only the combined registration path may publish GUIDEXOS ranges."
-      },
-      {
-        "line": 257,
-        "text": "    return false;"
-      },
-      {
-        "line": 258,
-        "text": "#else"
-      },
-      {
-        "line": 259,
-        "text": "    ASSERT(pvStartRange != NULL && cbRange > 0);"
-      },
-      {
-        "line": 260,
-        "text": ""
-      },
-      {
-        "line": 261,
-        "text": "    UnboxingStubsRegion * pEntry = new (nothrow) UnboxingStubsRegion();"
-      },
-      {
-        "line": 262,
-        "text": "    if (NULL == pEntry)"
-      },
-      {
-        "line": 263,
-        "text": "        return false;"
-      },
-      {
-        "line": 278,
-        "text": "bool RuntimeInstance::IsUnboxingStub(uint8_t* pCode)"
-      },
-      {
-        "line": 279,
-        "text": "{"
-      },
-      {
-        "line": 280,
-        "text": "#ifdef TARGET_GUIDEXOS"
-      },
-      {
-        "line": 281,
-        "text": "    return m_GuidexosCodeRegistry.ForAddress(reinterpret_cast<TADDR>(pCode), true) != NULL;"
-      },
-      {
-        "line": 282,
-        "text": "#else"
-      },
-      {
-        "line": 283,
-        "text": "    UnboxingStubsRegion * pCurrent = m_pUnboxingStubsRegion;"
-      },
-      {
-        "line": 284,
-        "text": "    while (pCurrent != NULL)"
-      },
-      {
-        "line": 285,
-        "text": "    {"
-      },
-      {
-        "line": 286,
-        "text": "        uint8_t* pUnboxingStubsRegion = dac_cast<uint8_t*>(pCurrent->m_pRegionStart);"
-      },
-      {
-        "line": 287,
-        "text": "        if (pCode >= pUnboxingStubsRegion && pCode < (pUnboxingStubsRegion + pCurrent->m_cbRegion))"
-      },
-      {
-        "line": 288,
-        "text": "            return true;"
-      },
-      {
-        "line": 289,
-        "text": ""
-      },
-      {
-        "line": 290,
-        "text": "        pCurrent = pCurrent->m_pNextRegion;"
-      },
-      {
-        "line": 291,
-        "text": "    }"
-      },
-      {
-        "line": 292,
-        "text": ""
-      },
-      {
-        "line": 293,
-        "text": "    return false;"
-      },
-      {
-        "line": 294,
-        "text": "#endif"
-      },
-      {
-        "line": 295,
-        "text": "}"
-      },
-      {
-        "line": 296,
-        "text": ""
-      },
-      {
-        "line": 297,
-        "text": "extern \"C\" bool __stdcall RegisterUnboxingStubs(PTR_VOID pvStartRange, uint32_t cbRange)"
-      },
-      {
-        "line": 298,
-        "text": "{"
-      },
-      {
-        "line": 299,
-        "text": "    return GetRuntimeInstance()->RegisterUnboxingStubs(pvStartRange, cbRange);"
-      },
-      {
-        "line": 300,
-        "text": "}"
-      }
-    ]
-  },
-  "src/coreclr/nativeaot/Runtime/regdisplay.h": {
-    "sha256": "77DC977CC391FB10845A34ECDA384ADC709413F238D5581849B1D84D67FA8E63",
-    "source": [
-      {
-        "line": 12,
-        "text": "{"
-      },
-      {
-        "line": 13,
-        "text": "    PTR_uintptr_t pRax;"
-      },
-      {
-        "line": 14,
-        "text": "    PTR_uintptr_t pRcx;"
-      },
-      {
-        "line": 15,
-        "text": "    PTR_uintptr_t pRdx;"
-      },
-      {
-        "line": 16,
-        "text": "    PTR_uintptr_t pRbx;"
-      },
-      {
-        "line": 17,
-        "text": "    //           pEsp;"
-      },
-      {
-        "line": 18,
-        "text": "    PTR_uintptr_t pRbp;"
-      },
-      {
-        "line": 19,
-        "text": "    PTR_uintptr_t pRsi;"
-      },
-      {
-        "line": 20,
-        "text": "    PTR_uintptr_t pRdi;"
-      },
-      {
-        "line": 21,
-        "text": "#ifdef TARGET_AMD64"
-      },
-      {
-        "line": 22,
-        "text": "    PTR_uintptr_t pR8;"
-      },
-      {
-        "line": 23,
-        "text": "    PTR_uintptr_t pR9;"
-      },
-      {
-        "line": 24,
-        "text": "    PTR_uintptr_t pR10;"
-      },
-      {
-        "line": 25,
-        "text": "    PTR_uintptr_t pR11;"
-      },
-      {
-        "line": 26,
-        "text": "    PTR_uintptr_t pR12;"
-      },
-      {
-        "line": 27,
-        "text": "    PTR_uintptr_t pR13;"
-      },
-      {
-        "line": 28,
-        "text": "    PTR_uintptr_t pR14;"
-      },
-      {
-        "line": 29,
-        "text": "    PTR_uintptr_t pR15;"
-      },
-      {
-        "line": 30,
-        "text": "#endif // TARGET_AMD64"
-      },
-      {
-        "line": 31,
-        "text": ""
-      },
-      {
-        "line": 32,
-        "text": "    uintptr_t   SP;"
-      },
-      {
-        "line": 33,
-        "text": "    PCODE       IP;"
-      },
-      {
-        "line": 34,
-        "text": ""
-      },
-      {
-        "line": 35,
-        "text": "#if defined(TARGET_AMD64) && (defined(TARGET_WINDOWS) || defined(TARGET_GUIDEXOS))"
-      },
-      {
-        "line": 36,
-        "text": "    uintptr_t   SSP;          // keep track of SSP for EH unwind"
-      },
-      {
-        "line": 37,
-        "text": "                              // we do not adjust the original, so only need the value"
-      },
-      {
-        "line": 38,
-        "text": "#endif  // TARGET_AMD64 && TARGET_WINDOWS"
-      },
-      {
-        "line": 39,
-        "text": ""
-      },
-      {
-        "line": 40,
-        "text": "#if defined(TARGET_AMD64) && !defined(UNIX_AMD64_ABI)"
-      },
-      {
-        "line": 41,
-        "text": "    Fp128          Xmm[16-6]; // preserved xmm6..xmm15 regs for EH stackwalk"
-      },
-      {
-        "line": 42,
-        "text": "                              // these need to be unwound during a stack walk"
-      },
-      {
-        "line": 43,
-        "text": "                              // for EH, but not adjusted, so we only need"
-      },
-      {
-        "line": 44,
-        "text": "                              // their values, not their addresses"
-      },
-      {
-        "line": 45,
-        "text": "#endif // TARGET_AMD64 && !UNIX_AMD64_ABI"
-      },
-      {
-        "line": 46,
-        "text": ""
-      },
-      {
-        "line": 47,
-        "text": "    inline PCODE GetIP() { return IP; }"
-      },
-      {
-        "line": 48,
-        "text": "    inline uintptr_t GetSP() { return SP; }"
-      }
-    ]
-  },
-  "src/coreclr/nativeaot/Runtime/windows/CoffNativeCodeManager.cpp": {
-    "sha256": "867ABAFD8430253358C4792DD6D53523D984F878260C38676C69F99EA04836E5",
-    "source": [
-      {
-        "line": 570,
-        "text": "    else"
-      },
-      {
-        "line": 571,
-        "text": "    {"
-      },
-      {
-        "line": 572,
-        "text": "#if defined(TARGET_AMD64)"
-      },
-      {
-        "line": 573,
-        "text": "        // Check for a pushed RBP value"
-      },
-      {
-        "line": 574,
-        "text": "        if (GetFramePointer(pMethodInfo, pRegisterSet) == NULL)"
-      },
-      {
-        "line": 575,
-        "text": "        {"
-      },
-      {
-        "line": 576,
-        "text": "            // Unwind the current method context to get the caller's stack pointer"
-      },
-      {
-        "line": 577,
-        "text": "            // and use it as the upper bound for the callee"
-      },
-      {
-        "line": 578,
-        "text": "            SIZE_T  EstablisherFrame;"
-      },
-      {
-        "line": 579,
-        "text": "            PVOID   HandlerData;"
-      },
-      {
-        "line": 580,
-        "text": "            CONTEXT context;"
-      },
-      {
-        "line": 581,
-        "text": "            context.Rsp = pRegisterSet->GetSP();"
-      },
-      {
-        "line": 582,
-        "text": "            context.Rbp = pRegisterSet->GetFP();"
-      },
-      {
-        "line": 583,
-        "text": "            context.Rip = pRegisterSet->GetIP();"
-      },
-      {
-        "line": 584,
-        "text": ""
-      },
-      {
-        "line": 585,
-        "text": "            RtlVirtualUnwind(NULL,"
-      },
-      {
-        "line": 586,
-        "text": "                            dac_cast<TADDR>(m_moduleBase),"
-      },
-      {
-        "line": 587,
-        "text": "                            pRegisterSet->IP,"
-      },
-      {
-        "line": 588,
-        "text": "                            (PRUNTIME_FUNCTION)pNativeMethodInfo->runtimeFunction,"
-      },
-      {
-        "line": 589,
-        "text": "                            &context,"
-      },
-      {
-        "line": 590,
-        "text": "                            &HandlerData,"
-      },
-      {
-        "line": 591,
-        "text": "                            &EstablisherFrame,"
-      },
-      {
-        "line": 592,
-        "text": "                            NULL);"
-      },
-      {
-        "line": 593,
-        "text": ""
-      },
-      {
-        "line": 594,
-        "text": "            // Skip the return address immediately below the stack pointer"
-      },
-      {
-        "line": 595,
-        "text": "            upperBound = dac_cast<TADDR>(context.Rsp - sizeof(TADDR));"
-      },
-      {
-        "line": 596,
-        "text": "        }"
-      },
-      {
-        "line": 597,
-        "text": "        else"
-      },
-      {
-        "line": 598,
-        "text": "        {"
-      },
-      {
-        "line": 599,
-        "text": "            // In amd64, it is guaranteed that if there is a pushed RBP"
-      },
-      {
-        "line": 600,
-        "text": "            // value at the top of the frame it resides above all outgoing arguments.  Unlike x86,"
-      },
-      {
-        "line": 601,
-        "text": "            // the frame pointer generally points to a location that is separated from the pushed RBP"
-      },
-      {
-        "line": 602,
-        "text": "            // value by an offset that is recorded in the info header.  Recover the address of the"
-      },
-      {
-        "line": 603,
-        "text": "            // pushed RBP value by subtracting this offset."
-      },
-      {
-        "line": 604,
-        "text": "            upperBound = dac_cast<TADDR>(pRegisterSet->GetFP() - ((PTR_UNWIND_INFO) pUnwindDataBlob)->FrameOffset);"
-      },
-      {
-        "line": 605,
-        "text": "        }"
-      },
-      {
-        "line": 606,
-        "text": ""
-      },
-      {
-        "line": 607,
-        "text": "#elif defined(TARGET_ARM64)"
-      },
-      {
-        "line": 768,
-        "text": "    {"
-      },
-      {
-        "line": 769,
-        "text": "        memcpy(&context.Xmm6, pRegisterSet->Xmm, sizeof(pRegisterSet->Xmm));"
-      },
-      {
-        "line": 770,
-        "text": "    }"
-      },
-      {
-        "line": 771,
-        "text": ""
-      },
-      {
-        "line": 772,
-        "text": "    context.Rsp = pRegisterSet->SP;"
-      },
-      {
-        "line": 773,
-        "text": "    context.Rip = pRegisterSet->IP;"
-      },
-      {
-        "line": 774,
-        "text": ""
-      },
-      {
-        "line": 775,
-        "text": "    SIZE_T  EstablisherFrame;"
-      },
-      {
-        "line": 776,
-        "text": "    PVOID   HandlerData;"
-      },
-      {
-        "line": 777,
-        "text": ""
-      },
-      {
-        "line": 778,
-        "text": "    RtlVirtualUnwind(NULL,"
-      },
-      {
-        "line": 779,
-        "text": "                    dac_cast<TADDR>(m_moduleBase),"
-      },
-      {
-        "line": 780,
-        "text": "                    pRegisterSet->IP,"
-      },
-      {
-        "line": 781,
-        "text": "                    (PRUNTIME_FUNCTION)pNativeMethodInfo->runtimeFunction,"
-      },
-      {
-        "line": 782,
-        "text": "                    &context,"
-      },
-      {
-        "line": 783,
-        "text": "                    &HandlerData,"
-      },
-      {
-        "line": 784,
-        "text": "                    &EstablisherFrame,"
-      },
-      {
-        "line": 785,
-        "text": "                    &contextPointers);"
-      },
-      {
-        "line": 786,
-        "text": ""
-      },
-      {
-        "line": 787,
-        "text": "    pRegisterSet->SP = context.Rsp;"
-      },
-      {
-        "line": 788,
-        "text": "    pRegisterSet->IP = context.Rip;"
-      },
-      {
-        "line": 789,
-        "text": ""
-      },
-      {
-        "line": 790,
-        "text": "    if (!(flags & USFF_GcUnwind))"
-      },
-      {
-        "line": 791,
-        "text": "    {"
-      },
-      {
-        "line": 792,
-        "text": "        memcpy(pRegisterSet->Xmm, &context.Xmm6, sizeof(pRegisterSet->Xmm));"
-      },
-      {
-        "line": 793,
-        "text": "        if (pRegisterSet->SSP)"
-      },
-      {
-        "line": 794,
-        "text": "        {"
-      },
-      {
-        "line": 795,
-        "text": "            pRegisterSet->SSP += 8;"
-      },
-      {
-        "line": 796,
-        "text": "        }"
-      },
-      {
-        "line": 797,
-        "text": "    }"
-      },
-      {
-        "line": 798,
-        "text": "#elif defined(TARGET_ARM64)"
-      },
-      {
-        "line": 799,
-        "text": "    if (!(flags & USFF_GcUnwind))"
-      },
-      {
-        "line": 800,
-        "text": "    {"
-      },
-      {
-        "line": 801,
-        "text": "        for (int i = 8; i < 16; i++)"
-      },
-      {
-        "line": 802,
-        "text": "            context.V[i].Low = pRegisterSet->D[i - 8];"
-      },
-      {
-        "line": 803,
-        "text": "    }"
-      },
-      {
-        "line": 804,
-        "text": ""
-      },
-      {
-        "line": 805,
-        "text": "    context.Sp = pRegisterSet->SP;"
-      },
-      {
-        "line": 833,
-        "text": "#undef WORDPTR"
-      },
-      {
-        "line": 834,
-        "text": "#undef REGDISPLAY_TO_CONTEXT"
-      },
-      {
-        "line": 835,
-        "text": "#undef CONTEXT_TO_REGDISPLAY"
-      },
-      {
-        "line": 836,
-        "text": ""
-      },
-      {
-        "line": 837,
-        "text": "#endif // defined(TARGET_X86)"
-      },
-      {
-        "line": 838,
-        "text": ""
-      },
-      {
-        "line": 839,
-        "text": "    return true;"
-      },
-      {
-        "line": 840,
-        "text": "}"
-      },
-      {
-        "line": 841,
-        "text": ""
-      },
-      {
-        "line": 842,
-        "text": "bool CoffNativeCodeManager::IsUnwindable(PTR_VOID pvAddress)"
-      },
-      {
-        "line": 843,
-        "text": "{"
-      },
-      {
-        "line": 844,
-        "text": "    // RtlVirtualUnwind always can unwind."
-      },
-      {
-        "line": 845,
-        "text": "    return true;"
-      },
-      {
-        "line": 846,
-        "text": "}"
-      },
-      {
-        "line": 847,
-        "text": ""
-      },
-      {
-        "line": 903,
-        "text": "    PVOID   HandlerData;"
-      },
-      {
-        "line": 904,
-        "text": "    CONTEXT context;"
-      },
-      {
-        "line": 905,
-        "text": "#ifdef _DEBUG"
-      },
-      {
-        "line": 906,
-        "text": "    memset(&context, 0xDD, sizeof(context));"
-      },
-      {
-        "line": 907,
-        "text": "#endif"
-      },
-      {
-        "line": 908,
-        "text": ""
-      },
-      {
-        "line": 909,
-        "text": "#if defined(TARGET_AMD64)"
-      },
-      {
-        "line": 910,
-        "text": "    context.Rsp = pRegisterSet->GetSP();"
-      },
-      {
-        "line": 911,
-        "text": "    context.Rbp = pRegisterSet->GetFP();"
-      },
-      {
-        "line": 912,
-        "text": "    context.Rip = pRegisterSet->GetIP();"
-      },
-      {
-        "line": 913,
-        "text": ""
-      },
-      {
-        "line": 914,
-        "text": "    RtlVirtualUnwind(NULL,"
-      },
-      {
-        "line": 915,
-        "text": "                    dac_cast<TADDR>(m_moduleBase),"
-      },
-      {
-        "line": 916,
-        "text": "                    pRegisterSet->IP,"
-      },
-      {
-        "line": 917,
-        "text": "                    (PRUNTIME_FUNCTION)pNativeMethodInfo->runtimeFunction,"
-      },
-      {
-        "line": 918,
-        "text": "                    &context,"
-      },
-      {
-        "line": 919,
-        "text": "                    &HandlerData,"
-      },
-      {
-        "line": 920,
-        "text": "                    &EstablisherFrame,"
-      },
-      {
-        "line": 921,
-        "text": "                    NULL);"
-      },
-      {
-        "line": 922,
-        "text": ""
-      },
-      {
-        "line": 923,
-        "text": "    *ppvRetAddrLocation = (PTR_PTR_VOID)(context.Rsp - sizeof (PVOID));"
-      },
-      {
-        "line": 924,
-        "text": "    return true;"
-      },
-      {
-        "line": 925,
-        "text": "#elif defined(TARGET_ARM64)"
-      },
-      {
-        "line": 926,
-        "text": ""
-      },
-      {
-        "line": 927,
-        "text": "    if (decoder.HasTailCalls())"
-      },
-      {
-        "line": 928,
-        "text": "    {"
-      },
-      {
-        "line": 929,
-        "text": "        // Do not hijack functions that have tail calls, since there are two problems:"
-      },
-      {
-        "line": 1174,
-        "text": ""
-      },
-      {
-        "line": 1175,
-        "text": "extern \"C\" void __stdcall RegisterCodeManager(ICodeManager * pCodeManager, PTR_VOID pvStartRange, uint32_t cbRange);"
-      },
-      {
-        "line": 1176,
-        "text": "extern \"C\" bool __stdcall RegisterUnboxingStubs(PTR_VOID pvStartRange, uint32_t cbRange);"
-      },
-      {
-        "line": 1177,
-        "text": ""
-      },
-      {
-        "line": 1178,
-        "text": "extern \"C\""
-      },
-      {
-        "line": 1179,
-        "text": "bool RhRegisterOSModule(void * pModule,"
-      },
-      {
-        "line": 1180,
-        "text": "                        void * pvManagedCodeStartRange, uint32_t cbManagedCodeRange,"
-      },
-      {
-        "line": 1181,
-        "text": "                        void * pvUnboxingStubsStartRange, uint32_t cbUnboxingStubsRange,"
-      },
-      {
-        "line": 1182,
-        "text": "                        void ** pClasslibFunctions, uint32_t nClasslibFunctions)"
-      },
-      {
-        "line": 1183,
-        "text": "{"
-      },
-      {
-        "line": 1184,
-        "text": "    PIMAGE_DOS_HEADER pDosHeader = (PIMAGE_DOS_HEADER)pModule;"
-      },
-      {
-        "line": 1185,
-        "text": "    PIMAGE_NT_HEADERS pNTHeaders = (PIMAGE_NT_HEADERS)((TADDR)pModule + pDosHeader->e_lfanew);"
-      },
-      {
-        "line": 1186,
-        "text": ""
-      },
-      {
-        "line": 1187,
-        "text": "    IMAGE_DATA_DIRECTORY * pRuntimeFunctions = &(pNTHeaders->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_EXCEPTION]);"
-      },
-      {
-        "line": 1188,
-        "text": ""
-      },
-      {
-        "line": 1189,
-        "text": "    NewHolder<CoffNativeCodeManager> pCoffNativeCodeManager = new (nothrow) CoffNativeCodeManager((TADDR)pModule,"
-      },
-      {
-        "line": 1190,
-        "text": "        pvManagedCodeStartRange, cbManagedCodeRange,"
-      },
-      {
-        "line": 1191,
-        "text": "        dac_cast<PTR_RUNTIME_FUNCTION>((TADDR)pModule + pRuntimeFunctions->VirtualAddress),"
-      },
-      {
-        "line": 1192,
-        "text": "        pRuntimeFunctions->Size / sizeof(RUNTIME_FUNCTION),"
-      },
-      {
-        "line": 1193,
-        "text": "        pClasslibFunctions, nClasslibFunctions);"
-      },
-      {
-        "line": 1194,
-        "text": ""
-      },
-      {
-        "line": 1195,
-        "text": "    if (pCoffNativeCodeManager == nullptr)"
-      },
-      {
-        "line": 1196,
-        "text": "        return false;"
-      },
-      {
-        "line": 1197,
-        "text": ""
-      },
-      {
-        "line": 1198,
-        "text": "    RegisterCodeManager(pCoffNativeCodeManager, pvManagedCodeStartRange, cbManagedCodeRange);"
-      },
-      {
-        "line": 1199,
-        "text": ""
-      },
-      {
-        "line": 1200,
-        "text": "    if (!RegisterUnboxingStubs(pvUnboxingStubsStartRange, cbUnboxingStubsRange))"
-      },
-      {
-        "line": 1201,
-        "text": "    {"
-      },
-      {
-        "line": 1202,
-        "text": "        return false;"
-      },
-      {
-        "line": 1203,
-        "text": "    }"
-      },
-      {
-        "line": 1204,
-        "text": ""
-      },
-      {
-        "line": 1205,
-        "text": "    pCoffNativeCodeManager.SuppressRelease();"
-      },
-      {
-        "line": 1206,
-        "text": ""
-      },
-      {
-        "line": 1207,
-        "text": "    return true;"
-      },
-      {
-        "line": 1208,
-        "text": "}"
-      }
-    ]
-  },
-  "src/coreclr/nativeaot/Runtime/StackFrameIterator.cpp": {
-    "sha256": "6A29A4DC9640D851934D5170843DD3A8B4EF61EE7556B36E7BF22B8ED979278E",
-    "source": [
-      {
-        "line": 1557,
-        "text": "        unwindFlags |= USFF_StopUnwindOnTransitionFrame;"
-      },
-      {
-        "line": 1558,
-        "text": "    }"
-      },
-      {
-        "line": 1559,
-        "text": ""
-      },
-      {
-        "line": 1560,
-        "text": "    if ((m_dwFlags & GcStackWalkFlags) == GcStackWalkFlags)"
-      },
-      {
-        "line": 1561,
-        "text": "    {"
-      },
-      {
-        "line": 1562,
-        "text": "        unwindFlags |= USFF_GcUnwind;"
-      },
-      {
-        "line": 1563,
-        "text": "    }"
-      },
-      {
-        "line": 1564,
-        "text": ""
-      },
-      {
-        "line": 1565,
-        "text": "    FAILFAST_OR_DAC_FAIL(GetCodeManager()->UnwindStackFrame(&m_methodInfo, unwindFlags, &m_RegDisplay,"
-      },
-      {
-        "line": 1566,
-        "text": "                                                            &m_pPreviousTransitionFrame));"
-      },
-      {
-        "line": 1567,
-        "text": ""
-      },
-      {
-        "line": 1568,
-        "text": "    if (m_pPreviousTransitionFrame != NULL)"
-      },
-      {
-        "line": 1569,
-        "text": "    {"
-      },
-      {
-        "line": 1570,
-        "text": "        m_dwFlags |= UnwoundReversePInvoke;"
-      },
-      {
-        "line": 1571,
-        "text": "    }"
-      },
-      {
-        "line": 1572,
-        "text": ""
-      },
-      {
-        "line": 1573,
-        "text": "    bool doingFuncletUnwind = GetCodeManager()->IsFunclet(&m_methodInfo);"
-      },
-      {
-        "line": 1852,
-        "text": "        // through the assembly thunk.  The upper bound of the argument set is always at or below"
-      },
-      {
-        "line": 1853,
-        "text": "        // the top of the outgoing arguments area in the current managed frame (i.e., in the"
-      },
-      {
-        "line": 1854,
-        "text": "        // managed frame which contains the callsite)."
-      },
-      {
-        "line": 1855,
-        "text": "        //"
-      },
-      {
-        "line": 1856,
-        "text": "        // Compute a conservative upper bound and then publish the total range so that it can be"
-      },
-      {
-        "line": 1857,
-        "text": "        // observed by the current GC stack walk (via HasStackRangeToReportConservatively).  Note"
-      },
-      {
-        "line": 1858,
-        "text": "        // that the upper bound computation never mutates m_RegDisplay."
-      },
-      {
-        "line": 1859,
-        "text": "        CalculateCurrentMethodState();"
-      },
-      {
-        "line": 1860,
-        "text": "        ASSERT(IsValid());"
-      },
-      {
-        "line": 1861,
-        "text": ""
-      },
-      {
-        "line": 1862,
-        "text": "        uintptr_t rawUpperBound = GetCodeManager()->GetConservativeUpperBoundForOutgoingArgs(&m_methodInfo, &m_RegDisplay);"
-      },
-      {
-        "line": 1863,
-        "text": "        m_pConservativeStackRangeUpperBound = (PTR_uintptr_t)rawUpperBound;"
-      },
-      {
-        "line": 1864,
-        "text": ""
-      },
-      {
-        "line": 1865,
-        "text": "        ASSERT(m_pConservativeStackRangeLowerBound != NULL);"
-      },
-      {
-        "line": 1866,
-        "text": "        ASSERT(m_pConservativeStackRangeUpperBound != NULL);"
-      },
-      {
-        "line": 1867,
-        "text": "        ASSERT(m_pConservativeStackRangeUpperBound > m_pConservativeStackRangeLowerBound);"
-      },
-      {
-        "line": 1868,
-        "text": "    }"
-      },
-      {
-        "line": 1869,
-        "text": "    else"
-      },
-      {
-        "line": 1870,
-        "text": "    {"
-      },
-      {
-        "line": 1871,
-        "text": "        m_pConservativeStackRangeLowerBound = NULL;"
-      },
-      {
-        "line": 1872,
-        "text": "        m_pConservativeStackRangeUpperBound = NULL;"
-      },
-      {
-        "line": 1873,
-        "text": "    }"
-      },
-      {
-        "line": 1874,
-        "text": "}"
-      },
-      {
-        "line": 1875,
-        "text": ""
-      },
-      {
-        "line": 1876,
-        "text": "REGDISPLAY * StackFrameIterator::GetRegisterSet()"
-      },
-      {
-        "line": 1877,
-        "text": "{"
-      },
-      {
-        "line": 1878,
-        "text": "    ASSERT(IsValid());"
-      }
-    ]
-  },
-  "src/coreclr/nativeaot/Runtime/GcEnum.cpp": {
-    "sha256": "65BA356294C47F55105104D3800224C0311411042FA95AAFA83E3BAE91DEBFE6",
-    "source": [
-      {
-        "line": 125,
-        "text": "void EnumGcRefs(ICodeManager* pCodeManager,"
-      },
-      {
-        "line": 126,
-        "text": "    MethodInfo* pMethodInfo,"
-      },
-      {
-        "line": 127,
-        "text": "    PTR_VOID safePointAddress,"
-      },
-      {
-        "line": 128,
-        "text": "    REGDISPLAY* pRegisterSet,"
-      },
-      {
-        "line": 129,
-        "text": "    ScanFunc* pfnEnumCallback,"
-      },
-      {
-        "line": 130,
-        "text": "    ScanContext* pvCallbackData,"
-      },
-      {
-        "line": 131,
-        "text": "    bool   isActiveStackFrame)"
-      },
-      {
-        "line": 132,
-        "text": "{"
-      },
-      {
-        "line": 133,
-        "text": "    EnumGcRefContext ctx;"
-      },
-      {
-        "line": 134,
-        "text": "    ctx.pCallback = EnumGcRefsCallback;"
-      },
-      {
-        "line": 135,
-        "text": "    ctx.f = pfnEnumCallback;"
-      },
-      {
-        "line": 136,
-        "text": "    ctx.sc = pvCallbackData;"
-      },
-      {
-        "line": 137,
-        "text": "    ctx.sc->stack_limit = pRegisterSet->GetSP();"
-      },
-      {
-        "line": 138,
-        "text": ""
-      },
-      {
-        "line": 139,
-        "text": "    pCodeManager->EnumGcRefs(pMethodInfo,"
-      },
-      {
-        "line": 140,
-        "text": "        safePointAddress,"
-      },
-      {
-        "line": 141,
-        "text": "        pRegisterSet,"
-      },
-      {
-        "line": 142,
-        "text": "        &ctx,"
-      },
-      {
-        "line": 143,
-        "text": "        isActiveStackFrame);"
-      },
-      {
-        "line": 144,
-        "text": "}"
-      }
-    ]
-  },
-  "src/coreclr/nativeaot/Runtime/EHHelpers.cpp": {
-    "sha256": "425E662A4A56EC1D99F25E1F0B3677E477DE9F9EF616CFB425EA148157A2F67D",
-    "source": [
-      {
-        "line": 36,
-        "text": "    void* coldStartAddress;"
-      },
-      {
-        "line": 37,
-        "text": "    size_t coldSize;"
-      },
-      {
-        "line": 38,
-        "text": "};"
-      },
-      {
-        "line": 39,
-        "text": ""
-      },
-      {
-        "line": 40,
-        "text": "FCIMPL3(FC_BOOL_RET, RhpEHEnumInitFromStackFrameIterator,"
-      },
-      {
-        "line": 41,
-        "text": "    StackFrameIterator* pFrameIter, MethodRegionInfo* pMethodRegionInfoOut, EHEnum* pEHEnum)"
-      },
-      {
-        "line": 42,
-        "text": "{"
-      },
-      {
-        "line": 43,
-        "text": "    ICodeManager * pCodeManager = pFrameIter->GetCodeManager();"
-      },
-      {
-        "line": 44,
-        "text": "    pEHEnum->m_pCodeManager = pCodeManager;"
-      },
-      {
-        "line": 45,
-        "text": ""
-      },
-      {
-        "line": 46,
-        "text": "    pMethodRegionInfoOut->hotSize = 0; // unknown"
-      },
-      {
-        "line": 47,
-        "text": "    pMethodRegionInfoOut->coldStartAddress = nullptr;"
-      },
-      {
-        "line": 48,
-        "text": "    pMethodRegionInfoOut->coldSize = 0;"
-      },
-      {
-        "line": 49,
-        "text": ""
-      },
-      {
-        "line": 50,
-        "text": "    FC_RETURN_BOOL(pCodeManager->EHEnumInit(pFrameIter->GetMethodInfo(), &pMethodRegionInfoOut->hotStartAddress, &pEHEnum->m_state));"
-      },
-      {
-        "line": 51,
-        "text": "}"
-      },
-      {
-        "line": 52,
-        "text": "FCIMPLEND"
-      },
-      {
-        "line": 53,
-        "text": ""
-      },
-      {
-        "line": 54,
-        "text": "FCIMPL2(FC_BOOL_RET, RhpEHEnumNext, EHEnum* pEHEnum, EHClause* pEHClause)"
-      },
-      {
-        "line": 55,
-        "text": "{"
-      },
-      {
-        "line": 56,
-        "text": "    FC_RETURN_BOOL(pEHEnum->m_pCodeManager->EHEnumNext(&pEHEnum->m_state, pEHClause));"
-      },
-      {
-        "line": 57,
-        "text": "}"
-      },
-      {
-        "line": 58,
-        "text": "FCIMPLEND"
-      }
-    ]
-  },
-  "Tools/Phase23/guidexos_link_shim.cpp": {
-    "sha256": "E73DC086E2167ED96C8C18681E4BB683942A16EA472CFF6416D7DECA71824951",
-    "source": [
-      {
-        "line": 216,
-        "text": "// though no helper thread is scheduled in this proof.  The PAL wait/set shims"
-      },
-      {
-        "line": 217,
-        "text": "// below are bounded stubs, so these opaque identities cannot block the kernel."
-      },
-      {
-        "line": 218,
-        "text": "HANDLE PalCreateEventW(void*, BOOL, BOOL, const u16*) { return (HANDLE)(u64)1; }"
-      },
-      {
-        "line": 219,
-        "text": "HANDLE PalCreateLowMemoryResourceNotification() { return 0; }"
-      },
-      {
-        "line": 220,
-        "text": "BOOL PalAreShadowStacksEnabled() { return 0; }"
-      },
-      {
-        "line": 221,
-        "text": "BOOL PalRegisterHijackCallback(void*) { return 1; }"
-      },
-      {
-        "line": 222,
-        "text": "void PalHijack(HANDLE, void*) { }"
-      },
-      {
-        "line": 223,
-        "text": "void* PalGetHijackTarget(void* target) { return target; }"
-      },
-      {
-        "line": 224,
-        "text": "HANDLE PalStartBackgroundGCThread(void*, void*, BOOL, const char*) { return (HANDLE)(u64)1; }"
-      },
-      {
-        "line": 225,
-        "text": "HANDLE PalStartFinalizerThread(void*, void*, BOOL, const char*) { return (HANDLE)(u64)1; }"
-      },
-      {
-        "line": 226,
-        "text": "BOOL PalGetMaximumStackBounds(void** low, void** high)"
-      },
-      {
-        "line": 227,
-        "text": "{"
-      },
-      {
-        "line": 228,
-        "text": "    return guidexos_pal_thread_stack_bounds(low, high) == 0;"
-      },
-      {
-        "line": 229,
-        "text": "}"
-      },
-      {
-        "line": 230,
-        "text": "void PalGetModuleBounds(HANDLE module, u8** low, u8** high) { if (low) *low = (u8*)module; if (high) *high = (u8*)module; }"
-      },
-      {
-        "line": 231,
-        "text": "int PalGetModuleFileName(const char** name, HANDLE) { if (name) *name = 0; return 0; }"
-      },
-      {
-        "line": 232,
-        "text": "HANDLE PalGetModuleHandleFromPointer(void*) { return (HANDLE)&__ImageBase; }"
-      },
-      {
-        "line": 233,
-        "text": "void PalPrintFatalError(const char* message)"
-      }
-    ]
-  }
-}
+{
+  "src/coreclr/nativeaot/Bootstrap/main.cpp": {
+    "sha256": "0148E453929A19B85AB2B5777F1A3B452DEAF8E0251C5455AFCF85765A53F21B",
+    "source": [
+      {
+        "line": 95,
+        "text": ""
+      },
+      {
+        "line": 96,
+        "text": "extern \"C\" bool RhInitialize(bool isDll);"
+      },
+      {
+        "line": 97,
+        "text": "extern \"C\" void RhSetRuntimeInitializationCallback(int (*fPtr)());"
+      },
+      {
+        "line": 98,
+        "text": ""
+      },
+      {
+        "line": 99,
+        "text": "extern \"C\" bool RhRegisterOSModule(void * pModule,"
+      },
+      {
+        "line": 100,
+        "text": "    void * pvManagedCodeStartRange, uint32_t cbManagedCodeRange,"
+      },
+      {
+        "line": 101,
+        "text": "    void * pvUnboxingStubsStartRange, uint32_t cbUnboxingStubsRange,"
+      },
+      {
+        "line": 102,
+        "text": "    void ** pClasslibFunctions, uint32_t nClasslibFunctions);"
+      },
+      {
+        "line": 103,
+        "text": ""
+      },
+      {
+        "line": 104,
+        "text": "extern \"C\" void* PalGetModuleHandleFromPointer(void* pointer);"
+      },
+      {
+        "line": 105,
+        "text": ""
+      },
+      {
+        "line": 136,
+        "text": "typedef void (CDECL *pfn)();"
+      },
+      {
+        "line": 137,
+        "text": ""
+      },
+      {
+        "line": 138,
+        "text": "static const pfn c_classlibFunctions[] = {"
+      },
+      {
+        "line": 139,
+        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(GetRuntimeException),"
+      },
+      {
+        "line": 140,
+        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(RuntimeFailFast),"
+      },
+      {
+        "line": 141,
+        "text": "    nullptr, // &UnhandledExceptionHandler,"
+      },
+      {
+        "line": 142,
+        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(AppendExceptionStackFrame),"
+      },
+      {
+        "line": 143,
+        "text": "    nullptr, // &CheckStaticClassConstruction,"
+      },
+      {
+        "line": 144,
+        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(GetSystemArrayEEType),"
+      },
+      {
+        "line": 145,
+        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(OnFirstChanceException),"
+      },
+      {
+        "line": 146,
+        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(OnUnhandledException),"
+      },
+      {
+        "line": 147,
+        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(IDynamicCastableIsInterfaceImplemented),"
+      },
+      {
+        "line": 148,
+        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(IDynamicCastableGetInterfaceImplementation),"
+      },
+      {
+        "line": 149,
+        "text": "#ifdef FEATURE_OBJCMARSHAL"
+      },
+      {
+        "line": 150,
+        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(ObjectiveCMarshalTryGetTaggedMemory),"
+      },
+      {
+        "line": 151,
+        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(ObjectiveCMarshalGetIsTrackedReferenceCallback),"
+      },
+      {
+        "line": 152,
+        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(ObjectiveCMarshalGetOnEnteredFinalizerQueueCallback),"
+      },
+      {
+        "line": 153,
+        "text": "    &MANAGED_RUNTIME_EXPORT_NAME(ObjectiveCMarshalGetUnhandledExceptionPropagationHandler),"
+      },
+      {
+        "line": 154,
+        "text": "#else"
+      },
+      {
+        "line": 155,
+        "text": "    nullptr,"
+      },
+      {
+        "line": 156,
+        "text": "    nullptr,"
+      },
+      {
+        "line": 157,
+        "text": "    nullptr,"
+      },
+      {
+        "line": 158,
+        "text": "    nullptr,"
+      },
+      {
+        "line": 159,
+        "text": "#endif"
+      },
+      {
+        "line": 160,
+        "text": "};"
+      },
+      {
+        "line": 161,
+        "text": ""
+      },
+      {
+        "line": 162,
+        "text": "#ifndef _countof"
+      },
+      {
+        "line": 163,
+        "text": "#define _countof(_array) (sizeof(_array)/sizeof(_array[0]))"
+      },
+      {
+        "line": 164,
+        "text": "#endif"
+      },
+      {
+        "line": 165,
+        "text": ""
+      },
+      {
+        "line": 166,
+        "text": "extern \"C\" void InitializeModules(void* osModule, void ** modules, int count, void ** pClasslibFunctions, int nClasslibFunctions);"
+      },
+      {
+        "line": 179,
+        "text": ""
+      },
+      {
+        "line": 180,
+        "text": "static int InitializeRuntime()"
+      },
+      {
+        "line": 181,
+        "text": "{"
+      },
+      {
+        "line": 182,
+        "text": "    if (!RhInitialize("
+      },
+      {
+        "line": 183,
+        "text": "#ifdef NATIVEAOT_DLL"
+      },
+      {
+        "line": 184,
+        "text": "        /* isDll */ true"
+      },
+      {
+        "line": 185,
+        "text": "#else"
+      },
+      {
+        "line": 186,
+        "text": "        /* isDll */ false"
+      },
+      {
+        "line": 187,
+        "text": "#endif"
+      },
+      {
+        "line": 188,
+        "text": "        ))"
+      },
+      {
+        "line": 189,
+        "text": "        return -1;"
+      },
+      {
+        "line": 190,
+        "text": ""
+      },
+      {
+        "line": 191,
+        "text": "    void * osModule = PalGetModuleHandleFromPointer((void*)&NATIVEAOT_ENTRYPOINT);"
+      },
+      {
+        "line": 192,
+        "text": ""
+      },
+      {
+        "line": 193,
+        "text": "    // TODO: pass struct with parameters instead of the large signature of RhRegisterOSModule"
+      },
+      {
+        "line": 194,
+        "text": "    if (!RhRegisterOSModule("
+      },
+      {
+        "line": 195,
+        "text": "        osModule,"
+      },
+      {
+        "line": 196,
+        "text": "        (void*)&__managedcode_a, (uint32_t)((char *)&__managedcode_z - (char*)&__managedcode_a),"
+      },
+      {
+        "line": 197,
+        "text": "        (void*)&__unbox_a, (uint32_t)((char *)&__unbox_z - (char*)&__unbox_a),"
+      },
+      {
+        "line": 198,
+        "text": "        (void **)&c_classlibFunctions, _countof(c_classlibFunctions)))"
+      },
+      {
+        "line": 199,
+        "text": "    {"
+      },
+      {
+        "line": 200,
+        "text": "        return -1;"
+      },
+      {
+        "line": 201,
+        "text": "    }"
+      },
+      {
+        "line": 202,
+        "text": ""
+      },
+      {
+        "line": 203,
+        "text": "    InitializeModules(osModule, __modules_a, (int)((__modules_z - __modules_a)), (void **)&c_classlibFunctions, _countof(c_classlibFunctions));"
+      },
+      {
+        "line": 204,
+        "text": ""
+      },
+      {
+        "line": 205,
+        "text": "#ifdef NATIVEAOT_DLL"
+      },
+      {
+        "line": 206,
+        "text": "    // Run startup method immediately for a native library"
+      },
+      {
+        "line": 207,
+        "text": "    __managed__Startup();"
+      },
+      {
+        "line": 208,
+        "text": "#endif // NATIVEAOT_DLL"
+      },
+      {
+        "line": 209,
+        "text": ""
+      },
+      {
+        "line": 210,
+        "text": "    return 0;"
+      },
+      {
+        "line": 211,
+        "text": "}"
+      }
+    ]
+  },
+  "src/coreclr/nativeaot/Runtime/CMakeLists.txt": {
+    "sha256": "37A9C70CC54EB3B1056CB649E7DDE08EB84D203AB58E97BBC0E428CB0C2C810E",
+    "source": [
+      {
+        "line": 115,
+        "text": "    ${GC_DIR}/handletablepriv.h"
+      },
+      {
+        "line": 116,
+        "text": "    ${GC_DIR}/objecthandle.h"
+      },
+      {
+        "line": 117,
+        "text": "    ${GC_DIR}/softwarewritewatch.h)"
+      },
+      {
+        "line": 118,
+        "text": ""
+      },
+      {
+        "line": 119,
+        "text": "  include_directories(windows)"
+      },
+      {
+        "line": 120,
+        "text": ""
+      },
+      {
+        "line": 121,
+        "text": "  list(APPEND COMMON_RUNTIME_SOURCES"
+      },
+      {
+        "line": 122,
+        "text": "    windows/PalRedhawkCommon.cpp"
+      },
+      {
+        "line": 123,
+        "text": "    windows/PalRedhawkMinWin.cpp"
+      },
+      {
+        "line": 124,
+        "text": "    ${GC_DIR}/windows/gcenv.windows.cpp"
+      },
+      {
+        "line": 125,
+        "text": "  )"
+      },
+      {
+        "line": 126,
+        "text": ""
+      },
+      {
+        "line": 127,
+        "text": "  list(APPEND FULL_RUNTIME_SOURCES windows/CoffNativeCodeManager.cpp)"
+      },
+      {
+        "line": 128,
+        "text": ""
+      },
+      {
+        "line": 129,
+        "text": "  set(ASM_SUFFIX asm)"
+      },
+      {
+        "line": 130,
+        "text": ""
+      },
+      {
+        "line": 131,
+        "text": "elseif (CLR_CMAKE_TARGET_GUIDEXOS)"
+      },
+      {
+        "line": 132,
+        "text": ""
+      },
+      {
+        "line": 133,
+        "text": "  include_directories(guidexos)"
+      },
+      {
+        "line": 134,
+        "text": ""
+      },
+      {
+        "line": 135,
+        "text": "  set(GC_HEADERS"
+      },
+      {
+        "line": 136,
+        "text": ""
+      },
+      {
+        "line": 137,
+        "text": "    ${GC_DIR}/env/gcenv.guidexos.inl)"
+      },
+      {
+        "line": 138,
+        "text": ""
+      },
+      {
+        "line": 139,
+        "text": "  list(APPEND COMMON_RUNTIME_SOURCES"
+      },
+      {
+        "line": 140,
+        "text": ""
+      },
+      {
+        "line": 141,
+        "text": "    ${GC_DIR}/guidexos/gcenv.guidexos.cpp"
+      },
+      {
+        "line": 142,
+        "text": ""
+      },
+      {
+        "line": 143,
+        "text": "  )"
+      },
+      {
+        "line": 144,
+        "text": ""
+      },
+      {
+        "line": 145,
+        "text": "  if (CLR_CMAKE_HOST_WIN32)"
+      },
+      {
+        "line": 146,
+        "text": ""
+      },
+      {
+        "line": 147,
+        "text": "    set(ASM_SUFFIX asm)"
+      },
+      {
+        "line": 148,
+        "text": ""
+      },
+      {
+        "line": 149,
+        "text": "  else()"
+      },
+      {
+        "line": 150,
+        "text": ""
+      },
+      {
+        "line": 151,
+        "text": "    set(ASM_SUFFIX S)"
+      },
+      {
+        "line": 152,
+        "text": ""
+      },
+      {
+        "line": 153,
+        "text": "  endif()"
+      },
+      {
+        "line": 154,
+        "text": ""
+      },
+      {
+        "line": 155,
+        "text": "else()"
+      },
+      {
+        "line": 156,
+        "text": ""
+      },
+      {
+        "line": 157,
+        "text": "  include_directories(unix)"
+      },
+      {
+        "line": 158,
+        "text": ""
+      },
+      {
+        "line": 159,
+        "text": "  # sal.h, pshpack/poppack.h"
+      },
+      {
+        "line": 160,
+        "text": "  include_directories(../../pal/inc/rt)"
+      },
+      {
+        "line": 161,
+        "text": ""
+      },
+      {
+        "line": 162,
+        "text": "  include(CheckIncludeFiles)"
+      }
+    ]
+  },
+  "src/coreclr/nativeaot/Runtime/RuntimeInstance.cpp": {
+    "sha256": "F44337587B17FFC0850CA753AE0909AF6218D368651AB2075E1C5C0EA83B35CC",
+    "source": [
+      {
+        "line": 98,
+        "text": "//          It is unsafe to use blocking APIs or allocate in this method."
+      },
+      {
+        "line": 99,
+        "text": "//          Please ensure that all methods called by this one also have this warning."
+      },
+      {
+        "line": 100,
+        "text": "bool RuntimeInstance::IsManaged(PTR_VOID pvAddress)"
+      },
+      {
+        "line": 101,
+        "text": "{"
+      },
+      {
+        "line": 102,
+        "text": "#ifdef TARGET_GUIDEXOS"
+      },
+      {
+        "line": 103,
+        "text": "    return m_GuidexosCodeRegistry.ForAddress(dac_cast<TADDR>(pvAddress), false) != NULL;"
+      },
+      {
+        "line": 104,
+        "text": "#else"
+      },
+      {
+        "line": 105,
+        "text": "    return (dac_cast<TADDR>(pvAddress) - dac_cast<TADDR>(m_pvManagedCodeStartRange) < m_cbManagedCodeRange);"
+      },
+      {
+        "line": 106,
+        "text": "#endif"
+      },
+      {
+        "line": 107,
+        "text": "}"
+      },
+      {
+        "line": 108,
+        "text": ""
+      },
+      {
+        "line": 109,
+        "text": "ICodeManager * RuntimeInstance::GetCodeManagerForAddress(PTR_VOID pvAddress)"
+      },
+      {
+        "line": 110,
+        "text": "{"
+      },
+      {
+        "line": 111,
+        "text": "#ifdef TARGET_GUIDEXOS"
+      },
+      {
+        "line": 112,
+        "text": "    const auto* record = m_GuidexosCodeRegistry.ForAddress(dac_cast<TADDR>(pvAddress), false);"
+      },
+      {
+        "line": 113,
+        "text": "    return record ? static_cast<ICodeManager*>(record->Manager) : NULL;"
+      },
+      {
+        "line": 114,
+        "text": "#else"
+      },
+      {
+        "line": 115,
+        "text": "    if (!IsManaged(pvAddress))"
+      },
+      {
+        "line": 116,
+        "text": "    {"
+      },
+      {
+        "line": 117,
+        "text": "        return NULL;"
+      },
+      {
+        "line": 118,
+        "text": "    }"
+      },
+      {
+        "line": 119,
+        "text": ""
+      },
+      {
+        "line": 120,
+        "text": "    return m_CodeManager;"
+      },
+      {
+        "line": 201,
+        "text": "}"
+      },
+      {
+        "line": 202,
+        "text": ""
+      },
+      {
+        "line": 203,
+        "text": "RuntimeInstance::~RuntimeInstance()"
+      },
+      {
+        "line": 204,
+        "text": "{"
+      },
+      {
+        "line": 205,
+        "text": "#ifdef TARGET_GUIDEXOS"
+      },
+      {
+        "line": 206,
+        "text": "    // Runtime destruction requires all code-manager readers to have stopped."
+      },
+      {
+        "line": 207,
+        "text": "    delete m_GuidexosCodeRegistry.DetachAtShutdown();"
+      },
+      {
+        "line": 208,
+        "text": "#endif"
+      },
+      {
+        "line": 209,
+        "text": "    if (NULL != m_pThreadStore)"
+      },
+      {
+        "line": 210,
+        "text": "    {"
+      },
+      {
+        "line": 211,
+        "text": "        delete m_pThreadStore;"
+      },
+      {
+        "line": 212,
+        "text": "        m_pThreadStore = NULL;"
+      },
+      {
+        "line": 213,
+        "text": "    }"
+      },
+      {
+        "line": 214,
+        "text": "}"
+      },
+      {
+        "line": 215,
+        "text": ""
+      },
+      {
+        "line": 216,
+        "text": "HANDLE  RuntimeInstance::GetPalInstance()"
+      },
+      {
+        "line": 217,
+        "text": "{"
+      },
+      {
+        "line": 218,
+        "text": "    return m_hPalInstance;"
+      },
+      {
+        "line": 219,
+        "text": "}"
+      },
+      {
+        "line": 220,
+        "text": ""
+      },
+      {
+        "line": 221,
+        "text": "void RuntimeInstance::EnableConservativeStackReporting()"
+      },
+      {
+        "line": 222,
+        "text": "{"
+      },
+      {
+        "line": 223,
+        "text": "    m_conservativeStackReportingEnabled = true;"
+      },
+      {
+        "line": 224,
+        "text": "}"
+      },
+      {
+        "line": 225,
+        "text": ""
+      },
+      {
+        "line": 226,
+        "text": "#ifdef TARGET_GUIDEXOS"
+      },
+      {
+        "line": 227,
+        "text": "bool RuntimeInstance::RegisterPreparedCodeManager(guidexos::registration28::Owned*& state)"
+      },
+      {
+        "line": 228,
+        "text": "{"
+      },
+      {
+        "line": 229,
+        "text": "    return m_GuidexosCodeRegistry.Publish(state);"
+      },
+      {
+        "line": 230,
+        "text": "}"
+      },
+      {
+        "line": 231,
+        "text": "#endif"
+      },
+      {
+        "line": 232,
+        "text": ""
+      },
+      {
+        "line": 233,
+        "text": "void RuntimeInstance::RegisterCodeManager(ICodeManager * pCodeManager, PTR_VOID pvStartRange, uint32_t cbRange)"
+      },
+      {
+        "line": 234,
+        "text": "{"
+      },
+      {
+        "line": 235,
+        "text": "#ifdef TARGET_GUIDEXOS"
+      },
+      {
+        "line": 236,
+        "text": "    // Separate publication would expose a partially registered module."
+      },
+      {
+        "line": 237,
+        "text": "    RhFailFast();"
+      },
+      {
+        "line": 238,
+        "text": "#else"
+      },
+      {
+        "line": 239,
+        "text": "    _ASSERTE(m_CodeManager == NULL);"
+      },
+      {
+        "line": 240,
+        "text": "    _ASSERTE(pCodeManager != NULL);"
+      },
+      {
+        "line": 241,
+        "text": ""
+      },
+      {
+        "line": 242,
+        "text": "    m_CodeManager = pCodeManager;"
+      },
+      {
+        "line": 243,
+        "text": "    m_pvManagedCodeStartRange = pvStartRange;"
+      },
+      {
+        "line": 244,
+        "text": "    m_cbManagedCodeRange = cbRange;"
+      },
+      {
+        "line": 245,
+        "text": "#endif"
+      },
+      {
+        "line": 246,
+        "text": "}"
+      },
+      {
+        "line": 247,
+        "text": ""
+      },
+      {
+        "line": 248,
+        "text": "extern \"C\" void __stdcall RegisterCodeManager(ICodeManager * pCodeManager, PTR_VOID pvStartRange, uint32_t cbRange)"
+      },
+      {
+        "line": 249,
+        "text": "{"
+      },
+      {
+        "line": 250,
+        "text": "    GetRuntimeInstance()->RegisterCodeManager(pCodeManager, pvStartRange, cbRange);"
+      },
+      {
+        "line": 251,
+        "text": "}"
+      },
+      {
+        "line": 252,
+        "text": ""
+      },
+      {
+        "line": 253,
+        "text": "bool RuntimeInstance::RegisterUnboxingStubs(PTR_VOID pvStartRange, uint32_t cbRange)"
+      },
+      {
+        "line": 254,
+        "text": "{"
+      },
+      {
+        "line": 255,
+        "text": "#ifdef TARGET_GUIDEXOS"
+      },
+      {
+        "line": 256,
+        "text": "    // Only the combined registration path may publish GUIDEXOS ranges."
+      },
+      {
+        "line": 257,
+        "text": "    return false;"
+      },
+      {
+        "line": 258,
+        "text": "#else"
+      },
+      {
+        "line": 259,
+        "text": "    ASSERT(pvStartRange != NULL && cbRange > 0);"
+      },
+      {
+        "line": 260,
+        "text": ""
+      },
+      {
+        "line": 261,
+        "text": "    UnboxingStubsRegion * pEntry = new (nothrow) UnboxingStubsRegion();"
+      },
+      {
+        "line": 262,
+        "text": "    if (NULL == pEntry)"
+      },
+      {
+        "line": 263,
+        "text": "        return false;"
+      },
+      {
+        "line": 278,
+        "text": "bool RuntimeInstance::IsUnboxingStub(uint8_t* pCode)"
+      },
+      {
+        "line": 279,
+        "text": "{"
+      },
+      {
+        "line": 280,
+        "text": "#ifdef TARGET_GUIDEXOS"
+      },
+      {
+        "line": 281,
+        "text": "    return m_GuidexosCodeRegistry.ForAddress(reinterpret_cast<TADDR>(pCode), true) != NULL;"
+      },
+      {
+        "line": 282,
+        "text": "#else"
+      },
+      {
+        "line": 283,
+        "text": "    UnboxingStubsRegion * pCurrent = m_pUnboxingStubsRegion;"
+      },
+      {
+        "line": 284,
+        "text": "    while (pCurrent != NULL)"
+      },
+      {
+        "line": 285,
+        "text": "    {"
+      },
+      {
+        "line": 286,
+        "text": "        uint8_t* pUnboxingStubsRegion = dac_cast<uint8_t*>(pCurrent->m_pRegionStart);"
+      },
+      {
+        "line": 287,
+        "text": "        if (pCode >= pUnboxingStubsRegion && pCode < (pUnboxingStubsRegion + pCurrent->m_cbRegion))"
+      },
+      {
+        "line": 288,
+        "text": "            return true;"
+      },
+      {
+        "line": 289,
+        "text": ""
+      },
+      {
+        "line": 290,
+        "text": "        pCurrent = pCurrent->m_pNextRegion;"
+      },
+      {
+        "line": 291,
+        "text": "    }"
+      },
+      {
+        "line": 292,
+        "text": ""
+      },
+      {
+        "line": 293,
+        "text": "    return false;"
+      },
+      {
+        "line": 294,
+        "text": "#endif"
+      },
+      {
+        "line": 295,
+        "text": "}"
+      },
+      {
+        "line": 296,
+        "text": ""
+      },
+      {
+        "line": 297,
+        "text": "extern \"C\" bool __stdcall RegisterUnboxingStubs(PTR_VOID pvStartRange, uint32_t cbRange)"
+      },
+      {
+        "line": 298,
+        "text": "{"
+      },
+      {
+        "line": 299,
+        "text": "    return GetRuntimeInstance()->RegisterUnboxingStubs(pvStartRange, cbRange);"
+      },
+      {
+        "line": 300,
+        "text": "}"
+      }
+    ]
+  },
+  "src/coreclr/nativeaot/Runtime/regdisplay.h": {
+    "sha256": "77DC977CC391FB10845A34ECDA384ADC709413F238D5581849B1D84D67FA8E63",
+    "source": [
+      {
+        "line": 12,
+        "text": "{"
+      },
+      {
+        "line": 13,
+        "text": "    PTR_uintptr_t pRax;"
+      },
+      {
+        "line": 14,
+        "text": "    PTR_uintptr_t pRcx;"
+      },
+      {
+        "line": 15,
+        "text": "    PTR_uintptr_t pRdx;"
+      },
+      {
+        "line": 16,
+        "text": "    PTR_uintptr_t pRbx;"
+      },
+      {
+        "line": 17,
+        "text": "    //           pEsp;"
+      },
+      {
+        "line": 18,
+        "text": "    PTR_uintptr_t pRbp;"
+      },
+      {
+        "line": 19,
+        "text": "    PTR_uintptr_t pRsi;"
+      },
+      {
+        "line": 20,
+        "text": "    PTR_uintptr_t pRdi;"
+      },
+      {
+        "line": 21,
+        "text": "#ifdef TARGET_AMD64"
+      },
+      {
+        "line": 22,
+        "text": "    PTR_uintptr_t pR8;"
+      },
+      {
+        "line": 23,
+        "text": "    PTR_uintptr_t pR9;"
+      },
+      {
+        "line": 24,
+        "text": "    PTR_uintptr_t pR10;"
+      },
+      {
+        "line": 25,
+        "text": "    PTR_uintptr_t pR11;"
+      },
+      {
+        "line": 26,
+        "text": "    PTR_uintptr_t pR12;"
+      },
+      {
+        "line": 27,
+        "text": "    PTR_uintptr_t pR13;"
+      },
+      {
+        "line": 28,
+        "text": "    PTR_uintptr_t pR14;"
+      },
+      {
+        "line": 29,
+        "text": "    PTR_uintptr_t pR15;"
+      },
+      {
+        "line": 30,
+        "text": "#endif // TARGET_AMD64"
+      },
+      {
+        "line": 31,
+        "text": ""
+      },
+      {
+        "line": 32,
+        "text": "    uintptr_t   SP;"
+      },
+      {
+        "line": 33,
+        "text": "    PCODE       IP;"
+      },
+      {
+        "line": 34,
+        "text": ""
+      },
+      {
+        "line": 35,
+        "text": "#if defined(TARGET_AMD64) && (defined(TARGET_WINDOWS) || defined(TARGET_GUIDEXOS))"
+      },
+      {
+        "line": 36,
+        "text": "    uintptr_t   SSP;          // keep track of SSP for EH unwind"
+      },
+      {
+        "line": 37,
+        "text": "                              // we do not adjust the original, so only need the value"
+      },
+      {
+        "line": 38,
+        "text": "#endif  // TARGET_AMD64 && TARGET_WINDOWS"
+      },
+      {
+        "line": 39,
+        "text": ""
+      },
+      {
+        "line": 40,
+        "text": "#if defined(TARGET_AMD64) && !defined(UNIX_AMD64_ABI)"
+      },
+      {
+        "line": 41,
+        "text": "    Fp128          Xmm[16-6]; // preserved xmm6..xmm15 regs for EH stackwalk"
+      },
+      {
+        "line": 42,
+        "text": "                              // these need to be unwound during a stack walk"
+      },
+      {
+        "line": 43,
+        "text": "                              // for EH, but not adjusted, so we only need"
+      },
+      {
+        "line": 44,
+        "text": "                              // their values, not their addresses"
+      },
+      {
+        "line": 45,
+        "text": "#endif // TARGET_AMD64 && !UNIX_AMD64_ABI"
+      },
+      {
+        "line": 46,
+        "text": ""
+      },
+      {
+        "line": 47,
+        "text": "    inline PCODE GetIP() { return IP; }"
+      },
+      {
+        "line": 48,
+        "text": "    inline uintptr_t GetSP() { return SP; }"
+      }
+    ]
+  },
+  "src/coreclr/nativeaot/Runtime/windows/CoffNativeCodeManager.cpp": {
+    "sha256": "867ABAFD8430253358C4792DD6D53523D984F878260C38676C69F99EA04836E5",
+    "source": [
+      {
+        "line": 570,
+        "text": "    else"
+      },
+      {
+        "line": 571,
+        "text": "    {"
+      },
+      {
+        "line": 572,
+        "text": "#if defined(TARGET_AMD64)"
+      },
+      {
+        "line": 573,
+        "text": "        // Check for a pushed RBP value"
+      },
+      {
+        "line": 574,
+        "text": "        if (GetFramePointer(pMethodInfo, pRegisterSet) == NULL)"
+      },
+      {
+        "line": 575,
+        "text": "        {"
+      },
+      {
+        "line": 576,
+        "text": "            // Unwind the current method context to get the caller's stack pointer"
+      },
+      {
+        "line": 577,
+        "text": "            // and use it as the upper bound for the callee"
+      },
+      {
+        "line": 578,
+        "text": "            SIZE_T  EstablisherFrame;"
+      },
+      {
+        "line": 579,
+        "text": "            PVOID   HandlerData;"
+      },
+      {
+        "line": 580,
+        "text": "            CONTEXT context;"
+      },
+      {
+        "line": 581,
+        "text": "            context.Rsp = pRegisterSet->GetSP();"
+      },
+      {
+        "line": 582,
+        "text": "            context.Rbp = pRegisterSet->GetFP();"
+      },
+      {
+        "line": 583,
+        "text": "            context.Rip = pRegisterSet->GetIP();"
+      },
+      {
+        "line": 584,
+        "text": ""
+      },
+      {
+        "line": 585,
+        "text": "            RtlVirtualUnwind(NULL,"
+      },
+      {
+        "line": 586,
+        "text": "                            dac_cast<TADDR>(m_moduleBase),"
+      },
+      {
+        "line": 587,
+        "text": "                            pRegisterSet->IP,"
+      },
+      {
+        "line": 588,
+        "text": "                            (PRUNTIME_FUNCTION)pNativeMethodInfo->runtimeFunction,"
+      },
+      {
+        "line": 589,
+        "text": "                            &context,"
+      },
+      {
+        "line": 590,
+        "text": "                            &HandlerData,"
+      },
+      {
+        "line": 591,
+        "text": "                            &EstablisherFrame,"
+      },
+      {
+        "line": 592,
+        "text": "                            NULL);"
+      },
+      {
+        "line": 593,
+        "text": ""
+      },
+      {
+        "line": 594,
+        "text": "            // Skip the return address immediately below the stack pointer"
+      },
+      {
+        "line": 595,
+        "text": "            upperBound = dac_cast<TADDR>(context.Rsp - sizeof(TADDR));"
+      },
+      {
+        "line": 596,
+        "text": "        }"
+      },
+      {
+        "line": 597,
+        "text": "        else"
+      },
+      {
+        "line": 598,
+        "text": "        {"
+      },
+      {
+        "line": 599,
+        "text": "            // In amd64, it is guaranteed that if there is a pushed RBP"
+      },
+      {
+        "line": 600,
+        "text": "            // value at the top of the frame it resides above all outgoing arguments.  Unlike x86,"
+      },
+      {
+        "line": 601,
+        "text": "            // the frame pointer generally points to a location that is separated from the pushed RBP"
+      },
+      {
+        "line": 602,
+        "text": "            // value by an offset that is recorded in the info header.  Recover the address of the"
+      },
+      {
+        "line": 603,
+        "text": "            // pushed RBP value by subtracting this offset."
+      },
+      {
+        "line": 604,
+        "text": "            upperBound = dac_cast<TADDR>(pRegisterSet->GetFP() - ((PTR_UNWIND_INFO) pUnwindDataBlob)->FrameOffset);"
+      },
+      {
+        "line": 605,
+        "text": "        }"
+      },
+      {
+        "line": 606,
+        "text": ""
+      },
+      {
+        "line": 607,
+        "text": "#elif defined(TARGET_ARM64)"
+      },
+      {
+        "line": 768,
+        "text": "    {"
+      },
+      {
+        "line": 769,
+        "text": "        memcpy(&context.Xmm6, pRegisterSet->Xmm, sizeof(pRegisterSet->Xmm));"
+      },
+      {
+        "line": 770,
+        "text": "    }"
+      },
+      {
+        "line": 771,
+        "text": ""
+      },
+      {
+        "line": 772,
+        "text": "    context.Rsp = pRegisterSet->SP;"
+      },
+      {
+        "line": 773,
+        "text": "    context.Rip = pRegisterSet->IP;"
+      },
+      {
+        "line": 774,
+        "text": ""
+      },
+      {
+        "line": 775,
+        "text": "    SIZE_T  EstablisherFrame;"
+      },
+      {
+        "line": 776,
+        "text": "    PVOID   HandlerData;"
+      },
+      {
+        "line": 777,
+        "text": ""
+      },
+      {
+        "line": 778,
+        "text": "    RtlVirtualUnwind(NULL,"
+      },
+      {
+        "line": 779,
+        "text": "                    dac_cast<TADDR>(m_moduleBase),"
+      },
+      {
+        "line": 780,
+        "text": "                    pRegisterSet->IP,"
+      },
+      {
+        "line": 781,
+        "text": "                    (PRUNTIME_FUNCTION)pNativeMethodInfo->runtimeFunction,"
+      },
+      {
+        "line": 782,
+        "text": "                    &context,"
+      },
+      {
+        "line": 783,
+        "text": "                    &HandlerData,"
+      },
+      {
+        "line": 784,
+        "text": "                    &EstablisherFrame,"
+      },
+      {
+        "line": 785,
+        "text": "                    &contextPointers);"
+      },
+      {
+        "line": 786,
+        "text": ""
+      },
+      {
+        "line": 787,
+        "text": "    pRegisterSet->SP = context.Rsp;"
+      },
+      {
+        "line": 788,
+        "text": "    pRegisterSet->IP = context.Rip;"
+      },
+      {
+        "line": 789,
+        "text": ""
+      },
+      {
+        "line": 790,
+        "text": "    if (!(flags & USFF_GcUnwind))"
+      },
+      {
+        "line": 791,
+        "text": "    {"
+      },
+      {
+        "line": 792,
+        "text": "        memcpy(pRegisterSet->Xmm, &context.Xmm6, sizeof(pRegisterSet->Xmm));"
+      },
+      {
+        "line": 793,
+        "text": "        if (pRegisterSet->SSP)"
+      },
+      {
+        "line": 794,
+        "text": "        {"
+      },
+      {
+        "line": 795,
+        "text": "            pRegisterSet->SSP += 8;"
+      },
+      {
+        "line": 796,
+        "text": "        }"
+      },
+      {
+        "line": 797,
+        "text": "    }"
+      },
+      {
+        "line": 798,
+        "text": "#elif defined(TARGET_ARM64)"
+      },
+      {
+        "line": 799,
+        "text": "    if (!(flags & USFF_GcUnwind))"
+      },
+      {
+        "line": 800,
+        "text": "    {"
+      },
+      {
+        "line": 801,
+        "text": "        for (int i = 8; i < 16; i++)"
+      },
+      {
+        "line": 802,
+        "text": "            context.V[i].Low = pRegisterSet->D[i - 8];"
+      },
+      {
+        "line": 803,
+        "text": "    }"
+      },
+      {
+        "line": 804,
+        "text": ""
+      },
+      {
+        "line": 805,
+        "text": "    context.Sp = pRegisterSet->SP;"
+      },
+      {
+        "line": 833,
+        "text": "#undef WORDPTR"
+      },
+      {
+        "line": 834,
+        "text": "#undef REGDISPLAY_TO_CONTEXT"
+      },
+      {
+        "line": 835,
+        "text": "#undef CONTEXT_TO_REGDISPLAY"
+      },
+      {
+        "line": 836,
+        "text": ""
+      },
+      {
+        "line": 837,
+        "text": "#endif // defined(TARGET_X86)"
+      },
+      {
+        "line": 838,
+        "text": ""
+      },
+      {
+        "line": 839,
+        "text": "    return true;"
+      },
+      {
+        "line": 840,
+        "text": "}"
+      },
+      {
+        "line": 841,
+        "text": ""
+      },
+      {
+        "line": 842,
+        "text": "bool CoffNativeCodeManager::IsUnwindable(PTR_VOID pvAddress)"
+      },
+      {
+        "line": 843,
+        "text": "{"
+      },
+      {
+        "line": 844,
+        "text": "    // RtlVirtualUnwind always can unwind."
+      },
+      {
+        "line": 845,
+        "text": "    return true;"
+      },
+      {
+        "line": 846,
+        "text": "}"
+      },
+      {
+        "line": 847,
+        "text": ""
+      },
+      {
+        "line": 903,
+        "text": "    PVOID   HandlerData;"
+      },
+      {
+        "line": 904,
+        "text": "    CONTEXT context;"
+      },
+      {
+        "line": 905,
+        "text": "#ifdef _DEBUG"
+      },
+      {
+        "line": 906,
+        "text": "    memset(&context, 0xDD, sizeof(context));"
+      },
+      {
+        "line": 907,
+        "text": "#endif"
+      },
+      {
+        "line": 908,
+        "text": ""
+      },
+      {
+        "line": 909,
+        "text": "#if defined(TARGET_AMD64)"
+      },
+      {
+        "line": 910,
+        "text": "    context.Rsp = pRegisterSet->GetSP();"
+      },
+      {
+        "line": 911,
+        "text": "    context.Rbp = pRegisterSet->GetFP();"
+      },
+      {
+        "line": 912,
+        "text": "    context.Rip = pRegisterSet->GetIP();"
+      },
+      {
+        "line": 913,
+        "text": ""
+      },
+      {
+        "line": 914,
+        "text": "    RtlVirtualUnwind(NULL,"
+      },
+      {
+        "line": 915,
+        "text": "                    dac_cast<TADDR>(m_moduleBase),"
+      },
+      {
+        "line": 916,
+        "text": "                    pRegisterSet->IP,"
+      },
+      {
+        "line": 917,
+        "text": "                    (PRUNTIME_FUNCTION)pNativeMethodInfo->runtimeFunction,"
+      },
+      {
+        "line": 918,
+        "text": "                    &context,"
+      },
+      {
+        "line": 919,
+        "text": "                    &HandlerData,"
+      },
+      {
+        "line": 920,
+        "text": "                    &EstablisherFrame,"
+      },
+      {
+        "line": 921,
+        "text": "                    NULL);"
+      },
+      {
+        "line": 922,
+        "text": ""
+      },
+      {
+        "line": 923,
+        "text": "    *ppvRetAddrLocation = (PTR_PTR_VOID)(context.Rsp - sizeof (PVOID));"
+      },
+      {
+        "line": 924,
+        "text": "    return true;"
+      },
+      {
+        "line": 925,
+        "text": "#elif defined(TARGET_ARM64)"
+      },
+      {
+        "line": 926,
+        "text": ""
+      },
+      {
+        "line": 927,
+        "text": "    if (decoder.HasTailCalls())"
+      },
+      {
+        "line": 928,
+        "text": "    {"
+      },
+      {
+        "line": 929,
+        "text": "        // Do not hijack functions that have tail calls, since there are two problems:"
+      },
+      {
+        "line": 1174,
+        "text": ""
+      },
+      {
+        "line": 1175,
+        "text": "extern \"C\" void __stdcall RegisterCodeManager(ICodeManager * pCodeManager, PTR_VOID pvStartRange, uint32_t cbRange);"
+      },
+      {
+        "line": 1176,
+        "text": "extern \"C\" bool __stdcall RegisterUnboxingStubs(PTR_VOID pvStartRange, uint32_t cbRange);"
+      },
+      {
+        "line": 1177,
+        "text": ""
+      },
+      {
+        "line": 1178,
+        "text": "extern \"C\""
+      },
+      {
+        "line": 1179,
+        "text": "bool RhRegisterOSModule(void * pModule,"
+      },
+      {
+        "line": 1180,
+        "text": "                        void * pvManagedCodeStartRange, uint32_t cbManagedCodeRange,"
+      },
+      {
+        "line": 1181,
+        "text": "                        void * pvUnboxingStubsStartRange, uint32_t cbUnboxingStubsRange,"
+      },
+      {
+        "line": 1182,
+        "text": "                        void ** pClasslibFunctions, uint32_t nClasslibFunctions)"
+      },
+      {
+        "line": 1183,
+        "text": "{"
+      },
+      {
+        "line": 1184,
+        "text": "    PIMAGE_DOS_HEADER pDosHeader = (PIMAGE_DOS_HEADER)pModule;"
+      },
+      {
+        "line": 1185,
+        "text": "    PIMAGE_NT_HEADERS pNTHeaders = (PIMAGE_NT_HEADERS)((TADDR)pModule + pDosHeader->e_lfanew);"
+      },
+      {
+        "line": 1186,
+        "text": ""
+      },
+      {
+        "line": 1187,
+        "text": "    IMAGE_DATA_DIRECTORY * pRuntimeFunctions = &(pNTHeaders->OptionalHeader.DataDirectory[IMAGE_DIRECTORY_ENTRY_EXCEPTION]);"
+      },
+      {
+        "line": 1188,
+        "text": ""
+      },
+      {
+        "line": 1189,
+        "text": "    NewHolder<CoffNativeCodeManager> pCoffNativeCodeManager = new (nothrow) CoffNativeCodeManager((TADDR)pModule,"
+      },
+      {
+        "line": 1190,
+        "text": "        pvManagedCodeStartRange, cbManagedCodeRange,"
+      },
+      {
+        "line": 1191,
+        "text": "        dac_cast<PTR_RUNTIME_FUNCTION>((TADDR)pModule + pRuntimeFunctions->VirtualAddress),"
+      },
+      {
+        "line": 1192,
+        "text": "        pRuntimeFunctions->Size / sizeof(RUNTIME_FUNCTION),"
+      },
+      {
+        "line": 1193,
+        "text": "        pClasslibFunctions, nClasslibFunctions);"
+      },
+      {
+        "line": 1194,
+        "text": ""
+      },
+      {
+        "line": 1195,
+        "text": "    if (pCoffNativeCodeManager == nullptr)"
+      },
+      {
+        "line": 1196,
+        "text": "        return false;"
+      },
+      {
+        "line": 1197,
+        "text": ""
+      },
+      {
+        "line": 1198,
+        "text": "    RegisterCodeManager(pCoffNativeCodeManager, pvManagedCodeStartRange, cbManagedCodeRange);"
+      },
+      {
+        "line": 1199,
+        "text": ""
+      },
+      {
+        "line": 1200,
+        "text": "    if (!RegisterUnboxingStubs(pvUnboxingStubsStartRange, cbUnboxingStubsRange))"
+      },
+      {
+        "line": 1201,
+        "text": "    {"
+      },
+      {
+        "line": 1202,
+        "text": "        return false;"
+      },
+      {
+        "line": 1203,
+        "text": "    }"
+      },
+      {
+        "line": 1204,
+        "text": ""
+      },
+      {
+        "line": 1205,
+        "text": "    pCoffNativeCodeManager.SuppressRelease();"
+      },
+      {
+        "line": 1206,
+        "text": ""
+      },
+      {
+        "line": 1207,
+        "text": "    return true;"
+      },
+      {
+        "line": 1208,
+        "text": "}"
+      }
+    ]
+  },
+  "src/coreclr/nativeaot/Runtime/StackFrameIterator.cpp": {
+    "sha256": "6A29A4DC9640D851934D5170843DD3A8B4EF61EE7556B36E7BF22B8ED979278E",
+    "source": [
+      {
+        "line": 1557,
+        "text": "        unwindFlags |= USFF_StopUnwindOnTransitionFrame;"
+      },
+      {
+        "line": 1558,
+        "text": "    }"
+      },
+      {
+        "line": 1559,
+        "text": ""
+      },
+      {
+        "line": 1560,
+        "text": "    if ((m_dwFlags & GcStackWalkFlags) == GcStackWalkFlags)"
+      },
+      {
+        "line": 1561,
+        "text": "    {"
+      },
+      {
+        "line": 1562,
+        "text": "        unwindFlags |= USFF_GcUnwind;"
+      },
+      {
+        "line": 1563,
+        "text": "    }"
+      },
+      {
+        "line": 1564,
+        "text": ""
+      },
+      {
+        "line": 1565,
+        "text": "    FAILFAST_OR_DAC_FAIL(GetCodeManager()->UnwindStackFrame(&m_methodInfo, unwindFlags, &m_RegDisplay,"
+      },
+      {
+        "line": 1566,
+        "text": "                                                            &m_pPreviousTransitionFrame));"
+      },
+      {
+        "line": 1567,
+        "text": ""
+      },
+      {
+        "line": 1568,
+        "text": "    if (m_pPreviousTransitionFrame != NULL)"
+      },
+      {
+        "line": 1569,
+        "text": "    {"
+      },
+      {
+        "line": 1570,
+        "text": "        m_dwFlags |= UnwoundReversePInvoke;"
+      },
+      {
+        "line": 1571,
+        "text": "    }"
+      },
+      {
+        "line": 1572,
+        "text": ""
+      },
+      {
+        "line": 1573,
+        "text": "    bool doingFuncletUnwind = GetCodeManager()->IsFunclet(&m_methodInfo);"
+      },
+      {
+        "line": 1852,
+        "text": "        // through the assembly thunk.  The upper bound of the argument set is always at or below"
+      },
+      {
+        "line": 1853,
+        "text": "        // the top of the outgoing arguments area in the current managed frame (i.e., in the"
+      },
+      {
+        "line": 1854,
+        "text": "        // managed frame which contains the callsite)."
+      },
+      {
+        "line": 1855,
+        "text": "        //"
+      },
+      {
+        "line": 1856,
+        "text": "        // Compute a conservative upper bound and then publish the total range so that it can be"
+      },
+      {
+        "line": 1857,
+        "text": "        // observed by the current GC stack walk (via HasStackRangeToReportConservatively).  Note"
+      },
+      {
+        "line": 1858,
+        "text": "        // that the upper bound computation never mutates m_RegDisplay."
+      },
+      {
+        "line": 1859,
+        "text": "        CalculateCurrentMethodState();"
+      },
+      {
+        "line": 1860,
+        "text": "        ASSERT(IsValid());"
+      },
+      {
+        "line": 1861,
+        "text": ""
+      },
+      {
+        "line": 1862,
+        "text": "        uintptr_t rawUpperBound = GetCodeManager()->GetConservativeUpperBoundForOutgoingArgs(&m_methodInfo, &m_RegDisplay);"
+      },
+      {
+        "line": 1863,
+        "text": "        m_pConservativeStackRangeUpperBound = (PTR_uintptr_t)rawUpperBound;"
+      },
+      {
+        "line": 1864,
+        "text": ""
+      },
+      {
+        "line": 1865,
+        "text": "        ASSERT(m_pConservativeStackRangeLowerBound != NULL);"
+      },
+      {
+        "line": 1866,
+        "text": "        ASSERT(m_pConservativeStackRangeUpperBound != NULL);"
+      },
+      {
+        "line": 1867,
+        "text": "        ASSERT(m_pConservativeStackRangeUpperBound > m_pConservativeStackRangeLowerBound);"
+      },
+      {
+        "line": 1868,
+        "text": "    }"
+      },
+      {
+        "line": 1869,
+        "text": "    else"
+      },
+      {
+        "line": 1870,
+        "text": "    {"
+      },
+      {
+        "line": 1871,
+        "text": "        m_pConservativeStackRangeLowerBound = NULL;"
+      },
+      {
+        "line": 1872,
+        "text": "        m_pConservativeStackRangeUpperBound = NULL;"
+      },
+      {
+        "line": 1873,
+        "text": "    }"
+      },
+      {
+        "line": 1874,
+        "text": "}"
+      },
+      {
+        "line": 1875,
+        "text": ""
+      },
+      {
+        "line": 1876,
+        "text": "REGDISPLAY * StackFrameIterator::GetRegisterSet()"
+      },
+      {
+        "line": 1877,
+        "text": "{"
+      },
+      {
+        "line": 1878,
+        "text": "    ASSERT(IsValid());"
+      }
+    ]
+  },
+  "src/coreclr/nativeaot/Runtime/GcEnum.cpp": {
+    "sha256": "65BA356294C47F55105104D3800224C0311411042FA95AAFA83E3BAE91DEBFE6",
+    "source": [
+      {
+        "line": 125,
+        "text": "void EnumGcRefs(ICodeManager* pCodeManager,"
+      },
+      {
+        "line": 126,
+        "text": "    MethodInfo* pMethodInfo,"
+      },
+      {
+        "line": 127,
+        "text": "    PTR_VOID safePointAddress,"
+      },
+      {
+        "line": 128,
+        "text": "    REGDISPLAY* pRegisterSet,"
+      },
+      {
+        "line": 129,
+        "text": "    ScanFunc* pfnEnumCallback,"
+      },
+      {
+        "line": 130,
+        "text": "    ScanContext* pvCallbackData,"
+      },
+      {
+        "line": 131,
+        "text": "    bool   isActiveStackFrame)"
+      },
+      {
+        "line": 132,
+        "text": "{"
+      },
+      {
+        "line": 133,
+        "text": "    EnumGcRefContext ctx;"
+      },
+      {
+        "line": 134,
+        "text": "    ctx.pCallback = EnumGcRefsCallback;"
+      },
+      {
+        "line": 135,
+        "text": "    ctx.f = pfnEnumCallback;"
+      },
+      {
+        "line": 136,
+        "text": "    ctx.sc = pvCallbackData;"
+      },
+      {
+        "line": 137,
+        "text": "    ctx.sc->stack_limit = pRegisterSet->GetSP();"
+      },
+      {
+        "line": 138,
+        "text": ""
+      },
+      {
+        "line": 139,
+        "text": "    pCodeManager->EnumGcRefs(pMethodInfo,"
+      },
+      {
+        "line": 140,
+        "text": "        safePointAddress,"
+      },
+      {
+        "line": 141,
+        "text": "        pRegisterSet,"
+      },
+      {
+        "line": 142,
+        "text": "        &ctx,"
+      },
+      {
+        "line": 143,
+        "text": "        isActiveStackFrame);"
+      },
+      {
+        "line": 144,
+        "text": "}"
+      }
+    ]
+  },
+  "src/coreclr/nativeaot/Runtime/EHHelpers.cpp": {
+    "sha256": "425E662A4A56EC1D99F25E1F0B3677E477DE9F9EF616CFB425EA148157A2F67D",
+    "source": [
+      {
+        "line": 36,
+        "text": "    void* coldStartAddress;"
+      },
+      {
+        "line": 37,
+        "text": "    size_t coldSize;"
+      },
+      {
+        "line": 38,
+        "text": "};"
+      },
+      {
+        "line": 39,
+        "text": ""
+      },
+      {
+        "line": 40,
+        "text": "FCIMPL3(FC_BOOL_RET, RhpEHEnumInitFromStackFrameIterator,"
+      },
+      {
+        "line": 41,
+        "text": "    StackFrameIterator* pFrameIter, MethodRegionInfo* pMethodRegionInfoOut, EHEnum* pEHEnum)"
+      },
+      {
+        "line": 42,
+        "text": "{"
+      },
+      {
+        "line": 43,
+        "text": "    ICodeManager * pCodeManager = pFrameIter->GetCodeManager();"
+      },
+      {
+        "line": 44,
+        "text": "    pEHEnum->m_pCodeManager = pCodeManager;"
+      },
+      {
+        "line": 45,
+        "text": ""
+      },
+      {
+        "line": 46,
+        "text": "    pMethodRegionInfoOut->hotSize = 0; // unknown"
+      },
+      {
+        "line": 47,
+        "text": "    pMethodRegionInfoOut->coldStartAddress = nullptr;"
+      },
+      {
+        "line": 48,
+        "text": "    pMethodRegionInfoOut->coldSize = 0;"
+      },
+      {
+        "line": 49,
+        "text": ""
+      },
+      {
+        "line": 50,
+        "text": "    FC_RETURN_BOOL(pCodeManager->EHEnumInit(pFrameIter->GetMethodInfo(), &pMethodRegionInfoOut->hotStartAddress, &pEHEnum->m_state));"
+      },
+      {
+        "line": 51,
+        "text": "}"
+      },
+      {
+        "line": 52,
+        "text": "FCIMPLEND"
+      },
+      {
+        "line": 53,
+        "text": ""
+      },
+      {
+        "line": 54,
+        "text": "FCIMPL2(FC_BOOL_RET, RhpEHEnumNext, EHEnum* pEHEnum, EHClause* pEHClause)"
+      },
+      {
+        "line": 55,
+        "text": "{"
+      },
+      {
+        "line": 56,
+        "text": "    FC_RETURN_BOOL(pEHEnum->m_pCodeManager->EHEnumNext(&pEHEnum->m_state, pEHClause));"
+      },
+      {
+        "line": 57,
+        "text": "}"
+      },
+      {
+        "line": 58,
+        "text": "FCIMPLEND"
+      }
+    ]
+  },
+  "Tools/Phase23/guidexos_link_shim.cpp": {
+    "sha256": "E73DC086E2167ED96C8C18681E4BB683942A16EA472CFF6416D7DECA71824951",
+    "source": [
+      {
+        "line": 216,
+        "text": "// though no helper thread is scheduled in this proof.  The PAL wait/set shims"
+      },
+      {
+        "line": 217,
+        "text": "// below are bounded stubs, so these opaque identities cannot block the kernel."
+      },
+      {
+        "line": 218,
+        "text": "HANDLE PalCreateEventW(void*, BOOL, BOOL, const u16*) { return (HANDLE)(u64)1; }"
+      },
+      {
+        "line": 219,
+        "text": "HANDLE PalCreateLowMemoryResourceNotification() { return 0; }"
+      },
+      {
+        "line": 220,
+        "text": "BOOL PalAreShadowStacksEnabled() { return 0; }"
+      },
+      {
+        "line": 221,
+        "text": "BOOL PalRegisterHijackCallback(void*) { return 1; }"
+      },
+      {
+        "line": 222,
+        "text": "void PalHijack(HANDLE, void*) { }"
+      },
+      {
+        "line": 223,
+        "text": "void* PalGetHijackTarget(void* target) { return target; }"
+      },
+      {
+        "line": 224,
+        "text": "HANDLE PalStartBackgroundGCThread(void*, void*, BOOL, const char*) { return (HANDLE)(u64)1; }"
+      },
+      {
+        "line": 225,
+        "text": "HANDLE PalStartFinalizerThread(void*, void*, BOOL, const char*) { return (HANDLE)(u64)1; }"
+      },
+      {
+        "line": 226,
+        "text": "BOOL PalGetMaximumStackBounds(void** low, void** high)"
+      },
+      {
+        "line": 227,
+        "text": "{"
+      },
+      {
+        "line": 228,
+        "text": "    return guidexos_pal_thread_stack_bounds(low, high) == 0;"
+      },
+      {
+        "line": 229,
+        "text": "}"
+      },
+      {
+        "line": 230,
+        "text": "void PalGetModuleBounds(HANDLE module, u8** low, u8** high) { if (low) *low = (u8*)module; if (high) *high = (u8*)module; }"
+      },
+      {
+        "line": 231,
+        "text": "int PalGetModuleFileName(const char** name, HANDLE) { if (name) *name = 0; return 0; }"
+      },
+      {
+        "line": 232,
+        "text": "HANDLE PalGetModuleHandleFromPointer(void*) { return (HANDLE)&__ImageBase; }"
+      },
+      {
+        "line": 233,
+        "text": "void PalPrintFatalError(const char* message)"
+      }
+    ]
+  }
+}
