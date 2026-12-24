@@ -30,18 +30,33 @@ for i, section in enumerate(raw):
     ph = struct.unpack_from('<IIQQQQQQ', elf, 64 + i * 56)
     results.append({'name': section.name, 'rva': section.vaddr,
                     'raw_size': section.raw_size, 'virtual_size': section.vsize,
+                    'elf_flags': ph[1],
                     'segment_virtual_address': ph[3],
                     'raw_bytes_equal': pe[section.raw_ptr:section.raw_ptr + section.raw_size] == elf[ph[2]:ph[2] + ph[5]],
                     'address_preserved': ph[3] == base + section.vaddr})
 pe_offset = struct.unpack_from('<I', pe, 0x3c)[0]
 optional = pe_offset + 24
-exception = struct.unpack_from('<II', pe, optional + 112 + 3 * 8)
-relocations = struct.unpack_from('<II', pe, optional + 112 + 5 * 8)
+directory_count = struct.unpack_from('<I', pe, optional + 108)[0]
+optional_size = struct.unpack_from('<H', pe, pe_offset + 20)[0]
+directories = {}
+for name, index in (('imports', 1), ('exception', 3), ('base_relocations', 5),
+                    ('tls', 9), ('iat', 12), ('delay_imports', 13), ('clr', 14)):
+    offset = 112 + index * 8
+    rva, size = (struct.unpack_from('<II', pe, optional + offset)
+                 if index < directory_count and offset + 8 <= optional_size else (0, 0))
+    # The converter copies section bytes, including directory payloads when
+    # file-backed. It never emits the PE optional header that locates them.
+    raw_section = next((s.name for s in raw
+                        if size and s.vaddr <= rva and rva + size <= s.vaddr + s.raw_size), None)
+    directories[name] = {'rva': rva, 'size': size, 'copied_in_raw_section': raw_section}
 result = {'scope': 'hosted PE conversion only; not a target or loader qualification',
           'pe_sha256': hashlib.sha256(pe).hexdigest().upper(),
           'elf_sha256': hashlib.sha256(elf).hexdigest().upper(),
-          'pe_image_base': base, 'pe_exception_directory_rva_size': exception,
-          'pe_relocation_directory_rva_size': relocations,
+          'pe_image_base': base,
+          'pe_exception_directory_rva_size': [directories['exception']['rva'], directories['exception']['size']],
+          'pe_relocation_directory_rva_size': [directories['base_relocations']['rva'], directories['base_relocations']['size']],
+          'pe_size_of_headers': struct.unpack_from('<I', pe, optional + 60)[0],
+          'pe_directories': directories,
           'elf_section_header_offset': struct.unpack_from('<Q', elf, 40)[0],
           'elf_section_header_count': struct.unpack_from('<H', elf, 60)[0],
           'raw_sections': results,

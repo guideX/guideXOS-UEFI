@@ -121,9 +121,32 @@ namespace guideXOS.Misc {
 #if UEFI_DIAGNOSTIC_BM1
             BareMetalMilestones.InstallEarlyExceptionTrap(memoryHandoff);
 #endif
+            ulong kernelBackingBytes = memoryHandoff->KernelSpanBytes;
+            if ((bootInfo->Flags & BootImageStaging.Flag) != 0) {
+                BootImageStaging.Result imageStatus = BootImageStaging.Validate(
+                    bootInfo, memoryHandoff, Native.ReadCR3(), Native.ReadCR4(),
+                    Native.ReadCR0(), Native.Rdmsr(0xC0000080UL), memoryMapBytes,
+                    out kernelBackingBytes);
+                switch (imageStatus) {
+                    case BootImageStaging.Result.MappingsMatchForStaging:
+                        BootConsole.WriteLine("[BOOT IMAGE] ELF mappings match for staging");
+                        break;
+                    case BootImageStaging.Result.PermissionsDisagree:
+                        BootConsole.WriteLine("[BOOT IMAGE] ELF permissions unqualified");
+                        break;
+                    default:
+                        if (imageStatus == BootImageStaging.Result.OwnershipDisagrees)
+                            BootConsole.WriteLine("[BOOT IMAGE] ELF ownership disagreement");
+                        else if (imageStatus == BootImageStaging.Result.MappingDisagrees)
+                            BootConsole.WriteLine("[BOOT IMAGE] ELF mapping disagreement");
+                        else
+                            BootConsole.WriteLine("[BOOT IMAGE] Invalid ELF staging descriptor");
+                        for (;;) Native.Hlt();
+                }
+            }
             ulong* bootPageTablePages = memoryHandoff->PageTablePages;
             Allocator.InitializeForUefi((IntPtr)0x4000000,
-                bootInfo->Reserved[0], memoryHandoff->KernelSpanBytes,
+                bootInfo->Reserved[0], bootInfo->Reserved[1], kernelBackingBytes,
                 bootstrapStack->AllocationLow,
                 bootstrapStack->AllocationHigh - bootstrapStack->AllocationLow,
                 (ulong)memoryHandoff,
@@ -131,8 +154,6 @@ namespace guideXOS.Misc {
                 (ulong)bootInfo, 0x1000,
                 bootInfo->MemoryMap, memoryMapBytes,
                 bootPageTablePages, 2048);
-            Allocator.ReserveAddressRange((IntPtr)0x4000000,
-                bootInfo->Reserved[1], memoryHandoff->KernelSpanBytes);
             // The bootloader's EfiLoaderData pages remain live after
             // ExitBootServices. Keep the kernel allocator from reusing the
             // ramdisk range: RdskFS reads its entries in place for the whole

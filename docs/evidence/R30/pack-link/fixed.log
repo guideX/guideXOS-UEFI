@@ -1,0 +1,2 @@
+bootstrapper.obj : error LNK2019: unresolved external symbol RhRegisterOSModule referenced in function wmain
+D:\dev\BUILD_INFRA_R30_LOADER_evidence\pack-link\fixed.exe : fatal error LNK1120: 1 unresolved externals

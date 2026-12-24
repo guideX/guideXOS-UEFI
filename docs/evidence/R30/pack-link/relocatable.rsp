@@ -1,0 +1,21 @@
+"D:\dev\BUILD_INFRA_R30_LOADER_evidence\pack-link\target-proof.obj"
+/OUT:"D:\dev\BUILD_INFRA_R30_LOADER_evidence\pack-link\relocatable.exe"
+/DEF:"D:\dev\BUILD_INFRA_R30_LOADER_evidence\pack-link\target-proof.def"
+/base:0x0000401000000000
+/fixed:no
+/dynamicbase
+"D:\dev\BUILD_INFRA_R30_LOADER_evidence\runtime-pack\sdk\bootstrapper.obj"
+"D:\dev\BUILD_INFRA_R30_LOADER_evidence\runtime-pack\sdk\Runtime.WorkstationGC.lib"
+"D:\dev\BUILD_INFRA_R30_LOADER_evidence\runtime-pack\sdk\Runtime.VxsortDisabled.lib"
+"D:\dev\BUILD_INFRA_R30_LOADER_evidence\runtime-pack\sdk\standalonegc-disabled.lib"
+"D:\dev\BUILD_INFRA_R30_LOADER_evidence\runtime-pack\sdk\guidexos_nativeaot_pal_contract.obj"
+"D:\dev\BUILD_INFRA_R30_LOADER_evidence\runtime-pack\sdk\guidexos_link_shim.obj"
+"D:\dev\BUILD_INFRA_R30_LOADER_evidence\runtime-pack\sdk\zlibstatic.lib"
+/NOLOGO /MANIFEST:NO /NODEFAULTLIB
+/MERGE:.managedcode=.text /MERGE:hydrated=.bss
+/INCREMENTAL:NO
+/SUBSYSTEM:CONSOLE /ENTRY:wmain /NOEXP /NOIMPLIB /STACK:1572864
+/include:g_guidexos_tls_anchor
+/MAP:"D:\dev\BUILD_INFRA_R30_LOADER_evidence\pack-link\relocatable.map"
+/IGNORE:4104
+/OPT:REF /OPT:ICF

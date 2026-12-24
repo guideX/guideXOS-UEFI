@@ -1,0 +1,107 @@
+{
+  "scope": "hosted PE conversion only; not a target or loader qualification",
+  "pe_sha256": "055AD3A88B3A3E756FB0B1E87820B772EAEF57B1E0D7A338D919F4DE42AD1BCA",
+  "elf_sha256": "DF6059E1B307B9C6EBB6E13F113B9EBED7D52DBA6D16D553B0A9224D79F593B9",
+  "pe_image_base": 6442450944,
+  "pe_exception_directory_rva_size": [
+    16384,
+    12
+  ],
+  "pe_relocation_directory_rva_size": [
+    20480,
+    12
+  ],
+  "pe_size_of_headers": 1024,
+  "pe_directories": {
+    "imports": {
+      "rva": 0,
+      "size": 0,
+      "copied_in_raw_section": null
+    },
+    "exception": {
+      "rva": 16384,
+      "size": 12,
+      "copied_in_raw_section": ".pdata"
+    },
+    "base_relocations": {
+      "rva": 20480,
+      "size": 12,
+      "copied_in_raw_section": ".reloc"
+    },
+    "tls": {
+      "rva": 0,
+      "size": 0,
+      "copied_in_raw_section": null
+    },
+    "iat": {
+      "rva": 0,
+      "size": 0,
+      "copied_in_raw_section": null
+    },
+    "delay_imports": {
+      "rva": 0,
+      "size": 0,
+      "copied_in_raw_section": null
+    },
+    "clr": {
+      "rva": 0,
+      "size": 0,
+      "copied_in_raw_section": null
+    }
+  },
+  "elf_section_header_offset": 0,
+  "elf_section_header_count": 0,
+  "raw_sections": [
+    {
+      "name": ".text",
+      "rva": 4096,
+      "raw_size": 512,
+      "virtual_size": 100,
+      "elf_flags": 5,
+      "segment_virtual_address": 6442455040,
+      "raw_bytes_equal": true,
+      "address_preserved": true
+    },
+    {
+      "name": ".rdata",
+      "rva": 8192,
+      "raw_size": 512,
+      "virtual_size": 260,
+      "elf_flags": 4,
+      "segment_virtual_address": 6442459136,
+      "raw_bytes_equal": true,
+      "address_preserved": true
+    },
+    {
+      "name": ".data",
+      "rva": 12288,
+      "raw_size": 512,
+      "virtual_size": 16,
+      "elf_flags": 6,
+      "segment_virtual_address": 6442463232,
+      "raw_bytes_equal": true,
+      "address_preserved": true
+    },
+    {
+      "name": ".pdata",
+      "rva": 16384,
+      "raw_size": 512,
+      "virtual_size": 12,
+      "elf_flags": 4,
+      "segment_virtual_address": 6442467328,
+      "raw_bytes_equal": true,
+      "address_preserved": true
+    },
+    {
+      "name": ".reloc",
+      "rva": 20480,
+      "raw_size": 512,
+      "virtual_size": 12,
+      "elf_flags": 4,
+      "segment_virtual_address": 6442471424,
+      "raw_bytes_equal": true,
+      "address_preserved": true
+    }
+  ],
+  "omitted_zero_raw_sections": []
+}

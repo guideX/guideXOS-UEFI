@@ -1,0 +1,9 @@
+{
+  "rebuiltRuntimeOverlayFilesVerified": 62,
+  "archiveEntriesVerified": 27,
+  "extractedNativeAssetsVerified": 7,
+  "retainedR29EvidenceFilesVerified": 159,
+  "retainedR29OriginalArtifactFilesVerified": 449,
+  "overlayRecordSha256": "604DF8B7A8548DC4528DD11FBEBCBBEEF242A6B3925DA6441C28B03E58B54CF2",
+  "packageManifestSha256": "04A01B756D58A7E9B518DBD4BEE0619C6AC012821ED18263DFA0AD64E19BFB13"
+}

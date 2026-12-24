@@ -411,6 +411,11 @@ Rdtsc:
     or rax, rdx
     ret
 
+global ReadCR0
+ReadCR0:
+    mov rax, cr0
+    ret
+
 global ReadCR2
 ReadCR2:
     mov rax, cr2

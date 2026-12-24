@@ -1,0 +1,107 @@
+{
+  "scope": "hosted PE conversion only; not a target or loader qualification",
+  "pe_sha256": "D11E4039C8ED04A34F08A9194705551238B9D3868AB8F2182CC48101AB5D736C",
+  "elf_sha256": "FBCF9EE3A13419328814D5705F0BFEEB2B5B4BFAD11287C57D17B6431FF33705",
+  "pe_image_base": 70437463654400,
+  "pe_exception_directory_rva_size": [
+    962560,
+    30408
+  ],
+  "pe_relocation_directory_rva_size": [
+    0,
+    0
+  ],
+  "pe_size_of_headers": 1024,
+  "pe_directories": {
+    "imports": {
+      "rva": 850080,
+      "size": 240,
+      "copied_in_raw_section": ".rdata"
+    },
+    "exception": {
+      "rva": 962560,
+      "size": 30408,
+      "copied_in_raw_section": ".pdata"
+    },
+    "base_relocations": {
+      "rva": 0,
+      "size": 0,
+      "copied_in_raw_section": null
+    },
+    "tls": {
+      "rva": 788736,
+      "size": 40,
+      "copied_in_raw_section": ".rdata"
+    },
+    "iat": {
+      "rva": 647168,
+      "size": 1144,
+      "copied_in_raw_section": ".rdata"
+    },
+    "delay_imports": {
+      "rva": 0,
+      "size": 0,
+      "copied_in_raw_section": null
+    },
+    "clr": {
+      "rva": 0,
+      "size": 0,
+      "copied_in_raw_section": null
+    }
+  },
+  "elf_section_header_offset": 0,
+  "elf_section_header_count": 0,
+  "raw_sections": [
+    {
+      "name": ".text",
+      "rva": 4096,
+      "raw_size": 642560,
+      "virtual_size": 642456,
+      "elf_flags": 5,
+      "segment_virtual_address": 70437463658496,
+      "raw_bytes_equal": true,
+      "address_preserved": true
+    },
+    {
+      "name": ".rdata",
+      "rva": 647168,
+      "raw_size": 207360,
+      "virtual_size": 207186,
+      "elf_flags": 4,
+      "segment_virtual_address": 70437464301568,
+      "raw_bytes_equal": true,
+      "address_preserved": true
+    },
+    {
+      "name": ".data",
+      "rva": 856064,
+      "raw_size": 4096,
+      "virtual_size": 103264,
+      "elf_flags": 6,
+      "segment_virtual_address": 70437464510464,
+      "raw_bytes_equal": true,
+      "address_preserved": true
+    },
+    {
+      "name": ".pdata",
+      "rva": 962560,
+      "raw_size": 30720,
+      "virtual_size": 30408,
+      "elf_flags": 4,
+      "segment_virtual_address": 70437464616960,
+      "raw_bytes_equal": true,
+      "address_preserved": true
+    },
+    {
+      "name": ".rsrc",
+      "rva": 995328,
+      "raw_size": 1536,
+      "virtual_size": 1318,
+      "elf_flags": 4,
+      "segment_virtual_address": 70437464649728,
+      "raw_bytes_equal": true,
+      "address_preserved": true
+    }
+  ],
+  "omitted_zero_raw_sections": []
+}

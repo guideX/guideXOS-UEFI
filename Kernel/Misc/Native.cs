@@ -24,6 +24,9 @@ static unsafe class Native {
     public static extern void Outsd(ushort port, uint* data, ulong count);
 
     [DllImport("*")]
+    public static extern ulong ReadCR0();
+
+    [DllImport("*")]
     public static extern ulong ReadCR2();
 
     [DllImport("*")]

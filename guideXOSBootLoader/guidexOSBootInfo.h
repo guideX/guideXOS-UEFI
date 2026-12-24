@@ -30,6 +30,7 @@ namespace guideXOS
     // Bit 3: Simple Pointer Protocol valid (mouse)
     // Bit 4: Absolute Pointer Protocol valid (touchscreen)
     // Bit 5: Text Input Ex Protocol valid (keyboard)
+    // Bit 6: ELF image staging appendix present in the boot memory handoff
     // ============================================================================
     static const uint32_t BOOTINFO_FLAG_MEMMAP           = (1u << 0);
     static const uint32_t BOOTINFO_FLAG_FRAMEBUFFER      = (1u << 1);
@@ -37,6 +38,7 @@ namespace guideXOS
     static const uint32_t BOOTINFO_FLAG_SIMPLE_POINTER   = (1u << 3);
     static const uint32_t BOOTINFO_FLAG_ABSOLUTE_POINTER = (1u << 4);
     static const uint32_t BOOTINFO_FLAG_TEXT_INPUT_EX    = (1u << 5);
+    static const uint32_t BOOTINFO_FLAG_ELF_IMAGE_STAGING = (1u << 6);
 
     struct BootInfo
     {

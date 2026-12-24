@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../../Kernel/Misc/BootImageStaging.cs" Link="BootImageStaging.cs" />
+    <Compile Include="../../../Kernel/Misc/Multiboot.cs" Link="Multiboot.cs" />
+    <Compile Include="../../../guideXOS/Kernel/Misc/UefiBootInfo.cs" Link="UefiBootInfo.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,20 @@
+"D:\dev\BUILD_INFRA_R30_LOADER_evidence\source-link\target-proof.obj"
+/OUT:"D:\dev\BUILD_INFRA_R30_LOADER_evidence\source-link\fixed.exe"
+/DEF:"D:\dev\BUILD_INFRA_R30_LOADER_evidence\source-link\target-proof.def"
+/base:0x0000401000000000
+/fixed
+"D:\dev\BUILD_INFRA_R30_LOADER_runtime\artifacts\obj\coreclr\guidexos.x64.Release\nativeaot\Bootstrap\base\CMakeFiles\bootstrapper.dir\__\main.cpp.obj"
+"D:\dev\BUILD_INFRA_R30_LOADER_runtime\artifacts\obj\coreclr\guidexos.x64.Release\nativeaot\Runtime\Full\Runtime.WorkstationGC.lib"
+"D:\dev\BUILD_INFRA_R30_LOADER_runtime\artifacts\obj\coreclr\guidexos.x64.Release\nativeaot\Runtime\Full\Runtime.VxsortDisabled.lib"
+"D:\dev\BUILD_INFRA_R30_LOADER_runtime\artifacts\obj\coreclr\guidexos.x64.Release\nativeaot\Runtime\Full\standalonegc-disabled.lib"
+"C:\Users\guideX\.codex\worktrees\build-infra-r27\guideXOSUEFI_BUILD_INFRA_R27\out\r27\pack-assets\guidexos_nativeaot_pal_contract.obj"
+"C:\Users\guideX\.codex\worktrees\build-infra-r27\guideXOSUEFI_BUILD_INFRA_R27\out\r27\pack-assets\guidexos_link_shim.obj"
+"D:\dev\BUILD_INFRA_R30_LOADER_runtime\artifacts\obj\coreclr\guidexos.x64.Release\_deps\fetchzlibng-build\zlibstatic.lib"
+/NOLOGO /MANIFEST:NO /NODEFAULTLIB
+/MERGE:.managedcode=.text /MERGE:hydrated=.bss
+/INCREMENTAL:NO
+/SUBSYSTEM:CONSOLE /ENTRY:wmain /NOEXP /NOIMPLIB /STACK:1572864
+/include:g_guidexos_tls_anchor
+/MAP:"D:\dev\BUILD_INFRA_R30_LOADER_evidence\source-link\fixed.map"
+/IGNORE:4104
+/OPT:REF /OPT:ICF

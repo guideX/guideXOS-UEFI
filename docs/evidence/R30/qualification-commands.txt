@@ -1,0 +1,94 @@
+R30 qualification command record (PowerShell)
+
+$base = 'D:\dev\guideXOSUEFI_BUILD_INFRA'
+$r29 = 'C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29'
+$r28 = 'C:\Users\guideX\.codex\worktrees\build-infra-r28\guideXOSUEFI_BUILD_INFRA_R28'
+$work = 'D:\dev\guideXOSUEFI_BUILD_INFRA_R30_LOADER'
+$e = 'D:\dev\BUILD_INFRA_R30_LOADER_evidence'
+$rt = 'D:\dev\BUILD_INFRA_R30_LOADER_runtime'
+$fixture = 'D:\dev\guideXOSUEFI_BUILD_INFRA_R19\out\dotnet\r19-gc-eh-hosted-withvcvars-retry2'
+$hosted = "$fixture\publish\guideXOS.NativeAotGcEhFixture.exe"
+$template = 'D:\dev\guideXOSUEFI_BUILD_INFRA_R18\out\dotnet\phase23-runtime-pack'
+$baseline = 'C:\Users\guideX\.codex\worktrees\build-infra-r27\guideXOSUEFI_BUILD_INFRA_R27\out\r27\baseline'
+$link = 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\link.exe'
+$msbuild = 'C:\Program Files\Microsoft Visual Studio\18\Community\MSBuild\Current\Bin\amd64\MSBuild.exe'
+$nasm = (Get-Command nasm.exe).Source
+$env:PYTHONDONTWRITEBYTECODE = '1'
+
+# Before editing, run in the supplied checkout and the actual R29 checkout.
+git status --short --branch --untracked-files=all
+git rev-parse --show-toplevel --git-common-dir HEAD
+git worktree list --porcelain
+git show --no-patch --format=fuller e00a5ce42511148fc1da8908af29e1baa9143857
+# Supplied checkout: bad object, exit 128 for git show. Actual R29: exit 0 and clean.
+# Snapshot command below ran from R29 before worktree creation and from R30 after builds.
+python Tools/Phase23/qualify_r29.py snapshot --worktrees $base --worktrees D:\dev\guideXOSUEFI_MODERN_INPUT --worktrees D:\dev\guideXOSUEFI_APP_MODEL --repo D:\dev\guideXOSUEFI --repo D:\dev\guideXOSUEFI_BUILD_INFRA_R18\out\rt --repo C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source --repo C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source --repo D:\dev\BUILD_INFRA_R29_runtime --repo D:\dev\BUILD_INFRA_R30_runtime --output "$e\preservation-before.json"
+git -C $base worktree add -b codex/build-infra-r30-loader-ownership $work e00a5ce42511148fc1da8908af29e1baa9143857
+git -C $work status --short --branch
+git -C $work rev-parse HEAD
+Set-Location $work
+
+# EFI, including a failed initial link on the in-progress main.cpp.
+foreach ($variant in @('efi','efi-retry','efi-bm1')) {
+    $out = "$e\$variant"
+    $mode = if ($variant -eq 'efi-bm1') { @('/p:UefiDiagnosticMode=BM1') } else { @() }
+    & $msbuild guideXOSBootLoader/guideXOSBootLoader.vcxproj /nologo /t:Rebuild /m:1 /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143 /p:VCToolsVersion=14.44.35207 /p:WindowsTargetPlatformVersion=10.0.26100.0 @mode "/p:_NasmExe=$nasm" "/p:OutDir=$out\bin\" "/p:IntDir=$out\obj\" "/bl:$out\build.binlog" *> "$out\build.log"
+}
+# Initial efi exit 1, LNK2019 __chkstk in efi_main and LNK1120.
+# efi-retry and efi-bm1 exit 0 after moving the buffer to the existing handoff pages.
+# The initial source is historical. Its failed command remains here as evidence.
+$dumpbin = Join-Path (Split-Path $link) 'dumpbin.exe'
+& $dumpbin /headers /imports /relocations "$e\efi-retry\bin\guideXOSBootLoader.exe"
+& $dumpbin /headers /imports /relocations "$e\efi-bm1\bin\guideXOSBootLoader.exe"
+& $nasm -f win64 "$work\guideXOS\native_stubs.asm" -o "$e\native_stubs.obj"
+# All exit 0.
+
+# Kernel production build prerequisite (exit 1, required Phase 29 build record missing).
+python Tools/ManagedArtifacts/managed_artifacts.py --stage generated --ramdisk-source ramdisk_src/Native --identity-source guideXOS/obj/ManagedArtifactIdentities.g.cs --report-csv "$e\kernel-managed-artifacts.csv"
+# Read-only retry using retained records (exit 1, staged Phase 29 executable differs byte-for-byte).
+python Tools/ManagedArtifacts/managed_artifacts.py --root D:\dev\guideXOSUEFI_APP_MODEL --stage generated --ramdisk-source ramdisk_src/Native --identity-source guideXOS/obj/ManagedArtifactIdentities.g.cs --report-csv "$e\kernel-managed-artifacts-retained.csv"
+# Dependent command gated before invocation:
+# dotnet publish guideXOS/guideXOS.csproj -c Release -p:SkipISO=true --artifacts-path "$e\kernel-native" --nologo
+
+# Hosted tests, source audits and conversion evidence.
+Tests/NativeAotUnwind/run_elf_loader_capture_integration_tests.ps1 -OutputRoot "$e\efi-simulation"
+$p = 'Tests/NativeAotUnwind/BootImageStaging/BootImageStaging.csproj'
+dotnet build $p -c Debug --artifacts-path "$e\kernel-hosted-debug-final" --nologo
+dotnet "$e\kernel-hosted-debug-final\bin\BootImageStaging\debug\BootImageStaging.dll"
+dotnet build $p -c Release -p:DefineConstants=UEFI_DIAGNOSTIC_BM1 --artifacts-path "$e\kernel-hosted-bm1-final" --nologo
+dotnet "$e\kernel-hosted-bm1-final\bin\BootImageStaging\release\BootImageStaging.dll"
+# Initial builds with the same Debug/Release flags and paths without -final exited 1.
+# UefiBootInfo.cs required the genuine VBEInfo from Multiboot.cs (CS0246).
+# Both builds and tests then passed with that source linked in the hosted project.
+Tests/NativeAotUnwind/run_r21_contract_tests.ps1 -OutputRoot "$e\r21-recorded"
+Tests/NativeAotUnwind/run_elf_allocation_capture_tests.ps1 -OutputRoot "$e\r22-allocation-recorded"
+Tests/NativeAotUnwind/run_x64_unwind_tests.ps1
+Tools/Phase23/run_regressions_r28.ps1 -FixtureRoot $fixture -OutputRoot "$e\regressions"
+Tools/Phase23/run_authentic_unwind_r28.ps1 -Fixture $hosted -Map "$fixture\gc-eh-fixture.map" -OutputRoot "$e\authentic"
+Tools/Phase23/run_owned_registration_r28.ps1 -OutputRoot "$e\owned"
+python Tests/Phase23/audit_r20_loader_attestation_boundary.py --repo-root . --runtime-root $rt --output "$e\source-boundary.json"
+python Tests/Phase23/inspect_pe_to_elf_conversion.py $hosted "$e\converted-hosted-audited.elf" > "$e\converted-hosted-audited.json"
+python Tests/Phase23/inspect_pe_to_elf_conversion.py "$e\regressions\native-relocation-fixture.exe" "$e\converted-reloc-audited.elf" > "$e\converted-reloc-audited.json"
+python Tools/Phase23/run_source_consumers_r29.py --runtime $rt --fixture-root $fixture --output "$e\source-consumers-rebuilt"
+# Final commands exit 0. The source-boundary audit qualifies the continued PE blocker.
+
+# Runtime stage, rebuild and link. Reads the retained overlay without editing it.
+python Tools/Phase23/qualify_r29.py stage --r28 $r28 --source D:\dev\BUILD_INFRA_R29_runtime --clone $rt --output "$e\runtime-stage.json"
+(Get-Content "$e\runtime-stage.json" -Raw | ConvertFrom-Json).files | ConvertTo-Json -Depth 3 | Set-Content "$e\runtime-overlay.json"
+Tools/Phase23/build_runtime_r28.ps1 -RuntimeRoot $rt -OwnedRecord "$e\runtime-overlay.json" -HostTools "$r28\out\r28\ilc-retry\ilc\ilc-published" -OutputRoot "$e\runtime-build"
+# Native command exit 2 on Vxsort and watchdog. Focused pack and ILC exit 0.
+# The batch files, results record and native error extracts accompany this command.
+$ilc = "$e\runtime-build\ilc\ilc-published\ilc.exe"
+Tools/Phase23/run_link_r28.ps1 -RuntimeRoot $rt -Baseline $baseline -Linker $link -Ilc $ilc -OutputRoot "$e\source-link"
+python Tools/Phase23/build_target_pack_r28.py --template "$template\packages\runtime.guidexos-x64.microsoft.dotnet.ilcompiler.9.0.0.nupkg" --template-manifest "$template\guidexos-runtime-pack.manifest.json" --link-record "$e\source-link\link-results.json" --output "$e\runtime-pack" --record-name pack-r30.json --template-sha256 08AB1FFC429158A8022E38A39B2ED79E90B4CC85DE58D215374F7E754B39EC6D
+Tools/Phase23/run_link_r28.ps1 -RuntimeRoot $rt -Baseline $baseline -Linker $link -Ilc $ilc -PackRoot "$e\runtime-pack" -PackManifestName pack-r30.json -OutputRoot "$e\pack-link"
+Tools/Phase23/build_coff_walk_r28.ps1 -RuntimeRoot $rt -OutputRoot "$e\coff-diagnostic"
+Tools/Phase23/run_link_r28.ps1 -RuntimeRoot $rt -Baseline $baseline -Linker $link -Ilc $ilc -PackRoot "$e\runtime-pack" -PackManifestName pack-r30.json -CoffProbe "$e\coff-diagnostic\CoffNativeCodeManager.obj" -OutputRoot "$e\diagnostic-link"
+# Link helper exits 0 after recording results. Every actual linker exit is
+# 1120. Ordinary fixed/relocatable responses name only RhRegisterOSModule.
+# Diagnostic responses name RhRegisterOSModule and __imp_RtlVirtualUnwind.
+
+# Repeat the exact snapshot above with --output "$e\preservation-after.json".
+python Tools/Phase23/qualify_r29.py compare --before "$e\preservation-before.json" --after "$e\preservation-after.json" --active . --output "$e\preservation-comparison.json"
+git diff --check
+# Both exit 0.

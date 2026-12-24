@@ -285,18 +285,18 @@ abstract unsafe class Allocator {
     /// </summary>
     public static void Initialize(IntPtr start, ulong reservedPhysicalAddress,
                                   ulong reservedSize) {
-        InitializeCore(start, reservedPhysicalAddress, reservedSize,
+        InitializeCore(start, reservedPhysicalAddress, 0, reservedSize,
             0, 0, 0, 0, 0, 0, 0, 0, null, 0);
     }
 
     internal static void InitializeForUefi(IntPtr start,
-            ulong reservedPhysicalAddress, ulong reservedSize,
+            ulong reservedPhysicalAddress, ulong reservedVirtualAddress, ulong reservedSize,
             ulong bootstrapStackAddress, ulong bootstrapStackSize,
             ulong bootHandoffAddress, ulong bootHandoffSize,
             ulong bootInfoAddress, ulong bootInfoSize,
             ulong memoryMapAddress, ulong memoryMapSize,
             ulong* bootPageTablePages, int maxBootPageTablePages) {
-        InitializeCore(start, reservedPhysicalAddress, reservedSize,
+        InitializeCore(start, reservedPhysicalAddress, reservedVirtualAddress, reservedSize,
             bootstrapStackAddress, bootstrapStackSize,
             bootHandoffAddress, bootHandoffSize,
             bootInfoAddress, bootInfoSize,
@@ -305,7 +305,7 @@ abstract unsafe class Allocator {
     }
 
     private static void InitializeCore(IntPtr start,
-            ulong reservedPhysicalAddress, ulong reservedSize,
+            ulong reservedPhysicalAddress, ulong reservedVirtualAddress, ulong reservedSize,
             ulong bootstrapStackAddress, ulong bootstrapStackSize,
             ulong bootHandoffAddress, ulong bootHandoffSize,
             ulong bootInfoAddress, ulong bootInfoSize,
@@ -316,6 +316,9 @@ abstract unsafe class Allocator {
         _Info.PageInUse = 0;
 
         ReserveAddressRange(start, reservedPhysicalAddress, reservedSize);
+        // The linked alias can overlap the allocator's identity arena even
+        // when the backing is elsewhere. Exclude both before allocating.
+        ReserveAddressRange(start, reservedVirtualAddress, reservedSize);
         // Reserve persistent loader-owned ranges before the owner arrays below
         // make their first managed allocations from the allocator arena.
         ReserveAddressRange(start, bootstrapStackAddress, bootstrapStackSize);

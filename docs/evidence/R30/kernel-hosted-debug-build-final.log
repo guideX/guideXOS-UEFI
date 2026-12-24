@@ -1,0 +1,9 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  BootImageStaging -> D:\dev\BUILD_INFRA_R30_LOADER_evidence\kernel-hosted-debug-final\bin\BootImageStaging\debug\BootImageStaging.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.23

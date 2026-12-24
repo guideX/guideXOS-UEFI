@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "audit": "source-only; not runtime or provenance qualification",
+  "outcome": "R20_RUNTIME_CONTRACT_BLOCKED",
+  "runtime": {
+    "commit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+    "preexistingStatusEntryCount": 55,
+    "coffNativeCodeManagerSha256": "867ABAFD8430253358C4792DD6D53523D984F878260C38676C69F99EA04836E5"
+  },
+  "sourceFiles": {
+    "uefiLoaderMainSha256": "FCE394F95881698838FD9071942E03E4C72B284466DD80513310CCB2D6775C0B",
+    "uefiElfLoaderSha256": "7514AC05EB293B2114F20A947B46910703EA5784C54DE54EDB7B060D62586004",
+    "bootInfoSha256": "5458C1068C9D1D766C38263BE6EE3A0F3DE1899D1A0160A5A573190C396D2A44",
+    "nativeAotBootstrapSha256": "0148E453929A19B85AB2B5777F1A3B452DEAF8E0251C5455AFCF85765A53F21B",
+    "targetPePreflightSha256": "3ECE47A3A98332D476CC1988D5934BF94A53EAD6179AD75CE37A00CFC3273054"
+  },
+  "findings": {
+    "productionKernelInput": "kernel.elf loaded with LoadElf",
+    "nativeAotImageDescriptorInBootInfo": false,
+    "efiLoadedImageExtentOwner": "bootloader ImageHandle, not kernel.elf",
+    "nativeAotBootstrapExtent": "bare module base and linker ranges",
+    "pePreflightAuthenticatesLoaderProvenance": false,
+    "targetManagerUsesWindowsUnwinder": true,
+    "gcEnumReturnsStatus": false,
+    "ehEnumerationDistinguishesErrorFromEnd": false
+  },
+  "limitations": [
+    "Structural PE parsing cannot authenticate the backing allocation or owner.",
+    "The production loader transfers an ELF kernel and has no NativeAOT PE descriptor.",
+    "The pinned COFF manager still uses RtlVirtualUnwind and unbounded metadata pointers.",
+    "Legacy GC/EH interfaces cannot safely propagate malformed-metadata failures."
+  ]
+}

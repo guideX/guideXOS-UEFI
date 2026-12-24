@@ -109,6 +109,7 @@
     <ClInclude Include="debug_helpers.h" />
     <ClInclude Include="elf.h" />
     <ClInclude Include="elf_allocation_capture.h" />
+    <ClInclude Include="boot_image_staging.h" />
     <ClInclude Include="acpi.h" />
     <ClInclude Include="guidexOSBootInfo.h" />
     <ClInclude Include="fb_console.h" />

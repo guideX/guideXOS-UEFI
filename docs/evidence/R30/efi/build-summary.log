@@ -1,0 +1,8 @@
+main.obj : error LNK2019: unresolved external symbol __chkstk referenced in function "unsigned __int64 __cdecl efi_main(void *,struct EFI_SYSTEM_TABLE *)" (?efi_main@@YA_KPEAXPEAUEFI_SYSTEM_TABLE@@@Z) [D:\dev\guideXOSUEFI_BUILD_INFRA_R30_LOADER\guideXOSBootLoader\guideXOSBootLoader.vcxproj]
+D:\dev\BUILD_INFRA_R30_LOADER_evidence\efi\bin\guideXOSBootLoader.exe : fatal error LNK1120: 1 unresolved externals [D:\dev\guideXOSUEFI_BUILD_INFRA_R30_LOADER\guideXOSBootLoader\guideXOSBootLoader.vcxproj]
+Build FAILED.
+main.obj : error LNK2019: unresolved external symbol __chkstk referenced in function "unsigned __int64 __cdecl efi_main(void *,struct EFI_SYSTEM_TABLE *)" (?efi_main@@YA_KPEAXPEAUEFI_SYSTEM_TABLE@@@Z) [D:\dev\guideXOSUEFI_BUILD_INFRA_R30_LOADER\guideXOSBootLoader\guideXOSBootLoader.vcxproj]
+D:\dev\BUILD_INFRA_R30_LOADER_evidence\efi\bin\guideXOSBootLoader.exe : fatal error LNK1120: 1 unresolved externals [D:\dev\guideXOSUEFI_BUILD_INFRA_R30_LOADER\guideXOSBootLoader\guideXOSBootLoader.vcxproj]
+8 Warning(s)
+2 Error(s)
+Time Elapsed 00:00:06.66

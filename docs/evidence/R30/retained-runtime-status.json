@@ -1,0 +1,38 @@
+[
+  {
+    "root": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r27\\runtime-source",
+    "head": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+    "statusEntries": 55,
+    "statusSha256": "835E46C8C4B5284A30D285F641CD8EA001B5441E2E7A9DC2F62673B9AD04C6BE"
+  },
+  {
+    "root": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\runtime-source",
+    "head": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+    "statusEntries": 55,
+    "statusSha256": "835E46C8C4B5284A30D285F641CD8EA001B5441E2E7A9DC2F62673B9AD04C6BE"
+  },
+  {
+    "root": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R30",
+    "head": "e00a5ce42511148fc1da8908af29e1baa9143857",
+    "statusEntries": 16,
+    "statusSha256": "A1C9EBF007B1DE07D407B587E59214238BA54F2766D0654A2193F588257C1A12"
+  },
+  {
+    "root": "D:\\dev\\BUILD_INFRA_R29_runtime",
+    "head": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+    "statusEntries": 55,
+    "statusSha256": "835E46C8C4B5284A30D285F641CD8EA001B5441E2E7A9DC2F62673B9AD04C6BE"
+  },
+  {
+    "root": "D:\\dev\\BUILD_INFRA_R30_runtime",
+    "head": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+    "statusEntries": 63,
+    "statusSha256": "3ED0F6160852ABB9AC5BB2EC3D9B9796CB1DC0500DB9BAA3C277433653E9379A"
+  },
+  {
+    "root": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\rt",
+    "head": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+    "statusEntries": 53,
+    "statusSha256": "536F12AB7BC60196633F468C03235AA59E6B873B334E1F07234B6B53AE9D0537"
+  }
+]

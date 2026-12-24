@@ -101,6 +101,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)Misc\Multiboot.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Misc\Native.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Misc\PageTable.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Misc\BootImageStaging.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Misc\Panic.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Misc\PNG.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Misc\PngAssetPreloader.cs" />

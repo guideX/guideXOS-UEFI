@@ -10,12 +10,16 @@ EFI_STATUS LoadElf(
     UINT64* kernelEntryOffset,
     UINT64* outKernelTotalSizeBytes,
     UINT64* outMinLoadVaddr,
-    guidexos::loader_capture::Allocation* outAllocation
+    guidexos::loader_capture::Allocation* outAllocation,
+    guidexos::boot_image::Descriptor* outImage
 )
 {
     EFI_STATUS status;
     // Never leave a stale diagnostic allocation on any failed load.
     if (outAllocation) *outAllocation = {};
+    if (outImage) *outImage = {};
+    guidexos::boot_image::Descriptor image{};
+    bool stageImage = false;
 
     // --- 1. Read ELF header ---
     Elf64_Ehdr ehdr;
@@ -52,6 +56,9 @@ EFI_STATUS LoadElf(
         Print((CONST CHAR16*)L"ELF: No program headers\n");
         return EFI_LOAD_ERROR;
     }
+    stageImage = outImage && ehdr.e_ident[5] == 1 && ehdr.e_ident[6] == 1 &&
+        ehdr.e_type == 2 && ehdr.e_machine == 0x3E && ehdr.e_version == 1 &&
+        ehdr.e_ehsize == sizeof(Elf64_Ehdr) && ehdr.e_phentsize == sizeof(Elf64_Phdr);
 
     // --- 2. Read program headers ---
     UINTN phTableSize = (UINTN)ehdr.e_phnum * ehdr.e_phentsize;
@@ -93,6 +100,9 @@ EFI_STATUS LoadElf(
             return EFI_LOAD_ERROR;
         }
         if (ph->p_memsz == 0) continue;
+        if (stageImage)
+            stageImage = guidexos::boot_image::AppendSegment(
+                image, ph->p_vaddr, ph->p_memsz, ph->p_filesz, ph->p_flags);
 
         if (ph->p_vaddr < minLoadVaddr) {
             minLoadVaddr = ph->p_vaddr;
@@ -151,7 +161,7 @@ EFI_STATUS LoadElf(
     UINT8* basePtr = (UINT8*)(UINTN)physBase;
 
     // Zero the entire region first (handles gaps and BSS)
-    SetMem(basePtr, (UINTN)totalSize, 0);
+    SetMem(basePtr, numPages * EFI_PAGE_SIZE, 0);
 
     Print((CONST CHAR16*)L"ELF: Allocated %u pages at 0x%lx\n", (UINT32)numPages, physBase);
 
@@ -194,11 +204,14 @@ EFI_STATUS LoadElf(
 
     // Validate entry point
     bool entryValid = false;
+    bool stagedEntry = false;
     for (UINT16 i = 0; i < ehdr.e_phnum; ++i) {
         Elf64_Phdr* ph = (Elf64_Phdr*)((UINT8*)phdrs + i * ehdr.e_phentsize);
         if (ph->p_type != PT_LOAD || ph->p_memsz == 0) continue;
         if (ehdr.e_entry >= ph->p_vaddr && ehdr.e_entry < ph->p_vaddr + ph->p_memsz) {
             entryValid = true;
+            stagedEntry = (ph->p_flags & guidexos::boot_image::Execute) &&
+                ehdr.e_entry - ph->p_vaddr < ph->p_filesz;
             Print((CONST CHAR16*)L"ELF: Entry point in segment %u (vaddr 0x%lx)\n", (UINT32)i, ph->p_vaddr);
             break;
         }
@@ -228,6 +241,24 @@ EFI_STATUS LoadElf(
     }
 
     if (outAllocation) *outAllocation = allocation;
+    const UINT64 mappedBytes = numPages * EFI_PAGE_SIZE;
+    if (stageImage && stagedEntry && minLoadVaddr && mappedBytes <=
+            guidexos::boot_image::MaxMappedBytes &&
+        physBase < guidexos::boot_image::LowCanonicalLimit &&
+        mappedBytes <= guidexos::boot_image::LowCanonicalLimit - physBase) {
+        image.Magic = guidexos::boot_image::Magic;
+        image.Version = 1;
+        image.Size = sizeof(image);
+        image.Format = guidexos::boot_image::Elf64;
+        image.MemoryType = allocation.MemoryType;
+        image.PhysicalBase = allocation.Base;
+        image.AllocationPages = allocation.Pages;
+        image.VirtualBase = allocation.ImageVirtualBase;
+        image.ImageBytes = allocation.ImageBytes;
+        image.MappedBytes = mappedBytes;
+        image.EntryAddress = ehdr.e_entry;
+        *outImage = image;
+    }
     LocalFreePool(SystemTable, phdrs, phTableSize);
     return EFI_SUCCESS;
 }

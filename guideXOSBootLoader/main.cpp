@@ -569,6 +569,9 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE* SystemTable) {
     const UINTN handoffBytes = sizeof(guideXOS::paging::BootMemoryHandoff);
     const UINTN handoffPages =
         (handoffBytes + EFI_PAGE_SIZE - 1) / EFI_PAGE_SIZE;
+    static_assert(handoffBytes <= guidexos::boot_image::Offset &&
+        guidexos::boot_image::Offset + sizeof(guidexos::boot_image::Descriptor) <=
+            handoffPages * EFI_PAGE_SIZE, "ELF appendix must fit the legacy handoff allocation");
     EFI_PHYSICAL_ADDRESS handoffPhys = 0;
     status = SystemTable->BootServices->AllocatePages(
         AllocateAnyPages, EfiLoaderData, handoffPages, &handoffPhys);
@@ -679,7 +682,10 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE* SystemTable) {
     UINT64 kernelTotalSize = 0;
     UINT64 kernelMinVaddr = 0;
     guidexos::loader_capture::Allocation kernelAllocation{};
-    status = LoadElf(SystemTable, KernelFile, &kernelBase, &kernelEntryOffset, &kernelTotalSize, &kernelMinVaddr, &kernelAllocation);
+    auto* kernelImage = reinterpret_cast<guidexos::boot_image::Descriptor*>(
+        handoffPhys + guidexos::boot_image::Offset);
+    status = LoadElf(SystemTable, KernelFile, &kernelBase, &kernelEntryOffset,
+        &kernelTotalSize, &kernelMinVaddr, &kernelAllocation, kernelImage);
     if (EFI_ERROR(status)) {
         Print(L"Failed to load ELF kernel\n");
         return status;
@@ -1317,6 +1323,13 @@ EFI_STATUS efi_main(EFI_HANDLE ImageHandle, EFI_SYSTEM_TABLE* SystemTable) {
     v1BootInfo->Reserved[0] = (uint64_t)kernelPhysBase;
     v1BootInfo->Reserved[1] = (uint64_t)kernelMinVaddr;
     v1BootInfo->Reserved[2] = reinterpret_cast<uint64_t>(memoryHandoff);
+    if (kernelImage->Magic == guidexos::boot_image::Magic) {
+        // The image has no release path after EBS. The kernel must reserve
+        // its backing before allocation and check the root once installed.
+        kernelImage->Lifetime = guidexos::boot_image::BootSessionRetained;
+        kernelImage->PageTableRoot = pt.Pml4Phys;
+        v1BootInfo->Flags |= guideXOS::BOOTINFO_FLAG_ELF_IMAGE_STAGING;
+    }
     v1BootInfo->HeaderChecksum = 0u;
     {
         uint32_t byteCount = v1BootInfo->Size & ~0x3u;
