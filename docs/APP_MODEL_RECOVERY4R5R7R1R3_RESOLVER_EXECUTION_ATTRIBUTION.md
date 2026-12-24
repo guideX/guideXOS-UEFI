@@ -206,4 +206,3 @@ The lower-assurance functional option remains an owner decision. The smallest
 next engineering action is for the owner to choose whether to require a
 protected resolver execution domain or to review a separate, explicitly
 non-adversarial functional-test proposal. Neither choice is adopted here.
-
