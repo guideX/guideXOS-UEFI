@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "outcome": "R32_BUILD_CHAIN_ADVANCED",
+  "baseCommit": "25579c268ad6e20a18ec4163abedff6649425e6a",
+  "branch": "codex/build-infra-r32-pe",
+  "runtimeSourceCommit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "sourceMatchedTargetPe": false,
+  "managedIdentitySourceGenerated": false,
+  "producer": {
+    "runtimeNativeExit": 2,
+    "runtimePackExit": 0,
+    "privateIlcExit": 0,
+    "phase29CoreLibBuildExit": 0,
+    "phase29ProducerExit": 1,
+    "phase29BuildRecordGenerated": false,
+    "phase29Blocker": "The pinned Windows NativeAOT compile_commands.json is absent. Official runtime configuration exits 1 because Visual Studio 2022 is required and not installed.",
+    "templateArchiveSha256": "08AB1FFC429158A8022E38A39B2ED79E90B4CC85DE58D215374F7E754B39EC6D",
+    "runtimeArchiveSha256": "144348E044E5752C48A902BA7D3F478FCA6DC1FE25E8FB12480B20BF03EE4699",
+    "runtimeLibrarySha256": "95466C4B387AA6B7A15B7E5466A054223DE762B8610C4DC697C908CB2723F47E",
+    "privateIlcSha256": "6440FFC241AD0ABFBB5855616F779DBB081911D3F44CB59FBA972A96978BB740",
+    "targetProofObjectSha256": "E9A9FA3183A8EA2209964C3491D76C2327B93B1EEF7EACEA0FCB46667DA9363E"
+  },
+  "link": {
+    "sourceFixedExit": 1120,
+    "sourceRelocatableExit": 1120,
+    "packFixedExit": 1120,
+    "packRelocatableExit": 1120,
+    "unresolvedSymbols": ["RhRegisterOSModule"],
+    "forcedLink": false
+  },
+  "tests": {
+    "r21": {"debugPassed": 97, "releasePassed": 97, "failures": 0},
+    "r22": {"debugPassed": 20, "releasePassed": 20, "failures": 0},
+    "r30ElfLoaderCapture": {"debugPassed": 25, "releasePassed": 25, "failures": 0, "hostedSimulation": true},
+    "r23ThroughR28": {"componentSuites": 15, "nonzeroExits": 0},
+    "authenticUnwind": {"debugComparisons": 5255, "releaseComparisons": 5255, "failures": 0},
+    "ownedRegistration": {"debugPassed": true, "releasePassed": true, "targetExecution": false},
+    "r29SourceConsumers": {"debugPassed": true, "releasePassed": true, "failedPreparationsPerRun": 24, "managerConstructionsPerRun": 14, "managerDestructionsPerRun": 14, "targetExecution": false},
+    "kernelHostedVerifier": {"debugPassed": 38, "bm1ReleasePassed": 38, "failures": 0},
+    "boundedUnwindAndHostedPePreflight": {"testsPerConfiguration": 69, "windowsReferenceCases": 20, "failures": 0}
+  },
+  "preservation": {
+    "r31BaselineCheckouts": 29,
+    "retainedRuntimeCheckoutsRehashed": 5,
+    "retainedRuntimeStatusMatches": 5,
+    "runtimeStatusEvidence": "runtime-preservation-recheck.json"
+  },
+  "limits": {
+    "peStructuralChecks": "not run; no target PE was emitted",
+    "pageTableOwnership": "not qualified",
+    "bootBehavior": "not qualified",
+    "qemuQacPhysicalOrProductionBoot": "not run"
+  }
+}

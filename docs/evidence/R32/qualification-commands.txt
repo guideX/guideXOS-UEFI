@@ -1,0 +1,46 @@
+BUILD_INFRA R32 commands and dependency order
+
+Starting state:
+  git -C D:\dev\guideXOSUEFI_BUILD_INFRA_R31_PE rev-parse HEAD
+  git -C D:\dev\guideXOSUEFI_BUILD_INFRA_R31_PE branch --show-current
+  git -C D:\dev\guideXOSUEFI_BUILD_INFRA_R31_PE status --short
+  git -C D:\dev\guideXOSUEFI_BUILD_INFRA_R31_PE worktree add -b codex/build-infra-r32-pe D:\dev\guideXOSUEFI_BUILD_INFRA_R32 25579c268ad6e20a18ec4163abedff6649425e6a
+
+Managed provenance reproduction (commands also in reproduce-*-command.txt):
+  python Tools/ManagedArtifacts/managed_artifacts.py --stage generated --ramdisk-source ramdisk_src/Native --identity-source guideXOS/obj/ManagedArtifactIdentities.g.cs --report-csv out/r32-work/missing-record.csv
+  python Tools/ManagedArtifacts/managed_artifacts.py --root D:/dev/guideXOSUEFI_APP_MODEL --stage generated --ramdisk-source ramdisk_src/Native --identity-source guideXOS/obj/ManagedArtifactIdentities.g.cs --report-csv out/r32-work/retained-record.csv
+
+Runtime provenance (run in dependency order; source is the isolated R32 clone):
+  python Tools/Phase23/qualify_r29.py stage --r28 C:\Users\guideX\.codex\worktrees\build-infra-r28\guideXOSUEFI_BUILD_INFRA_R28 --source D:\dev\BUILD_INFRA_R29_runtime --clone D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt --output out\r32-work\runtime-stage.json
+  Tools/Phase21/apply_phase21_patch.ps1 -SourceRoot out/r32-work/patch-source -OutputRoot out/dotnet/phase21-source-patch
+  Tools/Phase22/apply_phase22_patch.ps1 -SourceRoot out/r32-work/patch-source -OutputRoot out/dotnet/phase22-source-patch
+  Tools/Phase23/apply_phase23_ilc_patch.ps1 -SourceRoot out/r32-work/patch-source -OutputRoot out/dotnet/phase23-source-patch
+  Tools/Phase23/build_runtime_r28.ps1 -RuntimeRoot out/rt -OwnedRecord out/r32-work/runtime-overlay.json -HostTools C:\Users\guideX\.codex\worktrees\build-infra-r28\guideXOSUEFI_BUILD_INFRA_R28\out\r28\ilc-retry\ilc\ilc-published -OutputRoot out/r32-work/runtime-build
+  Tools/Phase23/build_private_ilcompiler.ps1 -RuntimeSourceRoot out/rt -HostRuntimeToolsRoot C:\Users\guideX\.codex\worktrees\build-infra-r28\guideXOSUEFI_BUILD_INFRA_R28\out\r28\ilc-retry\ilc\ilc-published -OutputRoot D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\dotnet\phase23-private-ilc
+  $template = 'D:\dev\guideXOSUEFI_BUILD_INFRA_R18\out\dotnet\phase23-runtime-pack'
+  python Tools/Phase23/build_target_pack_r28.py --template "$template\packages\runtime.guidexos-x64.microsoft.dotnet.ilcompiler.9.0.0.nupkg" --template-manifest "$template\guidexos-runtime-pack.manifest.json" --link-record out/r32-work/source-link/link-results.json --output out/r32-work/runtime-pack --record-name pack-r32.json --template-sha256 08AB1FFC429158A8022E38A39B2ED79E90B4CC85DE58D215374F7E754B39EC6D
+  $baseline = 'C:\Users\guideX\.codex\worktrees\build-infra-r27\guideXOSUEFI_BUILD_INFRA_R27\out\r27\baseline'
+  $link = 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\link.exe'
+  $ilc = 'D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\dotnet\phase23-private-ilc\ilc-published\ilc.exe'
+  Tools/Phase23/run_link_r28.ps1 -RuntimeRoot out/rt -Baseline $baseline -Linker $link -Ilc $ilc -OutputRoot out/r32-work/source-link
+  Tools/Phase23/run_link_r28.ps1 -RuntimeRoot out/rt -Baseline $baseline -Linker $link -Ilc $ilc -PackRoot out/r32-work/runtime-pack -PackManifestName pack-r32.json -OutputRoot out/r32-work/pack-link
+
+Phase 29 producer and its missing input:
+  powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/Phase29/build_phase29_managed_notification.ps1 -Phase23Pack D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\r32-work\phase23-pack -OutputRoot D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\dotnet\phase29-managed-notification -Variant all -ShimSourcePath D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\r32-work\_guidexos_phase29_link_shim.cpp
+  out\rt\src\coreclr\build-runtime.cmd -x64 -release -os windows -component nativeaot -configureonly
+
+Hosted qualification commands (all output roots are fresh out/r32-regressions paths):
+  Tests\NativeAotUnwind\run_elf_loader_capture_integration_tests.ps1 -OutputRoot out\r32-regressions\r30-elf-loader
+  Tests\NativeAotUnwind\run_r21_contract_tests.ps1 -OutputRoot out\r32-regressions\r21
+  Tests\NativeAotUnwind\run_elf_allocation_capture_tests.ps1 -OutputRoot out\r32-regressions\r22
+  Tools\Phase23\run_regressions_r28.ps1 -FixtureRoot D:\dev\guideXOSUEFI_BUILD_INFRA_R19\out\dotnet\r19-gc-eh-hosted-withvcvars-retry2 -OutputRoot out\r32-regressions\r23-r28-retry1
+  Tools\Phase23\run_authentic_unwind_r28.ps1 -Fixture D:\dev\guideXOSUEFI_BUILD_INFRA_R19\out\dotnet\r19-gc-eh-hosted-withvcvars-retry2\publish\guideXOS.NativeAotGcEhFixture.exe -Map D:\dev\guideXOSUEFI_BUILD_INFRA_R19\out\dotnet\r19-gc-eh-hosted-withvcvars-retry2\gc-eh-fixture.map -OutputRoot out\r32-regressions\authentic-unwind
+  Tools\Phase23\run_owned_registration_r28.ps1 -OutputRoot out\r32-regressions\owned-registration
+  python Tools\Phase23\run_source_consumers_r29.py --runtime D:\dev\BUILD_INFRA_R30_LOADER_runtime --fixture-root D:\dev\guideXOSUEFI_BUILD_INFRA_R19\out\dotnet\r19-gc-eh-hosted-withvcvars-retry2 --output out\r32-regressions\r29-source-consumers
+  dotnet build Tests\NativeAotUnwind\BootImageStaging\BootImageStaging.csproj -c Debug --artifacts-path out\r32-regressions\kernel-hosted-debug --nologo
+  dotnet out\r32-regressions\kernel-hosted-debug\bin\BootImageStaging\debug\BootImageStaging.dll
+  dotnet build Tests\NativeAotUnwind\BootImageStaging\BootImageStaging.csproj -c Release -p:DefineConstants=UEFI_DIAGNOSTIC_BM1 --artifacts-path out\r32-regressions\kernel-hosted-bm1 --nologo
+  dotnet out\r32-regressions\kernel-hosted-bm1\bin\BootImageStaging\release\BootImageStaging.dll
+  Tests\NativeAotUnwind\run_x64_unwind_tests.ps1
+
+The R23–R28 batch was run under the bundled PowerShell 7 host. The first PowerShell 5.1 wrapper treated Python unittest progress on stderr as a terminating native-command error; the clean retry above completed with 15/15 component commands at exit 0.

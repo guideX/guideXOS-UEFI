@@ -1,0 +1,47 @@
+[
+  {
+    "root": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r27\\runtime-source",
+    "baselineEntries": 55,
+    "currentEntries": 55,
+    "baselineSha256": "835E46C8C4B5284A30D285F641CD8EA001B5441E2E7A9DC2F62673B9AD04C6BE",
+    "currentSha256": "835E46C8C4B5284A30D285F641CD8EA001B5441E2E7A9DC2F62673B9AD04C6BE",
+    "matches": true,
+    "timedOut": false
+  },
+  {
+    "root": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\runtime-source",
+    "baselineEntries": 55,
+    "currentEntries": 55,
+    "baselineSha256": "835E46C8C4B5284A30D285F641CD8EA001B5441E2E7A9DC2F62673B9AD04C6BE",
+    "currentSha256": "835E46C8C4B5284A30D285F641CD8EA001B5441E2E7A9DC2F62673B9AD04C6BE",
+    "matches": true,
+    "timedOut": false
+  },
+  {
+    "root": "D:\\dev\\BUILD_INFRA_R29_runtime",
+    "baselineEntries": 55,
+    "currentEntries": 55,
+    "baselineSha256": "835E46C8C4B5284A30D285F641CD8EA001B5441E2E7A9DC2F62673B9AD04C6BE",
+    "currentSha256": "835E46C8C4B5284A30D285F641CD8EA001B5441E2E7A9DC2F62673B9AD04C6BE",
+    "matches": true,
+    "timedOut": false
+  },
+  {
+    "root": "D:\\dev\\BUILD_INFRA_R30_runtime",
+    "baselineEntries": 63,
+    "currentEntries": 63,
+    "baselineSha256": "3ED0F6160852ABB9AC5BB2EC3D9B9796CB1DC0500DB9BAA3C277433653E9379A",
+    "currentSha256": "3ED0F6160852ABB9AC5BB2EC3D9B9796CB1DC0500DB9BAA3C277433653E9379A",
+    "matches": true,
+    "timedOut": false
+  },
+  {
+    "root": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\rt",
+    "baselineEntries": 53,
+    "currentEntries": 53,
+    "baselineSha256": "536F12AB7BC60196633F468C03235AA59E6B873B334E1F07234B6B53AE9D0537",
+    "currentSha256": "536F12AB7BC60196633F468C03235AA59E6B873B334E1F07234B6B53AE9D0537",
+    "matches": true,
+    "timedOut": false
+  }
+]

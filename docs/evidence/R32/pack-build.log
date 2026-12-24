@@ -1,0 +1,75 @@
+[1/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\rhassert.cpp.obj
+[2/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\allocheap.cpp.obj
+[3/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\CachedInterfaceDispatch.cpp.obj
+[4/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\Crst.cpp.obj
+[5/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\MethodTable.cpp.obj
+[6/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\DebugHeader.cpp.obj
+[7/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\EHHelpers.cpp.obj
+[8/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\event.cpp.obj
+[9/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\GcEnum.cpp.obj
+[10/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\FinalizerHelpers.cpp.obj
+[11/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\GCHelpers.cpp.obj
+[12/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\gctoclreventsink.cpp.obj
+[13/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\gcheaputilities.cpp.obj
+[14/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\GCMemoryHelpers.cpp.obj
+[15/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\GcStressControl.cpp.obj
+[16/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\gcenv.ee.cpp.obj
+[17/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\MathHelpers.cpp.obj
+[18/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\HandleTableHelpers.cpp.obj
+[19/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\MiscHelpers.cpp.obj
+[20/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\TypeManager.cpp.obj
+[21/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\ObjectLayout.cpp.obj
+[22/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\portable.cpp.obj
+[23/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\RestrictedCallouts.cpp.obj
+[24/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\RhConfig.cpp.obj
+[25/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\StackFrameIterator.cpp.obj
+[26/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\RuntimeInstance.cpp.obj
+[27/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\startup.cpp.obj
+[28/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\stressLog.cpp.obj
+[29/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\SyncClean.cpp.obj
+[30/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\thread.cpp.obj
+[31/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\threadstore.cpp.obj
+[32/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\UniversalTransitionHelpers.cpp.obj
+[33/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\yieldprocessornormalized.cpp.obj
+[34/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\__\__\gc\gceventstatus.cpp.obj
+[35/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\__\__\gc\gcload.cpp.obj
+[36/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\__\__\gc\gcconfig.cpp.obj
+[37/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\__\__\gc\gccommon.cpp.obj
+[38/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\__\__\gc\gchandletable.cpp.obj
+[39/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\__\__\gc\gceewks.cpp.obj
+[40/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\__\__\gc\gcscan.cpp.obj
+[41/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\__\__\gc\handletable.cpp.obj
+[42/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\__\__\gc\handletablecache.cpp.obj
+[43/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\__\__\gc\gcwks.cpp.obj
+[44/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\__\__\gc\handletablecore.cpp.obj
+[45/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\__\__\gc\handletablescan.cpp.obj
+[46/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\__\__\gc\objecthandle.cpp.obj
+[47/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\__\__\gc\softwarewritewatch.cpp.obj
+[48/65] Building C object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\D_\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\native\minipal\time.c.obj
+[49/65] Building C object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\D_\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\native\minipal\cpufeatures.c.obj
+[50/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\__\__\gc\guidexos\gcenv.guidexos.cpp.obj
+[51/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\AsmOffsetsVerify.cpp.obj
+[52/65] Building ASM_MASM object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\amd64\AllocFast.asm.obj
+ Assembling: D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\coreclr\nativeaot\Runtime\amd64\AllocFast.asm
+[53/65] Building ASM_MASM object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\amd64\ExceptionHandling.asm.obj
+ Assembling: D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\coreclr\nativeaot\Runtime\amd64\ExceptionHandling.asm
+[54/65] Building ASM_MASM object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\amd64\GcProbe.asm.obj
+ Assembling: D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\coreclr\nativeaot\Runtime\amd64\GcProbe.asm
+[55/65] Building CXX object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\ThunksMapping.cpp.obj
+[56/65] Building ASM_MASM object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\amd64\MiscStubs.asm.obj
+ Assembling: D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\coreclr\nativeaot\Runtime\amd64\MiscStubs.asm
+[57/65] Building ASM_MASM object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\amd64\InteropThunksHelpers.asm.obj
+ Assembling: D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\coreclr\nativeaot\Runtime\amd64\InteropThunksHelpers.asm
+[58/65] Building ASM_MASM object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\amd64\PInvoke.asm.obj
+ Assembling: D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\coreclr\nativeaot\Runtime\amd64\PInvoke.asm
+[59/65] Building ASM_MASM object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\amd64\UniversalTransition.asm.obj
+ Assembling: D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\coreclr\nativeaot\Runtime\amd64\UniversalTransition.asm
+[60/65] Building ASM_MASM object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\amd64\WriteBarriers.asm.obj
+ Assembling: D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\coreclr\nativeaot\Runtime\amd64\WriteBarriers.asm
+[61/65] Building ASM_MASM object nativeaot\Runtime\Full\CMakeFiles\Runtime.WorkstationGC.dir\__\amd64\StubDispatch.asm.obj
+ Assembling: D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\coreclr\nativeaot\Runtime\amd64\StubDispatch.asm
+[62/65] Building CXX object nativeaot\Bootstrap\base\CMakeFiles\bootstrapper.dir\__\main.cpp.obj
+[63/65] Linking CXX static library nativeaot\Runtime\Full\standalonegc-disabled.lib
+[64/65] Linking CXX static library nativeaot\Runtime\Full\Runtime.WorkstationGC.lib
+AsmOffsets.cspp
+[65/65] Linking CXX static library nativeaot\Runtime\Full\Runtime.VxsortDisabled.lib

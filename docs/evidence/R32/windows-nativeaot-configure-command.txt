@@ -1,0 +1,1 @@
+out\rt\src\coreclr\build-runtime.cmd -x64 -release -os windows -component nativeaot -configureonly

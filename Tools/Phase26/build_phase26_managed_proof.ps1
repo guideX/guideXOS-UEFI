@@ -165,11 +165,12 @@ foreach ($path in @($runtimeDotnet, $coreLibProject, $coreLibSource, $startupCod
 # here so rebuilding from a clean runtime checkout does not depend on ignored
 # edits under out/rt.
 $startupCodeExtensionsText = Get-Content -LiteralPath $startupCodeExtensionsSource -Raw
-$startupWindowsGuardMatches = [regex]::Matches($startupCodeExtensionsText, '(?m)^#if TARGET_WINDOWS$')
+$startupWindowsGuardPattern = '(?m)^#if TARGET_WINDOWS(?=\r?$)'
+$startupWindowsGuardMatches = [regex]::Matches($startupCodeExtensionsText, $startupWindowsGuardPattern)
 if ($startupWindowsGuardMatches.Count -eq 1) {
     $startupCodeExtensionsText = [regex]::Replace(
         $startupCodeExtensionsText,
-        '(?m)^#if TARGET_WINDOWS$',
+        $startupWindowsGuardPattern,
         '#if TARGET_WINDOWS && !TARGET_GUIDEXOS',
         1)
 }
@@ -237,11 +238,141 @@ elseif (-not $threadNativeAotWindowsText.Contains('return ThreadPriority.Normal;
     [Text.UTF8Encoding]::new($false))
 
 $coreLibText = Get-Content -LiteralPath $coreLibSource -Raw
-if (-not $coreLibText.Contains('TARGET_GUIDEXOS') -or
-    -not $coreLibText.Contains('Marshal.GetLastPInvokeError()') -or
-    -not $coreLibText.Contains('Marshal.SetLastPInvokeError(lastSystemError)')) {
-    throw 'The pinned NativeAOT CoreLib does not contain the GUIDEXOS P/Invoke resolver adaptation.'
+function Get-NormalizedCoreLibSourceSha256([string]$Text) {
+    $normalized = $Text.Replace("`r`n", "`n")
+    $encoding = [Text.UTF8Encoding]::new($false)
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        $digest = $sha.ComputeHash($encoding.GetBytes($normalized))
+        return [BitConverter]::ToString($digest).Replace('-', '')
+    }
+    finally {
+        $sha.Dispose()
+    }
 }
+
+function Replace-UniqueCoreLibText([string]$Text, [string]$Old, [string]$New, [string]$Description) {
+    $first = $Text.IndexOf($Old, [StringComparison]::Ordinal)
+    if ($first -lt 0) {
+        if ($Text.Contains($New)) { return $Text }
+        throw "The pinned CoreLib source seam is absent: $Description"
+    }
+    $second = $Text.IndexOf($Old, $first + $Old.Length, [StringComparison]::Ordinal)
+    if ($second -ge 0) { throw "The pinned CoreLib source seam is ambiguous: $Description" }
+    return $Text.Substring(0, $first) + $New + $Text.Substring($first + $Old.Length)
+}
+
+$coreLibBaseSha256 = '6C1BEB27D5BEB17A97A5A2B39F149C8131E0A254F7A845EFE7C6E059E0EDED50'
+# This is the hash after applying the guarded replacements to the pinned
+# CRLF source and normalizing CRLF to LF for the source fingerprint.
+$coreLibPatchedSha256 = '8C741B617DE88C1BED28126D98C96FFA2367EAF73733C0096BB8F43AB35A76CA'
+$coreLibPatchIdentity = 'phase26-guidexos-pinvoke-resolver-v1'
+$coreLibInitialSha256 = Get-NormalizedCoreLibSourceSha256 $coreLibText
+$coreLibPatchPresent = $coreLibInitialSha256 -eq $coreLibPatchedSha256
+if (-not $coreLibPatchPresent) {
+    if ($coreLibInitialSha256 -ne $coreLibBaseSha256) {
+        throw "Pinned CoreLib source hash mismatch before $coreLibPatchIdentity`: $coreLibInitialSha256"
+    }
+    $coreLibNewLine = if ($coreLibText.Contains("`r`n")) { "`r`n" } else { "`n" }
+    $resolveMethod = @(
+        '#if TARGET_GUIDEXOS',
+        '        [MethodImpl(MethodImplOptions.InternalCall)]',
+        '        [RuntimeImport("*", "PalGetProcAddress")]',
+        '        private static extern unsafe IntPtr ResolveGuidexosProcAddress(IntPtr module, byte* methodName);',
+        '#endif'
+    ) -join $coreLibNewLine
+    $resolveMethod += $coreLibNewLine
+    $coreLibText = Replace-UniqueCoreLibText $coreLibText `
+        '        internal static unsafe IntPtr ResolvePInvoke(MethodFixupCell* pCell)' `
+        ($resolveMethod + '        internal static unsafe IntPtr ResolvePInvoke(MethodFixupCell* pCell)') `
+        'GUIDEXOS PAL proc-address import'
+
+    $lastErrorNew = @(
+        '#if TARGET_GUIDEXOS',
+        '            // GUIDEXOS has no Windows TEB/system-error slot. The PAL keeps the',
+        '            // NativeAOT P/Invoke error in the managed thread block, so reading',
+        '            // the Windows Kernel32 import here would recursively resolve the',
+        '            // very cell that is currently being fixed up.',
+        '            int lastSystemError = Marshal.GetLastPInvokeError();',
+        '#else',
+        '            int lastSystemError = Marshal.GetLastSystemError();',
+        '#endif'
+    ) -join $coreLibNewLine
+    $coreLibText = Replace-UniqueCoreLibText $coreLibText `
+        '            int lastSystemError = Marshal.GetLastSystemError();' $lastErrorNew `
+        'GUIDEXOS P/Invoke error preservation'
+
+    $setErrorNew = @(
+        '#if TARGET_GUIDEXOS',
+        '            Marshal.SetLastPInvokeError(lastSystemError);',
+        '#else',
+        '            Marshal.SetLastSystemError(lastSystemError);',
+        '#endif'
+    ) -join $coreLibNewLine
+    $coreLibText = Replace-UniqueCoreLibText $coreLibText `
+        '            Marshal.SetLastSystemError(lastSystemError);' $setErrorNew `
+        'GUIDEXOS P/Invoke error restoration'
+
+    $moduleStart = @(
+        '        internal static unsafe void FixupModuleCell(ModuleFixupCell* pCell)',
+        '        {'
+    ) -join $coreLibNewLine
+    $moduleStartNew = $moduleStart + $coreLibNewLine + (@(
+        '#if TARGET_GUIDEXOS',
+        '            // GUIDEXOS has no host loader or module handle table. The PAL',
+        '            // resolves the bounded native entrypoint name directly, so give',
+        '            // every module cell a stable nonzero sentinel and skip the',
+        '            // Windows/AssemblyLoadContext loader path entirely.',
+        '            Interlocked.CompareExchange(ref pCell->Handle, new IntPtr(1), IntPtr.Zero);',
+        '            return;',
+        '#else'
+    ) -join $coreLibNewLine)
+    $coreLibText = Replace-UniqueCoreLibText $coreLibText $moduleStart $moduleStartNew `
+        'GUIDEXOS module-cell initialization'
+
+    $moduleEnd = @(
+        '            }',
+        '        }',
+        '',
+        '        internal static unsafe void FixupMethodCell(IntPtr hModule, MethodFixupCell* pCell)'
+    ) -join $coreLibNewLine
+    $moduleEndNew = @(
+        '            }',
+        '#endif',
+        '        }',
+        '',
+        '        internal static unsafe void FixupMethodCell(IntPtr hModule, MethodFixupCell* pCell)'
+    ) -join $coreLibNewLine
+    $coreLibText = Replace-UniqueCoreLibText $coreLibText $moduleEnd $moduleEndNew `
+        'GUIDEXOS module-cell conditional close'
+
+    $methodResolver = @(
+        '#if FEATURE_OBJCMARSHAL',
+        '',
+        '#if TARGET_GUIDEXOS',
+        '            pTarget = ResolveGuidexosProcAddress(hModule, methodName);',
+        '            if (pTarget != IntPtr.Zero)',
+        '            {',
+        '                pCell->Target = pTarget;',
+        '                return;',
+        '            }',
+        '#endif',
+        '#pragma warning disable CA1416'
+    ) -join $coreLibNewLine
+    $coreLibText = Replace-UniqueCoreLibText $coreLibText `
+        "#if FEATURE_OBJCMARSHAL$($coreLibNewLine)#pragma warning disable CA1416" `
+        $methodResolver 'GUIDEXOS method-cell resolution'
+
+    $coreLibInitialSha256 = Get-NormalizedCoreLibSourceSha256 $coreLibText
+    $coreLibPatchPresent = $coreLibInitialSha256 -eq $coreLibPatchedSha256
+}
+if (-not $coreLibPatchPresent) {
+    $coreLibPatchCandidate = Join-Path $work 'InteropHelpers.guidexos-patch-candidate.cs'
+    [IO.File]::WriteAllText($coreLibPatchCandidate, $coreLibText, [Text.UTF8Encoding]::new($false))
+    throw "The GUIDEXOS CoreLib P/Invoke resolver patch hash is not the verified result: $coreLibInitialSha256"
+}
+[IO.File]::WriteAllText($coreLibSource, $coreLibText, [Text.UTF8Encoding]::new($false))
+$coreLibSourceSha256 = (Get-ManagedSha256 -LiteralPath $coreLibSource).Hash
 $coreLibProperties = @(
     '-p:TargetOS=guidexos',
     '-p:TargetArchitecture=x64',
@@ -761,7 +892,7 @@ $record = [ordered]@{
     shimObject = [ordered]@{ path = $shimObject; sha256 = (Get-ManagedSha256 -LiteralPath $shimObject).Hash }
     syscallObject = [ordered]@{ path = $syscallObject; sha256 = (Get-ManagedSha256 -LiteralPath $syscallObject).Hash }
     gcEnvironmentOverlay = [ordered]@{ path = $gcEnvironmentSource; object = $gcEnvironmentObject; virtualMemoryLimit = '0x100000000'; sha256 = (Get-ManagedSha256 -LiteralPath $gcEnvironmentObject).Hash }
-    coreLibAdaptation = [ordered]@{ source = $coreLibSource; assembly = $coreLibArtifact; sha256 = (Get-ManagedSha256 -LiteralPath $coreLibArtifact).Hash; target = 'TARGET_GUIDEXOS' }
+    coreLibAdaptation = [ordered]@{ source = $coreLibSource; sourceSha256 = $coreLibSourceSha256; baseSourceSha256 = $coreLibBaseSha256; patchedSourceNormalizedSha256 = $coreLibPatchedSha256; patchIdentity = $coreLibPatchIdentity; assembly = $coreLibArtifact; sha256 = (Get-ManagedSha256 -LiteralPath $coreLibArtifact).Hash; target = 'TARGET_GUIDEXOS' }
     managedExecution = $false
 }
 $record | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath (Join-Path $OutputRoot 'phase26-managed-proof-build.json') -Encoding UTF8

@@ -1,0 +1,8 @@
+{
+  "patchSource": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\r32-work\\patch-source",
+  "sourceCommit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "patchIdentity": "guidexos-ilc-target-v1",
+  "changedFiles": 32,
+  "currentRuntimeMismatchCount": 0,
+  "mismatches": []
+}

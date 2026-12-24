@@ -1,0 +1,142 @@
+PASS context and context-pointer ABI layout
+PASS status-bearing walk commits a bounded caller state
+PASS foreign-thread walk uses the walked thread bounds
+PASS status-bearing nested frames advance within one thread stack
+PASS unavailable, invalid, and foreign stack bounds reject atomically
+PASS stack underflow and overflow fail before caller publication
+PASS bounded walk maps malformed and unsupported metadata explicitly
+PASS unsupported epilogue has a distinct status and no partial state
+PASS invalid save location and invalid executable addresses reject
+PASS invalid restored caller state is never published
+PASS frame mismatch and address arithmetic overflow are explicit
+PASS leaf function pops caller return address
+PASS push nonvolatile restores RBX and its stack location
+PASS UWOP_ALLOC_SMALL recovers stack allocation
+PASS canonical far save beyond scaled unwind offset
+PASS UWOP_ALLOC_LARGE scaled form
+PASS UWOP_ALLOC_LARGE unscaled form
+PASS frame-register and saved RBP unwind
+PASS frame-register unwind recovers dynamic stack allocation
+PASS saved nonvolatile register uses final stack position
+PASS far saved nonvolatile register
+PASS saved XMM6 restores both halves and stack location
+PASS far saved XMM6 restores full vector from bounded stack
+PASS nested managed frames unwind in sequence
+PASS prologue start boundary applies no operations
+PASS prologue operation boundary applies only executed push
+PASS prologue end boundary applies all completed operations
+PASS known epilogue location fails closed without context mutation
+PASS compiler-shaped epilogue restores allocation and nonvolatile pops
+PASS epilogue beginning at an intermediate pop
+PASS frame-pointer epilogue restores stack with LEA
+PASS extended R13 frame register uses REX.B in LEA epilogue
+PASS REX.R LEA body instruction is not mistaken for stack restoration
+PASS valid REP RET prefix and RET immediate
+PASS add RSP imm32 epilogue encoding
+PASS epilogue uses the supported indirect tail-jump form
+PASS body instruction lookalike is not treated as an epilogue
+PASS code-manager adapter commits successful register locations
+PASS unsupported epilogue and adapter failure propagate atomically
+PASS truncated epilogue code and function-boundary reads fail closed
+PASS epilogue stack bounds, arithmetic, and context failures stay explicit
+PASS successive epilogue frames preserve caller RIP and RSP
+PASS function lookup enforces half-open managed code range
+PASS out-of-image .pdata table rejected
+PASS overlapping .pdata records rejected
+PASS invalid function range rejected
+PASS unwind metadata outside image rejected
+PASS truncated unwind-code slots rejected
+PASS invalid stack bounds rejected without mutation
+PASS misaligned in-range stack pointer rejected
+PASS return address beyond stack boundary rejected
+PASS unsupported version 2 rejected
+PASS exception-handler flags rejected
+PASS chained unwind records rejected explicitly
+PASS unsupported machine frame opcode rejected
+PASS volatile register in PUSH_NONVOL rejected
+PASS malformed code-offset order rejected
+PASS invalid PUSH_NONVOL ordering rejected
+PASS malformed large-allocation operand count rejected
+PASS chained .pdata overlap and out-of-range IP fail closed
+PASS checked image-base arithmetic rejects overflow
+PASS PE preflight stages valid AMD64 image with publication disabled
+PASS PE preflight rejects invalid image identity and optional headers
+PASS PE preflight rejects non-executable and overlapping code ranges
+PASS PE preflight rejects truncated or misaligned exception directories
+PASS PE preflight rejects overlapping runtime-function entries
+PASS PE preflight rejects truncated and unsupported unwind records
+PASS PE preflight rejects unsupported unwind opcodes
+PASS PE preflight rejects invalid classlib and preserves prior staging result
+RESULT PASS tests=69 failed=0 windows_reference_cases=0
+Hosted test executable: C:\Users\guideX\AppData\Local\Temp\guideXOS_P23R3_unwind_b2c749e07f754fe9802fe897188b2401\x64_unwind_tests_bounded_only.exe
+PASS context and context-pointer ABI layout
+PASS status-bearing walk commits a bounded caller state
+PASS foreign-thread walk uses the walked thread bounds
+PASS status-bearing nested frames advance within one thread stack
+PASS unavailable, invalid, and foreign stack bounds reject atomically
+PASS stack underflow and overflow fail before caller publication
+PASS bounded walk maps malformed and unsupported metadata explicitly
+PASS unsupported epilogue has a distinct status and no partial state
+PASS invalid save location and invalid executable addresses reject
+PASS invalid restored caller state is never published
+PASS frame mismatch and address arithmetic overflow are explicit
+PASS leaf function pops caller return address
+PASS push nonvolatile restores RBX and its stack location
+PASS UWOP_ALLOC_SMALL recovers stack allocation
+PASS canonical far save beyond scaled unwind offset
+PASS UWOP_ALLOC_LARGE scaled form
+PASS UWOP_ALLOC_LARGE unscaled form
+PASS frame-register and saved RBP unwind
+PASS frame-register unwind recovers dynamic stack allocation
+PASS saved nonvolatile register uses final stack position
+PASS far saved nonvolatile register
+PASS saved XMM6 restores both halves and stack location
+PASS far saved XMM6 restores full vector from bounded stack
+PASS nested managed frames unwind in sequence
+PASS prologue start boundary applies no operations
+PASS prologue operation boundary applies only executed push
+PASS prologue end boundary applies all completed operations
+PASS known epilogue location fails closed without context mutation
+PASS compiler-shaped epilogue restores allocation and nonvolatile pops
+PASS epilogue beginning at an intermediate pop
+PASS frame-pointer epilogue restores stack with LEA
+PASS extended R13 frame register uses REX.B in LEA epilogue
+PASS REX.R LEA body instruction is not mistaken for stack restoration
+PASS valid REP RET prefix and RET immediate
+PASS add RSP imm32 epilogue encoding
+PASS epilogue uses the supported indirect tail-jump form
+PASS body instruction lookalike is not treated as an epilogue
+PASS code-manager adapter commits successful register locations
+PASS unsupported epilogue and adapter failure propagate atomically
+PASS truncated epilogue code and function-boundary reads fail closed
+PASS epilogue stack bounds, arithmetic, and context failures stay explicit
+PASS successive epilogue frames preserve caller RIP and RSP
+PASS function lookup enforces half-open managed code range
+PASS out-of-image .pdata table rejected
+PASS overlapping .pdata records rejected
+PASS invalid function range rejected
+PASS unwind metadata outside image rejected
+PASS truncated unwind-code slots rejected
+PASS invalid stack bounds rejected without mutation
+PASS misaligned in-range stack pointer rejected
+PASS return address beyond stack boundary rejected
+PASS unsupported version 2 rejected
+PASS exception-handler flags rejected
+PASS chained unwind records rejected explicitly
+PASS unsupported machine frame opcode rejected
+PASS volatile register in PUSH_NONVOL rejected
+PASS malformed code-offset order rejected
+PASS invalid PUSH_NONVOL ordering rejected
+PASS malformed large-allocation operand count rejected
+PASS chained .pdata overlap and out-of-range IP fail closed
+PASS checked image-base arithmetic rejects overflow
+PASS PE preflight stages valid AMD64 image with publication disabled
+PASS PE preflight rejects invalid image identity and optional headers
+PASS PE preflight rejects non-executable and overlapping code ranges
+PASS PE preflight rejects truncated or misaligned exception directories
+PASS PE preflight rejects overlapping runtime-function entries
+PASS PE preflight rejects truncated and unsupported unwind records
+PASS PE preflight rejects unsupported unwind opcodes
+PASS PE preflight rejects invalid classlib and preserves prior staging result
+RESULT PASS tests=69 failed=0 windows_reference_cases=20
+Hosted test executable: C:\Users\guideX\AppData\Local\Temp\guideXOS_P23R3_unwind_b2c749e07f754fe9802fe897188b2401\x64_unwind_tests_windows_reference.exe

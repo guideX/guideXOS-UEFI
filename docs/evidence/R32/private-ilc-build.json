@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "generatedBy": "Tools/Phase23/build_private_ilcompiler.ps1",
+  "target": "guidexos-x64",
+  "targetOs": "guidexos",
+  "runtimeSourceCommit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "ilcPatchIdentity": "guidexos-ilc-target-v1",
+  "ilcPatchRecord": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\dotnet\\phase23-source-patch\\phase23-ilc-source-patch-record.json",
+  "ilcPatchRecordSha256": "327E7F5171AA629C562022D7AEA8848ECC46131E1EE04776C324A93A7A0EEEFD",
+  "sourceProject": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\rt\\src\\coreclr\\tools\\aot\\ILCompiler\\ILCompiler.csproj",
+  "hostRuntimeTools": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\ilc-retry\\ilc\\ilc-published",
+  "hostJitInterface": {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\ilc-retry\\ilc\\ilc-published\\jitinterface_x64.dll",
+    "sha256": "439A6189D1A20E6834319683ABD5442280F6A64BABFC3DD7A6B1CCFBDB904387"
+  },
+  "privateCompiler": {
+    "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\dotnet\\phase23-private-ilc\\ilc-published\\ilc.exe",
+    "sha256": "6440FFC241AD0ABFBB5855616F779DBB081911D3F44CB59FBA972A96978BB740",
+    "length": 156160
+  },
+  "buildProperties": [
+    "/p:DotNetBuildSourceOnly=true",
+    "/p:TargetArchitecture=x64",
+    "/p:BuildArchitecture=x64",
+    "/p:HostOS=windows",
+    "/p:TargetOS=windows",
+    "/p:PackageRID=win-x64",
+    "/p:RuntimeIdentifier=win-x64",
+    "/p:PublishAot=false",
+    "/p:PublishReadyToRun=false",
+    "/p:PublishSingleFile=false",
+    "/p:SelfContained=false",
+    "/p:NativeAotSupported=true",
+    "/p:NETCoreAppToolCurrent=net9.0",
+    "/p:RuntimeBinDir=D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\dotnet\\phase23-private-ilc\\",
+    "/p:CoreCLRArtifactsPath=C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\ilc-retry\\ilc\\ilc-published\\"
+  ],
+  "commands": [
+    {
+      "command": "dotnet",
+      "arguments": [
+        "build",
+        "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\rt\\src\\coreclr\\tools\\aot\\ILCompiler\\ILCompiler.csproj",
+        "-c",
+        "Release",
+        "-v:minimal",
+        "/p:DotNetBuildSourceOnly=true",
+        "/p:TargetArchitecture=x64",
+        "/p:BuildArchitecture=x64",
+        "/p:HostOS=windows",
+        "/p:TargetOS=windows",
+        "/p:PackageRID=win-x64",
+        "/p:RuntimeIdentifier=win-x64",
+        "/p:PublishAot=false",
+        "/p:PublishReadyToRun=false",
+        "/p:PublishSingleFile=false",
+        "/p:SelfContained=false",
+        "/p:NativeAotSupported=true",
+        "/p:NETCoreAppToolCurrent=net9.0",
+        "/p:RuntimeBinDir=D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\dotnet\\phase23-private-ilc\\",
+        "/p:CoreCLRArtifactsPath=C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\ilc-retry\\ilc\\ilc-published\\",
+        "/p:UseAppHost=false"
+      ]
+    },
+    {
+      "command": "dotnet",
+      "arguments": [
+        "build",
+        "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\rt\\src\\coreclr\\tools\\aot\\ILCompiler\\ILCompiler.csproj",
+        "-c",
+        "Release",
+        "-v:minimal",
+        "/p:DotNetBuildSourceOnly=true",
+        "/p:TargetArchitecture=x64",
+        "/p:BuildArchitecture=x64",
+        "/p:HostOS=windows",
+        "/p:TargetOS=windows",
+        "/p:PackageRID=win-x64",
+        "/p:RuntimeIdentifier=win-x64",
+        "/p:PublishAot=false",
+        "/p:PublishReadyToRun=false",
+        "/p:PublishSingleFile=false",
+        "/p:SelfContained=false",
+        "/p:NativeAotSupported=true",
+        "/p:NETCoreAppToolCurrent=net9.0",
+        "/p:RuntimeBinDir=D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\dotnet\\phase23-private-ilc\\",
+        "/p:CoreCLRArtifactsPath=C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\guideXOSUEFI_BUILD_INFRA_R28\\out\\r28\\ilc-retry\\ilc\\ilc-published\\",
+        "/p:SelfContained=true",
+        "/p:UseAppHost=true"
+      ]
+    }
+  ],
+  "installedSdkModified": false,
+  "note": "The host JIT/runtime files are host-only compiler inputs. Target runtime assets are supplied by the separate GUIDEXOS package staging step."
+}

@@ -1,0 +1,23 @@
+{
+  "globalDotnet": "11.0.101",
+  "pinnedRuntimeDotnet": "9.0.100-rc.2.24474.11",
+  "visualStudioInstances": [
+    {
+      "installationVersion": "18.13.12511.8",
+      "installationPath": "C:\\Program Files\\Microsoft Visual Studio\\18\\Community",
+      "displayName": "Visual Studio Community 2026"
+    }
+  ],
+  "vs2022Instances": [],
+  "toolHashes": {
+    "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\cl.exe": "D8C46A127D398EBA987CAECDA686EC54F8563774535D364A784AAFFAC7DAADEE",
+    "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\link.exe": "5AAF9365FABD86EB2A7F3FCCD85C835E1453C462A93D44270058BA583414C276",
+    "C:\\Program Files\\Microsoft Visual Studio\\18\\Community\\VC\\Tools\\MSVC\\14.52.37025\\bin\\Hostx64\\x64\\dumpbin.exe": "91FB8A48A31959B2E27A605615FE20A1FAC1293A43D2AA5385A190E02363B4DA",
+    "C:\\Program Files\\dotnet\\dotnet.exe": "918CD72751776DB91AE11360944A7A559235320D243751321ED04BCAA390A962",
+    "out/rt/.dotnet/dotnet.exe": "D638BFFF33BF25528067A2EE80785888742B9CB9DEF0562296CDE9D76A2B5109",
+    "C:\\Program Files\\dotnet\\sdk\\11.0.101\\MSBuild.dll": "0D8AF2BD51EE62EFFCFFD8CFAA0F18B77805335194DD9518B65418B545CD5B8D",
+    "C:\\Program Files\\dotnet\\sdk\\11.0.101\\Roslyn\\bincore\\csc.dll": "92FB38C7FB870452872733C4A52E99BC8541A31645DB47966B3F7D3533C78CB5",
+    "C:\\Users\\guideX\\AppData\\Local\\Programs\\Python\\Python312\\python.exe": "4D6F5F81A4BCA11191C4C7C6B43632694D0A4CE74E068619D8FDC161D469859A",
+    "C:\\mingw64\\bin\\g++.exe": "D27357CC43A1C95A76B7DBA66F1AF099B8A154FE04F26636EF4E3D130A46A121"
+  }
+}

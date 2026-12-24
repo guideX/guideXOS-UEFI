@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "runtimeSourceCommit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "caller": {
+    "source": "src/coreclr/nativeaot/Bootstrap/main.cpp",
+    "function": "wmain",
+    "operationOrder": [
+      "RhInitialize",
+      "PalGetModuleHandleFromPointer(&NATIVEAOT_ENTRYPOINT)",
+      "RhRegisterOSModule",
+      "InitializeModules"
+    ],
+    "object": "out/rt/artifacts/obj/coreclr/guidexos.x64.Release/nativeaot/Bootstrap/base/CMakeFiles/bootstrapper.dir/__/main.cpp.obj",
+    "objectSha256": "ABEF58E2A7372488FCFAFA8CCC1C90191AC1C102AD5EA829DBE0080CBA3EFCE5",
+    "coff": "033 00000000 UNDEF notype () External | RhRegisterOSModule"
+  },
+  "abi": {
+    "linkage": "C",
+    "return": "bool",
+    "parameters": [
+      "void* pModule",
+      "void* pvManagedCodeStartRange",
+      "uint32_t cbManagedCodeRange",
+      "void* pvUnboxingStubsStartRange",
+      "uint32_t cbUnboxingStubsRange",
+      "void** pClasslibFunctions",
+      "uint32_t nClasslibFunctions"
+    ],
+    "microsoftX64Locations": ["RCX", "RDX", "R8D", "R9", "[RSP+0x28]", "[RSP+0x30]", "[RSP+0x38]"]
+  },
+  "candidateProvider": {
+    "source": "src/coreclr/nativeaot/Runtime/windows/CoffNativeCodeManager.cpp:1179",
+    "definition": "extern C bool RhRegisterOSModule(void*, void*, uint32_t, void*, uint32_t, void**, uint32_t)",
+    "windowsCmakeBranchIncludesSource": true,
+    "guidexosCmakeBranchIncludesSource": false,
+    "includedInR32RuntimeLibrary": false
+  },
+  "archiveSearch": {
+    "command": "dumpbin.exe /linkermember:2 <R32 Runtime.WorkstationGC.lib>",
+    "toolSha256": "91FB8A48A31959B2E27A605615FE20A1FAC1293A43D2AA5385A190E02363B4DA",
+    "archiveSha256": "95466C4B387AA6B7A15B7E5466A054223DE762B8610C4DC697C908CB2723F47E",
+    "exit": 0,
+    "RhRegisterOSModuleMatches": 0
+  },
+  "ordinaryLinks": {
+    "sourceAssetVariants": ["fixed", "relocatable"],
+    "packAssetVariants": ["fixed", "relocatable"],
+    "linkerExit": 1120,
+    "unresolved": ["RhRegisterOSModule"],
+    "targetPeProduced": false,
+    "forcedLink": false,
+    "sourceResults": "source-link-results.json",
+    "packResults": "pack-link-results.json"
+  }
+}

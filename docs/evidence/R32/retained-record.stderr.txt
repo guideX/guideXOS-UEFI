@@ -1,0 +1,1 @@
+managed artifact identity error: Staged executable differs byte-for-byte from final build output: D:\dev\guideXOSUEFI_BUILD_INFRA_R32\ramdisk_src\Native\guideXOS.Phase29ManagedNotificationProof.exe

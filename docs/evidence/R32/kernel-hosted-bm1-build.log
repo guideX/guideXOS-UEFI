@@ -1,0 +1,9 @@
+  Determining projects to restore...
+  Restored D:\dev\guideXOSUEFI_BUILD_INFRA_R32\Tests\NativeAotUnwind\BootImageStaging\BootImageStaging.csproj (in 2 ms).
+  BootImageStaging -> D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\r32-regressions\kernel-hosted-bm1\bin\BootImageStaging\release\BootImageStaging.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:24.82

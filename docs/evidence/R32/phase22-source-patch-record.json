@@ -1,0 +1,98 @@
+﻿{
+    "schema":  1,
+    "generatedBy":  "Tools/Phase22/apply_phase22_patch.ps1",
+    "generatedAtUtc":  "2026-12-24T17:25:46.8765774Z",
+    "target":  "guidexos-x64",
+    "targetOs":  "guidexos",
+    "sourceCommit":  "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+    "phase21PatchRecord":  "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\dotnet\\phase21-source-patch\\phase21-source-patch-record.json",
+    "sourceFilesChanged":  [
+                               "Directory.Build.props",
+                               "eng\\build.ps1",
+                               "eng\\native\\configurecompiler.cmake",
+                               "eng\\native\\configureplatform.cmake",
+                               "src\\coreclr\\clrdefinitions.cmake",
+                               "src\\coreclr\\CMakeLists.txt",
+                               "src\\coreclr\\gc\\env\\gcenv.base.h",
+                               "src\\coreclr\\gc\\env\\gcenv.structs.h",
+                               "src\\coreclr\\inc\\daccess.h",
+                               "src\\coreclr\\nativeaot\\CMakeLists.txt",
+                               "src\\coreclr\\nativeaot\\Directory.Build.props",
+                               "src\\coreclr\\nativeaot\\Runtime\\CMakeLists.txt",
+                               "src\\coreclr\\nativeaot\\Runtime\\Full\\CMakeLists.txt",
+                               "src\\coreclr\\nativeaot\\Runtime\\gcenv.h",
+                               "src\\coreclr\\nativeaot\\Runtime\\PalRedhawk.h",
+                               "src\\coreclr\\nativeaot\\Runtime\\regdisplay.h",
+                               "src\\coreclr\\nativeaot\\Runtime\\startup.cpp",
+                               "src\\native\\libs\\CMakeLists.txt"
+                           ],
+    "transform":  {
+                      "apphost":  {
+                                      "path":  "src/coreclr/CMakeLists.txt",
+                                      "purpose":  "Exclude host-only static single-file apphost from the GUIDEXOS target-native runtime graph.",
+                                      "old":  "if(NOT CLR_CROSS_COMPONENTS_BUILD)",
+                                      "new":  "if(NOT CLR_CROSS_COMPONENTS_BUILD AND NOT CLR_CMAKE_TARGET_GUIDEXOS)",
+                                      "sha256":  "5D956C8A62854C5BBD59436750F109BE4A4D10A820A80CB2CC8256B2BC03C4F4"
+                                  },
+                      "runtimeConfigure":  {
+                                               "path":  "src/coreclr/nativeaot/Runtime/CMakeLists.txt",
+                                               "purpose":  "Prevent GUIDEXOS from inheriting Unix target configuration probes on a Windows build host.",
+                                               "old":  "else() before the Unix configure block",
+                                               "new":  "elseif (CLR_CMAKE_TARGET_GUIDEXOS) before the Unix configure block",
+                                               "sha256":  "37A9C70CC54EB3B1056CB649E7DDE08EB84D203AB58E97BBC0E428CB0C2C810E"
+                                           },
+                      "firstPayloadFeatures":  {
+                                                   "perfTracing":  "compile-time disabled for GUIDEXOS",
+                                                   "eventTrace":  "compile-time disabled for GUIDEXOS",
+                                                   "reason":  "EventPipe source selection requires an OS RID and is outside the first payload contract."
+                                               },
+                      "eventingHeaderDependency":  {
+                                                       "path":  "src/coreclr/nativeaot/Runtime/Full/CMakeLists.txt",
+                                                       "purpose":  "Make the Runtime libraries independent of the EventPipe header target when tracing is compile-time disabled.",
+                                                       "condition":  "TARGET aot_eventing_headers",
+                                                       "sha256":  "3F407748492BF618028B81DE75590636EA0E953FCC0C7B6EAABC7ABBDD618BA5"
+                                                   },
+                      "pointerAliases":  {
+                                             "path":  "src/coreclr/inc/daccess.h",
+                                             "purpose":  "Provide target-neutral PTR aliases without requiring Windows LPVOID definitions.",
+                                             "sha256":  "F0B90719CD30202BB40432F971AE4E68DCEFF284B3474D4E5D62D8FE4EAF12B5"
+                                         },
+                      "guidexosInlinePal":  {
+                                                "path":  "src\\coreclr\\nativeaot\\Runtime\\guidexos\\PalRedhawkInline.h",
+                                                "purpose":  "Provide compiler-intrinsic interlocked, barrier, page-size, and local-error operations without Windows PAL imports.",
+                                                "sha256":  "95D3F033EAADA7B2860294744E54F4FB8665189D43AA522CBB716A4FDDE25447"
+                                            },
+                      "targetSemanticGates":  {
+                                                  "nativeAotCMake":  {
+                                                                         "path":  "src/coreclr/nativeaot/CMakeLists.txt",
+                                                                         "purpose":  "Do not derive target UNICODE/NOMINMAX behavior from host WIN32.",
+                                                                         "sha256":  "B0A92A5DB923DABAB3EAE0B3347E6A3C63C0904A7854C6A02E4620CD6114740E"
+                                                                     },
+                                                  "gcenv":  {
+                                                                "path":  "src/coreclr/nativeaot/Runtime/gcenv.h",
+                                                                "purpose":  "Do not use a Windows host TLS instance id for GUIDEXOS.",
+                                                                "sha256":  "74F00DD7582D7304DA6F5F8059CCD8B7A9B5136BC6C41C3991583211F7D3A3A8"
+                                                            },
+                                                  "palHeader":  {
+                                                                    "path":  "src/coreclr/nativeaot/Runtime/PalRedhawk.h",
+                                                                    "purpose":  "Select GUIDEXOS character, import, null-area, and TEB semantics.",
+                                                                    "sha256":  "38470147C888EB9DF3A47B1EE56A3DD84C3FBCDC32BCBB3255540058DC2626F2"
+                                                                },
+                                                  "startup":  {
+                                                                  "path":  "src/coreclr/nativeaot/Runtime/startup.cpp",
+                                                                  "purpose":  "Select startup exception and shutdown behavior from target identity.",
+                                                                  "sha256":  "AF67361A582A20C8C029DC579987D7482422BC809F607916173AC6BB2D340028"
+                                                              },
+                                                  "regdisplay":  {
+                                                                     "path":  "src/coreclr/nativeaot/Runtime/regdisplay.h",
+                                                                     "purpose":  "Declare the explicit GUIDEXOS x64 Windows-ABI-compatible REGDISPLAY layout required by the host MASM helper set; this does not select Windows target APIs.",
+                                                                     "sha256":  "77DC977CC391FB10845A34ECDA384ADC709413F238D5581849B1D84D67FA8E63"
+                                                                 }
+                                              }
+                  },
+    "hostApphostBlocker":  {
+                               "component":  "src/native/corehost/apphost/static",
+                               "dependency":  "System.Net.Security.Native -\u003e extra_libs.cmake -\u003e find_library(gssapi_krb5)",
+                               "targetRelation":  "host/apphost only; excluded from GUIDEXOS NativeAOT runtime target"
+                           }
+}

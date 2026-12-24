@@ -1,0 +1,17 @@
+{
+  "r23-build-debug": 0,
+  "r23-debug": 0,
+  "r23-build-release": 0,
+  "r23-release": 0,
+  "r24": 0,
+  "r25": 0,
+  "eh25": 0,
+  "r26": 0,
+  "bits27": 0,
+  "transaction27": 0,
+  "pe27": 0,
+  "consumer27": 0,
+  "ManagedArtifacts": 0,
+  "Phase19BuildPrerequisites": 0,
+  "Phase22BuildPrerequisites": 0
+}

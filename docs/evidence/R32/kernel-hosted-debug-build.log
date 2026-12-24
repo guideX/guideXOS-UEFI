@@ -1,0 +1,10 @@
+MSBuild server unavailable: could not connect to the server within the timeout window; the server may have failed to start. Falling back to an in-process build.
+  Determining projects to restore...
+  Restored D:\dev\guideXOSUEFI_BUILD_INFRA_R32\Tests\NativeAotUnwind\BootImageStaging\BootImageStaging.csproj (in 142 ms).
+  BootImageStaging -> D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\r32-regressions\kernel-hosted-debug\bin\BootImageStaging\debug\BootImageStaging.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:23.16

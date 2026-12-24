@@ -1,0 +1,1 @@
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File Tools/Phase29/build_phase29_managed_notification.ps1 -Phase23Pack D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\r32-work\phase23-pack -OutputRoot D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\dotnet\phase29-managed-notification -Variant all -ShimSourcePath D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\r32-work\_guidexos_phase29_link_shim.cpp

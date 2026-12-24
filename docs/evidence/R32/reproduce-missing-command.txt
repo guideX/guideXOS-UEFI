@@ -1,0 +1,1 @@
+python Tools/ManagedArtifacts/managed_artifacts.py --stage generated --ramdisk-source ramdisk_src/Native --identity-source guideXOS/obj/ManagedArtifactIdentities.g.cs --report-csv out/r32-work/missing-record.csv

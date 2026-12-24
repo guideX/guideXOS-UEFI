@@ -1,0 +1,97 @@
+Microsoft (R) COFF/PE Dumper Version 14.52.37032.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+Dump of file out\rt\artifacts\obj\coreclr\guidexos.x64.Release\nativeaot\Bootstrap\base\CMakeFiles\bootstrapper.dir\__\main.cpp.obj
+
+File Type: COFF OBJECT
+
+COFF SYMBOL TABLE
+000 010590A8 ABS    notype       Static       | @comp.id
+001 80014190 ABS    notype       Static       | @feat.00
+002 00000000 SECT1  notype       Static       | .drectve
+    Section length   5A, #relocs    0, #linenums    0, checksum        0
+004 00000000 SECT2  notype       Static       | .debug$S
+    Section length  88C, #relocs    A, #linenums    0, checksum        0
+006 00000000 SECT3  notype       Static       | .debug$T
+    Section length   9C, #relocs    0, #linenums    0, checksum        0
+008 00000000 SECT4  notype       Static       | .modules$A
+    Section length    8, #relocs    0, #linenums    0, checksum        0
+00A 00000000 SECT4  notype       External     | __modules_a
+00B 00000000 SECT5  notype       Static       | .modules$Z
+    Section length    8, #relocs    0, #linenums    0, checksum        0
+00D 00000000 SECT5  notype       External     | __modules_z
+00E 00000000 SECT6  notype       Static       | .bss
+    Section length    2, #relocs    0, #linenums    0, checksum        0
+010 00000000 SECT6  notype       External     | ?_bookend_a@@3DA (char _bookend_a)
+011 00000001 SECT6  notype       External     | ?_bookend_z@@3DA (char _bookend_z)
+012 00000000 UNDEF  notype ()    External     | GetRuntimeException
+013 00000000 UNDEF  notype ()    External     | RuntimeFailFast
+014 00000000 UNDEF  notype ()    External     | AppendExceptionStackFrame
+015 00000000 UNDEF  notype ()    External     | GetSystemArrayEEType
+016 00000000 UNDEF  notype ()    External     | OnFirstChanceException
+017 00000000 UNDEF  notype ()    External     | OnUnhandledException
+018 00000000 UNDEF  notype ()    External     | IDynamicCastableIsInterfaceImplemented
+019 00000000 UNDEF  notype ()    External     | IDynamicCastableGetInterfaceImplementation
+01A 00000000 SECT7  notype       Static       | .managedcode$A
+    Section length    8, #relocs    1, #linenums    0, checksum 411950D3, selection    1 (pick no duplicates)
+01C 00000000 SECT8  notype       Static       | .debug$S
+    Section length   90, #relocs    4, #linenums    0, checksum        0, selection    5 (pick associative Section 0x7)
+01E 00000000 SECT9  notype       Static       | .managedcode$Z
+    Section length    8, #relocs    1, #linenums    0, checksum 411950D3, selection    1 (pick no duplicates)
+020 00000000 SECTA  notype       Static       | .debug$S
+    Section length   90, #relocs    4, #linenums    0, checksum        0, selection    5 (pick associative Section 0x9)
+022 00000000 SECTB  notype       Static       | .unbox$A
+    Section length    8, #relocs    1, #linenums    0, checksum 411950D3, selection    1 (pick no duplicates)
+024 00000000 SECTC  notype       Static       | .debug$S
+    Section length   88, #relocs    4, #linenums    0, checksum        0, selection    5 (pick associative Section 0xB)
+026 00000000 SECTD  notype       Static       | .unbox$Z
+    Section length    8, #relocs    1, #linenums    0, checksum 411950D3, selection    1 (pick no duplicates)
+028 00000000 SECTE  notype       Static       | .debug$S
+    Section length   88, #relocs    4, #linenums    0, checksum        0, selection    5 (pick associative Section 0xD)
+02A 00000000 SECTF  notype       Static       | .text$mn
+    Section length   BB, #relocs    D, #linenums    0, checksum 7B971690, selection    1 (pick no duplicates)
+02C 00000000 SECT10 notype       Static       | .debug$S
+    Section length  1D4, #relocs   12, #linenums    0, checksum        0, selection    5 (pick associative Section 0xF)
+02E 00000000 SECT7  notype ()    External     | ?__managedcode_a@@YAPEAXXZ (void * __cdecl __managedcode_a(void))
+02F 00000000 SECT9  notype ()    External     | ?__managedcode_z@@YAPEAXXZ (void * __cdecl __managedcode_z(void))
+030 00000000 SECTB  notype ()    External     | ?__unbox_a@@YAPEAXXZ (void * __cdecl __unbox_a(void))
+031 00000000 SECTD  notype ()    External     | ?__unbox_z@@YAPEAXXZ (void * __cdecl __unbox_z(void))
+032 00000000 UNDEF  notype ()    External     | RhInitialize
+033 00000000 UNDEF  notype ()    External     | RhRegisterOSModule
+034 00000000 UNDEF  notype ()    External     | PalGetModuleHandleFromPointer
+035 00000000 UNDEF  notype ()    External     | InitializeModules
+036 00000000 UNDEF  notype ()    External     | __managed__Main
+037 00000000 SECTF  notype ()    External     | wmain
+038 00000000 SECTF  notype       Label        | $LN12
+039 00000000 SECT11 notype       Static       | .xdata
+    Section length   10, #relocs    0, #linenums    0, checksum C70E84AC, selection    5 (pick associative Section 0xF)
+03B 00000000 SECT11 notype       Static       | $unwind$wmain
+03C 00000000 SECT12 notype       Static       | .pdata
+    Section length    C, #relocs    3, #linenums    0, checksum 8B9CCAF1, selection    5 (pick associative Section 0xF)
+03E 00000000 SECT12 notype       Static       | $pdata$wmain
+03F 00000000 SECT13 notype       Static       | .rdata
+    Section length   70, #relocs    8, #linenums    0, checksum        0
+041 00000000 SECT13 notype       Static       | ?c_classlibFunctions@@3QBQ6AXXZB (void (__cdecl*const * const c_classlibFunctions)(void))
+042 00000000 SECT14 notype       Static       | .chks64
+    Section length   A0, #relocs    0, #linenums    0, checksum        0
+
+String Table Size = 0x273 bytes
+
+  Summary
+
+           2 .bss
+          A0 .chks64
+         C90 .debug$S
+          9C .debug$T
+          5A .drectve
+           8 .managedcode$A
+           8 .managedcode$Z
+           8 .modules$A
+           8 .modules$Z
+           C .pdata
+          70 .rdata
+          BB .text$mn
+           8 .unbox$A
+           8 .unbox$Z
+          10 .xdata

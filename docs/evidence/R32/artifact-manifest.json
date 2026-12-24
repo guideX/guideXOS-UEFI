@@ -1,0 +1,436 @@
+{
+  "schema": 1,
+  "outcome": "R32_BUILD_CHAIN_ADVANCED",
+  "baseCommit": "25579c268ad6e20a18ec4163abedff6649425e6a",
+  "runtimeSourceCommit": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+  "phase23IlcPatchRecordSha256": "327E7F5171AA629C562022D7AEA8848ECC46131E1EE04776C324A93A7A0EEEFD",
+  "phase26CorelibSource": {
+    "baseNormalizedSha256": "6C1BEB27D5BEB17A97A5A2B39F149C8131E0A254F7A845EFE7C6E059E0EDED50",
+    "patchedNormalizedSha256": "8C741B617DE88C1BED28126D98C96FFA2367EAF73733C0096BB8F43AB35A76CA",
+    "producedRawSha256": "9EF2FB74F9574DE28967624EFF009C5928A578AAEA68D193D16E95A923A012DF"
+  },
+  "sourceFiles": [
+    {
+      "path": "Tools/Phase26/build_phase26_managed_proof.ps1",
+      "bytes": 57010,
+      "sha256": "7B3980336F6F4F57B284EE17ED424F4D08240CA32F1AFB38AF86165B0E1FD3B9"
+    },
+    {
+      "path": "Tools/Phase29/build_phase29_managed_notification.ps1",
+      "bytes": 5614,
+      "sha256": "6264808DF1A153A777C3F8ADEA1DD6E54C66ACDABD201B75CB7049DD628410FF"
+    },
+    {
+      "path": "Tools/Phase29/stage_phase29_image.ps1",
+      "bytes": 2239,
+      "sha256": "11C3A73BBF41ECD872E3B52FC1457598201C497D9E5720E9A42875F884C69403"
+    },
+    {
+      "path": "Tools/ManagedArtifacts/managed_artifacts.py",
+      "bytes": 28724,
+      "sha256": "BAE48463DD64B1A7814B975DE59368BD6F7C18F2C0ECFF3A7B3198C5CFF26F2A"
+    },
+    {
+      "path": "Tools/Phase23/build_target_pack_r28.py",
+      "bytes": 4417,
+      "sha256": "3EB549D6E59C32461E534BEC1837C371E19B021352C3A17D897A52C04E054A99"
+    },
+    {
+      "path": "Tools/Phase23/run_link_r28.ps1",
+      "bytes": 3098,
+      "sha256": "DE9AF78844564444BBC34352AEE7232B2C5ED7F246CC2169E4F8F27955A7D283"
+    },
+    {
+      "path": "UserManagedNotificationProof/guideXOS.UserManagedNotificationProof.csproj",
+      "bytes": 3708,
+      "sha256": "309A150F1A72278544DC6F12E10FE6918E37A1FA734BFD685C326EBE2D0A0E1B"
+    },
+    {
+      "path": "Tools/Phase29/guidexos_phase29_pal_contract.cpp",
+      "bytes": 4867,
+      "sha256": "8BA9AA601F080FEC584AAEDEB841F47CB46F6214633D12473983F09FBD98D4FA"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "runtime-library",
+      "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\rt\\artifacts\\obj\\coreclr\\guidexos.x64.Release\\nativeaot\\Runtime\\Full\\Runtime.WorkstationGC.lib",
+      "exists": true,
+      "bytes": 5693452,
+      "sha256": "95466C4B387AA6B7A15B7E5466A054223DE762B8610C4DC697C908CB2723F47E"
+    },
+    {
+      "name": "bootstrapper-object",
+      "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\rt\\artifacts\\obj\\coreclr\\guidexos.x64.Release\\nativeaot\\Bootstrap\\base\\CMakeFiles\\bootstrapper.dir\\__\\main.cpp.obj",
+      "exists": true,
+      "bytes": 7388,
+      "sha256": "ABEF58E2A7372488FCFAFA8CCC1C90191AC1C102AD5EA829DBE0080CBA3EFCE5"
+    },
+    {
+      "name": "private-ilc",
+      "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\dotnet\\phase23-private-ilc\\ilc-published\\ilc.exe",
+      "exists": true,
+      "bytes": 156160,
+      "sha256": "6440FFC241AD0ABFBB5855616F779DBB081911D3F44CB59FBA972A96978BB740"
+    },
+    {
+      "name": "private-ilc-build-record",
+      "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\dotnet\\phase23-private-ilc\\private-ilc-build.json",
+      "exists": true,
+      "bytes": 4341,
+      "sha256": "1B610960715993CF04DBCDD87C64D232796E6915916D2E9C7DCECA2102C8F20D"
+    },
+    {
+      "name": "phase23-ilc-patch-record",
+      "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\dotnet\\phase23-source-patch\\phase23-ilc-source-patch-record.json",
+      "exists": true,
+      "bytes": 10586,
+      "sha256": "327E7F5171AA629C562022D7AEA8848ECC46131E1EE04776C324A93A7A0EEEFD"
+    },
+    {
+      "name": "runtime-package",
+      "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\r32-work\\runtime-pack\\runtime.guidexos-x64.microsoft.dotnet.ilcompiler.9.0.0.nupkg",
+      "exists": true,
+      "bytes": 5906713,
+      "sha256": "144348E044E5752C48A902BA7D3F478FCA6DC1FE25E8FB12480B20BF03EE4699"
+    },
+    {
+      "name": "runtime-package-manifest",
+      "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\r32-work\\runtime-pack\\pack-r32.json",
+      "exists": true,
+      "bytes": 4276,
+      "sha256": "88B31B0948ACBC5663AF8C74E1F529A43B9C53EB8A818700E153E749931328F5"
+    },
+    {
+      "name": "runtime-template-package",
+      "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-runtime-pack\\packages\\runtime.guidexos-x64.microsoft.dotnet.ilcompiler.9.0.0.nupkg",
+      "exists": true,
+      "bytes": 5967101,
+      "sha256": "08AB1FFC429158A8022E38A39B2ED79E90B4CC85DE58D215374F7E754B39EC6D"
+    },
+    {
+      "name": "runtime-template-manifest",
+      "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\dotnet\\phase23-runtime-pack\\guidexos-runtime-pack.manifest.json",
+      "exists": true,
+      "bytes": 6133,
+      "sha256": "13DB3AB60EE4419BBD3EC73E684E8F773ADB4AB37DD20C722C3E251770F2C77D"
+    },
+    {
+      "name": "source-link-proof-object",
+      "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\r32-work\\source-link\\target-proof.obj",
+      "exists": true,
+      "bytes": 977725,
+      "sha256": "E9A9FA3183A8EA2209964C3491D76C2327B93B1EEF7EACEA0FCB46667DA9363E"
+    },
+    {
+      "name": "phase26-corelib-output",
+      "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\dotnet\\phase29-managed-notification\\success-runtime-pack\\_phase26-build\\corelib-output\\aotsdk\\System.Private.CoreLib.dll",
+      "exists": true,
+      "bytes": 5468160,
+      "sha256": "D48FE7CCC6BC5167757B09823D1EBA3CCA7764503C22EEB6B1E94AEDF1561DF7"
+    },
+    {
+      "name": "phase29-build-record",
+      "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\dotnet\\phase29-managed-notification\\phase29-managed-notification-build.json",
+      "exists": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "name": "staged-phase29-success-exe",
+      "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\ramdisk_src\\Native\\guideXOS.Phase29ManagedNotificationProof.exe",
+      "exists": true,
+      "bytes": 706048,
+      "sha256": "275C4F166F6964478A68D08E61B22BAB23507CF2B07F32C1BB7EE90EE52B0F56"
+    },
+    {
+      "name": "retained-app-model-phase29-record",
+      "path": "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\dotnet\\phase29-managed-notification\\phase29-managed-notification-build.json",
+      "exists": true,
+      "bytes": 2966,
+      "sha256": "031DBDB0B96D8E98ACDA6B17434602AFEFD855B9AC4017DF45A674328AED7F43"
+    },
+    {
+      "name": "retained-app-model-phase29-success-output",
+      "path": "D:\\dev\\guideXOSUEFI_APP_MODEL\\out\\dotnet\\phase29-managed-notification\\success\\publish\\guideXOS.Phase29ManagedNotificationProof.exe",
+      "exists": true,
+      "bytes": 702976,
+      "sha256": "93B3317AC31ABB71B5981BC40E004FE01AB14CA4C5ECA3624119E2D7BB84BE73"
+    },
+    {
+      "name": "fixed-source-pe",
+      "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\r32-work\\source-link\\fixed.exe",
+      "exists": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "name": "relocatable-source-pe",
+      "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\r32-work\\source-link\\relocatable.exe",
+      "exists": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "name": "fixed-pack-pe",
+      "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\r32-work\\pack-link\\fixed.exe",
+      "exists": false,
+      "bytes": null,
+      "sha256": null
+    },
+    {
+      "name": "relocatable-pack-pe",
+      "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R32\\out\\r32-work\\pack-link\\relocatable.exe",
+      "exists": false,
+      "bytes": null,
+      "sha256": null
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "docs/evidence/R32/authentic-unwind.log",
+      "bytes": 708,
+      "sha256": "0030744E350DED5AD14D5825712C3B0076D562181A79341235F2817D74104C8E"
+    },
+    {
+      "path": "docs/evidence/R32/bootstrapper-symbols.txt",
+      "bytes": 6013,
+      "sha256": "FB0D3E24CFB1B6EE2D46B719D10D2E85399A62900BDF08F9A7EB5B7C48D4D325"
+    },
+    {
+      "path": "docs/evidence/R32/ilc-build.log",
+      "bytes": 3255,
+      "sha256": "D5D24359742E208BE673C3DD48C84880D8C80CFE7F18AF289E2403105582E029"
+    },
+    {
+      "path": "docs/evidence/R32/kernel-hosted-bm1-build.log",
+      "bytes": 389,
+      "sha256": "D0A8FA2B05B481686C89DC4B7C1F21C8E86A3D71858B01067C641171AA0C7EE1"
+    },
+    {
+      "path": "docs/evidence/R32/kernel-hosted-bm1-run.log",
+      "bytes": 2075,
+      "sha256": "53B2DB114A5FC499E49D1B381359234A89BE3BA52198DF50865D97E1AEA8E451"
+    },
+    {
+      "path": "docs/evidence/R32/kernel-hosted-debug-build.log",
+      "bytes": 553,
+      "sha256": "BA81C2EAEE6F380860B3A30CC468965B292B35D37FF6A164A7467629CA1F951F"
+    },
+    {
+      "path": "docs/evidence/R32/kernel-hosted-debug-run.log",
+      "bytes": 2078,
+      "sha256": "BFBFC9A762536B295D6158EE7C91561E784C667D61FD7A52C8D6CA3734609701"
+    },
+    {
+      "path": "docs/evidence/R32/local-runtime-dotnet-copy.json",
+      "bytes": 273,
+      "sha256": "DBD36D610493B4DF29DF0BCBC0809938B2DCB394E074F13689A0D186B6851027"
+    },
+    {
+      "path": "docs/evidence/R32/missing-record.stderr.txt",
+      "bytes": 175,
+      "sha256": "581F2E014ECAAF5599AFE278C6CA38372EA0D639A17A95C3D0914E7394C850B9"
+    },
+    {
+      "path": "docs/evidence/R32/native-build.log",
+      "bytes": 33695,
+      "sha256": "3CCC0B44966CB180BDD6E2EC57E8E0DECA7C2AE6533D425E409BBCB5C55DED7D"
+    },
+    {
+      "path": "docs/evidence/R32/owned-registration.log",
+      "bytes": 142,
+      "sha256": "525DAA938EB17E5C298196606456CDE81343B3325C2BFE2835349A78F7E85C63"
+    },
+    {
+      "path": "docs/evidence/R32/pack-build.log",
+      "bytes": 8597,
+      "sha256": "7832011C675534DF72C2546A73725DB209F47E4F432820BD54609EFB1A085C30"
+    },
+    {
+      "path": "docs/evidence/R32/pack-link-fixed.log",
+      "bytes": 226,
+      "sha256": "7F56E043EC35C73B14B8C6AE9796A8CDBDD38F8884AEB2A6D72190E30D59C090"
+    },
+    {
+      "path": "docs/evidence/R32/pack-link-relocatable.log",
+      "bytes": 232,
+      "sha256": "49093108AE8E150AD3A3227DC4A20FD8C084FEBBFB713BBAA0E79652DCB5C42A"
+    },
+    {
+      "path": "docs/evidence/R32/pack-link-results.json",
+      "bytes": 4432,
+      "sha256": "FF08FEB73B1932DD397EF3E2FC1FB77F469B6607D5A8818A38B1D4FD896C59A2"
+    },
+    {
+      "path": "docs/evidence/R32/pack-r32.json",
+      "bytes": 4276,
+      "sha256": "88B31B0948ACBC5663AF8C74E1F529A43B9C53EB8A818700E153E749931328F5"
+    },
+    {
+      "path": "docs/evidence/R32/phase21-source-patch-record.json",
+      "bytes": 395912,
+      "sha256": "9CCB3AE88546E1147EA42369CCC24F3E55B2FB7677DCD3B287D70B5580C5AC47"
+    },
+    {
+      "path": "docs/evidence/R32/phase22-source-patch-record.json",
+      "bytes": 8570,
+      "sha256": "A5ECB71FAB83C32FFEA0121E92F30FBFD898DA8EF2CB0297AE881A77E337C27D"
+    },
+    {
+      "path": "docs/evidence/R32/phase23-ilc-source-patch-record.json",
+      "bytes": 10586,
+      "sha256": "327E7F5171AA629C562022D7AEA8848ECC46131E1EE04776C324A93A7A0EEEFD"
+    },
+    {
+      "path": "docs/evidence/R32/phase23-source-compatibility.json",
+      "bytes": 283,
+      "sha256": "9075041732324F907C74863DCDBF3FE5A4733E48D7A89FB21D0976FDE37A1850"
+    },
+    {
+      "path": "docs/evidence/R32/phase29-final-authentic-command.txt",
+      "bytes": 381,
+      "sha256": "C07385807A2C8EF72D5E7D34B9F350D60EF1A5AB6F106E098168B5017FA9D414"
+    },
+    {
+      "path": "docs/evidence/R32/phase29-final-authentic-exit.txt",
+      "bytes": 3,
+      "sha256": "F1B2F662800122BED0FF255693DF89C4487FBDCF453D3524A42D4EC20C3D9C04"
+    },
+    {
+      "path": "docs/evidence/R32/phase29-final-authentic.log",
+      "bytes": 2790,
+      "sha256": "5240670361BDEBA546C5AFEDDDC1FB70DFB467DA971EB205F7E499530229A762"
+    },
+    {
+      "path": "docs/evidence/R32/private-ilc-build.json",
+      "bytes": 4341,
+      "sha256": "1B610960715993CF04DBCDD87C64D232796E6915916D2E9C7DCECA2102C8F20D"
+    },
+    {
+      "path": "docs/evidence/R32/qualification-commands.txt",
+      "bytes": 6006,
+      "sha256": "DE1D0E2E7120F2DA587DAFBEA9C023A5F6631A611B56FA6DC49A4999BD041CDE"
+    },
+    {
+      "path": "docs/evidence/R32/qualification-results.json",
+      "bytes": 2723,
+      "sha256": "BC929BB9390603450583B7421EF4F3A956C69F3E56F11F614B92C61F94DE371B"
+    },
+    {
+      "path": "docs/evidence/R32/r21.log",
+      "bytes": 212,
+      "sha256": "DD77679734FEF1EA82BC085CDC8B96D7E45719395AE5DD606401673E577CAFD8"
+    },
+    {
+      "path": "docs/evidence/R32/r22.log",
+      "bytes": 128,
+      "sha256": "5F6F83EB7E2D88E5707BD6325D8D4D540E5E328473FA6F47ABA49853E8721CB8"
+    },
+    {
+      "path": "docs/evidence/R32/r23-r28-results.json",
+      "bytes": 319,
+      "sha256": "00D12341178DCBC039285FF577D2A0B29BC4BA204E8E12F3C9E786BED0956318"
+    },
+    {
+      "path": "docs/evidence/R32/r29-source-consumers.log",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "docs/evidence/R32/r30-elf-loader.log",
+      "bytes": 1418,
+      "sha256": "2771CFADBED12941CD6C5D5570EE838D2E2A0E92D75CBFF976C6CB74F6B0021A"
+    },
+    {
+      "path": "docs/evidence/R32/reproduce-missing-command.txt",
+      "bytes": 213,
+      "sha256": "E8BBCCB7BE1DADBF7D073D29654B97C27097EDE58162EC103E4496FD11619555"
+    },
+    {
+      "path": "docs/evidence/R32/reproduce-retained-command.txt",
+      "bytes": 251,
+      "sha256": "2BF821911AAF182DBC87AC6F7B7E96273A17FEB65471AF65442362EED73AE444"
+    },
+    {
+      "path": "docs/evidence/R32/retained-record.stderr.txt",
+      "bytes": 199,
+      "sha256": "0AF0AEF5E4B5EB1095ADC07C0E907C5461054F305D2BFA14C18B684B8DDBC465"
+    },
+    {
+      "path": "docs/evidence/R32/runtime-build-results.json",
+      "bytes": 885,
+      "sha256": "AF7452643A55A0D1AE24EADE1A37228BD4C0BA6AF3048AD7DB32F38C3222D1AC"
+    },
+    {
+      "path": "docs/evidence/R32/runtime-overlay.json",
+      "bytes": 8538,
+      "sha256": "BF99E108AF5723AA31C04A8FC4F866C1BAF6551FDBDE851F1F849579425E2E31"
+    },
+    {
+      "path": "docs/evidence/R32/runtime-pack-linkermember-exit.txt",
+      "bytes": 3,
+      "sha256": "13BF7B3039C63BF5A50491FA3CFD8EB4E699D1BA1436315AEF9CBE5711530354"
+    },
+    {
+      "path": "docs/evidence/R32/runtime-preservation-recheck.json",
+      "bytes": 1798,
+      "sha256": "C4B0EAE8208A5F208145645FBC95368814F91D686A61F61FCAFAC4204FA46C7F"
+    },
+    {
+      "path": "docs/evidence/R32/runtime-stage.json",
+      "bytes": 8856,
+      "sha256": "9866BB32C3C6024D7B58010C5CFD54912E353014FC8EF40C5FC7B4539BF9525D"
+    },
+    {
+      "path": "docs/evidence/R32/source-link-fixed.log",
+      "bytes": 224,
+      "sha256": "FD8C8D3D980C16D1EE55A07B00E9FF2569E9D5CF92D046591BFBBB6AEA9833AC"
+    },
+    {
+      "path": "docs/evidence/R32/source-link-relocatable.log",
+      "bytes": 230,
+      "sha256": "432E42216E56762255244B55F33D89E2BEAE6C41B50A36ACBF7B3E69F76EEA5E"
+    },
+    {
+      "path": "docs/evidence/R32/source-link-results.json",
+      "bytes": 4774,
+      "sha256": "457E799E01BDB5583F6A42564FF58BE80B725E13CF381964EBCBA7C68CBAA0A4"
+    },
+    {
+      "path": "docs/evidence/R32/symbol-provenance.json",
+      "bytes": 2127,
+      "sha256": "57F77F08BC79E24593A028021B24045E112C41661741F942283A2A46D4649613"
+    },
+    {
+      "path": "docs/evidence/R32/toolchain-current.json",
+      "bytes": 1697,
+      "sha256": "4E137F752D30C31AD71DFAD7FAFAEC87C61EF34388C95EA6A3FC6DD24C2AAA66"
+    },
+    {
+      "path": "docs/evidence/R32/windows-nativeaot-configure-command.txt",
+      "bytes": 98,
+      "sha256": "395367FFE737F9192CEDFA79CA01CCBF6432A71AF97A097A4D3527C1386C410E"
+    },
+    {
+      "path": "docs/evidence/R32/windows-nativeaot-configure-exit.txt",
+      "bytes": 3,
+      "sha256": "F1B2F662800122BED0FF255693DF89C4487FBDCF453D3524A42D4EC20C3D9C04"
+    },
+    {
+      "path": "docs/evidence/R32/windows-nativeaot-configure.log",
+      "bytes": 227,
+      "sha256": "CA35020EA7029046CAB1F364C0FB4E96A3EDCE470B4370124854EBF2423F50F4"
+    },
+    {
+      "path": "docs/evidence/R32/x64-unwind.log",
+      "bytes": 8172,
+      "sha256": "616C2493A587047F645BA41D9F622B9503F8AC2CAF397A3C4D0F368D016D0229"
+    },
+    {
+      "path": "docs/BUILD_INFRA_R32_BUILD_CHAIN_AND_RUNTIME_LINK.md",
+      "bytes": 12342,
+      "sha256": "C6DFBA4FC734A17AD1B69CEF34ADA30C5E4D295DA5E5D803791A0F4C8FA0CF86"
+    }
+  ]
+}

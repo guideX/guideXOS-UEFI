@@ -1,0 +1,31 @@
+
+  Determining projects to restore...
+  Restored D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\coreclr\tools\aot\ILCompiler.DependencyAnalysisFramework\ILCompiler.DependencyAnalysisFramework.csproj (in 406 ms).
+  Restored D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\tools\illink\src\linker\ref\Mono.Linker.csproj (in 190 ms).
+  Restored D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\coreclr\tools\aot\ILCompiler.RyuJit\ILCompiler.RyuJit.csproj (in 203 ms).
+  Restored D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\tools\illink\src\linker\Mono.Linker.csproj (in 5 ms).
+  Restored D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\coreclr\tools\aot\ILCompiler.TypeSystem\ILCompiler.TypeSystem.csproj (in 272 ms).
+  Restored D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\coreclr\tools\aot\ILCompiler.MetadataTransform\ILCompiler.MetadataTransform.csproj (in 289 ms).
+  Restored D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\tools\illink\src\ILLink.Tasks\ILLink.Tasks.csproj (in 309 ms).
+  Restored D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\coreclr\tools\aot\ILCompiler.Compiler\ILCompiler.Compiler.csproj (in 406 ms).
+  Restored D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\coreclr\tools\aot\ILCompiler\ILCompiler.csproj (in 302 ms).
+  Restored D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\tools\illink\src\ILLink.RoslynAnalyzer\ILLink.RoslynAnalyzer.csproj (in 8.15 sec).
+  Restored D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\src\tools\illink\src\ILLink.CodeFix\ILLink.CodeFixProvider.csproj (in 10.82 sec).
+  ILCompiler.DependencyAnalysisFramework -> D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\artifacts\bin\ILCompiler.DependencyAnalysisFramework\x64\Release\ILCompiler.DependencyAnalysisFramework.dll
+  ILLink.RoslynAnalyzer -> D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\artifacts\bin\ILLink.RoslynAnalyzer\Release\netstandard2.0\ILLink.RoslynAnalyzer.dll
+  ILLink.CodeFixProvider -> D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\artifacts\bin\ILLink.CodeFixProvider\Release\netstandard2.0\ILLink.CodeFixProvider.dll
+  Mono.Linker -> D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\artifacts\bin\Mono.Linker\ref\Release\net9.0\illink.dll
+  Mono.Linker -> D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\artifacts\bin\Mono.Linker\Release\net9.0\illink.dll
+  ILLink.Tasks -> D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\artifacts\bin\ILLink.Tasks\Release\net9.0\ILLink.Tasks.dll
+  ILCompiler.TypeSystem -> D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\artifacts\bin\ILCompiler.TypeSystem\x64\Release\ILCompiler.TypeSystem.dll
+  ILCompiler.MetadataTransform -> D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\artifacts\bin\ILCompiler.MetadataTransform\x64\Release\ILCompiler.MetadataTransform.dll
+  ILCompiler.Compiler -> D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\artifacts\bin\ILCompiler.Compiler\x64\Release\ILCompiler.Compiler.dll
+  ILCompiler.RyuJit -> D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\rt\artifacts\bin\ILCompiler.RyuJit\x64\Release\ILCompiler.RyuJit.dll
+  ILCompiler -> D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\r32-work\runtime-build\ilc\ilc\ilc.dll
+  ILCompiler -> D:\dev\guideXOSUEFI_BUILD_INFRA_R32\out\r32-work\runtime-build\ilc\ilc-published\
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:03:36.83
