@@ -1,0 +1,21 @@
+{
+  "runtimeOptions": {
+    "tfm": "net9.0",
+    "includedFrameworks": [
+      {
+        "name": "Microsoft.NETCore.App",
+        "version": "9.0.23"
+      }
+    ],
+    "configProperties": {
+      "System.Diagnostics.Tracing.EventSource.IsSupported": true,
+      "System.GC.Server": true,
+      "System.Globalization.Invariant": true,
+      "System.Globalization.PredefinedCulturesOnly": true,
+      "System.Reflection.Metadata.MetadataUpdater.IsSupported": false,
+      "System.Runtime.Serialization.EnableUnsafeBinaryFormatterSerialization": false,
+      "System.Runtime.TieredCompilation": false,
+      "System.Xml.XmlResolver.IsNetworkingEnabledByDefault": false
+    }
+  }
+}

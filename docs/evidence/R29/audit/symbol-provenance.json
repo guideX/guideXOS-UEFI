@@ -1,0 +1,48 @@
+{
+  "bootstrapper.obj": {
+    "sha256": "510E238B999A9E554E74CDC020E6619E15DA25A9C4496AF991C3F4D6B8B3DC92",
+    "findings": [
+      {
+        "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\bootstrapper.obj",
+        "symbol": "033 00000000 UNDEF  notype ()    External     | RhRegisterOSModule"
+      }
+    ]
+  },
+  "Runtime.VxsortDisabled.lib": {
+    "sha256": "1CB599E63511D297D64979E7E29611391838F3A858628F267D7CEDC234C15CCB",
+    "findings": []
+  },
+  "standalonegc-disabled.lib": {
+    "sha256": "B1F9A375EBB26DD7429E8D77B3B09CD82A37C178FC3B29702D0D2C56295891B5",
+    "findings": []
+  },
+  "zlibstatic.lib": {
+    "sha256": "BEE1195512E4294748FA10CAC70F27F6410B95477CA452972F3C12B3F5974E43",
+    "findings": []
+  },
+  "guidexos_nativeaot_pal_contract.obj": {
+    "sha256": "BC6FD2831A56A03B54E718CFAA30CDCDE2A1721497EF9F69973E9FD10B466BFD",
+    "findings": []
+  },
+  "guidexos_link_shim.obj": {
+    "sha256": "D99EDFF1BE7F54B63CDBEA2F88107C494D799EEF17209152C77F7354B4BAA2AF",
+    "findings": []
+  },
+  "Runtime.WorkstationGC.lib": {
+    "sha256": "376597D89BBBD229F425E77AD00D56D64A875C43B57E2AC9C6A11E4DB1B958DB",
+    "findings": []
+  },
+  "target-proof.obj": {
+    "sha256": "E9A9FA3183A8EA2209964C3491D76C2327B93B1EEF7EACEA0FCB46667DA9363E",
+    "findings": []
+  },
+  "CoffNativeCodeManager.obj": {
+    "sha256": "A46B8B4F2B117E11B1D227550A826B419195A7D9BECD364B791BFB2AB3C116B7",
+    "findings": [
+      {
+        "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\coff-diagnostic\\CoffNativeCodeManager.obj",
+        "symbol": "1E1 00000000 UNDEF  notype       External     | __imp_RtlVirtualUnwind"
+      }
+    ]
+  }
+}

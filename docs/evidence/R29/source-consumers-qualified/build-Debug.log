@@ -1,0 +1,5 @@
+cl : Command line warning D9025 : overriding '/EHs-' with '/EHs'
+cl : Command line warning D9025 : overriding '/WX' with '/WX-'
+cl : Command line warning D9025 : overriding '/Ox' with '/Od'
+cl : Command line warning D9025 : overriding '/O2' with '/Od'
+source_consumer.cpp

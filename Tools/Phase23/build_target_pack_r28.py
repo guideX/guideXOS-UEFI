@@ -16,9 +16,15 @@ def main():
     parser = argparse.ArgumentParser()
     for name in ('template', 'template-manifest', 'link-record', 'output'):
         parser.add_argument('--' + name, type=Path, required=True)
+    parser.add_argument('--record-name', default='pack-r28.json')
+    parser.add_argument('--template-sha256')
     args = parser.parse_args()
     if args.output.exists():
         raise SystemExit('Output already exists')
+    if Path(args.record_name).name != args.record_name or not args.record_name.endswith('.json'):
+        raise SystemExit('Manifest name must be a JSON basename')
+    if args.template_sha256 and digest(args.template.read_bytes()) != args.template_sha256.upper():
+        raise SystemExit('Template archive identity mismatch')
     template = json.loads(args.template_manifest.read_text(encoding='utf-8-sig'))
     link = json.loads(args.link_record.read_text(encoding='utf-8-sig'))
     if template['sourceCommit'] != COMMIT:
@@ -75,7 +81,7 @@ def main():
               'archive': str(archive.resolve()), 'archiveSha256': digest(archive.read_bytes()),
               'nativeAssets': {n: hashes['sdk/' + n] for n in replacements},
               'entries': hashes, 'managedInputsRetainedFromTemplate': True}
-    (args.output / 'pack-r28.json').write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
+    (args.output / args.record_name).write_text(json.dumps(record, indent=2) + '\n', encoding='utf-8')
 
 
 if __name__ == '__main__':

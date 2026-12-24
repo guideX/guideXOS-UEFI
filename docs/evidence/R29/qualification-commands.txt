@@ -1,0 +1,57 @@
+R29 qualification command record (PowerShell, from the R29 worktree)
+
+$root = 'C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29'
+$r28 = 'C:\Users\guideX\.codex\worktrees\build-infra-r28\guideXOSUEFI_BUILD_INFRA_R28'
+$runtime = 'D:\dev\BUILD_INFRA_R29_runtime'
+$original = 'D:\dev\guideXOSUEFI_BUILD_INFRA_R18\out\rt'
+$fixture = 'D:\dev\guideXOSUEFI_BUILD_INFRA_R19\out\dotnet\r19-gc-eh-hosted-withvcvars-retry2'
+$baseline = 'C:\Users\guideX\.codex\worktrees\build-infra-r27\guideXOSUEFI_BUILD_INFRA_R27\out\r27\baseline'
+$hostTools = "$r28\out\r28\ilc-retry\ilc\ilc-published"
+$linker = 'C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\MSVC\14.52.37025\bin\Hostx64\x64\link.exe'
+$ilc = "$root\out\r29\runtime-build\ilc\ilc-published\ilc.exe"
+$template = 'D:\dev\guideXOSUEFI_BUILD_INFRA_R18\out\dotnet\phase23-runtime-pack'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+
+# Checkout creation, after verifying R28 in the BUILD_INFRA repository:
+git -C D:\dev\guideXOSUEFI_BUILD_INFRA worktree add -b codex/build-infra-r29 $root 6fd111d52b601d2deb6050f133b5a34f4e018b11
+
+# Snapshot command run both before and after qualification (different --output):
+python Tools\Phase23\qualify_r29.py snapshot --worktrees D:\dev\guideXOSUEFI_BUILD_INFRA --worktrees D:\dev\guideXOSUEFI_MODERN_INPUT --worktrees D:\dev\guideXOSUEFI_APP_MODEL --repo D:\dev\guideXOSUEFI --repo $original --repo C:\Users\guideX\.codex\worktrees\build-infra-r27\runtime-source --repo C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source --output out\r29\preservation-before.json
+
+python Tools\Phase23\qualify_r29.py stage --r28 $r28 --source C:\Users\guideX\.codex\worktrees\build-infra-r28\runtime-source --clone $runtime --output out\r29\runtime-stage.json
+Get-Content out\r29\runtime-stage.json -Raw | ConvertFrom-Json | Select-Object -ExpandProperty files | ConvertTo-Json -Depth 3 | Set-Content out\r29\verified-source-files.json
+Tools\Phase23\build_runtime_r28.ps1 -RuntimeRoot $runtime -OwnedRecord out\r29\verified-source-files.json -HostTools $hostTools -OutputRoot out\r29\runtime-build
+# nativeExit=2 (Vxsort ISA detection, watchdog sys/wait.h); focused packExit=0; ilcExit=0.
+# Earlier host-tools attempt used $original\artifacts\bin\coreclr\guidexos.x64.Release;
+# guard rejected it because jitinterface_x64.dll was absent, before creating build output.
+
+Tools\Phase23\build_coff_walk_r28.ps1 -RuntimeRoot $runtime -OutputRoot out\r29\coff-diagnostic
+Tools\Phase23\run_link_r28.ps1 -RuntimeRoot $runtime -Baseline $baseline -Ilc $ilc -Linker $linker -OutputRoot out\r29\source-link-ordinary
+python Tools\Phase23\build_target_pack_r28.py --template "$template\packages\runtime.guidexos-x64.microsoft.dotnet.ilcompiler.9.0.0.nupkg" --template-manifest "$template\guidexos-runtime-pack.manifest.json" --link-record out\r29\source-link-ordinary\link-results.json --output out\r29\runtime-pack --record-name pack-r29.json --template-sha256 08AB1FFC429158A8022E38A39B2ED79E90B4CC85DE58D215374F7E754B39EC6D
+Tools\Phase23\run_link_r28.ps1 -RuntimeRoot $runtime -Baseline $baseline -Ilc $ilc -Linker $linker -PackRoot out\r29\runtime-pack -PackManifestName pack-r29.json -OutputRoot out\r29\pack-link-ordinary
+Tools\Phase23\run_link_r28.ps1 -RuntimeRoot $runtime -Baseline $baseline -Ilc $ilc -Linker $linker -PackRoot out\r29\runtime-pack -PackManifestName pack-r29.json -CoffProbe out\r29\coff-diagnostic\CoffNativeCodeManager.obj -OutputRoot out\r29\pack-link-coff
+# Each link helper exits 0 after recording the actual linker failures; each of
+# fixed and relocatable links exits 1120. audit_r29.py asserts exact findings.
+
+Tools\Phase23\run_regressions_r28.ps1 -FixtureRoot $fixture -OutputRoot out\r29\regressions
+Tools\Phase23\run_authentic_unwind_r28.ps1 -Fixture "$fixture\publish\guideXOS.NativeAotGcEhFixture.exe" -Map "$fixture\gc-eh-fixture.map" -OutputRoot out\r29\authentic
+Tools\Phase23\run_owned_registration_r28.ps1 -OutputRoot out\r29\owned
+Tests\NativeAotUnwind\run_x64_unwind_tests.ps1
+# All test commands exit 0. Bounded unwind output is in bounded-unwind.log.
+python Tools\Phase23\run_source_consumers_r29.py --runtime $runtime --fixture-root $fixture --output out\r29\source-consumers-qualified
+# Exit 0: /Od and /O2 harnesses, with Release target defines retained. Earlier
+# source-consumers and source-consumers-final runs are retained, also passing.
+
+python Tools\Phase23\audit_r29.py --runtime $runtime --r28 $r28 --output out\r29\audit-final
+python Tools\Phase23\record_build_r28.py --runtime $runtime --ordinary out\r29\pack-link-ordinary\link-results.json --diagnostic out\r29\pack-link-coff\link-results.json --output out\r29\build-identities.json
+python Tools\Phase23\qualify_r29.py compare --before out\r29\preservation-before.json --after out\r29\preservation-after.json --active . --output out\r29\preservation-comparison.json
+git diff --check
+
+# Exact native, focused pack, ILC argument vector, COFF compilation and hosted
+# compilation commands are retained in runtime-build/*.cmd, build_runtime_r28.ps1,
+# coff-diagnostic/compile.cmd and source-consumers-qualified/build-*.cmd.
+# Exact final linker responses are pack-link-{ordinary,coff}/{fixed,relocatable}.rsp.
+# Exact dumpbin/link audit argv, exits and hashes are audit-final/commands.json.
+# Initial audit also invoked runtime dotnet.cmd --info, which installed the
+# pinned 9.0 RC SDK in the isolated clone AFTER the builds. That audit is retained
+# in audit/. ILC was built with system dotnet.exe SDK 11.0.101 (global.json rollForward).

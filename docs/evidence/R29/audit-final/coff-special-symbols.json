@@ -1,0 +1,165 @@
+{
+  "bootstrapper.obj": [],
+  "Runtime.VxsortDisabled.lib": [],
+  "standalonegc-disabled.lib": [],
+  "zlibstatic.lib": [],
+  "guidexos_nativeaot_pal_contract.obj": [],
+  "guidexos_link_shim.obj": [
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\guidexos_link_shim.obj",
+      "symbol": "00D 0000000C SECT4  notype       External     | _tls_index",
+      "kind": "defined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\guidexos_link_shim.obj",
+      "symbol": "010 00000000 SECT5  notype       External     | g_guidexos_tls_anchor",
+      "kind": "defined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\guidexos_link_shim.obj",
+      "symbol": "01F 00000000 SECTA  notype       External     | __imp_QueryPerformanceCounter",
+      "kind": "defined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\guidexos_link_shim.obj",
+      "symbol": "020 00000008 SECTA  notype       External     | __imp_QueryPerformanceFrequency",
+      "kind": "defined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\guidexos_link_shim.obj",
+      "symbol": "021 00000010 SECTA  notype       External     | __imp_SleepEx",
+      "kind": "defined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\guidexos_link_shim.obj",
+      "symbol": "022 00000018 SECTA  notype       External     | __imp_GetEnabledXStateFeatures",
+      "kind": "defined"
+    }
+  ],
+  "Runtime.WorkstationGC.lib": [
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "00C 00000000 UNDEF  notype       External     | _tls_index",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "01B 00000000 UNDEF  notype       External     | _tls_index",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "020 00000000 UNDEF  notype       External     | _tls_index",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "021 00000000 UNDEF  notype       External     | _tls_index",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "01F 00000000 UNDEF  notype       External     | _tls_index",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "017 00000000 UNDEF  notype       External     | __imp_QueryPerformanceCounter",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "018 00000000 UNDEF  notype       External     | __imp_QueryPerformanceFrequency",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "019 00000000 UNDEF  notype       External     | __imp_SleepEx",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "013 00000000 UNDEF  notype       External     | __imp_GetEnabledXStateFeatures",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "166 00000000 UNDEF  notype       External     | _tls_index",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "168 00000000 UNDEF  notype       External     | _tls_index",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "25A 00000000 UNDEF  notype       External     | _tls_index",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "0E0 00000000 UNDEF  notype       External     | _tls_index",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "050 00000000 UNDEF  notype       External     | _tls_index",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "1CF 00000000 UNDEF  notype       External     | _tls_index",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "074 00000000 UNDEF  notype       External     | _tls_index",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "0D0 00000000 UNDEF  notype       External     | _tls_index",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "1EE 00000000 UNDEF  notype       External     | _tls_index",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "1AD 00000000 UNDEF  notype       External     | _tls_index",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "089 00000000 UNDEF  notype       External     | _tls_index",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "098 00000000 UNDEF  notype       External     | _tls_index",
+      "kind": "undefined"
+    },
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+      "symbol": "0C6 00000000 UNDEF  notype       External     | _tls_index",
+      "kind": "undefined"
+    }
+  ],
+  "target-proof.obj": [
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\pack-link-ordinary\\target-proof.obj",
+      "symbol": "1E4F 00000000 UNDEF  notype       External     | _tls_index",
+      "kind": "undefined"
+    }
+  ],
+  "CoffNativeCodeManager.obj": [
+    {
+      "member": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\coff-diagnostic\\CoffNativeCodeManager.obj",
+      "symbol": "1E1 00000000 UNDEF  notype       External     | __imp_RtlVirtualUnwind",
+      "kind": "undefined"
+    }
+  ]
+}

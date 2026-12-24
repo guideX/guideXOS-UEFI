@@ -6,6 +6,7 @@ param(
     [Parameter(Mandatory=$true)][string]$Linker,
     [Parameter(Mandatory=$true)][string]$OutputRoot,
     [string]$PackRoot = '',
+    [string]$PackManifestName = 'pack-r28.json',
     [string]$CoffProbe = ''
 )
 $ErrorActionPreference = 'Stop'
@@ -16,7 +17,8 @@ $reference = Get-Content -Raw (Join-Path $root 'docs/evidence/R27/isolated-pack-
 $pack = $null
 if ($PackRoot) {
     $PackRoot = (Resolve-Path -LiteralPath $PackRoot).Path
-    $pack = Get-Content -Raw (Join-Path $PackRoot 'pack-r28.json') | ConvertFrom-Json
+    if ([IO.Path]::GetFileName($PackManifestName) -ne $PackManifestName) { throw 'Expected manifest basename' }
+    $pack = Get-Content -Raw (Join-Path $PackRoot $PackManifestName) | ConvertFrom-Json
     if ($pack.sourceCommit -ne '9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3' -or
         (Get-FileHash -LiteralPath $pack.archive -Algorithm SHA256).Hash -ne $pack.archiveSha256) {
         throw 'Runtime pack identity mismatch'

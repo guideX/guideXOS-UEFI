@@ -1,0 +1,11 @@
+{
+  "outcome": "R29_RUNTIME_CONTRACT_BLOCKED",
+  "verifiedStagedFiles": 62,
+  "verifiedR28EvidenceFiles": 67,
+  "ordinaryUnwindImportAbsent": true,
+  "targetMacroManagerUnwindCallSites": 3,
+  "unwindDependencyClassification": "absent from current ordinary inputs; genuine COFF manager needs it; hosted references also use it",
+  "targetPeProduced": false,
+  "productionRegistrationEnabled": false,
+  "reason": "no loader-attested mapping or walked-thread stack lifetime; GC live-map and EH failure contracts not connected"
+}

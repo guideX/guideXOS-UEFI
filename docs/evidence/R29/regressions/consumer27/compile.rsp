@@ -1,0 +1,11 @@
+/nologo
+/std:c++17
+/EHsc
+/W4
+/DWIN32_LEAN_AND_MEAN
+/DNOMINMAX
+"C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29\Tests\NativeAotUnwind\code_manager_consumer_tests.cpp"
+"D:\dev\guideXOSUEFI_BUILD_INFRA_R19\out\dotnet\r19-gc-eh-hosted-withvcvars-retry2\nuget-cache\runtime.win-x64.microsoft.dotnet.ilcompiler\9.0.0\sdk\Runtime.WorkstationGC.lib"
+ntdll.lib
+/Fo:"C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29\out\r29\regressions\consumer27\code_manager_consumer_tests.obj"
+/Fe:"C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29\out\r29\regressions\consumer27\code_manager_consumer_tests.exe"

@@ -1,0 +1,20 @@
+"C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29\out\r29\pack-link-ordinary\target-proof.obj"
+/OUT:"C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29\out\r29\pack-link-ordinary\fixed.exe"
+/DEF:"C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29\out\r29\pack-link-ordinary\target-proof.def"
+/base:0x0000401000000000
+/fixed
+"C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29\out\r29\runtime-pack\sdk\bootstrapper.obj"
+"C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29\out\r29\runtime-pack\sdk\Runtime.WorkstationGC.lib"
+"C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29\out\r29\runtime-pack\sdk\Runtime.VxsortDisabled.lib"
+"C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29\out\r29\runtime-pack\sdk\standalonegc-disabled.lib"
+"C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29\out\r29\runtime-pack\sdk\guidexos_nativeaot_pal_contract.obj"
+"C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29\out\r29\runtime-pack\sdk\guidexos_link_shim.obj"
+"C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29\out\r29\runtime-pack\sdk\zlibstatic.lib"
+/NOLOGO /MANIFEST:NO /NODEFAULTLIB
+/MERGE:.managedcode=.text /MERGE:hydrated=.bss
+/INCREMENTAL:NO
+/SUBSYSTEM:CONSOLE /ENTRY:wmain /NOEXP /NOIMPLIB /STACK:1572864
+/include:g_guidexos_tls_anchor
+/MAP:"C:\Users\guideX\.codex\worktrees\build-infra-r29\guideXOSUEFI_BUILD_INFRA_R29\out\r29\pack-link-ordinary\fixed.map"
+/IGNORE:4104
+/OPT:REF /OPT:ICF

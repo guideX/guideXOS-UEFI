@@ -1,0 +1,4 @@
+registration_transaction_r27_tests.cpp
+PASS allocation=2 preparation=1 validation=1 duplicate=1 quiescent_release=1
+registration_transaction_r27_tests.cpp
+PASS allocation=2 preparation=1 validation=1 duplicate=1 quiescent_release=1

@@ -1,0 +1,2247 @@
+[
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\authentic\\authentic_unwind_r28.obj",
+    "bytes": 238573,
+    "sha256": "83C285FCDCAC505E866CD2280FC1471DA209ADD53AB770FFF160590EA26C5CC8"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\authentic\\unwind-Debug.exe",
+    "bytes": 158208,
+    "sha256": "5C1A50D474D6EE7206F218475E5929ECD95A98CBF27BC1DFF8E423D9D58F8F29"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\authentic\\unwind-Release.exe",
+    "bytes": 58880,
+    "sha256": "30EA10F66BA701C46B27EE9C05E2F16E480DCA6BC9C1C8B179B7F44F814E6241"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\coff-diagnostic\\CoffNativeCodeManager.obj",
+    "bytes": 395947,
+    "sha256": "A46B8B4F2B117E11B1D227550A826B419195A7D9BECD364B791BFB2AB3C116B7"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\owned\\owned_registration_r28_tests.obj",
+    "bytes": 61906,
+    "sha256": "743171B3DB28C5F93C1EED021863801DAF1388EC6F20146AEBC2EB08FCE5C673"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\owned\\owned-Debug.exe",
+    "bytes": 73728,
+    "sha256": "EF2DC1AF1918EEDE9955128B8B451745F7BC317E68BC1E79EBBCC387D6C682C7"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\owned\\owned-Release.exe",
+    "bytes": 24064,
+    "sha256": "F715B0C3F2CAAE9DAEF80A5CC6667B32FCED3F6907C9062B93A5E7B112134A55"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\pack-link-coff\\target-proof.obj",
+    "bytes": 977725,
+    "sha256": "E9A9FA3183A8EA2209964C3491D76C2327B93B1EEF7EACEA0FCB46667DA9363E"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\pack-link-ordinary\\target-proof.obj",
+    "bytes": 977725,
+    "sha256": "E9A9FA3183A8EA2209964C3491D76C2327B93B1EEF7EACEA0FCB46667DA9363E"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\native-fixture.obj",
+    "bytes": 1282,
+    "sha256": "40E89372D0B84CC7FDDE1B7E7E313AED07B0165C51081FD7BAD087984A9605E9"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\native-relocation-fixture.exe",
+    "bytes": 3584,
+    "sha256": "055AD3A88B3A3E756FB0B1E87820B772EAEF57B1E0D7A338D919F4DE42AD1BCA"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\pe-debug.dll",
+    "bytes": 72616,
+    "sha256": "69AC6A3DD628799BED53B7054864F1611CECA2420050CA8F06719655FDEFD068"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\pe-release.dll",
+    "bytes": 51255,
+    "sha256": "7DF7F56677193B94CC29BE5B4D358B2A1847CC838A23AB1DC0310477F5CF044F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\bits27\\bounded_gc_bits_r27_tests.obj",
+    "bytes": 20252,
+    "sha256": "AD17192D1E88CC4842845FCBF3CF2114B41E0E37662DC451591A212FF1D2F0DE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\bits27\\gc-bits-Debug.exe",
+    "bytes": 50176,
+    "sha256": "F5D26CF9BCD2F09827B5EC1C748BFFD0B3FCE687A2B178699005747583181985"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\bits27\\gc-bits-Release.exe",
+    "bytes": 15872,
+    "sha256": "E326ED4135CDBFB9FD735166059C6699155B6222657DFD2300F3C3AE0A6E8C36"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\consumer27\\code_manager_consumer_tests.exe",
+    "bytes": 401920,
+    "sha256": "213D2A3F65F4F908E44CAECFEB2086EC46F53C84FB6FFC5D893584C1009F064F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\consumer27\\code_manager_consumer_tests.obj",
+    "bytes": 836364,
+    "sha256": "48E037799903A7C28D8720FE34ADB511303F726EAEB3FE1A933F8242B0DA64DB"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\eh25\\bounded_eh_r25_tests.obj",
+    "bytes": 711517,
+    "sha256": "7B35031E5BA62104E0C9BDA9103727388B8C384F58C3EA6BD80BA64A070A513C"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\eh25\\eh-Debug.exe",
+    "bytes": 1874944,
+    "sha256": "D64CC8C8DC9663395B11E9590413A84F79FD1510FA22E304C34B177A83043AD4"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\eh25\\eh-Release.exe",
+    "bytes": 323584,
+    "sha256": "1948DC533CE2AD1AF3893764B762479C1A275523E9B87026368208CA9990A885"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\pe27\\gc-bits-Debug.exe",
+    "bytes": 46592,
+    "sha256": "CEDD925268235607070BC1852E8375AC1B0D24742FD4D7C86C9377E831DEB54D"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\pe27\\gc-bits-Release.exe",
+    "bytes": 16384,
+    "sha256": "10D6952D84962B0BA18F56D86BDAB610F6E86D555A7582920ED60D7EBFB6CCB9"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\pe27\\pe_registration_r27_tests.obj",
+    "bytes": 17863,
+    "sha256": "F4C7BED2D309807DAD7C7E641945B4E46CA1C55D7B767E2C941069EB4112742B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\r24\\registration-debug.dll",
+    "bytes": 80519,
+    "sha256": "DBFE3B754E5039B2DD14CB89CEC20DB110D2E9152986F3B8F4614E342E6E0CC3"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\r24\\registration-release.dll",
+    "bytes": 54811,
+    "sha256": "2E62FCCBBF71AC89A48F59DCA2D432D5641628DA689BD137D9CA3DA534CD2392"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\r25\\code_registration_r25_tests.obj",
+    "bytes": 98389,
+    "sha256": "AB31905CD259C69F9493EE1A6446DDA9421762BF89F3217FB6093AB0EE39C88C"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\r25\\registration-Debug.exe",
+    "bytes": 75264,
+    "sha256": "938EEC4BFCE916A2B48E7A53CC319AEAF5D10209FDDC9525A5C7BD201B9C077B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\r25\\registration-Release.exe",
+    "bytes": 26112,
+    "sha256": "A53AE7304D7B0C23192E4ABD9146C3CCA93CFFAE3F79F741AF933D1E62D5E50D"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\r26\\gc-gap-Debug.exe",
+    "bytes": 48128,
+    "sha256": "FFD068119A48D4D866B86C558B365144F5AA10693EC5D8063BCBB57524C61D77"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\r26\\gc-gap-Release.exe",
+    "bytes": 15360,
+    "sha256": "9D552EBE9DDE146D9DCDB3AEF0691715E07A8A26E9292A8313360E8855A1939F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\r26\\r26_gc_envelope_gap.obj",
+    "bytes": 17164,
+    "sha256": "52442E94CD380AFC3ECEB9D950A9FB7F47710F845E2AADC766929459DCCF28D5"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\transaction27\\gc-bits-Debug.exe",
+    "bytes": 67072,
+    "sha256": "ABB2663CB01DCF3B72EAB2A2E05062454196FD9E47CD05D1CD9D1759CB010562"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\transaction27\\gc-bits-Release.exe",
+    "bytes": 23552,
+    "sha256": "32A4A0D661A784946E1DF8798DD881133AA663A7D5E9CF3A32017669B155E9F1"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\transaction27\\registration_transaction_r27_tests.obj",
+    "bytes": 47155,
+    "sha256": "A5BB6E0AF212084600B91B4CBB9E2638C5B86F1C5387B9AD1DA010B3F5467BB5"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\clretwrc.dll",
+    "bytes": 312104,
+    "sha256": "4AF55DA20048726B4E144526433C8650E8175CDBFEE6A079D7CAD8F7A4A0A5C0"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\clrgc.dll",
+    "bytes": 672592,
+    "sha256": "A327BF338A843940468F4134C24E13EF3FEBB62F4A61AA0CC9B708DEC85536C7"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\clrgcexp.dll",
+    "bytes": 708904,
+    "sha256": "B03AA0E6025FFE95943E1CC6CBDB2441E0FF135832E8E3EDEE7263B21E7020EA"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\clrjit_universal_arm_x64.dll",
+    "bytes": 1558824,
+    "sha256": "F2E97D21E14E70D388A4794FFB4B5575C2DE58428214BC3CE68300097300AF3D"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\clrjit_universal_arm64_x64.dll",
+    "bytes": 2083112,
+    "sha256": "5CBD09FEDA34A6B759C88A9E20EFC8BE24F68EC06B9704BA48CEA2C1B03813F7"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\clrjit_unix_x64_x64.dll",
+    "bytes": 2076952,
+    "sha256": "BA0433C214BF7781755B0C604789C09C2F94F145FC197426103B7F91C1592FA4"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\clrjit_win_x64_x64.dll",
+    "bytes": 2053400,
+    "sha256": "5613156328D669F9F4EF2BE38D8C4E1CA1BA75B4B8A23CE849BBA513795C4143"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\clrjit_win_x86_x64.dll",
+    "bytes": 2026792,
+    "sha256": "799F58FDDEBC2A0AE9E2E14DB9A608604BC293549ADEDE3F12F8480D4E0B6D3B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\clrjit.dll",
+    "bytes": 1943376,
+    "sha256": "95D3D396FC588003D66A064C8CC72A96D50CD63410DE75E3FD248542AF3E86F8"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\coreclr.dll",
+    "bytes": 4797264,
+    "sha256": "BB7B232D8993EFF0DDDF260C68B03B95BBE36C3ACF08DEB120A0DDA47252C80B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\createdump.exe",
+    "bytes": 71512,
+    "sha256": "D8D3134EE6A820B1B311F89D38441AC2617449E157C7BA3917815CE17520A4F6"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\hostfxr.dll",
+    "bytes": 374056,
+    "sha256": "C4DA9C6A89CBB332FC428E12943176D2AAE45F4C8D1716D6393D921FC9195C9D"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\hostpolicy.dll",
+    "bytes": 387408,
+    "sha256": "66F739FA64C4A99B9572F10402B081A43B30260B3AF272C71EE59D07678687C7"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\ilc.dll",
+    "bytes": 80896,
+    "sha256": "EC2857B9351525051FF1E576D64DFCB2C5AF5FDB41FB9E641C44811B711A648A"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\ilc.exe",
+    "bytes": 156160,
+    "sha256": "6440FFC241AD0ABFBB5855616F779DBB081911D3F44CB59FBA972A96978BB740"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\ILCompiler.Compiler.dll",
+    "bytes": 1647616,
+    "sha256": "521590AE02773C4F6AD8281F22B43BA3CD7F431838BBCF1758F78CB03E59B053"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\ILCompiler.DependencyAnalysisFramework.dll",
+    "bytes": 36864,
+    "sha256": "22217376B507DB6C0261365556924CE2529352121EC59A946FB40B6E34EF586E"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\ILCompiler.MetadataTransform.dll",
+    "bytes": 233984,
+    "sha256": "0D875AC62981C0DAB0736BC66923B6A9129200B102BA7FD6C0C3B7393D94FE09"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\ILCompiler.RyuJit.dll",
+    "bytes": 176640,
+    "sha256": "22C372B9A5F114492A3CEC384E2D163083A95D253D6AF1B340D08F95EC423A6A"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\ILCompiler.TypeSystem.dll",
+    "bytes": 261120,
+    "sha256": "5E193B63242E60A4693ACE61E8C24C8DC82CD8B1DAA15A4FD4FA505587866366"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\jitinterface_x64.dll",
+    "bytes": 76584,
+    "sha256": "439A6189D1A20E6834319683ABD5442280F6A64BABFC3DD7A6B1CCFBDB904387"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\Microsoft.CSharp.dll",
+    "bytes": 993064,
+    "sha256": "FA422D288895DE8F2D383DEBDD02F527DEBB43752D49B04F0AC223831B0CBFC5"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\Microsoft.DiaSymReader.Native.amd64.dll",
+    "bytes": 2387256,
+    "sha256": "AD3E85687B8D2D2EB09D1F097FDF7095372DBB044DB5B64179F2D4B8024FED2B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\Microsoft.VisualBasic.Core.dll",
+    "bytes": 1255248,
+    "sha256": "9A6FC3CF995A45FDBC8DD72F902F2A5592E2B2383353133E57DBCDB5F517F2BC"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\Microsoft.VisualBasic.dll",
+    "bytes": 17192,
+    "sha256": "BDF2ACC2BC05CADC7F49DD39474CF6E47A9A60DE3B3BB849852C23C996AFAECE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\Microsoft.Win32.Primitives.dll",
+    "bytes": 15184,
+    "sha256": "9DE1B40504AD199687FB7C985B77A659BCD0FFDD87B82FDB0DEE0720347CD7ED"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\Microsoft.Win32.Registry.dll",
+    "bytes": 120616,
+    "sha256": "C7590EC3F68168EDC19EF67176137451050AF55CBFCAEFDDFF4392C6A0F01E81"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\mscordaccore_amd64_amd64_9.0.2326.52216.dll",
+    "bytes": 1362304,
+    "sha256": "78B4C1416D0C851F57EB147CD91AD6AEE40B27FD3A3F92F26B9F69B6094A19EE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\mscordaccore.dll",
+    "bytes": 1362304,
+    "sha256": "78B4C1416D0C851F57EB147CD91AD6AEE40B27FD3A3F92F26B9F69B6094A19EE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\mscordbi.dll",
+    "bytes": 1239896,
+    "sha256": "004F3F936C0F7DD2A48E3E2E034B798CB31BCCF6E210F8C7AE44944A694486ED"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\mscorlib.dll",
+    "bytes": 59728,
+    "sha256": "FEA56C6074FD626CAB05647F25D4F5CD46D66EDDCE974C29E814A1613B5D0926"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\mscorrc.dll",
+    "bytes": 135504,
+    "sha256": "68687E262281C9CC685F8296004238F9C473D069777BEA1661586E10B1F370B9"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\msquic.dll",
+    "bytes": 540480,
+    "sha256": "D363DE7B6B08B3C68F0BC87AE74843CB152067A9EA589A265631895F41A0CA45"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\netstandard.dll",
+    "bytes": 100648,
+    "sha256": "C6F94408A85734732F89DFAB041D285F7180EA51DA6C04708CC743E6BEB949A6"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.AppContext.dll",
+    "bytes": 15144,
+    "sha256": "F4A3089932838AAFBB1BEC3EC6F9D3CE3BF7258BE7D2DE278E12EB1237ABA518"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Buffers.dll",
+    "bytes": 15144,
+    "sha256": "3A2BF74BBAEF597B4C1C0C85D0B7A9A7E75F4674D0A61894D4EEF7097F34D1CE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Collections.Concurrent.dll",
+    "bytes": 292648,
+    "sha256": "5811813595EC36D0D08145B821A31F17FE338DE6F5B415E46F4516173097A3A0"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Collections.dll",
+    "bytes": 333648,
+    "sha256": "A77CD980CFE82570EDE5E5F4E4AE78BB0E3A6D4A1C69AD6E75A496D9136B4FB1"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Collections.Immutable.dll",
+    "bytes": 902952,
+    "sha256": "922B57DB42C86DCFD37AB7C5D1BFB1E3A5E3BA8FA7B41A626D52D4C62C4178F1"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Collections.NonGeneric.dll",
+    "bytes": 108328,
+    "sha256": "DD2910271D375A51664686DB18652B386C97F12EEBB112ECB76F5D3988E6A155"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Collections.Specialized.dll",
+    "bytes": 104272,
+    "sha256": "5F5E542246F3B8C001158FDE87FF4C8BED838D1E439A0009A3A0DE228CE9932F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.CommandLine.dll",
+    "bytes": 146872,
+    "sha256": "4743FFBC1E894CE41E361AA4BD67825E493296D339AD6705C26ACF3ECB7AEF4C"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.ComponentModel.Annotations.dll",
+    "bytes": 198440,
+    "sha256": "A9EE537AF7E4EED616A3528E89BA52A777D7AE75E9B23598A50E67F56FC55D43"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.ComponentModel.DataAnnotations.dll",
+    "bytes": 16680,
+    "sha256": "CEF6F0FDD8AD9BB6074ABD9B945ED5D342E1B51137AE9CDEBF4D67923BAFC2DC"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.ComponentModel.dll",
+    "bytes": 30544,
+    "sha256": "67A416A50DD863A047D484A6FFDAE217B7DA604CD9F928D58DA26792648BC86F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.ComponentModel.EventBasedAsync.dll",
+    "bytes": 46928,
+    "sha256": "1C1C43C7C3FDB46238509522CA7E80AE10C5B7BD94FF4FD07B159EEF28646DA2"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.ComponentModel.Primitives.dll",
+    "bytes": 79656,
+    "sha256": "42BE9D038889457A537E73D4A003253183D9D2A67A9CC68AA6F3DC927497652C"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.ComponentModel.TypeConverter.dll",
+    "bytes": 771920,
+    "sha256": "BC7E64108AD3FCFFA7ADE40B8504BABA8AE3A8C826911695F86B72869B846647"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Configuration.dll",
+    "bytes": 19280,
+    "sha256": "B31E1F992D2AB3B0D2E719EB957C401D1709CAA9690D1951C609F2A538FBD7D5"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Console.dll",
+    "bytes": 173864,
+    "sha256": "5843029341913275F8F09F54F517DF296A5594FA11DE8C352BCC9C8E90D4506E"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Core.dll",
+    "bytes": 23336,
+    "sha256": "F113A10687B3CD264434BC531A0425A93E0E843F9FCAEE2C043F02E916E9798F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Data.Common.dll",
+    "bytes": 2848592,
+    "sha256": "825C316DFD3F8F0CCE02CA263BD8E1A67F1E33BB93914DE64548939730FC1CCA"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Data.DataSetExtensions.dll",
+    "bytes": 15656,
+    "sha256": "B6435FAF9925128DB686A3F5B28789067307C37BAB57021BC615AD44D316F21F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Data.dll",
+    "bytes": 24872,
+    "sha256": "9A722F19BE3F7186FB590FE88602723AC4C92517098430C7BF6B978D428C82AE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Diagnostics.Contracts.dll",
+    "bytes": 16168,
+    "sha256": "D450A9924350B7254EE54EFB7D0EDCF5BAEB90AF7541B85E32B237BB0D486EC0"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Diagnostics.Debug.dll",
+    "bytes": 15656,
+    "sha256": "F724C74F5CC3A2B0C06D36ABD68BD141B421C2A992D364D0743C9E01CA50D9FE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Diagnostics.DiagnosticSource.dll",
+    "bytes": 452392,
+    "sha256": "5874563D78665143F926B88D527E14BF392A15C0F1EC3DD544E53475120B85AF"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Diagnostics.FileVersionInfo.dll",
+    "bytes": 46888,
+    "sha256": "26651231B5559F4A5DA501B620178E8AF2B9D67C8528A32C73D3BF75606C6699"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Diagnostics.Process.dll",
+    "bytes": 337704,
+    "sha256": "0AA02296EC7C765D47DF664E158E6A79E35DF3BE68FA82327AB6C26C18C6AEA6"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Diagnostics.StackTrace.dll",
+    "bytes": 46888,
+    "sha256": "DD67C4388766E4F9D932A3CCA2C076917F025B4997059BB1A13E179E1B543D68"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Diagnostics.TextWriterTraceListener.dll",
+    "bytes": 67368,
+    "sha256": "E0C72226345B4AC510CC462F0ECE50AFD9AD295854226E9FF925BE111CA96CED"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Diagnostics.Tools.dll",
+    "bytes": 15144,
+    "sha256": "1AAE510A1B875D4267172F94EE32D431F48B93C41923029BEDBD09306A2D8B78"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Diagnostics.TraceSource.dll",
+    "bytes": 145192,
+    "sha256": "238640451E6207CBB281F7996B55DFDDD4373B84900F336ACD23994A50041FC7"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Diagnostics.Tracing.dll",
+    "bytes": 16208,
+    "sha256": "6AE52656B9ACF44431CD29EAE95DE39D1FA92C37C3731076FA6426070DFE9EEA"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.dll",
+    "bytes": 50512,
+    "sha256": "B6B2D81BEC37BC3441ED8153851D274B7006E46088AAB989D8C30FDC70483684"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Drawing.dll",
+    "bytes": 20304,
+    "sha256": "7731E3BC9C024F11889D70E3B746AD8198926E5845CA45A975C4D63A102A04D2"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Drawing.Primitives.dll",
+    "bytes": 137040,
+    "sha256": "1DFFBB25A0F2688A446A29B306F8B158544F95293390C1A8743C84B89D7D90C9"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Dynamic.Runtime.dll",
+    "bytes": 16168,
+    "sha256": "64FD5A28D1AAEDB9A857643A6A4CF7971D48262B2E8FD34F7B60E570D027801A"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Formats.Asn1.dll",
+    "bytes": 239400,
+    "sha256": "8142F98AC04439BA05195C043A5E4A8CABEF57974F1B9EB13AD7ACCC097CCC1F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Formats.Tar.dll",
+    "bytes": 292648,
+    "sha256": "CDDE32864CF8BCCFB5453761D8D4654D12E15B7F84E84B2956E1967E97157BAA"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Globalization.Calendars.dll",
+    "bytes": 15696,
+    "sha256": "A6F1EA4B20570C044106E07F2F26F64789AB39C3516FAA8C83C210AB46941F0E"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Globalization.dll",
+    "bytes": 15696,
+    "sha256": "38DDDBACCF4A22FD4DD0E5B83D0CFDC37A5057805777305969EF63B8B5DCAA9B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Globalization.Extensions.dll",
+    "bytes": 15144,
+    "sha256": "D665D67621B325F9A82E31D8669761B276C961CE980B57A9CC9428D442FEA01B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.IO.Compression.Brotli.dll",
+    "bytes": 87848,
+    "sha256": "9BDB9E9634D41910189A8EAF390165C230E6B660DD5E92A3CE9D37F6B58E628F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.IO.Compression.dll",
+    "bytes": 268072,
+    "sha256": "334DCF2E9DC815B6B4E2EF13882119A6A80F56623162B50EC4DA7DDE34395B7A"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.IO.Compression.FileSystem.dll",
+    "bytes": 15144,
+    "sha256": "D840BF078F602374617C927827FC1F11BD540EAFBF5378332C05A9D349B26269"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.IO.Compression.Native.dll",
+    "bytes": 925480,
+    "sha256": "C59EC347136A8069D442B9DD13C0AE2A4F9A875CEE0998BCFC67A3622770850B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.IO.Compression.ZipFile.dll",
+    "bytes": 55080,
+    "sha256": "6E8EE9F02DBBE5D8ED143B0491102D9CD610CFBC85B2D8647B80DF307F4276EE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.IO.dll",
+    "bytes": 15656,
+    "sha256": "34F14942B8B3BA05D75CA5578342A5314FBD8570CFE6BDCBCC3C8995A3B64E32"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.IO.FileSystem.AccessControl.dll",
+    "bytes": 104232,
+    "sha256": "28B00780575D1B67060A98884D21A5DF3654852B8ABAB017479085E8B4216E61"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.IO.FileSystem.dll",
+    "bytes": 15656,
+    "sha256": "F6DC48CFDC8650DEAAD2171E380546BE93111EC9E098CF60793EDDC978C01BC2"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.IO.FileSystem.DriveInfo.dll",
+    "bytes": 55080,
+    "sha256": "474D8141063DB3BC21C6AE7D0A2196CC138DF3AD8DD6129821D06ABA3FCD63EF"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.IO.FileSystem.Primitives.dll",
+    "bytes": 15144,
+    "sha256": "785B055C21BBD601B6375CD4E0BB4ECE7111D38B39D7B804244F7E52FDB8BF67"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.IO.FileSystem.Watcher.dll",
+    "bytes": 87848,
+    "sha256": "2CA5BC1619A08FC789336D1AEDCEE8B1D775EEA3419EDC0DFD3A3E8B81D77234"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.IO.IsolatedStorage.dll",
+    "bytes": 91944,
+    "sha256": "ACBE6E6B9FE3BA42B01A9EE1CB628E117E8179EFD1E02F10D0CA589066E3E80E"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.IO.MemoryMappedFiles.dll",
+    "bytes": 83752,
+    "sha256": "FB512517436CC2AEA9E4D6FF12CA05A470831114E11921EF600C6A77B9F0D6FB"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.IO.Pipelines.dll",
+    "bytes": 194384,
+    "sha256": "DB7E83619EDF7CB7FCEF6AC40A582D43975C81753A55F06B9D634A75928A7898"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.IO.Pipes.AccessControl.dll",
+    "bytes": 15656,
+    "sha256": "769EAF2EAE13D3B3BFF189D21724DF93BAD33A59DDE27BD9B70FE547B1F6334E"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.IO.Pipes.dll",
+    "bytes": 169808,
+    "sha256": "E8CB511E9D0B20652B8950158F7C5E6BF15CE2C3623F5EC701F24395C1C0EA11"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.IO.UnmanagedMemoryStream.dll",
+    "bytes": 15184,
+    "sha256": "98056F2A5CDE8EC199CCB5306A9DBF8159D422FBB73010BD74FC897FEC32C065"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Linq.dll",
+    "bytes": 657232,
+    "sha256": "D298618EB056FD82941AF76D2974F2106FB4D3ADB3787CE3081D045537D82D70"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Linq.Expressions.dll",
+    "bytes": 3667752,
+    "sha256": "204B9CF0D496F9105967612D946758DEDEC10056C98BE7C83199379BBC9B9D7D"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Linq.Parallel.dll",
+    "bytes": 800592,
+    "sha256": "897287F5601C90334D6FC47971B6E000C4529DA9B09F119E23DEE72BC2A49FB1"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Linq.Queryable.dll",
+    "bytes": 178000,
+    "sha256": "41691AF1777D3C195D8AB96DC7D54924C56D0C62C2C09A982A0336E01EB56AFE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Memory.dll",
+    "bytes": 161576,
+    "sha256": "51E0CCC73555A8D02F64EB292AE675BDFDE7A69E508BCBD10F54CB8034F24943"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Net.dll",
+    "bytes": 17192,
+    "sha256": "B77521B2F0D8FAA6E913CCA48B9F1BCB6E01701234AAF97A87B967BF0BF26474"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Net.Http.dll",
+    "bytes": 1787688,
+    "sha256": "66200B3C95F41F41750E5D998F822DCB3451E345EFBE35843632E7F69F877623"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Net.Http.Json.dll",
+    "bytes": 132904,
+    "sha256": "5A47EC06F117B72EE9A8C5248BC365E7C09A0FEBEA800315DA1CD548095AA493"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Net.HttpListener.dll",
+    "bytes": 550696,
+    "sha256": "50D09243CD684E5479648A70C2DD0B8F9C89102D74D0F9AB6E518B763609A517"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Net.Mail.dll",
+    "bytes": 431912,
+    "sha256": "F5B7E1AF5E15B391743FBC5999ED6F4BB4FB535064D7958944890FC614BA8A3E"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Net.NameResolution.dll",
+    "bytes": 124752,
+    "sha256": "F9E327603D90BC8C88CBB1641710B28F33BFA874D8F6ADD67B274E791998AAA9"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Net.NetworkInformation.dll",
+    "bytes": 157520,
+    "sha256": "24617C4D7A497865C10DC5C869961BC1C850602B251E73897F250C72CF6A00E2"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Net.Ping.dll",
+    "bytes": 96080,
+    "sha256": "375411A15808E9CBDE10ADAE2DA5CAC8279FD4A453951BFA81BA557B24FF819D"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Net.Primitives.dll",
+    "bytes": 227152,
+    "sha256": "66D7D538C645A3F3D17482865714E339CD049982D01BD8B36A6652115E7BA663"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Net.Quic.dll",
+    "bytes": 370512,
+    "sha256": "255EB659792DE9F5A832F96084308E4FE0D218FC7DD03FF62BD15591ECFBBDB0"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Net.Requests.dll",
+    "bytes": 382760,
+    "sha256": "169C0D62BBA7889C7774B1F2524A10A9DC2321A6AA0BAC6D2F6AA4E90C8ED032"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Net.Security.dll",
+    "bytes": 677672,
+    "sha256": "03C73D18574298BCA9E45C5CBDF074F6571D47A3579FD894F56564DF41971A8A"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Net.ServicePoint.dll",
+    "bytes": 15184,
+    "sha256": "A50B112B792487563FD4D6164BAF881C5A6252B281D65A0189980617E14A1C2D"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Net.Sockets.dll",
+    "bytes": 546600,
+    "sha256": "FAA1547988150AC9BEF2CD38A7BCF9BCDBFF6A31A34D01EDB81FCC33F3643FC7"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Net.WebClient.dll",
+    "bytes": 169768,
+    "sha256": "7555072B6673C7EAD73DB9362B54878B7715B184C7680A6D706C59D203DA7B55"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Net.WebHeaderCollection.dll",
+    "bytes": 63312,
+    "sha256": "1D6A45CF83A687895F4DF2B984745F079CB2F30D4F925C49F5E4666F56B80AD5"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Net.WebProxy.dll",
+    "bytes": 42832,
+    "sha256": "7006BC7D287507326C14B0F2119CCACB4B1982DAB0ADC6D4B8797C68214D6E73"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Net.WebSockets.Client.dll",
+    "bytes": 104232,
+    "sha256": "B9883EC861FAA6670D7BA3BFBCA3DD6E806CFA37DE144D7FD1F2EA0A7A641D21"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Net.WebSockets.dll",
+    "bytes": 239400,
+    "sha256": "9D666C68D8BA0137C2BDA46F070C500BAAE59CE2CE7ABA5FE49E92FCCEE915AC"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Numerics.dll",
+    "bytes": 15144,
+    "sha256": "579545A93C64872C11699DF216FB4B7CC53B057F32F7451F5A4DE85979451DDA"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Numerics.Vectors.dll",
+    "bytes": 15656,
+    "sha256": "E30AF2131768FD761291D98F1F04028EE901576A48241AA56C91C78CA7785E05"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.ObjectModel.dll",
+    "bytes": 83752,
+    "sha256": "FA98F8346AEB336CFAC7321F5FEC35B1BDB1812EF4829066618F9E7A063438D6"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Private.CoreLib.dll",
+    "bytes": 15263528,
+    "sha256": "1E2F8F48E53076677792FFF6685E4D9653CA3CE6A8817D242FDD597D7B2CE084"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Private.DataContractSerialization.dll",
+    "bytes": 2070352,
+    "sha256": "7E3D6FB2ACABEC1053305BCA82C7AE042B71E4468F872DF8E68684975262AA46"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Private.Uri.dll",
+    "bytes": 259880,
+    "sha256": "D45F28C7B0E9F824B644D50C91BDEBCB88211DC040B8AF89577A68AE59117BB6"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Private.Xml.dll",
+    "bytes": 7927592,
+    "sha256": "FF80C4F3D6321B932AB44083F1E846287339163A454AF587CCD4A1F071E3AFEB"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Private.Xml.Linq.dll",
+    "bytes": 399184,
+    "sha256": "1D85BC96B65E749CE63F014C3A406A5BD04B9A6E806784AD64071568610F8823"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Reflection.DispatchProxy.dll",
+    "bytes": 75560,
+    "sha256": "9210F7D1691F30966CA0FBF64A82D2E6CF28A7E804B06FF4BE590F5B8229B9DE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Reflection.dll",
+    "bytes": 16168,
+    "sha256": "4FC587D303F216104E65A8ACB4B9F1FBDD5CEB7BE222629565A47EED2A9A2C0E"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Reflection.Emit.dll",
+    "bytes": 300880,
+    "sha256": "5060DB58BD1F32DAC551484667BFF01A7CD3C0D904D0C882A405CBF9E6D298C9"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Reflection.Emit.ILGeneration.dll",
+    "bytes": 15656,
+    "sha256": "DCAC733E1CD02E41422CCDCEE2FF530947D008B7E7CA6114EBF8A51870332177"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Reflection.Emit.Lightweight.dll",
+    "bytes": 15696,
+    "sha256": "4E7F38E7FA2EF9C3F3003B41296D7D013D85023C5D8B06D340A88083BB64C3B8"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Reflection.Extensions.dll",
+    "bytes": 15144,
+    "sha256": "54078128E71648401E557A9E73A5DC64E11105F4D6B2596B8B7C514A3CC61CC1"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Reflection.Metadata.dll",
+    "bytes": 1173288,
+    "sha256": "4A6E1A0412CEDC5AE2B66F675937E4C3D99B8571CDF8497CBE5B5E14D386551B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Reflection.Primitives.dll",
+    "bytes": 15656,
+    "sha256": "FFC50E4158F3C09A7D65CB946544E806A59E07B131FE4FB006EE213E56BE3F00"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Reflection.TypeExtensions.dll",
+    "bytes": 42832,
+    "sha256": "82C3D4C75C92DA6FEB2C0FDF81F36EC13719E042434B36372DF499F618B70A9A"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Resources.Reader.dll",
+    "bytes": 15144,
+    "sha256": "8F9946405FA50826707D86989C28BC5C165DB57224EF56C86510AADBF337A7C7"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Resources.ResourceManager.dll",
+    "bytes": 15656,
+    "sha256": "96EC57315D86FB8FFBE418F44059DF3ADD9FAF44E55B704E928E85601C1D2F41"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Resources.Writer.dll",
+    "bytes": 50984,
+    "sha256": "876D6845C3CD75148D9DCFD2D648D787AD080E2071E37C2581695578C20A6B80"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Runtime.CompilerServices.Unsafe.dll",
+    "bytes": 15184,
+    "sha256": "3406CFC961DC3CE387A19FCF4E6EB8EC80DE1D760D312D6D6C1FB962C770CD30"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Runtime.CompilerServices.VisualC.dll",
+    "bytes": 30504,
+    "sha256": "E6573DDD5249B1B49239D66BF90480C49F8BD20AA1BB9E5267704CC6160A37C3"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Runtime.dll",
+    "bytes": 44368,
+    "sha256": "781E6B6B4A37B3C689565D84A445371400C2EEABE8219F5A356BFFC95EC45FA7"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Runtime.Extensions.dll",
+    "bytes": 17704,
+    "sha256": "03BD7260830AF6836D2FBB754E03500FCAE79E288935110C76CB4A281947D405"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Runtime.Handles.dll",
+    "bytes": 15144,
+    "sha256": "D11E5FDA17A71CCFE56A36A1FE99BE8F95A39F5C0C943F19A3BC652944476234"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Runtime.InteropServices.dll",
+    "bytes": 112424,
+    "sha256": "CAA194454927380194590D715714FE9E30C931C7C28B8116001BB898BC6C4F65"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Runtime.InteropServices.JavaScript.dll",
+    "bytes": 50984,
+    "sha256": "989D6171863F4BE0E5ABF843DBA97297C6043B5206D50352CD54F7D4A2953E46"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Runtime.InteropServices.RuntimeInformation.dll",
+    "bytes": 15144,
+    "sha256": "DB82E682AAC689976BA8ADDA0032BE927F04FAA48DA9F9EDC16B0DB06AD54B75"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Runtime.Intrinsics.dll",
+    "bytes": 17192,
+    "sha256": "F937199FB6E513C184F41453EDC0DA925DC5385D2A7C91858070D039055E045E"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Runtime.Loader.dll",
+    "bytes": 15656,
+    "sha256": "924EF9BD0E3CABA5EB14A197C8991B101E00BEC50BA6EBCA646B79EAE25D85B0"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Runtime.Numerics.dll",
+    "bytes": 354088,
+    "sha256": "DE002DAA70150C5CEC88EFC7A35D3AA89ADD4E787C656E2C32635FBEC25E28EF"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Runtime.Serialization.dll",
+    "bytes": 16720,
+    "sha256": "08D4CEB9265FCC536287815E6B88FFA9E4FCE44903CCF1DD04E681FD5136B361"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Runtime.Serialization.Formatters.dll",
+    "bytes": 124712,
+    "sha256": "D5F0CCB280E4AFC1ADC99ABE5871C7E019434D8315505C86D0EF20FBA10C4684"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Runtime.Serialization.Json.dll",
+    "bytes": 15656,
+    "sha256": "692CEA8E75FBF76210AB0B11593A20FDE64FF42D9692F9F43EF3450730B56599"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Runtime.Serialization.Primitives.dll",
+    "bytes": 38736,
+    "sha256": "93F41CCC7E1B51B57471C71B1A7D54F143627257ABB35F601D456C1D7FEEE622"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Runtime.Serialization.Xml.dll",
+    "bytes": 16720,
+    "sha256": "E9F8034D3CEBA215C365838731618930072B883C297FBF19D3DC3C2F554A0276"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Security.AccessControl.dll",
+    "bytes": 231208,
+    "sha256": "E99F73EC1F323BEC50B1866766EEE975E8D9CE517CB198D66FF664E19FDC3E2B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Security.Claims.dll",
+    "bytes": 100136,
+    "sha256": "A9901FF91831EC18428E3F899DA553ACC342E8033DA6E6C20964AEBD9476C6A3"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Security.Cryptography.Algorithms.dll",
+    "bytes": 17192,
+    "sha256": "D9196BB27BCC1D9ED42448CBE261333279166BE0E166C16DECC449BB9BB6CB76"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Security.Cryptography.Cng.dll",
+    "bytes": 16168,
+    "sha256": "A80F52DDADD9683654366711CE79139A193E384A45B385AC8161DC788FBD4850"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Security.Cryptography.Csp.dll",
+    "bytes": 15656,
+    "sha256": "B6AF42DA6C29507F323D187EACCC4C2D5239E85350F73C16C41BB286BF6FDEB3"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Security.Cryptography.dll",
+    "bytes": 2127656,
+    "sha256": "68D2935B6CCFDEB7B575534774BFB037D154EBDF10C8442905470C6D27CBC479"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Security.Cryptography.Encoding.dll",
+    "bytes": 15656,
+    "sha256": "6046AAFCC75FEEAE908790EE8B897A585EDE4185823F9A2430819E2307028249"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Security.Cryptography.OpenSsl.dll",
+    "bytes": 15144,
+    "sha256": "22A3EC16F0593CA3FBD413AE00B5824467F9936553998B1C14F91FCADF35AEC4"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Security.Cryptography.Primitives.dll",
+    "bytes": 15696,
+    "sha256": "55CF7EAE19B234F9B0B06891E8365AC0FD14E5D6812CA8F844A2446C4C1B9204"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Security.Cryptography.X509Certificates.dll",
+    "bytes": 16720,
+    "sha256": "14F6FE69163F09413964536CE567AFA6B5D65A057A06D13EA07EA0267688AAC1"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Security.dll",
+    "bytes": 18216,
+    "sha256": "1A19402020980E59600FE6C63C65BD35E4954010E5125E925F3725F89618A24F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Security.Principal.dll",
+    "bytes": 15184,
+    "sha256": "90DF307FCFF7397FA2D70B4A3A7273584353F0DAE96A25446285683C42149E24"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Security.Principal.Windows.dll",
+    "bytes": 186152,
+    "sha256": "663F09B07966E30086B6D2FE5056990AAD53D990911AF26BC61C43B26F106B14"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Security.SecureString.dll",
+    "bytes": 15184,
+    "sha256": "B421F880BC2082548ABD909D5662FB4B038EB1C0117EBC6A4191AEC38BC66382"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.ServiceModel.Web.dll",
+    "bytes": 16680,
+    "sha256": "ED77C827BCBC2B7C402E41A5B218251643483F30B9B69BD325546F134BA0F7E6"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.ServiceProcess.dll",
+    "bytes": 15696,
+    "sha256": "BE698C4BD263EDC63B2F560E4397D9D7A420AD5204A1209BFDA470C5FF9C2DD5"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Text.Encoding.CodePages.dll",
+    "bytes": 862032,
+    "sha256": "023911BE06C227E092EF1B2FA220840BFA38E6BB51FC3E51AD60BAB422DB69E8"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Text.Encoding.dll",
+    "bytes": 15656,
+    "sha256": "2BC3C697AEF3BF62CB78BFF55A9A0D99F50E1F2725EC819804B4B8B18567124C"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Text.Encoding.Extensions.dll",
+    "bytes": 15696,
+    "sha256": "AE5F8B9B6ADB73D99B9F77E3AA13C95729AFD86C51D27737A58732D8B8244497"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Text.Encodings.Web.dll",
+    "bytes": 132944,
+    "sha256": "D5AB1ED4A79BC1869DED04CF6B1554F3B19BD37784E7AF53645CFC9ECE91451B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Text.Json.dll",
+    "bytes": 1795880,
+    "sha256": "AA7F0E4930CADD733315F51D7B8030D601D51FFC82BFFBD01B52CCC8D8C55DAD"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Text.RegularExpressions.dll",
+    "bytes": 1021736,
+    "sha256": "1DD118FB95137A9BC15ABF746EB2A2B1CC380533AD8325F26CBBCD7D18E803E6"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Threading.Channels.dll",
+    "bytes": 141136,
+    "sha256": "78B9DB0DE1101BCC765B8FD5EB1523B00F7FE5418D7267CC5503600CE7D3C159"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Threading.dll",
+    "bytes": 83752,
+    "sha256": "B777ECB18A713CBB3CA2DEC915A3933FC891A20B921456E816431F233724A800"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Threading.Overlapped.dll",
+    "bytes": 15696,
+    "sha256": "EFB6C2C3BDC489D89490D72A9612EA265DF0FB209F10F1DEACD6BFFCA7C10648"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Threading.Tasks.Dataflow.dll",
+    "bytes": 493352,
+    "sha256": "48F7A92A9DD24906A1028906463735B06230F09444D4B534D602B9DD7696F058"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Threading.Tasks.dll",
+    "bytes": 16680,
+    "sha256": "F0E1588796D2FDC652A61DE1BB8821C0696509EF9637B3F943235472835CE0DF"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Threading.Tasks.Extensions.dll",
+    "bytes": 15656,
+    "sha256": "5E3AE45B6661BC4663E033413E9CC8BF6842E49A70AB9D85E279ED8D184B154D"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Threading.Tasks.Parallel.dll",
+    "bytes": 132944,
+    "sha256": "F54126ADE9EBD570896A73CF3D60CD016A22D16780AEA7C19C1533368987ACCC"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Threading.Thread.dll",
+    "bytes": 15696,
+    "sha256": "0EC64EE0FF4D9B946A07D1F556754673657EF416A22800AC6A6CBC2CEFC75CE5"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Threading.ThreadPool.dll",
+    "bytes": 15696,
+    "sha256": "73FE26E6003E219D568D06F6181AA2C6D1811B07917D491406AFAC9EA2F834B9"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Threading.Timer.dll",
+    "bytes": 15144,
+    "sha256": "A1ADA2AFF090BE3ED5279810B4A7C309A3E3B55D5A1B47B0AD7E0953C484C83F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Transactions.dll",
+    "bytes": 16168,
+    "sha256": "D5D0B0F2F58B348BC80B4DAC71FE53141A01A029CA862AEAA4E395367659EF56"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Transactions.Local.dll",
+    "bytes": 653096,
+    "sha256": "D9A38D500EED870277E0F4913B9CC7E064BA7C5BC5E172D998624FC7CDAF745C"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.ValueTuple.dll",
+    "bytes": 15144,
+    "sha256": "D96CB1D80A8CAF1566F85FE3308FF5A0F55A0CCED2C2F42303F848EBD7972F43"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Web.dll",
+    "bytes": 15184,
+    "sha256": "404BB22E1FD74850DFCC36415DC712C88330660382B14C5AD7D7CF28F555DC04"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Web.HttpUtility.dll",
+    "bytes": 63312,
+    "sha256": "9900255820875F633BF7043487F3EAE93767049ACB3C500FA0C1738524176D92"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Windows.dll",
+    "bytes": 15656,
+    "sha256": "721793B3A36C0DA63D756CB91BEBBE8411D784545C77526EAD0B5A96DE17E97B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Xml.dll",
+    "bytes": 23336,
+    "sha256": "61AF0573539DFB0669415171EC1C842A4FF521406106D127629E42310666B122"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Xml.Linq.dll",
+    "bytes": 15656,
+    "sha256": "9A8FC5D7E3FD88F2F87047B44D11665C80D567DBC936744FF998CCEE28B0FA7F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Xml.ReaderWriter.dll",
+    "bytes": 21800,
+    "sha256": "90616AAC3DFF7E151421368A9C96E4E5DAD01CC83A3C135479109163BE9E1505"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Xml.Serialization.dll",
+    "bytes": 16168,
+    "sha256": "EBEB25E1792A0BC6ADCBF15A8797663D4C5D26A3A4843709A853CB892E5192C5"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Xml.XDocument.dll",
+    "bytes": 15656,
+    "sha256": "104228DE094D11F4DA89333A28974D45DAC44DF4A660DD535067385CE00961F8"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Xml.XmlDocument.dll",
+    "bytes": 15656,
+    "sha256": "4637A2E8BF6BCC01CDE2642B0599CFF61D5B437B1F9667075CC69DAE92721075"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Xml.XmlSerializer.dll",
+    "bytes": 17744,
+    "sha256": "CD96947A3769008DB15B10110A61ECE4208FDA89E510F139601387CD1A3B18F1"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Xml.XPath.dll",
+    "bytes": 15656,
+    "sha256": "1EBD1443C5DA89307AA0819AEC20E5768941CAFFE2C7BE1272C23D3D74C9B166"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\System.Xml.XPath.XDocument.dll",
+    "bytes": 30544,
+    "sha256": "F61ECE878289E00C8F82B0C53BCA039ECC737A3F8B6967F886D50E320A35D005"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc\\WindowsBase.dll",
+    "bytes": 16168,
+    "sha256": "45AE955F9AE510F6F636B1C9768D5B2734412D2813C4C21AD579BCFCD44D0965"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\clretwrc.dll",
+    "bytes": 312104,
+    "sha256": "4AF55DA20048726B4E144526433C8650E8175CDBFEE6A079D7CAD8F7A4A0A5C0"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\clrgc.dll",
+    "bytes": 672592,
+    "sha256": "A327BF338A843940468F4134C24E13EF3FEBB62F4A61AA0CC9B708DEC85536C7"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\clrgcexp.dll",
+    "bytes": 708904,
+    "sha256": "B03AA0E6025FFE95943E1CC6CBDB2441E0FF135832E8E3EDEE7263B21E7020EA"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\clrjit_universal_arm_x64.dll",
+    "bytes": 1558824,
+    "sha256": "F2E97D21E14E70D388A4794FFB4B5575C2DE58428214BC3CE68300097300AF3D"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\clrjit_universal_arm64_x64.dll",
+    "bytes": 2083112,
+    "sha256": "5CBD09FEDA34A6B759C88A9E20EFC8BE24F68EC06B9704BA48CEA2C1B03813F7"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\clrjit_unix_x64_x64.dll",
+    "bytes": 2076952,
+    "sha256": "BA0433C214BF7781755B0C604789C09C2F94F145FC197426103B7F91C1592FA4"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\clrjit_win_x64_x64.dll",
+    "bytes": 2053400,
+    "sha256": "5613156328D669F9F4EF2BE38D8C4E1CA1BA75B4B8A23CE849BBA513795C4143"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\clrjit_win_x86_x64.dll",
+    "bytes": 2026792,
+    "sha256": "799F58FDDEBC2A0AE9E2E14DB9A608604BC293549ADEDE3F12F8480D4E0B6D3B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\clrjit.dll",
+    "bytes": 1943376,
+    "sha256": "95D3D396FC588003D66A064C8CC72A96D50CD63410DE75E3FD248542AF3E86F8"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\coreclr.dll",
+    "bytes": 4797264,
+    "sha256": "BB7B232D8993EFF0DDDF260C68B03B95BBE36C3ACF08DEB120A0DDA47252C80B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\createdump.exe",
+    "bytes": 71512,
+    "sha256": "D8D3134EE6A820B1B311F89D38441AC2617449E157C7BA3917815CE17520A4F6"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\hostfxr.dll",
+    "bytes": 374056,
+    "sha256": "C4DA9C6A89CBB332FC428E12943176D2AAE45F4C8D1716D6393D921FC9195C9D"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\hostpolicy.dll",
+    "bytes": 387408,
+    "sha256": "66F739FA64C4A99B9572F10402B081A43B30260B3AF272C71EE59D07678687C7"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\ilc.dll",
+    "bytes": 80896,
+    "sha256": "EC2857B9351525051FF1E576D64DFCB2C5AF5FDB41FB9E641C44811B711A648A"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\ilc.exe",
+    "bytes": 156160,
+    "sha256": "6440FFC241AD0ABFBB5855616F779DBB081911D3F44CB59FBA972A96978BB740"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\ILCompiler.Compiler.dll",
+    "bytes": 1647616,
+    "sha256": "521590AE02773C4F6AD8281F22B43BA3CD7F431838BBCF1758F78CB03E59B053"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\ILCompiler.DependencyAnalysisFramework.dll",
+    "bytes": 36864,
+    "sha256": "22217376B507DB6C0261365556924CE2529352121EC59A946FB40B6E34EF586E"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\ILCompiler.MetadataTransform.dll",
+    "bytes": 233984,
+    "sha256": "0D875AC62981C0DAB0736BC66923B6A9129200B102BA7FD6C0C3B7393D94FE09"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\ILCompiler.RyuJit.dll",
+    "bytes": 176640,
+    "sha256": "22C372B9A5F114492A3CEC384E2D163083A95D253D6AF1B340D08F95EC423A6A"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\ILCompiler.TypeSystem.dll",
+    "bytes": 261120,
+    "sha256": "5E193B63242E60A4693ACE61E8C24C8DC82CD8B1DAA15A4FD4FA505587866366"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\jitinterface_x64.dll",
+    "bytes": 76584,
+    "sha256": "439A6189D1A20E6834319683ABD5442280F6A64BABFC3DD7A6B1CCFBDB904387"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\Microsoft.CSharp.dll",
+    "bytes": 993064,
+    "sha256": "FA422D288895DE8F2D383DEBDD02F527DEBB43752D49B04F0AC223831B0CBFC5"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\Microsoft.DiaSymReader.Native.amd64.dll",
+    "bytes": 2387256,
+    "sha256": "AD3E85687B8D2D2EB09D1F097FDF7095372DBB044DB5B64179F2D4B8024FED2B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\Microsoft.VisualBasic.Core.dll",
+    "bytes": 1255248,
+    "sha256": "9A6FC3CF995A45FDBC8DD72F902F2A5592E2B2383353133E57DBCDB5F517F2BC"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\Microsoft.VisualBasic.dll",
+    "bytes": 17192,
+    "sha256": "BDF2ACC2BC05CADC7F49DD39474CF6E47A9A60DE3B3BB849852C23C996AFAECE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\Microsoft.Win32.Primitives.dll",
+    "bytes": 15184,
+    "sha256": "9DE1B40504AD199687FB7C985B77A659BCD0FFDD87B82FDB0DEE0720347CD7ED"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\Microsoft.Win32.Registry.dll",
+    "bytes": 120616,
+    "sha256": "C7590EC3F68168EDC19EF67176137451050AF55CBFCAEFDDFF4392C6A0F01E81"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\mscordaccore_amd64_amd64_9.0.2326.52216.dll",
+    "bytes": 1362304,
+    "sha256": "78B4C1416D0C851F57EB147CD91AD6AEE40B27FD3A3F92F26B9F69B6094A19EE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\mscordaccore.dll",
+    "bytes": 1362304,
+    "sha256": "78B4C1416D0C851F57EB147CD91AD6AEE40B27FD3A3F92F26B9F69B6094A19EE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\mscordbi.dll",
+    "bytes": 1239896,
+    "sha256": "004F3F936C0F7DD2A48E3E2E034B798CB31BCCF6E210F8C7AE44944A694486ED"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\mscorlib.dll",
+    "bytes": 59728,
+    "sha256": "FEA56C6074FD626CAB05647F25D4F5CD46D66EDDCE974C29E814A1613B5D0926"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\mscorrc.dll",
+    "bytes": 135504,
+    "sha256": "68687E262281C9CC685F8296004238F9C473D069777BEA1661586E10B1F370B9"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\msquic.dll",
+    "bytes": 540480,
+    "sha256": "D363DE7B6B08B3C68F0BC87AE74843CB152067A9EA589A265631895F41A0CA45"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\netstandard.dll",
+    "bytes": 100648,
+    "sha256": "C6F94408A85734732F89DFAB041D285F7180EA51DA6C04708CC743E6BEB949A6"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.AppContext.dll",
+    "bytes": 15144,
+    "sha256": "F4A3089932838AAFBB1BEC3EC6F9D3CE3BF7258BE7D2DE278E12EB1237ABA518"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Buffers.dll",
+    "bytes": 15144,
+    "sha256": "3A2BF74BBAEF597B4C1C0C85D0B7A9A7E75F4674D0A61894D4EEF7097F34D1CE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Collections.Concurrent.dll",
+    "bytes": 292648,
+    "sha256": "5811813595EC36D0D08145B821A31F17FE338DE6F5B415E46F4516173097A3A0"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Collections.dll",
+    "bytes": 333648,
+    "sha256": "A77CD980CFE82570EDE5E5F4E4AE78BB0E3A6D4A1C69AD6E75A496D9136B4FB1"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Collections.Immutable.dll",
+    "bytes": 902952,
+    "sha256": "922B57DB42C86DCFD37AB7C5D1BFB1E3A5E3BA8FA7B41A626D52D4C62C4178F1"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Collections.NonGeneric.dll",
+    "bytes": 108328,
+    "sha256": "DD2910271D375A51664686DB18652B386C97F12EEBB112ECB76F5D3988E6A155"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Collections.Specialized.dll",
+    "bytes": 104272,
+    "sha256": "5F5E542246F3B8C001158FDE87FF4C8BED838D1E439A0009A3A0DE228CE9932F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.CommandLine.dll",
+    "bytes": 146872,
+    "sha256": "4743FFBC1E894CE41E361AA4BD67825E493296D339AD6705C26ACF3ECB7AEF4C"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.ComponentModel.Annotations.dll",
+    "bytes": 198440,
+    "sha256": "A9EE537AF7E4EED616A3528E89BA52A777D7AE75E9B23598A50E67F56FC55D43"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.ComponentModel.DataAnnotations.dll",
+    "bytes": 16680,
+    "sha256": "CEF6F0FDD8AD9BB6074ABD9B945ED5D342E1B51137AE9CDEBF4D67923BAFC2DC"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.ComponentModel.dll",
+    "bytes": 30544,
+    "sha256": "67A416A50DD863A047D484A6FFDAE217B7DA604CD9F928D58DA26792648BC86F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.ComponentModel.EventBasedAsync.dll",
+    "bytes": 46928,
+    "sha256": "1C1C43C7C3FDB46238509522CA7E80AE10C5B7BD94FF4FD07B159EEF28646DA2"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.ComponentModel.Primitives.dll",
+    "bytes": 79656,
+    "sha256": "42BE9D038889457A537E73D4A003253183D9D2A67A9CC68AA6F3DC927497652C"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.ComponentModel.TypeConverter.dll",
+    "bytes": 771920,
+    "sha256": "BC7E64108AD3FCFFA7ADE40B8504BABA8AE3A8C826911695F86B72869B846647"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Configuration.dll",
+    "bytes": 19280,
+    "sha256": "B31E1F992D2AB3B0D2E719EB957C401D1709CAA9690D1951C609F2A538FBD7D5"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Console.dll",
+    "bytes": 173864,
+    "sha256": "5843029341913275F8F09F54F517DF296A5594FA11DE8C352BCC9C8E90D4506E"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Core.dll",
+    "bytes": 23336,
+    "sha256": "F113A10687B3CD264434BC531A0425A93E0E843F9FCAEE2C043F02E916E9798F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Data.Common.dll",
+    "bytes": 2848592,
+    "sha256": "825C316DFD3F8F0CCE02CA263BD8E1A67F1E33BB93914DE64548939730FC1CCA"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Data.DataSetExtensions.dll",
+    "bytes": 15656,
+    "sha256": "B6435FAF9925128DB686A3F5B28789067307C37BAB57021BC615AD44D316F21F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Data.dll",
+    "bytes": 24872,
+    "sha256": "9A722F19BE3F7186FB590FE88602723AC4C92517098430C7BF6B978D428C82AE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Diagnostics.Contracts.dll",
+    "bytes": 16168,
+    "sha256": "D450A9924350B7254EE54EFB7D0EDCF5BAEB90AF7541B85E32B237BB0D486EC0"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Diagnostics.Debug.dll",
+    "bytes": 15656,
+    "sha256": "F724C74F5CC3A2B0C06D36ABD68BD141B421C2A992D364D0743C9E01CA50D9FE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Diagnostics.DiagnosticSource.dll",
+    "bytes": 452392,
+    "sha256": "5874563D78665143F926B88D527E14BF392A15C0F1EC3DD544E53475120B85AF"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Diagnostics.FileVersionInfo.dll",
+    "bytes": 46888,
+    "sha256": "26651231B5559F4A5DA501B620178E8AF2B9D67C8528A32C73D3BF75606C6699"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Diagnostics.Process.dll",
+    "bytes": 337704,
+    "sha256": "0AA02296EC7C765D47DF664E158E6A79E35DF3BE68FA82327AB6C26C18C6AEA6"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Diagnostics.StackTrace.dll",
+    "bytes": 46888,
+    "sha256": "DD67C4388766E4F9D932A3CCA2C076917F025B4997059BB1A13E179E1B543D68"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Diagnostics.TextWriterTraceListener.dll",
+    "bytes": 67368,
+    "sha256": "E0C72226345B4AC510CC462F0ECE50AFD9AD295854226E9FF925BE111CA96CED"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Diagnostics.Tools.dll",
+    "bytes": 15144,
+    "sha256": "1AAE510A1B875D4267172F94EE32D431F48B93C41923029BEDBD09306A2D8B78"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Diagnostics.TraceSource.dll",
+    "bytes": 145192,
+    "sha256": "238640451E6207CBB281F7996B55DFDDD4373B84900F336ACD23994A50041FC7"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Diagnostics.Tracing.dll",
+    "bytes": 16208,
+    "sha256": "6AE52656B9ACF44431CD29EAE95DE39D1FA92C37C3731076FA6426070DFE9EEA"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.dll",
+    "bytes": 50512,
+    "sha256": "B6B2D81BEC37BC3441ED8153851D274B7006E46088AAB989D8C30FDC70483684"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Drawing.dll",
+    "bytes": 20304,
+    "sha256": "7731E3BC9C024F11889D70E3B746AD8198926E5845CA45A975C4D63A102A04D2"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Drawing.Primitives.dll",
+    "bytes": 137040,
+    "sha256": "1DFFBB25A0F2688A446A29B306F8B158544F95293390C1A8743C84B89D7D90C9"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Dynamic.Runtime.dll",
+    "bytes": 16168,
+    "sha256": "64FD5A28D1AAEDB9A857643A6A4CF7971D48262B2E8FD34F7B60E570D027801A"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Formats.Asn1.dll",
+    "bytes": 239400,
+    "sha256": "8142F98AC04439BA05195C043A5E4A8CABEF57974F1B9EB13AD7ACCC097CCC1F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Formats.Tar.dll",
+    "bytes": 292648,
+    "sha256": "CDDE32864CF8BCCFB5453761D8D4654D12E15B7F84E84B2956E1967E97157BAA"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Globalization.Calendars.dll",
+    "bytes": 15696,
+    "sha256": "A6F1EA4B20570C044106E07F2F26F64789AB39C3516FAA8C83C210AB46941F0E"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Globalization.dll",
+    "bytes": 15696,
+    "sha256": "38DDDBACCF4A22FD4DD0E5B83D0CFDC37A5057805777305969EF63B8B5DCAA9B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Globalization.Extensions.dll",
+    "bytes": 15144,
+    "sha256": "D665D67621B325F9A82E31D8669761B276C961CE980B57A9CC9428D442FEA01B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.IO.Compression.Brotli.dll",
+    "bytes": 87848,
+    "sha256": "9BDB9E9634D41910189A8EAF390165C230E6B660DD5E92A3CE9D37F6B58E628F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.IO.Compression.dll",
+    "bytes": 268072,
+    "sha256": "334DCF2E9DC815B6B4E2EF13882119A6A80F56623162B50EC4DA7DDE34395B7A"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.IO.Compression.FileSystem.dll",
+    "bytes": 15144,
+    "sha256": "D840BF078F602374617C927827FC1F11BD540EAFBF5378332C05A9D349B26269"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.IO.Compression.Native.dll",
+    "bytes": 925480,
+    "sha256": "C59EC347136A8069D442B9DD13C0AE2A4F9A875CEE0998BCFC67A3622770850B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.IO.Compression.ZipFile.dll",
+    "bytes": 55080,
+    "sha256": "6E8EE9F02DBBE5D8ED143B0491102D9CD610CFBC85B2D8647B80DF307F4276EE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.IO.dll",
+    "bytes": 15656,
+    "sha256": "34F14942B8B3BA05D75CA5578342A5314FBD8570CFE6BDCBCC3C8995A3B64E32"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.IO.FileSystem.AccessControl.dll",
+    "bytes": 104232,
+    "sha256": "28B00780575D1B67060A98884D21A5DF3654852B8ABAB017479085E8B4216E61"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.IO.FileSystem.dll",
+    "bytes": 15656,
+    "sha256": "F6DC48CFDC8650DEAAD2171E380546BE93111EC9E098CF60793EDDC978C01BC2"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.IO.FileSystem.DriveInfo.dll",
+    "bytes": 55080,
+    "sha256": "474D8141063DB3BC21C6AE7D0A2196CC138DF3AD8DD6129821D06ABA3FCD63EF"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.IO.FileSystem.Primitives.dll",
+    "bytes": 15144,
+    "sha256": "785B055C21BBD601B6375CD4E0BB4ECE7111D38B39D7B804244F7E52FDB8BF67"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.IO.FileSystem.Watcher.dll",
+    "bytes": 87848,
+    "sha256": "2CA5BC1619A08FC789336D1AEDCEE8B1D775EEA3419EDC0DFD3A3E8B81D77234"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.IO.IsolatedStorage.dll",
+    "bytes": 91944,
+    "sha256": "ACBE6E6B9FE3BA42B01A9EE1CB628E117E8179EFD1E02F10D0CA589066E3E80E"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.IO.MemoryMappedFiles.dll",
+    "bytes": 83752,
+    "sha256": "FB512517436CC2AEA9E4D6FF12CA05A470831114E11921EF600C6A77B9F0D6FB"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.IO.Pipelines.dll",
+    "bytes": 194384,
+    "sha256": "DB7E83619EDF7CB7FCEF6AC40A582D43975C81753A55F06B9D634A75928A7898"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.IO.Pipes.AccessControl.dll",
+    "bytes": 15656,
+    "sha256": "769EAF2EAE13D3B3BFF189D21724DF93BAD33A59DDE27BD9B70FE547B1F6334E"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.IO.Pipes.dll",
+    "bytes": 169808,
+    "sha256": "E8CB511E9D0B20652B8950158F7C5E6BF15CE2C3623F5EC701F24395C1C0EA11"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.IO.UnmanagedMemoryStream.dll",
+    "bytes": 15184,
+    "sha256": "98056F2A5CDE8EC199CCB5306A9DBF8159D422FBB73010BD74FC897FEC32C065"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Linq.dll",
+    "bytes": 657232,
+    "sha256": "D298618EB056FD82941AF76D2974F2106FB4D3ADB3787CE3081D045537D82D70"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Linq.Expressions.dll",
+    "bytes": 3667752,
+    "sha256": "204B9CF0D496F9105967612D946758DEDEC10056C98BE7C83199379BBC9B9D7D"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Linq.Parallel.dll",
+    "bytes": 800592,
+    "sha256": "897287F5601C90334D6FC47971B6E000C4529DA9B09F119E23DEE72BC2A49FB1"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Linq.Queryable.dll",
+    "bytes": 178000,
+    "sha256": "41691AF1777D3C195D8AB96DC7D54924C56D0C62C2C09A982A0336E01EB56AFE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Memory.dll",
+    "bytes": 161576,
+    "sha256": "51E0CCC73555A8D02F64EB292AE675BDFDE7A69E508BCBD10F54CB8034F24943"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Net.dll",
+    "bytes": 17192,
+    "sha256": "B77521B2F0D8FAA6E913CCA48B9F1BCB6E01701234AAF97A87B967BF0BF26474"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Net.Http.dll",
+    "bytes": 1787688,
+    "sha256": "66200B3C95F41F41750E5D998F822DCB3451E345EFBE35843632E7F69F877623"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Net.Http.Json.dll",
+    "bytes": 132904,
+    "sha256": "5A47EC06F117B72EE9A8C5248BC365E7C09A0FEBEA800315DA1CD548095AA493"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Net.HttpListener.dll",
+    "bytes": 550696,
+    "sha256": "50D09243CD684E5479648A70C2DD0B8F9C89102D74D0F9AB6E518B763609A517"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Net.Mail.dll",
+    "bytes": 431912,
+    "sha256": "F5B7E1AF5E15B391743FBC5999ED6F4BB4FB535064D7958944890FC614BA8A3E"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Net.NameResolution.dll",
+    "bytes": 124752,
+    "sha256": "F9E327603D90BC8C88CBB1641710B28F33BFA874D8F6ADD67B274E791998AAA9"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Net.NetworkInformation.dll",
+    "bytes": 157520,
+    "sha256": "24617C4D7A497865C10DC5C869961BC1C850602B251E73897F250C72CF6A00E2"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Net.Ping.dll",
+    "bytes": 96080,
+    "sha256": "375411A15808E9CBDE10ADAE2DA5CAC8279FD4A453951BFA81BA557B24FF819D"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Net.Primitives.dll",
+    "bytes": 227152,
+    "sha256": "66D7D538C645A3F3D17482865714E339CD049982D01BD8B36A6652115E7BA663"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Net.Quic.dll",
+    "bytes": 370512,
+    "sha256": "255EB659792DE9F5A832F96084308E4FE0D218FC7DD03FF62BD15591ECFBBDB0"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Net.Requests.dll",
+    "bytes": 382760,
+    "sha256": "169C0D62BBA7889C7774B1F2524A10A9DC2321A6AA0BAC6D2F6AA4E90C8ED032"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Net.Security.dll",
+    "bytes": 677672,
+    "sha256": "03C73D18574298BCA9E45C5CBDF074F6571D47A3579FD894F56564DF41971A8A"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Net.ServicePoint.dll",
+    "bytes": 15184,
+    "sha256": "A50B112B792487563FD4D6164BAF881C5A6252B281D65A0189980617E14A1C2D"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Net.Sockets.dll",
+    "bytes": 546600,
+    "sha256": "FAA1547988150AC9BEF2CD38A7BCF9BCDBFF6A31A34D01EDB81FCC33F3643FC7"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Net.WebClient.dll",
+    "bytes": 169768,
+    "sha256": "7555072B6673C7EAD73DB9362B54878B7715B184C7680A6D706C59D203DA7B55"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Net.WebHeaderCollection.dll",
+    "bytes": 63312,
+    "sha256": "1D6A45CF83A687895F4DF2B984745F079CB2F30D4F925C49F5E4666F56B80AD5"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Net.WebProxy.dll",
+    "bytes": 42832,
+    "sha256": "7006BC7D287507326C14B0F2119CCACB4B1982DAB0ADC6D4B8797C68214D6E73"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Net.WebSockets.Client.dll",
+    "bytes": 104232,
+    "sha256": "B9883EC861FAA6670D7BA3BFBCA3DD6E806CFA37DE144D7FD1F2EA0A7A641D21"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Net.WebSockets.dll",
+    "bytes": 239400,
+    "sha256": "9D666C68D8BA0137C2BDA46F070C500BAAE59CE2CE7ABA5FE49E92FCCEE915AC"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Numerics.dll",
+    "bytes": 15144,
+    "sha256": "579545A93C64872C11699DF216FB4B7CC53B057F32F7451F5A4DE85979451DDA"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Numerics.Vectors.dll",
+    "bytes": 15656,
+    "sha256": "E30AF2131768FD761291D98F1F04028EE901576A48241AA56C91C78CA7785E05"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.ObjectModel.dll",
+    "bytes": 83752,
+    "sha256": "FA98F8346AEB336CFAC7321F5FEC35B1BDB1812EF4829066618F9E7A063438D6"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Private.CoreLib.dll",
+    "bytes": 15263528,
+    "sha256": "1E2F8F48E53076677792FFF6685E4D9653CA3CE6A8817D242FDD597D7B2CE084"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Private.DataContractSerialization.dll",
+    "bytes": 2070352,
+    "sha256": "7E3D6FB2ACABEC1053305BCA82C7AE042B71E4468F872DF8E68684975262AA46"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Private.Uri.dll",
+    "bytes": 259880,
+    "sha256": "D45F28C7B0E9F824B644D50C91BDEBCB88211DC040B8AF89577A68AE59117BB6"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Private.Xml.dll",
+    "bytes": 7927592,
+    "sha256": "FF80C4F3D6321B932AB44083F1E846287339163A454AF587CCD4A1F071E3AFEB"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Private.Xml.Linq.dll",
+    "bytes": 399184,
+    "sha256": "1D85BC96B65E749CE63F014C3A406A5BD04B9A6E806784AD64071568610F8823"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Reflection.DispatchProxy.dll",
+    "bytes": 75560,
+    "sha256": "9210F7D1691F30966CA0FBF64A82D2E6CF28A7E804B06FF4BE590F5B8229B9DE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Reflection.dll",
+    "bytes": 16168,
+    "sha256": "4FC587D303F216104E65A8ACB4B9F1FBDD5CEB7BE222629565A47EED2A9A2C0E"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Reflection.Emit.dll",
+    "bytes": 300880,
+    "sha256": "5060DB58BD1F32DAC551484667BFF01A7CD3C0D904D0C882A405CBF9E6D298C9"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Reflection.Emit.ILGeneration.dll",
+    "bytes": 15656,
+    "sha256": "DCAC733E1CD02E41422CCDCEE2FF530947D008B7E7CA6114EBF8A51870332177"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Reflection.Emit.Lightweight.dll",
+    "bytes": 15696,
+    "sha256": "4E7F38E7FA2EF9C3F3003B41296D7D013D85023C5D8B06D340A88083BB64C3B8"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Reflection.Extensions.dll",
+    "bytes": 15144,
+    "sha256": "54078128E71648401E557A9E73A5DC64E11105F4D6B2596B8B7C514A3CC61CC1"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Reflection.Metadata.dll",
+    "bytes": 1173288,
+    "sha256": "4A6E1A0412CEDC5AE2B66F675937E4C3D99B8571CDF8497CBE5B5E14D386551B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Reflection.Primitives.dll",
+    "bytes": 15656,
+    "sha256": "FFC50E4158F3C09A7D65CB946544E806A59E07B131FE4FB006EE213E56BE3F00"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Reflection.TypeExtensions.dll",
+    "bytes": 42832,
+    "sha256": "82C3D4C75C92DA6FEB2C0FDF81F36EC13719E042434B36372DF499F618B70A9A"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Resources.Reader.dll",
+    "bytes": 15144,
+    "sha256": "8F9946405FA50826707D86989C28BC5C165DB57224EF56C86510AADBF337A7C7"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Resources.ResourceManager.dll",
+    "bytes": 15656,
+    "sha256": "96EC57315D86FB8FFBE418F44059DF3ADD9FAF44E55B704E928E85601C1D2F41"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Resources.Writer.dll",
+    "bytes": 50984,
+    "sha256": "876D6845C3CD75148D9DCFD2D648D787AD080E2071E37C2581695578C20A6B80"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Runtime.CompilerServices.Unsafe.dll",
+    "bytes": 15184,
+    "sha256": "3406CFC961DC3CE387A19FCF4E6EB8EC80DE1D760D312D6D6C1FB962C770CD30"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Runtime.CompilerServices.VisualC.dll",
+    "bytes": 30504,
+    "sha256": "E6573DDD5249B1B49239D66BF90480C49F8BD20AA1BB9E5267704CC6160A37C3"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Runtime.dll",
+    "bytes": 44368,
+    "sha256": "781E6B6B4A37B3C689565D84A445371400C2EEABE8219F5A356BFFC95EC45FA7"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Runtime.Extensions.dll",
+    "bytes": 17704,
+    "sha256": "03BD7260830AF6836D2FBB754E03500FCAE79E288935110C76CB4A281947D405"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Runtime.Handles.dll",
+    "bytes": 15144,
+    "sha256": "D11E5FDA17A71CCFE56A36A1FE99BE8F95A39F5C0C943F19A3BC652944476234"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Runtime.InteropServices.dll",
+    "bytes": 112424,
+    "sha256": "CAA194454927380194590D715714FE9E30C931C7C28B8116001BB898BC6C4F65"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Runtime.InteropServices.JavaScript.dll",
+    "bytes": 50984,
+    "sha256": "989D6171863F4BE0E5ABF843DBA97297C6043B5206D50352CD54F7D4A2953E46"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Runtime.InteropServices.RuntimeInformation.dll",
+    "bytes": 15144,
+    "sha256": "DB82E682AAC689976BA8ADDA0032BE927F04FAA48DA9F9EDC16B0DB06AD54B75"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Runtime.Intrinsics.dll",
+    "bytes": 17192,
+    "sha256": "F937199FB6E513C184F41453EDC0DA925DC5385D2A7C91858070D039055E045E"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Runtime.Loader.dll",
+    "bytes": 15656,
+    "sha256": "924EF9BD0E3CABA5EB14A197C8991B101E00BEC50BA6EBCA646B79EAE25D85B0"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Runtime.Numerics.dll",
+    "bytes": 354088,
+    "sha256": "DE002DAA70150C5CEC88EFC7A35D3AA89ADD4E787C656E2C32635FBEC25E28EF"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Runtime.Serialization.dll",
+    "bytes": 16720,
+    "sha256": "08D4CEB9265FCC536287815E6B88FFA9E4FCE44903CCF1DD04E681FD5136B361"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Runtime.Serialization.Formatters.dll",
+    "bytes": 124712,
+    "sha256": "D5F0CCB280E4AFC1ADC99ABE5871C7E019434D8315505C86D0EF20FBA10C4684"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Runtime.Serialization.Json.dll",
+    "bytes": 15656,
+    "sha256": "692CEA8E75FBF76210AB0B11593A20FDE64FF42D9692F9F43EF3450730B56599"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Runtime.Serialization.Primitives.dll",
+    "bytes": 38736,
+    "sha256": "93F41CCC7E1B51B57471C71B1A7D54F143627257ABB35F601D456C1D7FEEE622"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Runtime.Serialization.Xml.dll",
+    "bytes": 16720,
+    "sha256": "E9F8034D3CEBA215C365838731618930072B883C297FBF19D3DC3C2F554A0276"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Security.AccessControl.dll",
+    "bytes": 231208,
+    "sha256": "E99F73EC1F323BEC50B1866766EEE975E8D9CE517CB198D66FF664E19FDC3E2B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Security.Claims.dll",
+    "bytes": 100136,
+    "sha256": "A9901FF91831EC18428E3F899DA553ACC342E8033DA6E6C20964AEBD9476C6A3"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Security.Cryptography.Algorithms.dll",
+    "bytes": 17192,
+    "sha256": "D9196BB27BCC1D9ED42448CBE261333279166BE0E166C16DECC449BB9BB6CB76"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Security.Cryptography.Cng.dll",
+    "bytes": 16168,
+    "sha256": "A80F52DDADD9683654366711CE79139A193E384A45B385AC8161DC788FBD4850"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Security.Cryptography.Csp.dll",
+    "bytes": 15656,
+    "sha256": "B6AF42DA6C29507F323D187EACCC4C2D5239E85350F73C16C41BB286BF6FDEB3"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Security.Cryptography.dll",
+    "bytes": 2127656,
+    "sha256": "68D2935B6CCFDEB7B575534774BFB037D154EBDF10C8442905470C6D27CBC479"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Security.Cryptography.Encoding.dll",
+    "bytes": 15656,
+    "sha256": "6046AAFCC75FEEAE908790EE8B897A585EDE4185823F9A2430819E2307028249"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Security.Cryptography.OpenSsl.dll",
+    "bytes": 15144,
+    "sha256": "22A3EC16F0593CA3FBD413AE00B5824467F9936553998B1C14F91FCADF35AEC4"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Security.Cryptography.Primitives.dll",
+    "bytes": 15696,
+    "sha256": "55CF7EAE19B234F9B0B06891E8365AC0FD14E5D6812CA8F844A2446C4C1B9204"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Security.Cryptography.X509Certificates.dll",
+    "bytes": 16720,
+    "sha256": "14F6FE69163F09413964536CE567AFA6B5D65A057A06D13EA07EA0267688AAC1"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Security.dll",
+    "bytes": 18216,
+    "sha256": "1A19402020980E59600FE6C63C65BD35E4954010E5125E925F3725F89618A24F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Security.Principal.dll",
+    "bytes": 15184,
+    "sha256": "90DF307FCFF7397FA2D70B4A3A7273584353F0DAE96A25446285683C42149E24"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Security.Principal.Windows.dll",
+    "bytes": 186152,
+    "sha256": "663F09B07966E30086B6D2FE5056990AAD53D990911AF26BC61C43B26F106B14"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Security.SecureString.dll",
+    "bytes": 15184,
+    "sha256": "B421F880BC2082548ABD909D5662FB4B038EB1C0117EBC6A4191AEC38BC66382"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.ServiceModel.Web.dll",
+    "bytes": 16680,
+    "sha256": "ED77C827BCBC2B7C402E41A5B218251643483F30B9B69BD325546F134BA0F7E6"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.ServiceProcess.dll",
+    "bytes": 15696,
+    "sha256": "BE698C4BD263EDC63B2F560E4397D9D7A420AD5204A1209BFDA470C5FF9C2DD5"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Text.Encoding.CodePages.dll",
+    "bytes": 862032,
+    "sha256": "023911BE06C227E092EF1B2FA220840BFA38E6BB51FC3E51AD60BAB422DB69E8"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Text.Encoding.dll",
+    "bytes": 15656,
+    "sha256": "2BC3C697AEF3BF62CB78BFF55A9A0D99F50E1F2725EC819804B4B8B18567124C"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Text.Encoding.Extensions.dll",
+    "bytes": 15696,
+    "sha256": "AE5F8B9B6ADB73D99B9F77E3AA13C95729AFD86C51D27737A58732D8B8244497"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Text.Encodings.Web.dll",
+    "bytes": 132944,
+    "sha256": "D5AB1ED4A79BC1869DED04CF6B1554F3B19BD37784E7AF53645CFC9ECE91451B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Text.Json.dll",
+    "bytes": 1795880,
+    "sha256": "AA7F0E4930CADD733315F51D7B8030D601D51FFC82BFFBD01B52CCC8D8C55DAD"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Text.RegularExpressions.dll",
+    "bytes": 1021736,
+    "sha256": "1DD118FB95137A9BC15ABF746EB2A2B1CC380533AD8325F26CBBCD7D18E803E6"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Threading.Channels.dll",
+    "bytes": 141136,
+    "sha256": "78B9DB0DE1101BCC765B8FD5EB1523B00F7FE5418D7267CC5503600CE7D3C159"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Threading.dll",
+    "bytes": 83752,
+    "sha256": "B777ECB18A713CBB3CA2DEC915A3933FC891A20B921456E816431F233724A800"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Threading.Overlapped.dll",
+    "bytes": 15696,
+    "sha256": "EFB6C2C3BDC489D89490D72A9612EA265DF0FB209F10F1DEACD6BFFCA7C10648"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Threading.Tasks.Dataflow.dll",
+    "bytes": 493352,
+    "sha256": "48F7A92A9DD24906A1028906463735B06230F09444D4B534D602B9DD7696F058"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Threading.Tasks.dll",
+    "bytes": 16680,
+    "sha256": "F0E1588796D2FDC652A61DE1BB8821C0696509EF9637B3F943235472835CE0DF"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Threading.Tasks.Extensions.dll",
+    "bytes": 15656,
+    "sha256": "5E3AE45B6661BC4663E033413E9CC8BF6842E49A70AB9D85E279ED8D184B154D"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Threading.Tasks.Parallel.dll",
+    "bytes": 132944,
+    "sha256": "F54126ADE9EBD570896A73CF3D60CD016A22D16780AEA7C19C1533368987ACCC"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Threading.Thread.dll",
+    "bytes": 15696,
+    "sha256": "0EC64EE0FF4D9B946A07D1F556754673657EF416A22800AC6A6CBC2CEFC75CE5"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Threading.ThreadPool.dll",
+    "bytes": 15696,
+    "sha256": "73FE26E6003E219D568D06F6181AA2C6D1811B07917D491406AFAC9EA2F834B9"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Threading.Timer.dll",
+    "bytes": 15144,
+    "sha256": "A1ADA2AFF090BE3ED5279810B4A7C309A3E3B55D5A1B47B0AD7E0953C484C83F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Transactions.dll",
+    "bytes": 16168,
+    "sha256": "D5D0B0F2F58B348BC80B4DAC71FE53141A01A029CA862AEAA4E395367659EF56"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Transactions.Local.dll",
+    "bytes": 653096,
+    "sha256": "D9A38D500EED870277E0F4913B9CC7E064BA7C5BC5E172D998624FC7CDAF745C"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.ValueTuple.dll",
+    "bytes": 15144,
+    "sha256": "D96CB1D80A8CAF1566F85FE3308FF5A0F55A0CCED2C2F42303F848EBD7972F43"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Web.dll",
+    "bytes": 15184,
+    "sha256": "404BB22E1FD74850DFCC36415DC712C88330660382B14C5AD7D7CF28F555DC04"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Web.HttpUtility.dll",
+    "bytes": 63312,
+    "sha256": "9900255820875F633BF7043487F3EAE93767049ACB3C500FA0C1738524176D92"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Windows.dll",
+    "bytes": 15656,
+    "sha256": "721793B3A36C0DA63D756CB91BEBBE8411D784545C77526EAD0B5A96DE17E97B"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Xml.dll",
+    "bytes": 23336,
+    "sha256": "61AF0573539DFB0669415171EC1C842A4FF521406106D127629E42310666B122"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Xml.Linq.dll",
+    "bytes": 15656,
+    "sha256": "9A8FC5D7E3FD88F2F87047B44D11665C80D567DBC936744FF998CCEE28B0FA7F"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Xml.ReaderWriter.dll",
+    "bytes": 21800,
+    "sha256": "90616AAC3DFF7E151421368A9C96E4E5DAD01CC83A3C135479109163BE9E1505"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Xml.Serialization.dll",
+    "bytes": 16168,
+    "sha256": "EBEB25E1792A0BC6ADCBF15A8797663D4C5D26A3A4843709A853CB892E5192C5"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Xml.XDocument.dll",
+    "bytes": 15656,
+    "sha256": "104228DE094D11F4DA89333A28974D45DAC44DF4A660DD535067385CE00961F8"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Xml.XmlDocument.dll",
+    "bytes": 15656,
+    "sha256": "4637A2E8BF6BCC01CDE2642B0599CFF61D5B437B1F9667075CC69DAE92721075"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Xml.XmlSerializer.dll",
+    "bytes": 17744,
+    "sha256": "CD96947A3769008DB15B10110A61ECE4208FDA89E510F139601387CD1A3B18F1"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Xml.XPath.dll",
+    "bytes": 15656,
+    "sha256": "1EBD1443C5DA89307AA0819AEC20E5768941CAFFE2C7BE1272C23D3D74C9B166"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\System.Xml.XPath.XDocument.dll",
+    "bytes": 30544,
+    "sha256": "F61ECE878289E00C8F82B0C53BCA039ECC737A3F8B6967F886D50E320A35D005"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-build\\ilc\\ilc-published\\WindowsBase.dll",
+    "bytes": 16168,
+    "sha256": "45AE955F9AE510F6F636B1C9768D5B2734412D2813C4C21AD579BCFCD44D0965"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\runtime.guidexos-x64.microsoft.dotnet.ilcompiler.9.0.0.nupkg",
+    "bytes": 5904241,
+    "sha256": "80E324FE34584E96CED8F72A5FD3A783378D824F14D3A0BC6453A85D44EBD655"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\bootstrapper.obj",
+    "bytes": 7352,
+    "sha256": "510E238B999A9E554E74CDC020E6619E15DA25A9C4496AF991C3F4D6B8B3DC92"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\guidexos_link_shim.obj",
+    "bytes": 30393,
+    "sha256": "D99EDFF1BE7F54B63CDBEA2F88107C494D799EEF17209152C77F7354B4BAA2AF"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\guidexos_nativeaot_pal_contract.obj",
+    "bytes": 3989,
+    "sha256": "BC6FD2831A56A03B54E718CFAA30CDCDE2A1721497EF9F69973E9FD10B466BFD"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.VxsortDisabled.lib",
+    "bytes": 30046,
+    "sha256": "1CB599E63511D297D64979E7E29611391838F3A858628F267D7CEDC234C15CCB"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\Runtime.WorkstationGC.lib",
+    "bytes": 5664736,
+    "sha256": "376597D89BBBD229F425E77AD00D56D64A875C43B57E2AC9C6A11E4DB1B958DB"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\standalonegc-disabled.lib",
+    "bytes": 45684,
+    "sha256": "B1F9A375EBB26DD7429E8D77B3B09CD82A37C178FC3B29702D0D2C56295891B5"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\runtime-pack\\sdk\\zlibstatic.lib",
+    "bytes": 968494,
+    "sha256": "BEE1195512E4294748FA10CAC70F27F6410B95477CA452972F3C12B3F5974E43"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\source-consumers\\Debug.exe",
+    "bytes": 2153984,
+    "sha256": "56FC74CD199C503036D41A242E4F9A4165FF0233A195938CDB66BBB23D95E834"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\source-consumers\\Release.exe",
+    "bytes": 1958912,
+    "sha256": "8A328A980E2CC2926C8DF4370CBF96C3DFA20AE2E26D3F721A9BA730E56D42F7"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\source-consumers\\source_consumer.obj",
+    "bytes": 1235643,
+    "sha256": "267724F1EB4DDB94F015ABB97B15430DFAF3F4BD2D42717E79C82827210C980E"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\source-consumers-final\\Debug.exe",
+    "bytes": 2167296,
+    "sha256": "D795FFD90A123DA9C37B7EE3A9EEFE02348F50F5E54A7A572E400C2420063C9A"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\source-consumers-final\\Release.exe",
+    "bytes": 1965056,
+    "sha256": "B13E270ED85A6D71BA203D754EDFD539F405ADE792C9F128E9E9D2F2A270E834"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\source-consumers-final\\source_consumer.obj",
+    "bytes": 1287105,
+    "sha256": "E29F740A9305B6187AC8A2F8C3FA714421EBFBC6DDC890998224E6392E8D96AE"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\source-consumers-qualified\\Debug.exe",
+    "bytes": 2167296,
+    "sha256": "68273E825141364F1489B2BDDA733D17E312457B4569CFB54A24F43A4A82DD32"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\source-consumers-qualified\\Release.exe",
+    "bytes": 1965056,
+    "sha256": "EA14BE8040B75219F6C26E0C0B06B514B0ADAF47FE77789CB8C53BE8FE52568A"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\source-consumers-qualified\\source_consumer.obj",
+    "bytes": 1287117,
+    "sha256": "12126F1C6FF4999D247614841DD566490C04B6BBFCCF90AEACF96613B1187748"
+  },
+  {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\source-link-ordinary\\target-proof.obj",
+    "bytes": 977725,
+    "sha256": "E9A9FA3183A8EA2209964C3491D76C2327B93B1EEF7EACEA0FCB46667DA9363E"
+  }
+]

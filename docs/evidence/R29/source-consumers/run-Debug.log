@@ -1,0 +1,36 @@
+R29_PREPARATION failures=18 valid=1 duplicate=1 real_manager=1 callbacks_owned=1 quiescence=1 constructed=6 destroyed=6 target_execution=0
+LOOKUP boundaries=outside_rejected
+GC_PREFIX length=297 bytes=3 slim=1 truncated_rejected=3
+GC_SLOTS registers=8 stack=0 untracked=0 bytes=20
+METHOD Main rva=0x25d30 identified=1
+GC_PREFIX length=90 bytes=2 slim=1 truncated_rejected=2
+GC_SLOTS registers=3 stack=0 untracked=4 bytes=11
+METHOD Outer rva=0x25e60 identified=1
+GC_PREFIX length=25 bytes=2 slim=1 truncated_rejected=2
+GC_SLOTS registers=1 stack=0 untracked=0 bytes=4
+METHOD Inner rva=0x25ec0 identified=1
+GC_PREFIX length=52 bytes=3 slim=0 truncated_rejected=3
+GC_SLOTS registers=1 stack=0 untracked=0 bytes=10
+METHOD CatchFixture rva=0x25f00 identified=1
+GC_PREFIX length=53 bytes=2 slim=1 truncated_rejected=2
+GC_SLOTS registers=2 stack=0 untracked=0 bytes=6
+METHOD ThrowingCall rva=0x25f40 identified=1
+GC_LIVE offset=25 slots=7
+GC_REGISTER encoded=3 captured=3,5,6,
+GC_REGISTER encoded=6 captured=3,5,6,
+GC_REGISTER encoded=7 captured=3,5,6,
+GC Outer offset=0x19 roots=7 register=3 stack=4 register_indices=3,5,6
+GC_LIVE offset=35 slots=6
+GC_REGISTER encoded=6 captured=5,6,
+GC_REGISTER encoded=7 captured=5,6,
+GC Outer offset=0x23 roots=6 register=2 stack=4 register_indices=5,6
+GC_LIVE offset=16 slots=1
+GC_REGISTER encoded=3 captured=3,
+GC Inner offset=0x10 roots=1 register=1 stack=0 register_indices=3
+GCSAFETY genuine_manager=1 callback_failure=1 invalid_root=1 unwind_failure_blocks_next_frame=1
+ROOT_UPDATE slots=6 verified=1 compacting_gc=0
+MULTIFRAME inner_roots=1 outer_roots=7 unwind=1
+EH method=CatchFixture clauses=1 eh_info_rva=0xbc8b8 handler_bounds=1 target_type_bounds=1 propagation=0
+FUNCLETS total=657 associated_with_CatchFixture=1
+R13_PROBE synthetic_unwind=1 value_recovered=1 context_location_retained=0 stack_save_location_selected=1 writable=1 seeded_value_before=0x1000c000 stack_save_value=0xd1300000000013
+RESULT PASS authentic_code_manager_gc_eh=1 r13_probe=diagnostic

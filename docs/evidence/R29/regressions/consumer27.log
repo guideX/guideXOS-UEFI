@@ -1,0 +1,133 @@
+code_manager_consumer_tests.cpp
+LOOKUP boundaries=outside_rejected
+GC_PREFIX length=297 bytes=3 slim=1 truncated_rejected=3
+GC_SLOTS registers=8 stack=0 untracked=0 bytes=20
+METHOD Main rva=0x25d30 identified=1
+GC_PREFIX length=90 bytes=2 slim=1 truncated_rejected=2
+GC_SLOTS registers=3 stack=0 untracked=4 bytes=11
+METHOD Outer rva=0x25e60 identified=1
+GC_PREFIX length=25 bytes=2 slim=1 truncated_rejected=2
+GC_SLOTS registers=1 stack=0 untracked=0 bytes=4
+METHOD Inner rva=0x25ec0 identified=1
+GC_PREFIX length=52 bytes=3 slim=0 truncated_rejected=3
+GC_SLOTS registers=1 stack=0 untracked=0 bytes=10
+METHOD CatchFixture rva=0x25f00 identified=1
+GC_PREFIX length=53 bytes=2 slim=1 truncated_rejected=2
+GC_SLOTS registers=2 stack=0 untracked=0 bytes=6
+METHOD ThrowingCall rva=0x25f40 identified=1
+GC_LIVE offset=25 slots=7
+GC Outer offset=0x19 roots=7 register=3 stack=4 register_indices=3,5,6
+GC_LIVE offset=35 slots=6
+GC_REGISTER encoded=3 captured=3,5,6,
+GC_REGISTER encoded=6 captured=3,5,6,
+GC_REGISTER encoded=7 captured=3,5,6,
+GC_REGISTER encoded=6 captured=5,6,
+GC_REGISTER encoded=7 captured=5,6,
+GC Outer offset=0x23 roots=6 register=2 stack=4 register_indices=5,6
+GC_LIVE offset=16 slots=1
+GC_REGISTER encoded=3 captured=3,
+GC Inner offset=0x10 roots=1 register=1 stack=0 register_indices=3
+GCSAFETY genuine_manager=1 callback_failure=1 invalid_root=1 unwind_failure_blocks_next_frame=1
+ROOT_UPDATE slots=6 verified=1 compacting_gc=0
+MULTIFRAME inner_roots=1 outer_roots=7 unwind=1
+EH method=CatchFixture clauses=1 eh_info_rva=0xbc8b8 handler_bounds=1 target_type_bounds=1 propagation=0
+FUNCLETS total=657 associated_with_CatchFixture=1
+R13_PROBE synthetic_unwind=1 value_recovered=1 context_location_retained=0 stack_save_location_selected=1 writable=1 seeded_value_before=0x1000c000 stack_save_value=0xd1300000000013
+RESULT PASS authentic_code_manager_gc_eh=1 r13_probe=diagnostic
+{
+  "schema": 1,
+  "outcome": "PASS",
+  "consumer": "pinned Windows CoffNativeCodeManager from runtime.win-x64 NativeAOT 9.0.0 archive",
+  "archive": {
+    "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R19\\out\\dotnet\\r19-gc-eh-hosted-withvcvars-retry2\\nuget-cache\\runtime.win-x64.microsoft.dotnet.ilcompiler\\9.0.0\\sdk\\Runtime.WorkstationGC.lib",
+    "sha256": "0E6A134AD4150CD604317A47860DAE82EB30AAE4D9CDB14144E06454E7BB1948"
+  },
+  "fixture": {
+    "path": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R19\\out\\dotnet\\r19-gc-eh-hosted-withvcvars-retry2\\publish\\guideXOS.NativeAotGcEhFixture.exe",
+    "sha256": "D11E4039C8ED04A34F08A9194705551238B9D3868AB8F2182CC48101AB5D736C"
+  },
+  "source": {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\Tests\\NativeAotUnwind\\code_manager_consumer_tests.cpp",
+    "sha256": "AC86086792CC6A4BDA29913CDB6903E0F94EB7BEB912F0D4B209B85A5F6BC1C9"
+  },
+  "executable": {
+    "path": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r29\\guideXOSUEFI_BUILD_INFRA_R29\\out\\r29\\regressions\\consumer27\\code_manager_consumer_tests.exe",
+    "sha256": "213D2A3F65F4F908E44CAECFEB2086EC46F53C84FB6FFC5D893584C1009F064F"
+  },
+  "output": [
+    "LOOKUP boundaries=outside_rejected",
+    "GC_PREFIX length=297 bytes=3 slim=1 truncated_rejected=3",
+    "GC_SLOTS registers=8 stack=0 untracked=0 bytes=20",
+    "METHOD Main rva=0x25d30 identified=1",
+    "GC_PREFIX length=90 bytes=2 slim=1 truncated_rejected=2",
+    "GC_SLOTS registers=3 stack=0 untracked=4 bytes=11",
+    "METHOD Outer rva=0x25e60 identified=1",
+    "GC_PREFIX length=25 bytes=2 slim=1 truncated_rejected=2",
+    "GC_SLOTS registers=1 stack=0 untracked=0 bytes=4",
+    "METHOD Inner rva=0x25ec0 identified=1",
+    "GC_PREFIX length=52 bytes=3 slim=0 truncated_rejected=3",
+    "GC_SLOTS registers=1 stack=0 untracked=0 bytes=10",
+    "METHOD CatchFixture rva=0x25f00 identified=1",
+    "GC_PREFIX length=53 bytes=2 slim=1 truncated_rejected=2",
+    "GC_SLOTS registers=2 stack=0 untracked=0 bytes=6",
+    "METHOD ThrowingCall rva=0x25f40 identified=1",
+    "GC_LIVE offset=25 slots=7",
+    "GC Outer offset=0x19 roots=7 register=3 stack=4 register_indices=3,5,6",
+    "GC_LIVE offset=35 slots=6",
+    "GC_REGISTER encoded=3 captured=3,5,6,",
+    "GC_REGISTER encoded=6 captured=3,5,6,",
+    "GC_REGISTER encoded=7 captured=3,5,6,",
+    "GC_REGISTER encoded=6 captured=5,6,",
+    "GC_REGISTER encoded=7 captured=5,6,",
+    "GC Outer offset=0x23 roots=6 register=2 stack=4 register_indices=5,6",
+    "GC_LIVE offset=16 slots=1",
+    "GC_REGISTER encoded=3 captured=3,",
+    "GC Inner offset=0x10 roots=1 register=1 stack=0 register_indices=3",
+    "GCSAFETY genuine_manager=1 callback_failure=1 invalid_root=1 unwind_failure_blocks_next_frame=1",
+    "ROOT_UPDATE slots=6 verified=1 compacting_gc=0",
+    "MULTIFRAME inner_roots=1 outer_roots=7 unwind=1",
+    "EH method=CatchFixture clauses=1 eh_info_rva=0xbc8b8 handler_bounds=1 target_type_bounds=1 propagation=0",
+    "FUNCLETS total=657 associated_with_CatchFixture=1",
+    "R13_PROBE synthetic_unwind=1 value_recovered=1 context_location_retained=0 stack_save_location_selected=1 writable=1 seeded_value_before=0x1000c000 stack_save_value=0xd1300000000013",
+    "RESULT PASS authentic_code_manager_gc_eh=1 r13_probe=diagnostic"
+  ],
+  "authenticGcInfo": {
+    "outcome": "PASS",
+    "deadRootsExpireAcrossSafepoints": true,
+    "registerRoots": [
+      "RBX",
+      "RSI",
+      "RDI"
+    ],
+    "stackRoots": true,
+    "callbackRootSlotUpdates": true,
+    "multiFrameEnumeration": true
+  },
+  "guardedGcFailureInjection": {
+    "outcome": "PASS",
+    "callbackFailureReported": true,
+    "invalidRootLocationRejected": true,
+    "failedUnwindBlocksNextFrame": true,
+    "genuineManagerCalled": true,
+    "targetRuntimeIntegration": false
+  },
+  "r13Probe": {
+    "outcome": "PASS",
+    "unwindInfo": "test-only valid x64 overlay; compiler-generated GC info retained",
+    "recoveredValue": true,
+    "selectedLocation": "writable stack save slot"
+  },
+  "exceptionMetadata": {
+    "outcome": "PASS",
+    "typedClauses": 1,
+    "handlerDataLocation": true,
+    "handlerAndTargetTypeBounds": true,
+    "associatedCatchFunclet": true,
+    "fullExceptionPropagation": false
+  },
+  "codeManagerPublication": false,
+  "managedExecution": false,
+  "realCompactingGc": false,
+  "fullExceptionPropagation": false
+}
+
