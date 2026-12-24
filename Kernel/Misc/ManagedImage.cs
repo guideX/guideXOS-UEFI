@@ -1793,11 +1793,44 @@ namespace guideXOS.Misc {
             size = AlignUp(size);
             if (FindReservation(address, size) < 0) return -1;
             ulong end = address + size;
+
+            // Validate the complete range before changing any PTE. This
+            // catches missing pages without leaving a partially protected
+            // prefix behind.
             for (ulong pageAddress = address; pageAddress < end;
                  pageAddress += ManagedImageContract.PageSize) {
                 int slot = FindVmPage(pageAddress);
-                if (slot < 0 || !Space.ProtectUser(pageAddress, writable,
-                                                   executable)) return -1;
+                if (slot < 0 || !Space.CanProtectUser(pageAddress)) return -1;
+            }
+
+            // Keep per-page metadata unchanged until the whole operation has
+            // succeeded. It is the rollback record for any unexpected PTE
+            // failure after preflight.
+            ulong changedThrough = address;
+            bool changedAny = false;
+            for (ulong pageAddress = address; pageAddress < end;
+                 pageAddress += ManagedImageContract.PageSize) {
+                if (!Space.ProtectUser(pageAddress, writable, executable)) {
+                    bool restored = true;
+                    if (changedAny) {
+                        ulong rollbackAddress = changedThrough;
+                        while (true) {
+                            int rollbackSlot = FindVmPage(rollbackAddress);
+                            if (rollbackSlot < 0 ||
+                                !Space.ProtectUser(rollbackAddress,
+                                    _vmPages[rollbackSlot].Writable,
+                                    _vmPages[rollbackSlot].Executable))
+                                restored = false;
+                            if (rollbackAddress == address) break;
+                            rollbackAddress -= ManagedImageContract.PageSize;
+                        }
+                    }
+                    // -2 tells the syscall boundary that protection state
+                    // could not be restored and the process must be stopped.
+                    return restored ? -1 : -2;
+                }
+                changedThrough = pageAddress;
+                changedAny = true;
             }
             for (ulong pageAddress = address; pageAddress < end;
                  pageAddress += ManagedImageContract.PageSize) {

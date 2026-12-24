@@ -396,9 +396,11 @@ namespace guideXOS.Misc {
                     break;
 
                 case VmProtect:
-                    stack->rs.rax = process.ManagedImage == null ?
-                        unchecked((ulong)-1L) : (ulong)process.ManagedImage.TryVmProtect(
-                            stack->rs.rdi, stack->rs.rsi, (uint)stack->rs.rdx);
+                    int protectResult = process.ManagedImage == null ? -1 :
+                        process.ManagedImage.TryVmProtect(stack->rs.rdi,
+                            stack->rs.rsi, (uint)stack->rs.rdx);
+                    if (protectResult == -2) process.Exit(-1);
+                    stack->rs.rax = (ulong)protectResult;
                     break;
 
                 case VmRelease:

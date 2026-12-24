@@ -90,6 +90,12 @@ namespace guideXOS.Misc {
                                                      writable, executable);
         }
 
+        internal bool CanProtectUser(ulong virtualAddress) {
+            ulong* entry;
+            return PageTable.TryGetUserPageEntry(Pml4, virtualAddress,
+                                                  out entry);
+        }
+
         internal bool UnmapUser(ulong virtualAddress, out ulong physicalAddress) {
             return PageTable.UnmapUserPage(Pml4, virtualAddress,
                                             out physicalAddress);
