@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "outcome": "R31_PE_ARCHITECTURE_BLOCKED",
+  "baselineCommit": "7cedeed961fbed4272b545d5be63a8d765029870",
+  "branch": "codex/build-infra-r31-pe",
+  "worktree": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R31_PE",
+  "sourceMatchedNativeAotPe": false,
+  "targetPeProperties": "not established; no target PE was emitted",
+  "tests": {
+    "productionElfLoaderSimulation": { "debugPassed": 25, "debugFailed": 0, "releasePassed": 25, "releaseFailed": 0 },
+    "kernelHostedVerifier": { "debugPassed": 38, "debugFailed": 0, "bm1ReleasePassed": 38, "bm1ReleaseFailed": 0 },
+    "r21": { "debugPassed": 97, "releasePassed": 97, "failures": 0 },
+    "r22": { "debugPassed": 20, "releasePassed": 20, "failures": 0 },
+    "r23ThroughR28": { "suiteCount": 15, "nonzeroExits": 0 },
+    "authenticUnwind": { "debugComparisons": 5255, "releaseComparisons": 5255, "failures": 0 },
+    "ownedRegistration": { "debugPassed": true, "releasePassed": true },
+    "r29SourceConsumers": { "debugPassed": true, "releasePassed": true, "failedPreparationsPerRun": 24, "managerConstructionsPerRun": 14, "managerDestructionsPerRun": 14, "targetExecution": false },
+    "boundedUnwindAndHostedPePreflight": { "testsPerConfiguration": 69, "windowsReferenceCases": 20, "failures": 0 }
+  },
+  "blockers": {
+    "managedProvenance": [
+      "Phase 29 managed-notification build record missing",
+      "Read-only retained APP_MODEL retry reports staged executable byte mismatch"
+    ],
+    "nativeRuntimeBuildExit": 2,
+    "nativeRuntimeErrors": [ "Vxsort DetermineSupportedISA", "watchdog sys/wait.h" ],
+    "ordinaryAndRelocatableLinkExit": 1120,
+    "unresolvedSymbol": "RhRegisterOSModule"
+  },
+  "livePageTablesOrBoot": "not tested; no qualified source-matched PE or admitted loader/kernel pair",
+  "preservation": {
+    "checkouts": 29,
+    "unchanged": true,
+    "comparisonSha256": "DE02DB7F78259DFF4FC81C23FD549BFE0EB2624F74F119B8988DA2DF443D809D"
+  },
+  "toolchain": { "dotnetSdk": "11.0.101", "nativeToolchain": "MSVC 14.52.37025 and available g++ hosted tests" }
+}

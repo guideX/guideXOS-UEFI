@@ -1,0 +1,55 @@
+{
+  "preservationComparison": "preservation-comparison.json",
+  "runtimeCheckouts": [
+    {
+      "root": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r27\\runtime-source",
+      "head": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+      "statusEntries": 55,
+      "statusSha256": "835E46C8C4B5284A30D285F641CD8EA001B5441E2E7A9DC2F62673B9AD04C6BE"
+    },
+    {
+      "root": "C:\\Users\\guideX\\.codex\\worktrees\\build-infra-r28\\runtime-source",
+      "head": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+      "statusEntries": 55,
+      "statusSha256": "835E46C8C4B5284A30D285F641CD8EA001B5441E2E7A9DC2F62673B9AD04C6BE"
+    },
+    {
+      "root": "D:\\dev\\BUILD_INFRA_R29_runtime",
+      "head": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+      "statusEntries": 55,
+      "statusSha256": "835E46C8C4B5284A30D285F641CD8EA001B5441E2E7A9DC2F62673B9AD04C6BE"
+    },
+    {
+      "root": "D:\\dev\\BUILD_INFRA_R30_runtime",
+      "head": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+      "statusEntries": 63,
+      "statusSha256": "3ED0F6160852ABB9AC5BB2EC3D9B9796CB1DC0500DB9BAA3C277433653E9379A"
+    },
+    {
+      "root": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R18\\out\\rt",
+      "head": "9d5a6a9aa463d6d10b0b0ba6d5982cc82f363dc3",
+      "statusEntries": 53,
+      "statusSha256": "536F12AB7BC60196633F468C03235AA59E6B873B334E1F07234B6B53AE9D0537"
+    }
+  ],
+  "otherPreservedCheckouts": [
+    {
+      "root": "D:\\dev\\guideXOSUEFI_MODERN_INPUT",
+      "head": "f41a59f3ee3f84d361cd25910398579ab91463d7",
+      "statusEntries": 0,
+      "statusSha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "root": "D:\\dev\\guideXOSUEFI_APP_MODEL",
+      "head": "a2d3626da8cd16c8f892394986ffce2d77bb2ba9",
+      "statusEntries": 6,
+      "statusSha256": "E1C56642B4AA3C82C2E02D29808FBE1AAFE2B72552A7260AB8A0499D56E9D057"
+    },
+    {
+      "root": "D:\\dev\\guideXOSUEFI_BUILD_INFRA_R30",
+      "head": "e00a5ce42511148fc1da8908af29e1baa9143857",
+      "statusEntries": 16,
+      "statusSha256": "A1C9EBF007B1DE07D407B587E59214238BA54F2766D0654A2193F588257C1A12"
+    }
+  ]
+}
