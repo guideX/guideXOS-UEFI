@@ -12,8 +12,10 @@ namespace guideXOS.OS {
             internal readonly string Serial, Model;
             internal readonly ulong Blocks;
             internal readonly uint BlockSize;
-            internal Target(SATA.SATADevice d) {
+            internal readonly InstallJournalRecord Recovery;
+            internal Target(SATA.SATADevice d,InstallJournalRecord recovery) {
                 Device=d; Serial=d.Serial; Model=d.Model; Blocks=d.BlockCount; BlockSize=d.BlockSize;
+                Recovery=recovery;
             }
             internal bool Current() {
                 if (SATA.Ports == null || Device == null ||
@@ -27,6 +29,11 @@ namespace guideXOS.OS {
                         Device.Serial,Device.Model,Device.BlockCount,Device.BlockSize) &&
                     Device.MatchesIdentity(Serial,Model,Blocks,BlockSize);
             }
+            internal bool StateCurrent() {
+                if (!Current() || !TryResolveState(Device,out InstallJournalRecord current)) return false;
+                if (Recovery == null) return current == null;
+                return InstallJournal.SameRecord(Recovery,current);
+            }
         }
 
         internal static Target Discover() {
@@ -36,26 +43,35 @@ namespace guideXOS.OS {
             for (int i=0; i<SATA.Ports.Count; i++) {
                 SATA.SATADevice d=SATA.Ports[i];
                 if (d == null || d == boot || d.Serial != InstallationPolicy.DisposableSerial) continue;
-                Target candidate=new Target(d);
-                if (!candidate.Current() || !BlankEnds(d)) return null;
+                if (!d.MatchesIdentity(d.Serial,d.Model,d.BlockCount,d.BlockSize) ||
+                    !TryResolveState(d,out InstallJournalRecord recovery)) return null;
+                Target candidate=new Target(d,recovery);
+                if (!candidate.Current()) return null;
                 if (found != null) return null;
                 found=candidate;
             }
             return found;
         }
 
-        private static unsafe bool BlankEnds(Disk disk) {
-            byte[] sector=new byte[512];
-            fixed (byte* p=sector) {
-                for (ulong i=0; i<34; i++) {
-                    if (disk.ReadBlocks(i,1,p,512) != DiskIoResult.Success) return false;
-                    for (int j=0; j<512; j++) if (sector[j]!=0) return false;
+        private static bool TryResolveState(Disk disk,out InstallJournalRecord recovery) {
+            recovery=null;
+            InstallJournalReadResult state=InstallJournal.Read(disk,out InstallJournalRecord record);
+            if (state == InstallJournalReadResult.Empty) return InstallJournal.GptAreasBlank(disk);
+            if (state == InstallJournalReadResult.Invalid) return InstallJournal.GptAreasBlank(disk);
+            if (state != InstallJournalReadResult.InProgress || record == null) return false;
+            if (record.Blocks != disk.BlockCount) return false;
+            if (Gpt.TryRead(disk,out Gpt.Table table)) {
+                if (!Gpt.Equal(table.Id,record.DiskId) || table.Partitions.Length != 2) return false;
+                bool esp=false, root=false;
+                for (int i=0; i<table.Partitions.Length; i++) {
+                    Gpt.Partition p=table.Partitions[i];
+                    if (Gpt.Equal(p.Type,Gpt.EspType) && Gpt.Equal(p.Id,record.EspId)) esp=true;
+                    else if (Gpt.Equal(p.Type,Gpt.RootType) && Gpt.Equal(p.Id,record.RootId)) root=true;
+                    else return false;
                 }
-                for (ulong i=disk.BlockCount-33; i<disk.BlockCount; i++) {
-                    if (disk.ReadBlocks(i,1,p,512) != DiskIoResult.Success) return false;
-                    for (int j=0; j<512; j++) if (sector[j]!=0) return false;
-                }
+                if (!esp || !root) return false;
             }
+            recovery=record;
             return true;
         }
 
@@ -128,11 +144,12 @@ namespace guideXOS.OS {
 
         /// <summary>Called only from the explicit confirmation action in the installer UI.</summary>
         internal static string InstallConfirmed(Target target) {
-            if (!SystemMode.IsLiveMode || target == null || !target.Current() ||
+            if (!SystemMode.IsLiveMode || target == null || !target.StateCurrent() ||
                 !InstalledStorage.FindBootDisk(out SATA.SATADevice boot,out Gpt.Table bootTable,
                     out Gpt.Partition bootEsp) || boot == target.Device ||
                 !boot.MatchesIdentity(boot.Serial,boot.Model,boot.BlockCount,boot.BlockSize) ||
-                !BlankEnds(target.Device)) return "Target changed or is not a blank disposable disk.";
+                target.Recovery == null && !InstallJournal.GptAreasBlank(target.Device))
+                return "Target changed or is not a blank disposable disk.";
             FAT source=new FAT(bootEsp.Open(boot),false);
             if (!source.IsMounted) return "Boot ESP could not be mounted.";
             string[] paths={"/EFI/BOOT/BOOTX64.EFI","/kernel.elf","/ramdisk.img"};
@@ -140,55 +157,100 @@ namespace guideXOS.OS {
             for (int i=0; i<paths.Length; i++)
                 if (!VerifyAsset(source,paths[i],i))
                     return "A required boot file is missing or differs from the boot image.";
-            if (!target.Current() || !BlankEnds(target.Device) ||
+            if (!target.StateCurrent() ||
                 !InstalledStorage.FindBootDisk(out SATA.SATADevice currentBoot,out Gpt.Table currentTable,
                     out Gpt.Partition currentEsp) || currentBoot != boot ||
                 !Gpt.Equal(currentTable.Id,bootTable.Id) || !Gpt.Equal(currentEsp.Id,bootEsp.Id))
-                return "Device identity changed before partitioning.";
+                return "Device identity changed after confirmation.";
             GuardedDisk disk=new GuardedDisk(target);
-            ulong seed=Timer.Ticks ^ ((ulong)++_sequence << 32) ^ target.Blocks;
-            byte[] diskId=NewId(InstalledStorage.BootPartitionId,seed);
-            byte[] espId=NewId(diskId,seed ^ 0x455350UL);
-            byte[] rootId=NewId(diskId,seed ^ 0x524F4F54UL);
-            BootConsole.WriteLine("[INSTALL] Creating GPT on confirmed disposable disk");
-            if (!Gpt.Create(disk,diskId,espId,rootId,out Gpt.Table table))
-                return "GPT write, flush or verification failed.";
-            Gpt.Partition esp=null, root=null;
-            for (int i=0; i<table.Partitions.Length; i++) {
-                if (Gpt.Equal(table.Partitions[i].Id,espId)) esp=table.Partitions[i];
-                if (Gpt.Equal(table.Partitions[i].Id,rootId)) root=table.Partitions[i];
+            byte[] diskId,espId,rootId;
+            if (target.Recovery != null) {
+                diskId=target.Recovery.DiskId; espId=target.Recovery.EspId; rootId=target.Recovery.RootId;
+            } else {
+                ulong seed=Timer.Ticks ^ ((ulong)++_sequence << 32) ^ target.Blocks;
+                diskId=NewId(InstalledStorage.BootPartitionId,seed);
+                espId=NewId(diskId,seed ^ 0x455350UL);
+                rootId=NewId(diskId,seed ^ 0x524F4F54UL);
             }
-            if (esp == null || root == null) return "Partition readback failed.";
-            FAT espFs=new FAT(esp.Open(disk),false), rootFs=new FAT(root.Open(disk),false);
-            BootConsole.WriteLine("[INSTALL] Formatting ESP and root");
-            if (espFs.TryFormat(true) != FatOperationResult.Success ||
-                rootFs.TryFormat() != FatOperationResult.Success)
-                return "Filesystem format or flush failed.";
-            if (espFs.CreateDirectory("/EFI/BOOT") != FatOperationResult.Success ||
-                rootFs.CreateDirectory("/etc/guidexos") != FatOperationResult.Success)
-                return "Directory creation failed.";
-            BootConsole.WriteLine("[INSTALL] Copying and verifying boot files");
-            for (int i=0; i<paths.Length; i++)
-                if (!CopyAsset(source,espFs,paths[i],i)) return "Boot file copy or verification failed.";
-            byte[] config={0x23,0x20,0x67,0x75,0x69,0x64,0x65,0x58,0x4F,0x53,0x0A};
-            if (rootFs.TryWriteAllBytes("/etc/guidexos/config.ini",config) != FatOperationResult.Success ||
-                rootFs.TrySync() != FatOperationResult.Success ||
-                rootFs.TryReadAllBytes("/etc/guidexos/config.ini",out byte[] check) != FatOperationResult.Success ||
-                !Gpt.Equal(config,check)) return "Root configuration verification failed.";
-            byte[] marker=InstallMarker.Create(diskId,espId,rootId);
-            // Publish the ESP record last. A partial root alone cannot boot as installed.
-            if (rootFs.TryWriteAllBytes(InstalledStorage.MarkerPath,marker) != FatOperationResult.Success ||
-                rootFs.TrySync() != FatOperationResult.Success ||
-                rootFs.TryReadAllBytes(InstalledStorage.MarkerPath,out byte[] rm) != FatOperationResult.Success ||
-                !Gpt.Equal(marker,rm) ||
-                espFs.TryWriteAllBytes(InstalledStorage.MarkerPath,marker) != FatOperationResult.Success ||
-                espFs.TrySync() != FatOperationResult.Success ||
-                espFs.TryReadAllBytes(InstalledStorage.MarkerPath,out byte[] em) != FatOperationResult.Success ||
-                !Gpt.Equal(marker,em) || disk.Flush() != DiskIoResult.Success ||
-                !Gpt.TryRead(disk,out Gpt.Table final) || !Gpt.Equal(final.Id,diskId))
-                return "Completion record or final flush failed. Installation is incomplete.";
-            BootConsole.WriteLine("[INSTALL] Installation verified and flushed");
-            return null;
+            BootConsole.WriteLine(target.Recovery == null
+                ? "[INSTALL] Starting installation on confirmed disposable disk"
+                : "[INSTALL] Resuming interrupted installation on confirmed disposable disk");
+            TransactionOperations operations=new TransactionOperations(target,disk,source,diskId,espId,rootId);
+            InstallTransactionResult result=InstallTransaction.Run(ref operations);
+            if (result == InstallTransactionResult.Success) {
+                BootConsole.WriteLine("[INSTALL] Installation verified and flushed");
+                return null;
+            }
+            return InstallTransaction.Describe(result);
+        }
+
+        private struct TransactionOperations : IInstallTransactionOperations {
+            private readonly Target _target;
+            private readonly GuardedDisk _disk;
+            private readonly FAT _source;
+            private readonly byte[] _diskId,_espId,_rootId;
+            private Gpt.Partition _esp,_root;
+            private FAT _espFs,_rootFs;
+            private static readonly string[] AssetPaths={"/EFI/BOOT/BOOTX64.EFI","/kernel.elf","/ramdisk.img"};
+
+            internal TransactionOperations(Target target,GuardedDisk disk,FAT source,
+                    byte[] diskId,byte[] espId,byte[] rootId) {
+                _target=target; _disk=disk; _source=source;
+                _diskId=diskId; _espId=espId; _rootId=rootId;
+            }
+            public bool TargetCurrent() => _target.Current();
+            public bool BeginOrResume() => InstallJournal.Begin(_disk,_diskId,_espId,_rootId);
+            public bool CreatePartitions() {
+                if (!Gpt.Create(_disk,_diskId,_espId,_rootId,out Gpt.Table table)) return false;
+                for (int i=0; i<table.Partitions.Length; i++) {
+                    if (Gpt.Equal(table.Partitions[i].Id,_espId)) _esp=table.Partitions[i];
+                    if (Gpt.Equal(table.Partitions[i].Id,_rootId)) _root=table.Partitions[i];
+                }
+                return _esp != null && _root != null;
+            }
+            public bool FormatFilesystems() {
+                if (_esp == null || _root == null) return false;
+                BootConsole.WriteLine("[INSTALL] Formatting ESP and root");
+                _espFs=new FAT(_esp.Open(_disk),false);
+                _rootFs=new FAT(_root.Open(_disk),false);
+                return _espFs.TryFormat(true) == FatOperationResult.Success &&
+                    _rootFs.TryFormat() == FatOperationResult.Success &&
+                    _espFs.IsMounted && _rootFs.IsMounted;
+            }
+            public bool CreateDirectories() => _espFs != null && _rootFs != null &&
+                _espFs.CreateDirectory("/EFI/BOOT") == FatOperationResult.Success &&
+                _rootFs.CreateDirectory("/etc/guidexos") == FatOperationResult.Success;
+            public bool CopyAsset(int index) {
+                if (index < 0 || index >= AssetPaths.Length) return false;
+                if (index == 0) BootConsole.WriteLine("[INSTALL] Copying and verifying boot files");
+                return NativeInstaller.CopyAsset(_source,_espFs,AssetPaths[index],index);
+            }
+            public bool WriteConfiguration() {
+                byte[] config={0x23,0x20,0x67,0x75,0x69,0x64,0x65,0x58,0x4F,0x53,0x0A};
+                if (_rootFs.TryWriteAllBytes("/etc/guidexos/config.ini",config) != FatOperationResult.Success ||
+                    _rootFs.TrySync() != FatOperationResult.Success ||
+                    _rootFs.TryReadAllBytes("/etc/guidexos/config.ini",out byte[] check) != FatOperationResult.Success)
+                    return false;
+                bool same=Gpt.Equal(config,check); check.Dispose();
+                return same;
+            }
+            public bool WriteCompletionMarkers() {
+                byte[] marker=InstallMarker.Create(_diskId,_espId,_rootId);
+                if (_rootFs.TryWriteAllBytes(InstalledStorage.MarkerPath,marker) != FatOperationResult.Success ||
+                    _rootFs.TrySync() != FatOperationResult.Success ||
+                    _rootFs.TryReadAllBytes(InstalledStorage.MarkerPath,out byte[] rootMarker) != FatOperationResult.Success)
+                    return false;
+                bool rootSame=Gpt.Equal(marker,rootMarker); rootMarker.Dispose();
+                if (!rootSame || _espFs.TryWriteAllBytes(InstalledStorage.MarkerPath,marker) != FatOperationResult.Success ||
+                    _espFs.TrySync() != FatOperationResult.Success ||
+                    _espFs.TryReadAllBytes(InstalledStorage.MarkerPath,out byte[] espMarker) != FatOperationResult.Success)
+                    return false;
+                bool espSame=Gpt.Equal(marker,espMarker); espMarker.Dispose();
+                return espSame;
+            }
+            public bool VerifyFinalState() => _disk.Flush() == DiskIoResult.Success &&
+                Gpt.TryRead(_disk,out Gpt.Table final) && Gpt.Equal(final.Id,_diskId);
+            public bool Commit() => InstallJournal.Complete(_disk,_diskId,_espId,_rootId);
         }
     }
 }

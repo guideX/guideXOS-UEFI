@@ -62,7 +62,9 @@ namespace guideXOS.DefaultApps {
             Framebuffer.Graphics.FillRectangle(X+1,Y+1,Width-2,Height-2,0xFF2B2B2B);
             if (_step==0) {
                 Line(28,"Select the installation target");
-                Line(78,"Only a blank, identified disposable QEMU disk is eligible.");
+                Line(78,_target != null && _target.Recovery != null
+                    ? "An interrupted install can be restarted on this identified disk."
+                    : "Only a blank, identified disposable QEMU disk is eligible.");
                 if (_target==null) Line(155,"No eligible disk or verified boot ESP was found.");
                 else {
                     Framebuffer.Graphics.FillRectangle(X+20,Y+155,Width-40,52,
@@ -72,7 +74,9 @@ namespace guideXOS.DefaultApps {
                 }
             } else if (_step==1) {
                 Line(28,"Confirm installation");
-                Line(78,"All data on the selected disk will be overwritten.");
+                Line(78,_target.Recovery == null
+                    ? "All data on the selected disk will be overwritten."
+                    : "An interrupted install will be restarted from the beginning.");
                 Line(120,_target.Model+"  "+_target.Serial);
                 Line(160,"Install writes GPT, an EFI partition and a writable root.");
                 Line(200,"Capacity: "+(_target.Blocks/2048UL).ToString()+" MiB");

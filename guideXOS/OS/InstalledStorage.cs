@@ -50,6 +50,7 @@ namespace guideXOS.OS {
             FAT root = new FAT(rootPart.Open(disk), false);
             if (!root.IsMounted || root.TryReadAllBytes(MarkerPath, out byte[] rootMarker) != FatOperationResult.Success ||
                 !Gpt.Equal(marker,rootMarker) ||
+                !InstallJournal.ValidForBoot(disk,marker,rootMarker,table.Id,esp.Id,rootId) ||
                 !disk.MatchesIdentity(disk.Serial,disk.Model,disk.BlockCount,disk.BlockSize)) return;
             // Probe only after both partition identities and the completion marker match.
             const string probe = "/GXWRITE.TMP";

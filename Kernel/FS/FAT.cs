@@ -133,6 +133,7 @@ namespace guideXOS.FS {
         private byte[][] _cacheValues;
         private int _cacheCount;
         private int _lruHead; // simple circular buffer for LRU
+        private byte[] _writeVerify;
         private bool _mounted;
         private DiskIoResult _stickyIoResult;
         private FatOperationResult _pendingMutationResult;
@@ -322,7 +323,18 @@ namespace guideXOS.FS {
             if (disk == null) return _stickyIoResult = DiskIoResult.MediaUnavailable;
             if (_stickyIoResult != DiskIoResult.Success) return _stickyIoResult;
             fixed (byte* p = data) _stickyIoResult = disk.WriteBlocks(lba, 1, p, (ulong)data.Length);
-            if (_stickyIoResult == DiskIoResult.Success) InvalidateSector(lba);
+            if (_stickyIoResult == DiskIoResult.Success) {
+                InvalidateSector(lba);
+                if (_writeVerify == null) _writeVerify=new byte[SectorSize];
+                fixed (byte* p = _writeVerify)
+                    _stickyIoResult = disk.ReadBlocks(lba,1,p,SectorSize);
+                if (_stickyIoResult == DiskIoResult.Success) {
+                    for (int i=0; i<SectorSize; i++) if (_writeVerify[i] != data[i]) {
+                        _stickyIoResult = DiskIoResult.WriteFailure;
+                        break;
+                    }
+                }
+            }
             return _stickyIoResult;
         }
 

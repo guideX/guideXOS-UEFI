@@ -1,0 +1,782 @@
+{
+  "schema": 1,
+  "task": "UEFI_INSTALLER3",
+  "outcome": "INSTALLER_FAILURE_RECOVERY_PARTIAL",
+  "fontGateP": "PASS",
+  "repository": "D:\\dev\\guideXOSUEFI_INSTALLER",
+  "branch": "UEFI_INSTALLER",
+  "startingHead": "6de4dfe07df965579dfd2cd26933af12d5a3b4b9",
+  "expectedBaseline": "6de4dfe",
+  "baselineAncestor": true,
+  "startingWorktree": "clean",
+  "qac": {
+    "version": "2.0.0",
+    "coordinator": "online",
+    "finalCensus": "clean",
+    "finalQemuProcesses": 0,
+    "finalReservations": 0,
+    "finalManagedSessions": 0,
+    "finalQueued": 0,
+    "finalBlocked": 0,
+    "reservations": [
+      {
+        "scenario": "interrupt after GPT before format",
+        "id": "57a8880432b04c26a35ab12f0e5f3b02",
+        "exitCode": 0,
+        "released": true
+      },
+      {
+        "scenario": "retry interrupted installation",
+        "id": "dc1cd11443a141b1bd2fe533478e72aa",
+        "exitCode": 0,
+        "released": true
+      },
+      {
+        "scenario": "installed cold boot, no installer media",
+        "id": "1d7774dbec6e4827b55ee48690901b42",
+        "exitCode": 0,
+        "released": true
+      },
+      {
+        "scenario": "Font Gate P cold boot restore",
+        "id": "402d4d54ef9446909fc118b29feb7ca6",
+        "exitCode": 0,
+        "released": true
+      },
+      {
+        "scenario": "EIO first target write",
+        "id": "de0e3f85c03140e1b106f43f6ccba21b",
+        "exitCode": 0,
+        "released": true
+      },
+      {
+        "scenario": "fresh-target EIO repeat",
+        "id": "feefb97d3c47453089fecbd53cd9ef54",
+        "exitCode": 0,
+        "released": true
+      },
+      {
+        "scenario": "post-EIO installer cold boot and retry eligibility",
+        "id": "a05646a7ac554a33b414ea9e00e575d0",
+        "exitCode": 0,
+        "released": true
+      }
+    ]
+  },
+  "guestTargets": [
+    {
+      "scenario": "interrupted then recovered install",
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\install-target.img",
+      "bytes": 536870912,
+      "initialSha256": "9ACCA8E8C22201155389F65ABBF6BC9723EDC7384EAD80503839F49DCC56D767",
+      "finalSha256": "97EB0D5CADD3A8F457C47F43D320ED016730DAF7E24BBFB9FDF235E0F4873D83",
+      "serial": "GXIN2DISPOSABLE",
+      "state": "complete journal and verified installed root"
+    },
+    {
+      "scenario": "EIO first journal write",
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure\\install-target.img",
+      "bytes": 536870912,
+      "initialSha256": "9ACCA8E8C22201155389F65ABBF6BC9723EDC7384EAD80503839F49DCC56D767",
+      "finalSha256": "9ACCA8E8C22201155389F65ABBF6BC9723EDC7384EAD80503839F49DCC56D767",
+      "serial": "GXIN2DISPOSABLE",
+      "fault": "QEMU blkdebug first write_aio returns EIO",
+      "state": "still blank; no journal or GPT"
+    },
+    {
+      "scenario": "fresh-target EIO repeat and post-failure cold boot",
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\install-target.img",
+      "bytes": 536870912,
+      "initialSha256": "9ACCA8E8C22201155389F65ABBF6BC9723EDC7384EAD80503839F49DCC56D767",
+      "finalSha256": "9ACCA8E8C22201155389F65ABBF6BC9723EDC7384EAD80503839F49DCC56D767",
+      "serial": "GXIN2DISPOSABLE",
+      "fault": "QEMU blkdebug first write_aio returns EIO",
+      "state": "still blank; post-failure cold boot presents safe retry eligibility"
+    }
+  ],
+  "failurePoints": [
+    {
+      "point": "identity change after confirmation",
+      "expected": "stop before next stage write",
+      "observed": "hosted transaction stops before GPT and at post-journal check",
+      "recovery": "no completion; boot rejects"
+    },
+    {
+      "point": "GPT read/write/validation",
+      "expected": "stage failure with no completion",
+      "observed": "hosted boundary faults and short-write validation pass",
+      "recovery": "retry only with matching in-progress journal and GPT"
+    },
+    {
+      "point": "filesystem create/mount",
+      "expected": "stop before file copy/commit",
+      "observed": "hosted format, mount and short-write failures pass",
+      "recovery": "restart formatting; boot rejects incomplete state"
+    },
+    {
+      "point": "short write, failed copy and sync",
+      "expected": "fail write/copy stage and keep journal incomplete",
+      "observed": "hosted short sector, copy interruption and flush errors pass",
+      "recovery": "deterministic retry"
+    },
+    {
+      "point": "interrupt each durable phase",
+      "expected": "no incomplete phase accepted; retry keeps IDs",
+      "observed": "hosted phases 0-10 pass; QAC interruption after GPT resumed with same IDs",
+      "recovery": "retry completed and independent installed boot passed"
+    },
+    {
+      "point": "repeat install/preserve valid install",
+      "expected": "reject new transaction without modifying complete install",
+      "observed": "hosted complete-journal case rejects begin before later mutations",
+      "recovery": "existing install preserved"
+    },
+    {
+      "point": "incomplete/corrupt boot state",
+      "expected": "stay LiveMode",
+      "observed": "hosted in-progress/corrupt/mismatched-marker cases rejected",
+      "recovery": "Installed mode requires complete journal and writable-root probe"
+    },
+    {
+      "point": "guest first target write EIO",
+      "expected": "accurate journal-start failure, no partial bootable state",
+      "observed": "two QAC EIO attempts left freshly created target hashes unchanged; post-failure cold boot showed retry eligible",
+      "recovery": "safe blank-disk retry; guest-visible error text screenshot not captured"
+    }
+  ],
+  "hostedChecks": {
+    "installerFailureRecovery": 171,
+    "systemModeFallback": 5,
+    "fontPreference": 9,
+    "fontProvider": 17,
+    "fonts2": 89,
+    "saveSettingsContract": 18,
+    "fonts1": 312,
+    "desktopAssertions": 42,
+    "phase19Imports": 132,
+    "phase19Dlls": 11,
+    "phase19NegativeCases": 3,
+    "managedArtifactAgreement": "41/41"
+  },
+  "build": {
+    "compiler": "MSVC 19.52.37032",
+    "sdk": "10.0.401",
+    "fullBuildPassed": true,
+    "finalInvocation": "build.ps1 -SkipBootloader -SkipManagedProofs",
+    "finalExitCode": 0,
+    "pinnedAdvisory": "NU1903 Microsoft.DotNet.ILCompiler 9.0.0; GHSA-p3jp-9v83-76w9",
+    "artifacts": [
+      {
+        "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\production-esp-final\\EFI\\BOOT\\BOOTX64.EFI",
+        "bytes": 56320,
+        "sha256": "0498ADF47201E5645B2E45040C8DC93489F8E8D114411358E352E35786E18AD0"
+      },
+      {
+        "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\production-esp-final\\kernel.elf",
+        "bytes": 4796416,
+        "sha256": "85A950C77FAB63616A98F2EF6BEF392BDD802EB9CA4E74C86F18F9B46B74265C"
+      },
+      {
+        "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\production-esp-final\\ramdisk.img",
+        "bytes": 56293606,
+        "sha256": "AB83CC54BA7B6F551A289683B809AEF2CEA61262AD08BED227026DB17B69727B"
+      },
+      {
+        "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\production-esp-final\\startup.nsh",
+        "bytes": 29,
+        "sha256": "C85192F8D943A29FF810EEAB440FE0B05EEFB642600710918C8505ABB37B6782"
+      }
+    ]
+  },
+  "evidenceFiles": [
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\desktop-interaction-rollforward.log",
+      "bytes": 54,
+      "sha256": "9def533ecf088351b44ae7bd729826061d42260475fc51c912433f0c7d9ca1be",
+      "role": "desktop regressions"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\coldboot-installed-desktop.png",
+      "bytes": 1829084,
+      "sha256": "cb27122b61afa3432d5dd3755817586d6f8c6082e3da44b851c9ccd0ab8db003",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\coldboot-qac.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\coldboot-qac.log",
+      "bytes": 768,
+      "sha256": "74c6ece15024b40954fe38d92bfd8037171e15f48cead596f022a20680f3f87a",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\coldboot-qmp-port.txt",
+      "bytes": 5,
+      "sha256": "c0ba836ed9eb081a4a472d05c9ce967f341c299bba9cc336901ed76c05875069",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\coldboot-serial.log",
+      "bytes": 27108,
+      "sha256": "b51c23e4c295df67e0e0eec27a3b714cbc9ab47ad408aecb521f3b000cf8e254",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\coldboot-target-prelaunch-identity.json",
+      "bytes": 329,
+      "sha256": "43fca000b29139814aaa9660ae4a58e7d0d31d03d1dcee361d01b52a67137226",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\font-context-menu.png",
+      "bytes": 1812502,
+      "sha256": "54d5718f55a4ef867470711fb05f749c524c4ad1593b88da196bec11a0595a28",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\font-options-before.png",
+      "bytes": 938488,
+      "sha256": "23bd8df6dc1075d8d32fcd9bda85ecdeb055ec3c000b7eb094401114a6f83f01",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\font-restored-desktop.png",
+      "bytes": 776097,
+      "sha256": "e9647be75e64562a9e65996a152f2e2188fdf913c7a40e7c029a1a5f33dc3ef2",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\font-restored-options.png",
+      "bytes": 376543,
+      "sha256": "a2cf6cb91d84b2c7e6f4de0e2765a98616efee8727792526818a179eb8dad942",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\font-restored-qac.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\font-restored-qac.log",
+      "bytes": 768,
+      "sha256": "ed385cc28ae312fd0ddc633daeb078fdb2f8b75963ce815de5b00d6cf285f477",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\font-restored-qmp-port.txt",
+      "bytes": 5,
+      "sha256": "cb828041a1a91d55289c54dfcb246d302de4b5f0c4cc68cb9764693bb52a58ba",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\font-restored-serial.log",
+      "bytes": 25962,
+      "sha256": "05fa853bfc6a2214e179cc5f7f6c96d11013e8b2003a3849ef53e1fff984f7b2",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\font-restored-shutdown-attempt.png",
+      "bytes": 710362,
+      "sha256": "25030884bb8449be413c3b11240fa4d28d5a2670a4227b51edded29d11177e13",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\font-restored-shutdown-confirm.png",
+      "bytes": 704763,
+      "sha256": "dd340fbffe92331204fc602ac633a6c80c9d3f2eac077dd94d2b659e8c549150",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\font-restored-target-prelaunch-identity.json",
+      "bytes": 359,
+      "sha256": "5f6e21b0ebaff09a0e0315da850f1114b4dddcc3a68ed8ff3824d0b639026c31",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\font-save-context-menu.png",
+      "bytes": 1818086,
+      "sha256": "4506568294c17605a62d2f663de20733e1b7c08ace3983e09998c309875a74f6",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\font-save-result.png",
+      "bytes": 1782607,
+      "sha256": "fd305fe421ebc8d497742f2deb0e8ca27778651919246fba826bed7e85facdb2",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\font-shutdown-confirm.png",
+      "bytes": 1710557,
+      "sha256": "e56eef8f5084e04fa64e1faba710740d088b81f67b22c77b4c572f2b55ceec4c",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\font-truetype-18-applied.png",
+      "bytes": 940207,
+      "sha256": "e89f52aa651aa89fdbb183e2caedf75fbd9c9e8077cf0f71ada10a874729f15c",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\font-truetype-selection.png",
+      "bytes": 941187,
+      "sha256": "81618c5aed4e948aad89e1f660eff6a241ec0c961c42ae8b9defb40af5204db1",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\installed-disk-inspection.json",
+      "bytes": 853,
+      "sha256": "1d9ee8443d1acf6f4160bf2c683c183deecd9eea50bba2ac14358138db011672",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\installed-journal-inspection.json",
+      "bytes": 328,
+      "sha256": "ce56c4a8e88698bcef8be00da63bd19841403bb74e1628fdcc40d134857f942e",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\interrupted-confirm-before-write-2.png",
+      "bytes": 856210,
+      "sha256": "b175e9e15e12347cbf2fe72a73af7b8cd7e61316c4f9553ee418649e362e9805",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\interrupted-confirm-before-write.png",
+      "bytes": 856063,
+      "sha256": "e8e6a469a6dfca94e3e510181b3927a355f0fe0de9b751caff07145bcca66861",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\interrupted-launch.png",
+      "bytes": 1243531,
+      "sha256": "4ccd2e1b42441791a5fc3c9c67f1003fb64fdd63c4b20aa902f95d9d188c8881",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\interrupted-paused-after-gpt.png",
+      "bytes": 856271,
+      "sha256": "066239d32ea65e2f8a1681d1fb4a95b19f7f86ff2aee62e28c90a79c52eaee2a",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\interrupted-qac.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\interrupted-qac.log",
+      "bytes": 768,
+      "sha256": "b3ae7be65cee8b20b3e593589c7893c9acb29e3d32dc7f1f2c6acd13aaafc450",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\interrupted-qmp-port.txt",
+      "bytes": 5,
+      "sha256": "9bdf116e80bc9ed3de040cfe280248f9d873a36b8e2a0493f4f77ca5f9e3a7c1",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\interrupted-select-target.png",
+      "bytes": 854990,
+      "sha256": "bd1509ffda2b104a0233bf8311ee689ccdb0f5204e751d61ea0cf74ada067d53",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\interrupted-serial.log",
+      "bytes": 14284,
+      "sha256": "6b500da3fd2cff0d0091da4cfe909288927fcd2a7a6d3bb0c2bfbcc72690944d",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\pause-helper.err.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\pause-helper.out.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\resume-after-install-click.png",
+      "bytes": 1277922,
+      "sha256": "9be301f91e3a171f00362478dbabdd77c8e634276aa70542bfa0e99a5994c361",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\resume-confirm-before-write.png",
+      "bytes": 1277908,
+      "sha256": "e385a0aeffadf8c7511c02bdf2918b13710d2296ba01fa14f93bc0ec5078d535",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\resume-desktop-after-install.png",
+      "bytes": 1828949,
+      "sha256": "7fa24ce7f774214d01deebec63c3f214a02eed1735f016cd337443aaddcca9e4",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\resume-installing.png",
+      "bytes": 1271711,
+      "sha256": "5030aeb7577761f16adbb33f993958bbed5e82e4ea0f0c9bb4b14fd7b957a8c4",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\resume-qac.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\resume-qac.log",
+      "bytes": 768,
+      "sha256": "4b30d790d61bd806629ad7923ac8612495c0b028ba99cc82c417ab4fe6fbda4b",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\resume-qmp-port.txt",
+      "bytes": 5,
+      "sha256": "15484ab6cc9b50f6db42d26002c11ee271a4ca5fa4f1e93b1db504f4c5e75c44",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\resume-recovery-prompt.png",
+      "bytes": 1275995,
+      "sha256": "fbae2c553990147343f4645a2191abcd87662ab6ea0ef3281b54ab6f1157dd42",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\resume-serial.log",
+      "bytes": 14500,
+      "sha256": "60cdc025ff21d430900b9aab5f9ae344af823439f883e37325d49ecd0eac1171",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\resume-shutdown-confirm.png",
+      "bytes": 1706590,
+      "sha256": "4374aceb195036241c1fe1da1b9b00a580c5691676e36e7ea2da980952997994",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\resume-start-menu.png",
+      "bytes": 1571745,
+      "sha256": "ad47f06b37ab2c0e755cbc5b42d7323c6925a86ce6248db8ebb4efbfc7a15b42",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\resume-target-prelaunch-identity.json",
+      "bytes": 335,
+      "sha256": "f1c49a52cabebc75f2610f6e8bfafff87a5cf53e1a5a834d64f5d4bafe978bc5",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\resume-target-select.png",
+      "bytes": 1829145,
+      "sha256": "20267be25787f40c6b5f37c3ce4449e98f65624e945b98225985da7c77b44232",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\recovery\\target-prelaunch-identity.json",
+      "bytes": 307,
+      "sha256": "1bcc47995b25a7264ba17bc000fb75fa1944f20b9d0f774c9814875fa5d01b7e",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\confirm-before-write.png",
+      "bytes": 882725,
+      "sha256": "2a3075584c3648657b7f6da7b9e1169bab83deb1aff537b5f48419d3161c7bac",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\desktop.png",
+      "bytes": 1252744,
+      "sha256": "9e273b629cc737ebdcd0f287ec37f6a978dde173a1c4f96827a20ea5324ee76e",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\failure-result-2.png",
+      "bytes": 1252335,
+      "sha256": "92bfa7bd08638bbee68707fbb243bafa9d938da0e08780d6a40986bccf6170c7",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\failure-result.png",
+      "bytes": 882748,
+      "sha256": "4fe3b808f4fec451d8eff1341bebf546e006df9b9976620e262eb73c8c8312ba",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\post-failure-coldboot-desktop.png",
+      "bytes": 992221,
+      "sha256": "3b1e7eb021c847c74b1fdffaf0262b4b30d873b5c12010d7d8af4477d34ea57d",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\post-failure-coldboot-prelaunch-identity.json",
+      "bytes": 416,
+      "sha256": "5dff5b11cd7c431e2412409110730ee0e79e43fdd5afacf281d59678a2e14545",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\post-failure-coldboot-qac.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\post-failure-coldboot-qac.log",
+      "bytes": 768,
+      "sha256": "8c53d2fdd6038da5e7b5d9fc81cea4c0a8e10b60a1447bf6f6468d9096e6eeb7",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\post-failure-coldboot-qmp-port.txt",
+      "bytes": 5,
+      "sha256": "45a8c3128df2d8d6d57613191810c6e12b46d3fbddc71f1fc185a2b59ad3f5df",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\post-failure-coldboot-serial.log",
+      "bytes": 12525,
+      "sha256": "3ec8ca947dd5b6ca6957a5ff9bd427bb5983a7c454d6fbc62727d135f442286c",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\post-failure-retry-eligible.png",
+      "bytes": 654913,
+      "sha256": "5e91988a00b6f1ca0a1e4098af42db12b0cb9accfd16198cf151fb5ea8b47817",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\storage-failure-blkdebug.conf",
+      "bytes": 60,
+      "sha256": "7295b0ddbe61f290d5e050fbd650ead1b7f006d757a62f64aa05bdda90d1aebd",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\storage-failure-qac.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\storage-failure-qac.log",
+      "bytes": 768,
+      "sha256": "05ab651ee4b976a9f6b469c82c27bd9f8200a01b4232c706f3d75b7c575da659",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\storage-failure-qmp-port.txt",
+      "bytes": 5,
+      "sha256": "535aea3dff4f764bc203973938ca728d5206a0bb32d59139a06c1f54731c6a98",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\storage-failure-serial.log",
+      "bytes": 13853,
+      "sha256": "9785c5b90fa1db24a44f0a2340701795f790e1dfe9d5116739b2433494c9f84b",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\target-prelaunch-identity.json",
+      "bytes": 483,
+      "sha256": "f0c9d6f7a4def9f08a91b1f46a631b724992347090c27de2d5924bfe4671564f",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\target-select.png",
+      "bytes": 881692,
+      "sha256": "8ad879de200d1c9dde25e6511779beb07e2ac624c1b30a271902016bc7f8048f",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure-repeat\\target-selected.png",
+      "bytes": 881338,
+      "sha256": "7ffa5884994d9b814a5bb0031c27e0b9f20124c679eeb3cdbca0a9811edeab6b",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure\\storage-failure-blkdebug.conf",
+      "bytes": 60,
+      "sha256": "7295b0ddbe61f290d5e050fbd650ead1b7f006d757a62f64aa05bdda90d1aebd",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure\\storage-failure-confirm-before-write.png",
+      "bytes": 803002,
+      "sha256": "983435e5eae446b5a552e3f881e0d173f0b0cf9b1fa8026474f77d78cb9a79e2",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure\\storage-failure-initial.png",
+      "bytes": 1185369,
+      "sha256": "4e662fc2df54e0e07e56764da61e5e1ea0e511d48c0a89c7f85433aef4a97a8a",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure\\storage-failure-installer-open.png",
+      "bytes": 801777,
+      "sha256": "3a87834d850499684dc14e37905c17e0ec96f5cf550e8787403a5518dc70f817",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure\\storage-failure-qac.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure\\storage-failure-qac.log",
+      "bytes": 768,
+      "sha256": "1c8676b61a488cd1cda56789d1230b5ddeaf9373fe860a0265581c691074eab4",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure\\storage-failure-qmp-port.txt",
+      "bytes": 5,
+      "sha256": "b4c9e7937718a4a403fb74c16d32c7f5d23e87bc1dcdeedc9d0af2facd3b781f",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure\\storage-failure-result-2.png",
+      "bytes": 1184937,
+      "sha256": "d1a521462eeb05e8fd362dd1fcae768a870d0f6c18082ed810bf4d03e237ac8c",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure\\storage-failure-result.png",
+      "bytes": 803025,
+      "sha256": "52ab3137140ea43cdc3a5757978adb09abd5aa280460e9775731e5ee2b5afdeb",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure\\storage-failure-serial.log",
+      "bytes": 14362,
+      "sha256": "4d804ffbc226cf90c1c245b2987547a53a720ec4d831bfe075cac17f92568d29",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\guest-final\\storage-failure\\storage-failure-target-prelaunch-identity.json",
+      "bytes": 462,
+      "sha256": "435785a195df95f8954405fda42133e70394e1043be195003dbdff3cd0cfb1d6",
+      "role": "QAC guest evidence or lifecycle record"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\installer3-hosted-failures-pass4.log",
+      "bytes": 901,
+      "sha256": "bb8b87453f424c04bfdacca0c8e492d95c5d655e3d9f49ed0fd940f1f4c68c38",
+      "role": "hosted installer failure recovery"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\installer3-hosted-failures-pass4.log.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "role": "hosted installer exit status"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\managed-artifact-audit.csv",
+      "bytes": 33222,
+      "sha256": "d82526ec5b66b48f9e692ce17d55f12d67db38309bf74a49256eccec45254c71",
+      "role": "strict managed-artifact audit"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\phase19-stock-import.log",
+      "bytes": 291,
+      "sha256": "4ef1d0910c38eecdaea0fc72607df35b1e9790bfd6242b85cde5944798fb8bb1",
+      "role": "Phase 19 import audit"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\production-build-final.log",
+      "bytes": 67697,
+      "sha256": "0507b61564ad7ca82738030a5645af858919ad89447974acfd7e4dc08ddd67bf",
+      "role": "final post-repair production rebuild"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\production-build-final.log.exit.txt",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "role": "final production build exit status"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\production-build-retry2.log",
+      "bytes": 577469,
+      "sha256": "33b2b83226319f178dbc45f7567157cdde1b6803a04451ad9a23071171cdf90b",
+      "role": "full authentic production build"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\production-esp-final\\EFI\\BOOT\\BOOTX64.EFI",
+      "bytes": 56320,
+      "sha256": "0498adf47201e5645b2e45040c8dc93489f8e8d114411358e352e35786e18ad0",
+      "role": "final production ESP artifact"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\production-esp-final\\kernel.elf",
+      "bytes": 4796416,
+      "sha256": "85a950c77fab63616a98f2ef6bef392bdd802eb9ca4e74c86f18f9b46b74265c",
+      "role": "final production ESP artifact"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\production-esp-final\\ramdisk.img",
+      "bytes": 56293606,
+      "sha256": "ab83cc54ba7b6f551a289683b809aef2cea61262ad08bed227026db17b69727b",
+      "role": "final production ESP artifact"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\production-esp-final\\startup.nsh",
+      "bytes": 29,
+      "sha256": "c85192f8d943a29ff810eeab440fe0b05eefb642600710918c8505abb37b6782",
+      "role": "final production ESP artifact"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\production-provenance.json",
+      "bytes": 2018,
+      "sha256": "56a1257e960d10c56bb7aed7f0d73122c59e1d306b9e7fd27cd3bced5304c7d5",
+      "role": "production build provenance"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\qac-final-census.json",
+      "bytes": 537,
+      "sha256": "7f04a04f4d7a0282bf26ab0c2291fdbc4904e1b71b1580dfdb306d3ba1f6b7bb",
+      "role": "final QAC census"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\qac-final-list.txt",
+      "bytes": 80,
+      "sha256": "152201354443030db19021c440110a78dcbb8c70a4c6072e6ae09d457827bbc5",
+      "role": "final QAC census component"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\qac-final-queue.txt",
+      "bytes": 24,
+      "sha256": "98763caf3aa5c68c5453634fa65bebdb1f984a57fab0f413d2d9018daca37cac",
+      "role": "final QAC census component"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\qac-final-status.txt",
+      "bytes": 240,
+      "sha256": "44f7e9e6c2b4b3be702387e38952e661a84865d103cc03fd19135539f580969c",
+      "role": "final QAC census component"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\systemmode-fallback.log",
+      "bytes": 45,
+      "sha256": "22f1f0e1203add95121259efda2717be3c48a458d34b7d75b724e6418a23b708",
+      "role": "SystemMode regressions"
+    },
+    {
+      "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\truetype-foundation.log",
+      "bytes": 988,
+      "sha256": "1da3b671c79f96ad3645187a8ae4c312106652604d6ddc666fe41b8ef98b4526",
+      "role": "font and settings regressions"
+    }
+  ],
+  "report": "docs/UEFI_INSTALLER3_FAILURE_RECOVERY.md"
+}

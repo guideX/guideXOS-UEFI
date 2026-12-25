@@ -14,5 +14,7 @@
     <Compile Include="../../Kernel/FS/Gpt.cs" />
     <Compile Include="../../guideXOS/OS/InstallationPolicy.cs" />
     <Compile Include="../../guideXOS/OS/InstallMarker.cs" />
+    <Compile Include="../../guideXOS/OS/InstallJournal.cs" />
+    <Compile Include="../../guideXOS/OS/InstallTransaction.cs" />
   </ItemGroup>
 </Project>

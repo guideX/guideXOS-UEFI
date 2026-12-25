@@ -5,13 +5,14 @@ using guideXOS.OS;
 
 internal unsafe sealed class SparseDisk : Disk {
     private readonly Dictionary<ulong,byte[]> sectors=new Dictionary<ulong,byte[]>();
-    internal int FailWrite=-1, FailFlush=-1, Writes, Flushes;
+    internal int FailRead=-1, FailWrite=-1, ShortWrite=-1, FailFlush=-1, Reads, Writes, Flushes;
     internal bool Present=true;
     public override ulong BlockCount => 1048576;
     public override bool IsAvailable => Present;
     public override DiskCapabilities Capabilities => DiskCapabilities.Readable |
         DiskCapabilities.Writable | DiskCapabilities.FlushSupported;
     protected override DiskIoResult ReadCore(ulong lba,uint count,byte* data) {
+        if (Reads++==FailRead) return DiskIoResult.TransportFailure;
         for (uint s=0;s<count;s++) {
             sectors.TryGetValue(lba+s,out byte[] b);
             for (int i=0;i<512;i++) data[s*512+i]=b==null ? (byte)0 : b[i];
@@ -19,10 +20,13 @@ internal unsafe sealed class SparseDisk : Disk {
         return DiskIoResult.Success;
     }
     protected override DiskIoResult WriteCore(ulong lba,uint count,byte* data) {
-        if (Writes++==FailWrite) return DiskIoResult.WriteFailure;
+        int operation=Writes++;
+        if (operation==FailWrite) return DiskIoResult.WriteFailure;
         for (uint s=0;s<count;s++) {
-            byte[] b=new byte[512];
-            for (int i=0;i<512;i++) b[i]=data[s*512+i];
+            sectors.TryGetValue(lba+s,out byte[] old);
+            byte[] b=old == null ? new byte[512] : (byte[])old.Clone();
+            int length=operation==ShortWrite ? 1 : 512;
+            for (int i=0;i<length;i++) b[i]=data[s*512+i];
             sectors[lba+s]=b;
         }
         return DiskIoResult.Success;
@@ -37,6 +41,51 @@ internal unsafe sealed class SparseDisk : Disk {
     internal void Set(ulong lba,byte[] b) {
         fixed(byte* p=b) if (WriteBlocks(lba,1,p,512)!=DiskIoResult.Success) throw new Exception();
     }
+}
+
+internal struct SyntheticTransaction : IInstallTransactionOperations {
+    internal int FailStage;
+    internal bool IdentityValid;
+    internal int IdentityChangeAfter, IdentityChecks;
+    internal bool ExistingComplete;
+    internal bool JournalStarted, Gpt, Filesystems, Directories, Configuration, Markers, FinalVerified, Committed;
+    internal readonly byte[] DiskId;
+    internal readonly byte[] EspId;
+    internal readonly byte[] RootId;
+    internal readonly bool[] Copied;
+
+    public SyntheticTransaction() {
+        FailStage=-1; IdentityValid=true; IdentityChangeAfter=-1; IdentityChecks=0;
+        ExistingComplete=false; JournalStarted=false; Gpt=false; Filesystems=false;
+        Directories=false; Configuration=false; Markers=false; FinalVerified=false; Committed=false;
+        DiskId=new byte[] {1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};
+        EspId=new byte[] {2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};
+        RootId=new byte[] {3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};
+        Copied=new bool[3];
+    }
+
+    public bool TargetCurrent() {
+        IdentityChecks++;
+        return IdentityValid && (IdentityChangeAfter<0 || IdentityChecks<=IdentityChangeAfter);
+    }
+    private bool Pass(int stage) => FailStage != stage;
+    public bool BeginOrResume() {
+        if (ExistingComplete || !Pass(0)) return false;
+        JournalStarted=true; return true;
+    }
+    public bool CreatePartitions() { if (!Pass(1)) return false; Gpt=true; return true; }
+    public bool FormatFilesystems() { if (!Pass(2)) return false; Filesystems=true; return true; }
+    public bool CreateDirectories() { if (!Pass(3)) return false; Directories=true; return true; }
+    public bool CopyAsset(int index) {
+        if (index<0 || index>=3 || !Pass(4+index)) return false;
+        Copied[index]=true; return true;
+    }
+    public bool WriteConfiguration() { if (!Pass(7)) return false; Configuration=true; return true; }
+    public bool WriteCompletionMarkers() { if (!Pass(8)) return false; Markers=true; return true; }
+    public bool VerifyFinalState() { if (!Pass(9)) return false; FinalVerified=true; return true; }
+    public bool Commit() { if (!Pass(10)) return false; Committed=true; return true; }
+    internal bool BootAccepts => Committed && JournalStarted && Gpt && Filesystems && Directories &&
+        Copied[0] && Copied[1] && Copied[2] && Configuration && Markers && FinalVerified;
 }
 
 internal unsafe sealed class ReadOnlyDisk : Disk {
@@ -127,6 +176,109 @@ internal static unsafe class Program {
         fixed(byte* p=data) fixed(byte* q=actual) guideXOS.Misc.SHA256.Compute(p,data.Length,q);
         Check(Gpt.Equal(expected,actual),"kernel SHA-256 known vector");
     }
+    private static void TestReadWriteFaults() {
+        foreach(int fail in new int[]{0,1,2,3,34,35,66}) {
+            SparseDisk d=Create(); d.Reads=0; d.FailRead=fail;
+            Check(!Gpt.TryRead(d,out _),"GPT read failure "+fail);
+        }
+        foreach(int fail in new int[]{0,1,2,32,33,34,65,66}) {
+            SparseDisk d=new SparseDisk(); d.FailWrite=fail;
+            Check(!Gpt.Create(d,Id(1),Id(2),Id(3),out _),"GPT write failure boundary "+fail);
+        }
+        SparseDisk shortDisk=new SparseDisk(); shortDisk.ShortWrite=0;
+        Check(!Gpt.Create(shortDisk,Id(1),Id(2),Id(3),out _),"GPT short write detected by validation");
+        SparseDisk badMount=new SparseDisk(); badMount.FailRead=0;
+        FAT unavailable=new FAT(new PartitionDisk(badMount,2048,262144),false);
+        Check(!unavailable.IsMounted && unavailable.MountResult!=DiskIoResult.Success,"FAT mount read failure");
+        SparseDisk formatFailure=new SparseDisk(); formatFailure.FailWrite=0;
+        FAT failedFormat=new FAT(new PartitionDisk(formatFailure,2048,262144),false);
+        Check(failedFormat.TryFormat(true)!=FatOperationResult.Success,"FAT format write failure");
+        SparseDisk shortFat=new SparseDisk();
+        FAT shortFormat=new FAT(new PartitionDisk(shortFat,2048,262144),false);
+        shortFat.ShortWrite=shortFat.Writes;
+        Check(shortFormat.TryFormat(true)!=FatOperationResult.Success,"FAT format short write failure");
+        SparseDisk readbackDisk=new SparseDisk();
+        PartitionDisk root=new PartitionDisk(readbackDisk,264192,655360);
+        FAT rootFs=new FAT(root,false);
+        Check(rootFs.TryFormat()==FatOperationResult.Success,"copy fault fixture format");
+        Check(rootFs.CreateDirectory("/etc/guidexos")==FatOperationResult.Success,"copy fault fixture directory");
+        byte[] file=new byte[8193]; for(int i=0;i<file.Length;i++) file[i]=(byte)(i*7);
+        readbackDisk.ShortWrite=readbackDisk.Writes;
+        Check(rootFs.TryWriteAllBytes("/etc/guidexos/short.bin",file)!=FatOperationResult.Success,
+            "short file write reported");
+        readbackDisk.ShortWrite=-1;
+        Check(rootFs.TryWriteAllBytes("/etc/guidexos/good.bin",file)==FatOperationResult.Success,
+            "copy retry write");
+        readbackDisk.FailFlush=readbackDisk.Flushes;
+        Check(rootFs.TrySync()==FatOperationResult.FlushFailure,"copy sync error reported");
+    }
+    private static void TestJournal() {
+        SparseDisk d=new SparseDisk();
+        byte[] disk=Id(11),esp=Id(12),root=Id(13);
+        Check(InstallJournal.Read(d,out _) == InstallJournalReadResult.Empty,"empty transaction journal");
+        Check(InstallJournal.Begin(d,disk,esp,root),"durable transaction begin");
+        Check(InstallJournal.Read(d,out InstallJournalRecord record)==InstallJournalReadResult.InProgress &&
+            InstallJournal.Matches(record,disk,esp,root),"started journal binds identities");
+        Check(InstallJournal.Begin(d,disk,esp,root),"repeat begin is deterministic");
+        Check(!InstallJournal.Begin(d,disk,Id(99),root),"different identity cannot hijack recovery");
+        Check(InstallJournal.Complete(d,disk,esp,root),"commit transaction journal");
+        Check(InstallJournal.Read(d,out record)==InstallJournalReadResult.Complete &&
+            InstallJournal.Matches(record,disk,esp,root),"complete journal readback");
+        Check(!InstallJournal.Begin(d,disk,esp,root),"completed installation is never retry target");
+        byte[] marker=InstallMarker.Create(disk,esp,root);
+        Check(InstallJournal.ValidForBoot(d,marker,marker,disk,esp,root),"matching complete install accepted by boot gate");
+        Check(!InstallJournal.ValidForBoot(d,marker,new byte[60],disk,esp,root),"missing root marker rejected by boot gate");
+        SparseDisk interrupted=new SparseDisk();
+        Check(InstallJournal.Begin(interrupted,disk,esp,root) &&
+            !InstallJournal.ValidForBoot(interrupted,marker,marker,disk,esp,root),
+            "interrupted install rejected by boot gate");
+        byte[] corrupted=d.Sector(InstallJournal.Lba); corrupted[16]^=0x80; d.Set(InstallJournal.Lba,corrupted);
+        Check(InstallJournal.Read(d,out _) == InstallJournalReadResult.Invalid,"corrupt journal rejected");
+        SparseDisk failWrite=new SparseDisk(); failWrite.FailWrite=0;
+        Check(!InstallJournal.Begin(failWrite,Id(21),Id(22),Id(23)),"journal write error surfaced");
+        SparseDisk failFlush=new SparseDisk(); failFlush.FailFlush=0;
+        Check(!InstallJournal.Begin(failFlush,Id(21),Id(22),Id(23)),"journal sync error surfaced");
+        SparseDisk shortWrite=new SparseDisk(); shortWrite.ShortWrite=0;
+        Check(!InstallJournal.Begin(shortWrite,Id(21),Id(22),Id(23)),"journal short write rejected");
+        Check(InstallJournal.Read(shortWrite,out _) == InstallJournalReadResult.Invalid,
+            "torn initial journal is not bootable");
+        shortWrite.ShortWrite=-1;
+        Check(InstallJournal.Begin(shortWrite,Id(21),Id(22),Id(23)),
+            "torn initial journal retries while GPT areas are blank");
+        SparseDisk existingGpt=new SparseDisk();
+        Check(Gpt.Create(existingGpt,Id(31),Id(32),Id(33),out _),"existing GPT preservation fixture");
+        byte[] torn=new byte[512]; torn[0]=0x47;
+        fixed(byte* p=torn) existingGpt.WriteBlocks(InstallJournal.Lba,1,p,512);
+        Check(InstallJournal.Read(existingGpt,out _) == InstallJournalReadResult.Invalid &&
+            !InstallJournal.Begin(existingGpt,Id(31),Id(32),Id(33)),
+            "torn journal does not permit overwriting nonblank GPT areas");
+    }
+    private static void TestTransactionRecovery() {
+        SyntheticTransaction identityInvalid=new SyntheticTransaction { IdentityValid=false };
+        Check(InstallTransaction.Run(ref identityInvalid)==
+            InstallTransactionResult.IdentityChanged,"identity change after confirmation stops before writes");
+        SyntheticTransaction changed=new SyntheticTransaction { IdentityChangeAfter=1 };
+        Check(InstallTransaction.Run(ref changed)==InstallTransactionResult.IdentityChanged &&
+            changed.JournalStarted && !changed.Gpt,"identity change after confirmation stops at journal");
+        for(int failure=0;failure<=10;failure++) {
+            SyntheticTransaction target=new SyntheticTransaction { FailStage=failure };
+            InstallTransactionResult result=InstallTransaction.Run(ref target);
+            Check(result!=InstallTransactionResult.Success,"interruption phase reports failure "+failure);
+            Check(!target.BootAccepts,"incomplete phase rejected at boot "+failure);
+            byte[] disk=(byte[])target.DiskId.Clone(), esp=(byte[])target.EspId.Clone(), root=(byte[])target.RootId.Clone();
+            target.FailStage=-1;
+            Check(InstallTransaction.Run(ref target)==InstallTransactionResult.Success && target.BootAccepts,
+                "retry resumes deterministically "+failure);
+            Check(Gpt.Equal(disk,target.DiskId) && Gpt.Equal(esp,target.EspId) && Gpt.Equal(root,target.RootId),
+                "retry preserves transaction identity "+failure);
+        }
+        SyntheticTransaction preserved=new SyntheticTransaction { ExistingComplete=true };
+        Check(InstallTransaction.Run(ref preserved)==InstallTransactionResult.JournalFailure &&
+            !preserved.Gpt && !preserved.Filesystems && !preserved.Markers,
+            "valid existing installation preserved from a retry");
+        Check(InstallTransaction.Describe(InstallTransactionResult.CopyFailure).Contains("copy"),
+            "copy failure reported specifically");
+    }
     private static int Main() {
         Check(Gpt.Equal(Gpt.EspType,new Guid("c12a7328-f81f-11d2-ba4b-00a0c93ec93b").ToByteArray()),
             "UEFI ESP type byte order");
@@ -175,8 +327,8 @@ internal static unsafe class Program {
             !InstallMarker.Valid(new byte[16],Id(1),Id(2),out _),"interrupted installation rejected");
         marker[40]^=1;
         Check(!InstallMarker.Valid(marker,Id(1),Id(2),out _),"interrupted/corrupt marker");
-        TestFat(false); TestFat(true); TestSha();
-        Console.WriteLine("PASS: "+checks+" native storage checks");
+        TestFat(false); TestFat(true); TestSha(); TestReadWriteFaults(); TestJournal(); TestTransactionRecovery();
+        Console.WriteLine("PASS: "+checks+" installer failure-recovery checks");
         return 0;
     }
 }
