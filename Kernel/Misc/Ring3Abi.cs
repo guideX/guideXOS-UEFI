@@ -209,6 +209,13 @@ namespace guideXOS.Misc {
         internal const ulong ThreadId = 0x40;
         internal const ulong ThreadStackBounds = 0x41;
         internal const ulong ThreadRuntimeState = 0x42;
+        internal const ulong ThreadExit = 0x43;
+        internal const ulong EventCreate = 0x44;
+        internal const ulong EventSet = 0x45;
+        internal const ulong EventReset = 0x46;
+        internal const ulong EventClose = 0x47;
+        internal const ulong EventWaitOne = 0x48;
+        internal const ulong ThreadCreate = 0x49;
         internal const ulong MonotonicTicks = 0x50;
         internal const ulong MonotonicFrequency = 0x51;
         internal const ulong SystemTimeNs = 0x52;
@@ -421,6 +428,8 @@ namespace guideXOS.Misc {
 
                 case TlsCurrentBlock:
                     stack->rs.rax = process.ManagedImage == null ? 0UL :
+                        ThreadPool.CurrentThread != process.UserThread ?
+                            InvalidOperation :
                         (process.ManagedImage.IsPhase26 ?
                             ManagedImageContract.TlsBlockAddress :
                             ManagedImageContract.RuntimeStateAddress);
@@ -428,37 +437,96 @@ namespace guideXOS.Misc {
 
                 case ThreadRuntimeState:
                     stack->rs.rax = process.ManagedImage == null ? 0UL :
-                        ManagedImageContract.RuntimeStateAddress;
+                        (ThreadPool.CurrentThread == process.UserThread ?
+                            ManagedImageContract.RuntimeStateAddress :
+                            InvalidOperation);
                     break;
 
                 case FlsAlloc:
                     int flsSlot;
-                    stack->rs.rax = process.ManagedImage != null &&
+                    stack->rs.rax = ThreadPool.CurrentThread == process.UserThread &&
+                        process.ManagedImage != null &&
                         process.ManagedImage.TryFlsAllocate(out flsSlot) ?
                         (ulong)flsSlot : unchecked((ulong)-1L);
                     break;
 
                 case FlsGet:
                     ulong flsValue;
-                    stack->rs.rax = process.ManagedImage != null &&
+                    stack->rs.rax = ThreadPool.CurrentThread == process.UserThread &&
+                        process.ManagedImage != null &&
                         process.ManagedImage.TryFlsGet((int)stack->rs.rdi,
                                                        out flsValue) ?
                         flsValue : 0UL;
                     break;
 
                 case FlsSet:
-                    stack->rs.rax = process.ManagedImage != null &&
+                    stack->rs.rax = ThreadPool.CurrentThread == process.UserThread &&
+                        process.ManagedImage != null &&
                         process.ManagedImage.TryFlsSet((int)stack->rs.rdi,
                                                        stack->rs.rsi) ?
                         Success : unchecked((ulong)-1L);
                     break;
 
                 case FlsCleanup:
-                    stack->rs.rax = Success;
+                    stack->rs.rax = InvalidOperation;
                     break;
 
                 case ThreadId:
-                    stack->rs.rax = process.Handle.Value;
+                    stack->rs.rax = ThreadPool.CurrentThread == null ? 0UL :
+                        ThreadPool.CurrentThread.Id;
+                    break;
+
+                case ThreadExit:
+                    process.ExitCurrentThread();
+                    stack->rs.rax = Success;
+                    break;
+
+                case EventCreate:
+                    KernelEventHandle createdEvent;
+                    stack->rs.rax = process.TryCreateEvent(
+                        stack->rs.rdi != 0, stack->rs.rsi != 0,
+                        out createdEvent) ? createdEvent.Value :
+                        InvalidOperation;
+                    break;
+
+                case EventSet:
+                    KernelEventObject setEvent = process.ResolveEvent(
+                        new KernelEventHandle(stack->rs.rdi));
+                    stack->rs.rax = setEvent != null && setEvent.Signal() ?
+                        Success : InvalidOperation;
+                    break;
+
+                case EventReset:
+                    KernelEventObject resetEvent = process.ResolveEvent(
+                        new KernelEventHandle(stack->rs.rdi));
+                    stack->rs.rax = resetEvent != null && resetEvent.Reset() ?
+                        Success : InvalidOperation;
+                    break;
+
+                case EventClose:
+                    stack->rs.rax = process.CloseEvent(
+                        new KernelEventHandle(stack->rs.rdi)) ? Success :
+                        InvalidOperation;
+                    break;
+
+                case EventWaitOne:
+                    KernelEventObject waitEvent = process.ResolveEvent(
+                        new KernelEventHandle(stack->rs.rdi));
+                    ulong waitTicks = stack->rs.rsi == 0xFFFFFFFFUL ?
+                        KernelEventWaitCore.InfiniteTimeout : stack->rs.rsi;
+                    stack->rs.rax = waitEvent == null ||
+                        (stack->rs.rsi != 0xFFFFFFFFUL &&
+                         stack->rs.rsi > 0xFFFFFFFEUL) ?
+                        (ulong)KernelWaitResult.Failed :
+                        (ulong)waitEvent.Wait(ThreadPool.CurrentThread,
+                                              waitTicks);
+                    break;
+
+                case ThreadCreate:
+                    Thread worker;
+                    stack->rs.rax = process.TryCreateWorker(stack->rs.rdi,
+                        stack->rs.rsi, stack->rs.rdx, out worker) ?
+                        worker.Id : InvalidOperation;
                     break;
 
                 case ThreadStackBounds:
@@ -2305,13 +2373,16 @@ namespace guideXOS.Misc {
         private static ulong DispatchThreadStackBounds(Ring3Process process,
                                                         ulong lowPointer,
                                                         ulong highPointer) {
+            Thread current = ThreadPool.CurrentThread;
             if (lowPointer == 0 || highPointer == 0 ||
+                current == null || current.OwnerProcess != process ||
                 !PageTable.ValidateWritableUserRange(process.Space.Pml4,
                     lowPointer, 8) ||
                 !PageTable.ValidateWritableUserRange(process.Space.Pml4,
                     highPointer, 8)) return unchecked((ulong)-14L);
-            *(ulong*)lowPointer = Ring3Process.UserStackStart;
-            *(ulong*)highPointer = process.UserStackEnd;
+            *(ulong*)lowPointer = current.UserStackVirtualBase;
+            *(ulong*)highPointer = current.UserStackVirtualBase +
+                                   current.UserStackSize;
             return Success;
         }
 

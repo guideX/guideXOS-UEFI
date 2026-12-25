@@ -1519,6 +1519,10 @@ namespace guideXOS.Misc {
             return false;
         }
 
+        internal bool IsAuthorizedWorkerEntry(ulong address) =>
+            IsMapped && IsPhase26 && ManagedEntryReady &&
+            IsExecutableAddress(address) && ValidateRuntimeScaffold();
+
         internal bool TryAuthorizeManagedEntry() {
             if (!IsMapped || !IsPhase26 || ManagedEntryReady ||
                 Descriptor == null || NativeBootstrapAddress == 0 ||

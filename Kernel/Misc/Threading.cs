@@ -5,7 +5,20 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 namespace guideXOS.Misc {
     public unsafe class Thread {
-        public bool Terminated;
+        internal KernelThreadState _state;
+        public bool Terminated {
+            get => _state == KernelThreadState.Terminating ||
+                   _state == KernelThreadState.Terminated;
+            set {
+                if (value)
+                    KernelThreadStateTransitions.CompleteTermination(ref _state);
+                else if (_state == KernelThreadState.Terminated)
+                    _state = KernelThreadState.Created;
+            }
+        }
+        internal KernelThreadState State => _state;
+        public ulong Id { get; private set; }
+        internal object WaitObject;
         public IDT.IDTStackGeneric* Stack;
         public int RunOnWhichCPU;
         public bool IsIdleThread = false;
@@ -14,15 +27,29 @@ namespace guideXOS.Misc {
         public ulong KernelStackSize;
         public ulong KernelStackTop;
         public bool IsUserThread;
+        internal ulong UserStackVirtualBase;
+        internal ulong UserStackPhysicalBase;
+        internal ulong UserStackSize;
+        internal bool IsMainProcessThread;
         // X3 runtime state is user-owned and never a kernel object pointer.
         public ulong UserGsBase;
         internal bool IsValid => Stack != null && KernelStackBase != 0;
+
+        internal void RequestTermination() {
+            KernelThreadStateTransitions.RequestTermination(ref _state);
+        }
 
         public Thread(delegate*<void> method, ulong stack_size = 16384) {
             NewThread(method, stack_size);
         }
 
         private void NewThread(delegate*<void> method, ulong stack_size) {
+            Id = ThreadPool.AllocateThreadId();
+            _state = KernelThreadState.Created;
+            if (Id == 0) {
+                _state = KernelThreadState.Terminated;
+                return;
+            }
             Stack = (IDT.IDTStackGeneric*)Allocator.Allocate((ulong)sizeof(IDT.IDTStackGeneric));
             KernelStackSize = stack_size;
             KernelStackBase = (ulong)Allocator.Allocate(stack_size);
@@ -36,7 +63,7 @@ namespace guideXOS.Misc {
                 KernelStackBase = 0;
                 KernelStackSize = 0;
                 KernelStackTop = 0;
-                Terminated = true;
+                _state = KernelThreadState.Terminated;
                 return;
             }
 
@@ -51,7 +78,7 @@ namespace guideXOS.Misc {
 
             Stack->irs.rip = (ulong)method;
 
-            Terminated = false;
+            _state = KernelThreadState.Created;
         }
 
         public static Thread CreateUser(Ring3Process process, ulong rip, ulong rsp,
@@ -77,7 +104,8 @@ namespace guideXOS.Misc {
 
         public Thread Start() {
             lock (this) {
-                if (!IsValid || Terminated) return this;
+                if (!IsValid || _state != KernelThreadState.Created ||
+                    !KernelThreadStateTransitions.TryStart(ref _state)) return this;
                 //Bootstrap CPU
                 this.RunOnWhichCPU = 0;
                 ThreadPool.Threads.Add(this);
@@ -87,7 +115,8 @@ namespace guideXOS.Misc {
 
         public Thread Start(int run_on_which_cpu) {
             lock (this) {
-                if (!IsValid || Terminated) return this;
+                if (!IsValid || _state != KernelThreadState.Created ||
+                    !KernelThreadStateTransitions.TryStart(ref _state)) return this;
                 // UEFI bring-up: ACPI MADT parsing may be unavailable or deferred.
                 // Guard against null/empty CPU list and fall back to BSP.
                 if (ACPI.LocalAPIC_CPUIDs == null || ACPI.LocalAPIC_CPUIDs.Count == 0) {
@@ -134,6 +163,7 @@ namespace guideXOS.Misc {
         public static bool SchedulingEnabled = false;
         public static ulong KernelCr3 { get; private set; }
         private static Thread _directUserThread;
+        private static ulong _nextThreadId;
         private static ulong _bootstrapKernelStackTop;
 
         internal static bool IsDirectUser => _directUserThread != null;
@@ -148,6 +178,17 @@ namespace guideXOS.Misc {
         }
 
         public static Ring3Process CurrentProcess => CurrentThread?.OwnerProcess;
+
+        internal static ulong AllocateThreadId() {
+            if (_nextThreadId == 0xFFFFFFFFFFFFFFFFUL) return 0;
+            _nextThreadId++;
+            return _nextThreadId;
+        }
+
+        internal static bool HasThreadId(ulong threadId, Ring3Process owner) {
+            Thread ignored;
+            return TryGetThread(threadId, owner, out ignored);
+        }
 
         private static int Index {
             get {
@@ -325,7 +366,8 @@ namespace guideXOS.Misc {
             //Console.Write("Thread ");
             //Console.Write(Index.ToString());
             BootConsole.WriteLine(" Has Exited");
-            Threads[Index].Terminated = true;
+            KernelThreadStateTransitions.CompleteTermination(
+                ref Threads[Index]._state);
             Schedule_Next();
             // Schedule_Next is a native hook retained for the legacy path.
             // The IRQ scheduler performs the actual handoff; if this hook
@@ -372,13 +414,67 @@ namespace guideXOS.Misc {
             return false;
         }
 
+        internal static bool TryGetThread(ulong threadId, Ring3Process owner,
+                                          out Thread thread) {
+            thread = null;
+            if (threadId == 0 || owner == null || Threads == null) return false;
+            for (int i = 0; i < Threads.Count; i++) {
+                Thread candidate = Threads[i];
+                if (candidate != null && candidate.Id == threadId &&
+                    candidate.OwnerProcess == owner &&
+                    candidate.IsUserThread) {
+                    thread = candidate;
+                    return true;
+                }
+            }
+            if (_directUserThread != null && _directUserThread.Id == threadId &&
+                _directUserThread.OwnerProcess == owner) {
+                thread = _directUserThread;
+                return true;
+            }
+            return false;
+        }
+
+        internal static bool BlockCurrent(Thread thread, object waitObject) {
+            if (thread == null || waitObject == null ||
+                SMP.ThisCPU != 0 ||
+                thread != CurrentThread || thread.State != KernelThreadState.Running ||
+                thread.OwnerProcess == null || thread.OwnerProcess.IsTerminal ||
+                !SchedulingEnabled || Locked || IsDirectUser)
+                return false;
+            if (!KernelThreadStateTransitions.TryBlock(ref thread._state,
+                    current: true, ownerLive: true,
+                    schedulingEnabled: SchedulingEnabled,
+                    schedulerLockHeld: Locked, directUser: IsDirectUser))
+                return false;
+            thread.WaitObject = waitObject;
+            return true;
+        }
+
+        internal static bool Wake(Thread thread, object waitObject,
+                                  KernelWaitResult result) {
+            if (SMP.ThisCPU != 0 || thread == null || waitObject == null ||
+                thread.State != KernelThreadState.Blocked ||
+                !ReferenceEquals(thread.WaitObject, waitObject) ||
+                thread.OwnerProcess == null || thread.OwnerProcess.IsTerminal)
+                return false;
+            if (!KernelThreadStateTransitions.TryWake(ref thread._state,
+                                                       ownerLive: true))
+                return false;
+            thread.WaitObject = null;
+            if (thread.Stack != null) thread.Stack->rs.rax = (ulong)result;
+            return true;
+        }
+
         internal static int RunnableUserThreadCount(Ring3Process process) {
             if (process == null || Threads == null) return 0;
             int count = 0;
             for (int i = 0; i < Threads.Count; i++) {
                 Thread thread = Threads[i];
                 if (thread != null && thread.IsUserThread &&
-                    thread.OwnerProcess == process && !thread.Terminated)
+                    thread.OwnerProcess == process &&
+                    (thread.State == KernelThreadState.Runnable ||
+                     thread.State == KernelThreadState.Running))
                     count++;
             }
             return count;
@@ -455,6 +551,10 @@ namespace guideXOS.Misc {
         public static uint CPUUsage;
         public static void Schedule(IDT.IDTStackGeneric* stack) {
             if (!Initialized) return;
+            // The scheduler's per-CPU index array is intentionally BSP-only
+            // in this UEFI configuration.  Worker and wait transitions share
+            // the same single-CPU interrupt boundary.
+            if (SMP.ThisCPU != 0) return;
             
             // If scheduling is not enabled, just return without context switching
             // This allows boot to complete with interrupts enabled but no preemption
@@ -469,8 +569,11 @@ namespace guideXOS.Misc {
             //Lock locker CPU
             if (Locked && Locker == SMP.ThisCPU) return;
 
+            Ring3ProcessTable.PollWaitTimeouts(Timer.Ticks);
+
             Thread current = Threads[Index];
-            if (!current.Terminated &&
+            if (current.State != KernelThreadState.Terminated &&
+                current.State != KernelThreadState.Terminating &&
                 current.RunOnWhichCPU == SMP.ThisCPU) {
                 bool allowed = true;
                 if (current.IsUserThread && current.OwnerProcess != null &&
@@ -483,8 +586,9 @@ namespace guideXOS.Misc {
                 } else {
                     CaptureUserGs(current);
                     Native.Movsb(current.Stack, stack, (ulong)sizeof(IDT.IDTStackGeneric));
+                    KernelThreadStateTransitions.TryPreempt(ref current._state);
                     if (current.IsUserThread && current.OwnerProcess != null) {
-                        current.OwnerProcess.RecordTimerPreemption(stack);
+                        current.OwnerProcess.RecordTimerPreemption(current, stack);
                     }
                 }
                 if (allowed && stack != null && (stack->irs.cs & 3UL) == 0) {
@@ -503,7 +607,8 @@ namespace guideXOS.Misc {
             for (int step = 1; step <= Threads.Count; step++) {
                 int candidate = (Index + step) % Threads.Count;
                 Thread candidateThread = Threads[candidate];
-                if (candidateThread.Terminated ||
+                if ((candidateThread.State != KernelThreadState.Runnable &&
+                     candidateThread.State != KernelThreadState.Running) ||
                     (candidateThread.IsUserThread &&
                      (candidateThread.OwnerProcess == null ||
                       candidateThread.OwnerProcess.IsTerminal)) ||
@@ -517,7 +622,8 @@ namespace guideXOS.Misc {
                     candidateThread.OwnerProcess.RejectUserDispatch(
                         candidateThread.Stack == null ? 0UL :
                         candidateThread.Stack->irs.rip);
-                    candidateThread.Terminated = true;
+                    KernelThreadStateTransitions.CompleteTermination(
+                        ref candidateThread._state);
                     continue;
                 }
                 if (fallbackIndex < 0) fallbackIndex = candidate;
@@ -529,6 +635,9 @@ namespace guideXOS.Misc {
             if (preferredIndex >= 0) Index = preferredIndex;
             else if (fallbackIndex >= 0) Index = fallbackIndex;
             else return;
+
+            KernelThreadStateTransitions.TryRun(ref Threads[Index]._state);
+            ReapTerminatedWorkers(current, Threads[Index]);
 
             #region CPU Usage
             if (SMP.ThisCPU == 0) {
@@ -556,6 +665,27 @@ namespace guideXOS.Misc {
             PrepareThreadForRun(Threads[Index]);
         }
 
+        private static void ReapTerminatedWorkers(Thread previous,
+                                                  Thread selected) {
+            if (Threads == null) return;
+            for (int i = 0; i < Threads.Count;) {
+                Thread candidate = Threads[i];
+                if (candidate == null || candidate == previous ||
+                    candidate == selected || candidate.IsMainProcessThread ||
+                    (candidate.State != KernelThreadState.Terminated &&
+                     candidate.State != KernelThreadState.Terminating) ||
+                    !candidate.IsUserThread || candidate.OwnerProcess == null) {
+                    i++;
+                    continue;
+                }
+                KernelThreadStateTransitions.CompleteTermination(
+                    ref candidate._state);
+                Ring3Process owner = candidate.OwnerProcess;
+                owner.RetireWorker(candidate);
+                RemoveThread(candidate);
+            }
+        }
+
         private static void PrepareThreadForRun(Thread thread) {
             if (thread == null) return;
             if (thread.IsUserThread && thread.OwnerProcess != null &&
@@ -565,7 +695,8 @@ namespace guideXOS.Misc {
                         thread.Stack == null ? 0UL : thread.Stack->irs.rip)) {
                     thread.OwnerProcess.RejectUserDispatch(
                         thread.Stack == null ? 0UL : thread.Stack->irs.rip);
-                    thread.Terminated = true;
+                    KernelThreadStateTransitions.CompleteTermination(
+                        ref thread._state);
                     Native.WriteCR3(KernelCr3);
                     Native.Wrmsr(0xC0000101UL, 0);
                     return;
@@ -573,7 +704,7 @@ namespace guideXOS.Misc {
                 GDT.SetKernelStack(thread.KernelStackTop);
                 Native.WriteCR3(thread.OwnerProcess.Space.RootPhysical);
                 ApplyUserGs(thread);
-                thread.OwnerProcess.RecordSchedulerDispatch();
+                thread.OwnerProcess.RecordSchedulerDispatch(thread);
             } else {
                 GDT.SetKernelStack(thread.KernelStackTop);
                 Native.WriteCR3(KernelCr3);

@@ -130,7 +130,7 @@ u64 strtoull(const char* value, char** end, int base)
 
 unsigned long strtoul(const char* value, char** end, int base) { return (unsigned long)strtoull(value, end, base); }
 
-BOOL CloseHandle(HANDLE) { return 1; }
+BOOL CloseHandle(HANDLE) { return 0; }
 BOOL DuplicateHandle(HANDLE, HANDLE, HANDLE, HANDLE* result, u32, BOOL, u32) { if (result) *result = 0; return 0; }
 HANDLE GetCurrentProcess() { return (HANDLE)(u64)-1; }
 HANDLE GetCurrentThread() { return (HANDLE)(u64)-2; }
@@ -139,9 +139,9 @@ BOOL InitializeCriticalSectionEx(CRITICAL_SECTION*, u32, u32) { return 1; }
 void DeleteCriticalSection(CRITICAL_SECTION*) { }
 void EnterCriticalSection(CRITICAL_SECTION*) { }
 void LeaveCriticalSection(CRITICAL_SECTION*) { }
-BOOL SetEvent(HANDLE) { return 1; }
-BOOL ResetEvent(HANDLE) { return 1; }
-u32 WaitForSingleObjectEx(HANDLE, u32, BOOL) { return 258; }
+BOOL SetEvent(HANDLE) { return 0; }
+BOOL ResetEvent(HANDLE) { return 0; }
+u32 WaitForSingleObjectEx(HANDLE, u32, BOOL) { return 0xFFFFFFFFU; }
 u32 GetEnvironmentVariableA(const char*, char*, u32) { return 0; }
 static u32 g_guidexos_last_error = 0;
 u32 GetLastError() { return g_guidexos_last_error; }
@@ -202,27 +202,26 @@ BOOL RaiseFailFastException(EXCEPTION_RECORD*, CONTEXT*, u32 flags)
 
 u32 PalGetProcessCpuCount() { return 1; }
 BOOL PalInit() { return 1; }
-void PalAttachThread(void*) { }
-BOOL PalDetachThread(void*) { return 1; }
+void PalAttachThread(void*) { guidexos_pal_fail_fast(0, _ReturnAddress()); }
+BOOL PalDetachThread(void*) { return 0; }
 u64 PalGetCurrentOSThreadId() { return guidexos_pal_thread_id(); }
 u64 PalQueryPerformanceCounter() { return guidexos_pal_monotonic_ticks(); }
 u64 PalQueryPerformanceFrequency() { return guidexos_pal_monotonic_frequency(); }
 u64 PalGetTickCount64() { return guidexos_pal_monotonic_ticks(); }
 void PalSleep(u32) { }
 BOOL PalSwitchToThread() { return 0; }
-u32 PalCompatibleWaitAny(BOOL, u32, u32, HANDLE*, BOOL) { return 258; }
-// Phase 26 executes a single managed lifetime synchronously.  The NativeAOT
-// workstation-GC startup still requires non-null event/thread identities even
-// though no helper thread is scheduled in this proof.  The PAL wait/set shims
-// below are bounded stubs, so these opaque identities cannot block the kernel.
-HANDLE PalCreateEventW(void*, BOOL, BOOL, const u16*) { return (HANDLE)(u64)1; }
+u32 PalCompatibleWaitAny(bool, u32, u32, HANDLE*, bool) { return 0xFFFFFFFFU; }
+// Worker and event services stay unavailable until the kernel PAL wiring also
+// supplies runtime thread attach, private TLS/FLS state, and teardown.
+typedef u32 (__stdcall *RedhawkBackgroundCallback)(void*);
+HANDLE PalCreateEventW(void*, bool, bool, const u16*) { return 0; }
 HANDLE PalCreateLowMemoryResourceNotification() { return 0; }
 BOOL PalAreShadowStacksEnabled() { return 0; }
 BOOL PalRegisterHijackCallback(void*) { return 1; }
 void PalHijack(HANDLE, void*) { }
 void* PalGetHijackTarget(void* target) { return target; }
-HANDLE PalStartBackgroundGCThread(void*, void*, BOOL, const char*) { return (HANDLE)(u64)1; }
-HANDLE PalStartFinalizerThread(void*, void*, BOOL, const char*) { return (HANDLE)(u64)1; }
+bool PalStartBackgroundGCThread(RedhawkBackgroundCallback, void*) { return false; }
+bool PalStartFinalizerThread(RedhawkBackgroundCallback, void*) { return false; }
 BOOL PalGetMaximumStackBounds(void** low, void** high)
 {
     return guidexos_pal_thread_stack_bounds(low, high) == 0;
@@ -446,7 +445,7 @@ int GuidexosBCryptGenRandom(HANDLE, u8* buffer, u32 length, u32)
 }
 HANDLE GuidexosCreateEventExW(void*, const u16*, u32, u32)
 {
-    return (HANDLE)(u64)1;
+    return 0;
 }
 u32 GuidexosFormatMessageW(u32, const void*, u32, u32, u16*, u32, void*)
 {
@@ -466,7 +465,10 @@ BOOL GuidexosIsDebuggerPresent() { return 0; }
 void* GuidexosLocalFree(void*) { return 0; }
 i32 GuidexosMultiByteToWideChar(u32, u32, const char*, i32, u16*, i32) { return 0; }
 void GuidexosSleep(u32) { }
-u32 GuidexosWaitForMultipleObjectsEx(u32, const HANDLE*, BOOL, u32, BOOL) { return 258; }
+u32 GuidexosWaitForMultipleObjectsEx(u32, const HANDLE*, BOOL, u32, BOOL)
+{
+    return 0xFFFFFFFFU;
+}
 BOOL GuidexosWriteFile(HANDLE, const void*, u32, u32* written, void*)
 {
     if (written) *written = 0;

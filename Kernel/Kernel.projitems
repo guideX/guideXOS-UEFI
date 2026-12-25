@@ -96,6 +96,8 @@
     <Compile Include="$(MSBuildThisFileDirectory)Misc\IDT.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Misc\IFont.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Misc\Interrupts.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Misc\KernelEvent.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Misc\KernelEventWaitCore.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Misc\LodePNG.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Misc\ManagedPNG.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Misc\ManagedImage.cs" />

@@ -225,6 +225,14 @@ namespace guideXOS.Misc {
             }
         }
 
+        internal static void PollWaitTimeouts(ulong now) {
+            for (int i = 0; i < Capacity; i++) {
+                Ring3Process process = Slots[i];
+                if (process != null && !process.IsTerminal)
+                    process.Events.ProcessTimeouts(now);
+            }
+        }
+
         internal static bool GenerationRolloverSelfTest() {
             return NextGeneration(0) == 1U &&
                    NextGeneration(1) == 2U &&
@@ -244,6 +252,11 @@ namespace guideXOS.Misc {
         public const ulong UserDataStart = UserCodeStart + 0x2000UL;
         public const ulong UserStackStart = 0x00007FFF00000000UL;
         public const ulong UserStackSize = 0x10000UL;
+        internal const ulong UserThreadExitAddress = 0x00007FFDFFF00000UL;
+        private const ulong UserWorkerStackStart = 0x00007FFE00000000UL;
+        private const ulong UserWorkerStackSize = 0x100000UL;
+        private const ulong UserWorkerStackStride = 0x200000UL;
+        private const int MaximumUserWorkers = 8;
         // NativeAOT startup performs GC/runtime registration before entering
         // managed Main.  Keep a bounded, process-private stack large enough
         // for that first native lifetime while retaining explicit low/high
@@ -257,6 +270,7 @@ namespace guideXOS.Misc {
         public Ring3PayloadKind PayloadKind { get; private set; }
         public AddressSpace Space { get; private set; }
         public Thread UserThread { get; private set; }
+        internal KernelEventTable Events { get; private set; }
         public ulong UserCodeEnd => UserCodeStart + PageSize;
         public ulong UserStackEnd => UserStackStart + _userStackSize;
         public int ExitCode { get; private set; }
@@ -287,6 +301,8 @@ namespace guideXOS.Misc {
         private ulong _userDataPhysical;
         private ulong _userStackPhysical;
         private ulong _userStackSize;
+        private ulong _userThreadExitPhysical;
+        private readonly Thread[] _workers = new Thread[MaximumUserWorkers];
         private bool _cleaned;
 
         private Ring3Process(int slot, uint generation, Ring3PayloadKind kind) {
@@ -296,6 +312,7 @@ namespace guideXOS.Misc {
             State = Ring3ProcessState.Created;
             OwningApplicationInstance = 0;
             _userStackSize = UserStackSize;
+            Events = new KernelEventTable(this);
         }
 
         public bool IsTerminal => State == Ring3ProcessState.Exiting ||
@@ -581,6 +598,11 @@ namespace guideXOS.Misc {
                 candidate.Cleanup();
                 return false;
             }
+            candidate.UserThread.UserStackVirtualBase = UserStackStart;
+            candidate.UserThread.UserStackPhysicalBase =
+                candidate._userStackPhysical;
+            candidate.UserThread.UserStackSize = candidate._userStackSize;
+            candidate.UserThread.IsMainProcessThread = true;
             if (phase26)
                 HexMarker("PHASE26_INITIAL_USER_RSP=0x",
                     candidate.UserThread.Stack->irs.rsp);
@@ -640,6 +662,210 @@ namespace guideXOS.Misc {
                 "PHASE26_BOOTSTRAP_SCHEDULED=1" :
                 "PHASE25_BOOTSTRAP_SCHEDULED=1");
             return true;
+        }
+
+        internal bool TryCreateWorker(ulong entry, ulong context,
+                                      ulong userGsBase, out Thread worker) {
+            worker = null;
+            if (_cleaned || Space == null || Space.Pml4 == null ||
+                UserThread == null || IsTerminal ||
+                (State != Ring3ProcessState.Ready &&
+                 State != Ring3ProcessState.Running) ||
+                !ThreadPool.Initialized || ThreadPool.Locked ||
+                !ThreadPool.SchedulingEnabled || ThreadPool.IsDirectUser ||
+                SMP.ThisCPU != 0) return false;
+            if (ManagedImage != null) {
+                if (!ManagedImage.IsAuthorizedWorkerEntry(entry) ||
+                    userGsBase == 0 || userGsBase == ManagedImage.UserGsBase ||
+                    !PageTable.ValidateWritableUserRange(Space.Pml4,
+                                                         userGsBase, 8))
+                    return false;
+            } else if (!PageTable.IsExecutableUserAddress(Space.Pml4, entry)) {
+                return false;
+            } else if (userGsBase != 0 &&
+                       !PageTable.ValidateWritableUserRange(Space.Pml4,
+                                                            userGsBase, 8)) {
+                return false;
+            }
+
+            for (int i = 0; i < MaximumUserWorkers; i++) {
+                Thread other = _workers[i];
+                if (other != null && userGsBase != 0 &&
+                    other.UserGsBase == userGsBase) return false;
+            }
+
+            int slot = -1;
+            for (int i = 0; i < MaximumUserWorkers; i++) {
+                if (_workers[i] == null) { slot = i; break; }
+            }
+            if (slot < 0 || !EnsureUserThreadExitStub()) return false;
+
+            ulong stackBase = UserWorkerStackStart +
+                (ulong)slot * UserWorkerStackStride;
+            ulong stackPhysical = (ulong)Allocator.Allocate(UserWorkerStackSize);
+            if (stackPhysical == 0) return false;
+            Ring3ProcessDiagnostics.UserStackPagesCreated +=
+                (int)(UserWorkerStackSize / PageSize);
+            Native.Stosb((void*)stackPhysical, 0, UserWorkerStackSize);
+            int mappedPages = 0;
+            bool mapped = true;
+            for (ulong offset = 0; offset < UserWorkerStackSize;
+                 offset += PageSize) {
+                ulong ignored;
+                if (PageTable.TryTranslateUser(Space.Pml4, stackBase + offset,
+                                               false, out ignored) ||
+                    !Space.MapUser(stackBase + offset, stackPhysical + offset,
+                                   writable: true, executable: false)) {
+                    mapped = false;
+                    break;
+                }
+                mappedPages++;
+            }
+            if (!mapped) {
+                for (int i = 0; i < mappedPages; i++) {
+                    ulong ignored;
+                    Space.UnmapUser(stackBase + (ulong)i * PageSize, out ignored);
+                }
+                Allocator.Free((IntPtr)stackPhysical, "Process");
+                Ring3ProcessDiagnostics.UserStackPagesReclaimed +=
+                    (int)(UserWorkerStackSize / PageSize);
+                return false;
+            }
+
+            ulong top = stackBase + UserWorkerStackSize;
+            ulong initialRsp = (top & ~0xFUL) - 40UL;
+            *((ulong*)(stackPhysical + (initialRsp - stackBase))) =
+                UserThreadExitAddress;
+            Thread candidate;
+            try {
+                candidate = Thread.CreateUser(this, entry, initialRsp,
+                                              KernelStackSize);
+            } catch {
+                candidate = null;
+            }
+            if (candidate == null) {
+                for (ulong offset = 0; offset < UserWorkerStackSize;
+                     offset += PageSize) {
+                    ulong ignored;
+                    Space.UnmapUser(stackBase + offset, out ignored);
+                }
+                Allocator.Free((IntPtr)stackPhysical, "Process");
+                Ring3ProcessDiagnostics.UserStackPagesReclaimed +=
+                    (int)(UserWorkerStackSize / PageSize);
+                return false;
+            }
+            Native.Stosb(&candidate.Stack->rs, 0,
+                (ulong)sizeof(IDT.RegistersStack));
+            candidate.Stack->rs.rcx = context;
+            candidate.UserGsBase = userGsBase;
+            candidate.UserStackVirtualBase = stackBase;
+            candidate.UserStackPhysicalBase = stackPhysical;
+            candidate.UserStackSize = UserWorkerStackSize;
+            _workers[slot] = candidate;
+            try {
+                candidate.Start(0);
+            } catch {
+                candidate.Terminated = true;
+                ThreadPool.RemoveThread(candidate);
+                RetireWorker(candidate);
+                return false;
+            }
+            if (!ThreadPool.ContainsThread(candidate)) {
+                candidate.Terminated = true;
+                RetireWorker(candidate);
+                return false;
+            }
+            worker = candidate;
+            return true;
+        }
+
+        private bool EnsureUserThreadExitStub() {
+            if (_userThreadExitPhysical != 0) return true;
+            ulong physical = (ulong)Allocator.Allocate(PageSize);
+            if (physical == 0) return false;
+            Native.Stosb((void*)physical, 0, PageSize);
+            byte* code = (byte*)physical;
+            // mov rax, 0x43; xor edi, edi; int 0x80; ud2; jmp $.
+            code[0] = 0x48; code[1] = 0xC7; code[2] = 0xC0;
+            code[3] = 0x43; code[4] = 0; code[5] = 0; code[6] = 0;
+            code[7] = 0x31; code[8] = 0xFF;
+            code[9] = 0xCD; code[10] = 0x80;
+            code[11] = 0x0F; code[12] = 0x0B;
+            code[13] = 0xEB; code[14] = 0xFE;
+            ulong ignored;
+            if (PageTable.TryTranslateUser(Space.Pml4, UserThreadExitAddress,
+                                           false, out ignored) ||
+                !Space.MapUser(UserThreadExitAddress, physical,
+                               writable: false, executable: true)) {
+                Allocator.Free((IntPtr)physical, "Process");
+                return false;
+            }
+            _userThreadExitPhysical = physical;
+            return true;
+        }
+
+        internal bool TryCreateEvent(bool manualReset, bool initiallySignaled,
+                                     out KernelEventHandle handle) {
+            handle = default(KernelEventHandle);
+            return Events != null && Events.TryCreate(manualReset,
+                initiallySignaled, out handle);
+        }
+
+        internal KernelEventObject ResolveEvent(KernelEventHandle handle) =>
+            Events == null ? null : Events.Resolve(handle);
+
+        internal bool CloseEvent(KernelEventHandle handle) =>
+            Events != null && Events.Close(handle);
+
+        internal void WakeEventWaiter(ulong threadId,
+                                      KernelEventObject source,
+                                      KernelWaitResult result) {
+            Thread waiter;
+            if (ThreadPool.TryGetThread(threadId, this, out waiter))
+                ThreadPool.Wake(waiter, source, result);
+        }
+
+        internal void ProcessWaitTimeouts(ulong now) {
+            if (Events != null) Events.ProcessTimeouts(now);
+        }
+
+        internal void RetireWorker(Thread worker) {
+            if (worker == null || worker.IsMainProcessThread ||
+                worker.State != KernelThreadState.Terminated ||
+                worker.OwnerProcess != this) return;
+            int slot = -1;
+            for (int i = 0; i < _workers.Length; i++) {
+                if (_workers[i] == worker) { slot = i; break; }
+            }
+            if (slot < 0) return;
+            _workers[slot] = null;
+            for (ulong offset = 0; offset < worker.UserStackSize;
+                 offset += PageSize) {
+                ulong ignored;
+                Space.UnmapUser(worker.UserStackVirtualBase + offset, out ignored);
+            }
+            if (worker.UserStackPhysicalBase != 0) {
+                Allocator.Free((IntPtr)worker.UserStackPhysicalBase, "Process");
+                Ring3ProcessDiagnostics.UserStackPagesReclaimed +=
+                    (int)(worker.UserStackSize / PageSize);
+            }
+            if (worker.Stack != null)
+                Allocator.Free((IntPtr)worker.Stack, "Process");
+            if (worker.KernelStackBase != 0) {
+                Allocator.Free((IntPtr)worker.KernelStackBase, "Process");
+                Ring3ProcessDiagnostics.KernelStacksReclaimed++;
+            }
+            worker.Stack = null;
+            worker.KernelStackBase = 0;
+            worker.KernelStackSize = 0;
+            worker.KernelStackTop = 0;
+            worker.UserStackPhysicalBase = 0;
+            worker.UserStackVirtualBase = 0;
+            worker.UserStackSize = 0;
+            worker.UserGsBase = 0;
+            worker.WaitObject = null;
+            worker.OwnerProcess = null;
+            worker.IsUserThread = false;
         }
 
         internal static bool TryCreate(Ring3PayloadKind kind,
@@ -733,6 +959,11 @@ namespace guideXOS.Misc {
                 candidate.Cleanup();
                 return false;
             }
+            candidate.UserThread.UserStackVirtualBase = UserStackStart;
+            candidate.UserThread.UserStackPhysicalBase =
+                candidate._userStackPhysical;
+            candidate.UserThread.UserStackSize = candidate._userStackSize;
+            candidate.UserThread.IsMainProcessThread = true;
             candidate.UserThread.Start(0);
             candidate.State = Ring3ProcessState.Ready;
             Marker("RING3_PROCESS_CREATED=1");
@@ -763,10 +994,15 @@ namespace guideXOS.Misc {
 
         internal static bool TryGetCurrent(out Ring3Process process) {
             process = ThreadPool.CurrentProcess;
-            return process != null && process.UserThread == ThreadPool.CurrentThread;
+            Thread current = ThreadPool.CurrentThread;
+            return process != null && current != null && current.IsUserThread &&
+                   current.OwnerProcess == process;
         }
 
         internal bool TryAuthorizeUserEntry(ulong rip) {
+            if (rip == UserThreadExitAddress &&
+                _userThreadExitPhysical != 0 && Space != null)
+                return PageTable.IsExecutableUserAddress(Space.Pml4, rip);
             if (ManagedImage == null) return true;
             bool allowManagedEntryResume = ManagedImage.IsPhase26 &&
                 SchedulerDispatches > 0;
@@ -777,9 +1013,16 @@ namespace guideXOS.Misc {
         internal void RejectUserDispatch(ulong rip) {
             if (ManagedImage == null) return;
             State = Ring3ProcessState.Failed;
-            if (UserThread != null) UserThread.Terminated = true;
+            TerminateOwnedThreads();
             Marker("PHASE25_USER_DISPATCH_REJECTED=1");
             HexMarker("PHASE25_REJECTED_RIP=0x", rip);
+        }
+
+        private void TerminateOwnedThreads() {
+            if (UserThread != null) UserThread.RequestTermination();
+            for (int i = 0; i < _workers.Length; i++)
+                if (_workers[i] != null) _workers[i].RequestTermination();
+            if (Events != null) Events.CloseAll(wakeWaiters: false);
         }
 
         internal bool TryReadBootstrapResult() {
@@ -846,7 +1089,8 @@ namespace guideXOS.Misc {
             }
         }
 
-        internal void RecordTimerPreemption(IDT.IDTStackGeneric* stack) {
+        internal void RecordTimerPreemption(Thread thread,
+                                            IDT.IDTStackGeneric* stack) {
             if (State == Ring3ProcessState.Exited ||
                 State == Ring3ProcessState.Failed) return;
             TimerPreemptions++;
@@ -861,34 +1105,36 @@ namespace guideXOS.Misc {
                 Marker("RING3_TIMER_PREEMPTED_CPL3=1");
             }
             if (stack != null && (stack->irs.cs & 3UL) == 3UL &&
-                stack->irs.rsp >= UserStackStart &&
-                stack->irs.rsp <= UserStackEnd) {
+                thread != null && stack->irs.rsp >=
+                    thread.UserStackVirtualBase &&
+                stack->irs.rsp <= thread.UserStackVirtualBase +
+                    thread.UserStackSize) {
                 UserRspPreserved = true;
                 if (TimerPreemptions == 1)
                     Marker("RING3_USER_RSP_CAPTURED=1");
             }
         }
 
-        internal void RecordSchedulerDispatch() {
+        internal void RecordSchedulerDispatch(Thread thread) {
             SchedulerDispatches++;
             if (ManagedImage != null && ManagedImage.IsPhase35 &&
                     Handle.Generation >= 18 && SchedulerDispatches <= 2 &&
-                    UserThread != null && UserThread.Stack != null)
+                    thread != null && thread.Stack != null)
                 HexMarker("PHASE35_DIAG_DISPATCH_RIP=0x",
-                    UserThread.Stack->irs.rip);
+                    thread.Stack->irs.rip);
             ulong activeCr3 = Native.ReadCR3() & PageTable.PageMask;
             SchedulerCr3Valid = Space != null && activeCr3 == Space.RootPhysical;
-            SchedulerRsp0Valid = UserThread != null &&
-                                 GDT.KernelStackTop == UserThread.KernelStackTop;
+            SchedulerRsp0Valid = thread != null &&
+                                 GDT.KernelStackTop == thread.KernelStackTop;
             if (ManagedImage != null && ManagedImage.IsPhase26 &&
-                SchedulerDispatches <= 12 && UserThread != null &&
-                UserThread.Stack != null)
+                SchedulerDispatches <= 12 && thread != null &&
+                thread.Stack != null)
                 HexMarker("PHASE26_DISPATCH_USER_RSP=0x",
-                    UserThread.Stack->irs.rsp);
+                    thread.Stack->irs.rsp);
             if (SchedulerDispatches == 1) {
-                if (UserThread != null && UserThread.Stack != null)
+                if (thread != null && thread.Stack != null)
                     HexMarker("PHASE26_SELECTED_USER_RSP=0x",
-                        UserThread.Stack->irs.rsp);
+                        thread.Stack->irs.rsp);
                 Marker("RING3_USER_THREAD_SCHEDULED=1");
                 Marker(SchedulerCr3Valid ?
                     "RING3_PROCESS_CR3_ACTIVATED=1" :
@@ -900,9 +1146,10 @@ namespace guideXOS.Misc {
                 Marker("RING3_USER_THREAD_RESUMED=1");
                 if (SchedulerCr3Valid) Marker("RING3_RESUME_CR3_VALID=1");
                 if (SchedulerRsp0Valid) Marker("RING3_RESUME_RSP0_VALID=1");
-                if (UserThread != null && UserThread.Stack != null &&
-                    UserThread.Stack->irs.rsp >= UserStackStart &&
-                    UserThread.Stack->irs.rsp <= UserStackEnd) {
+                if (thread != null && thread.Stack != null &&
+                    thread.Stack->irs.rsp >= thread.UserStackVirtualBase &&
+                    thread.Stack->irs.rsp <= thread.UserStackVirtualBase +
+                        thread.UserStackSize) {
                     UserRspPreserved = true;
                     Marker("RING3_RESUME_USER_RSP_VALID=1");
                 }
@@ -914,6 +1161,7 @@ namespace guideXOS.Misc {
             Ring3Process process;
             if (!TryGetCurrent(out process)) return false;
             process.State = Ring3ProcessState.Failed;
+            Thread faultingThread = ThreadPool.CurrentThread;
             process.Fault = new Ring3FaultRecord {
                 Process = process.Handle,
                 OwningApplication = process.OwningApplicationInstance,
@@ -928,9 +1176,10 @@ namespace guideXOS.Misc {
                 HexMarker("PHASE35_DIAG_FAULT_GENERATION=0x",
                     process.Handle.Generation);
                 HexMarker("PHASE35_DIAG_FAULT_SAVED_RIP=0x",
-                    process.UserThread.Stack->irs.rip);
+                    faultingThread == null || faultingThread.Stack == null ?
+                        0UL : faultingThread.Stack->irs.rip);
             }
-            process.UserThread.Terminated = true;
+            process.TerminateOwnedThreads();
             Marker("RING3_FAULT_ENTERED_CPL=3");
             HexMarker("RING3_FAULT_VECTOR=0x", (ulong)vector);
             HexMarker("RING3_FAULT_RIP=0x", rip);
@@ -946,8 +1195,16 @@ namespace guideXOS.Misc {
                 return;
             ExitCode = code;
             State = Ring3ProcessState.Exiting;
-            if (UserThread != null) UserThread.Terminated = true;
+            TerminateOwnedThreads();
             Marker("RING3_NORMAL_EXIT=1");
+        }
+
+        internal void ExitCurrentThread() {
+            Thread current = ThreadPool.CurrentThread;
+            if (current == null || current.OwnerProcess != this ||
+                !current.IsUserThread) return;
+            if (current == UserThread) Exit(0);
+            else current.Terminated = true;
         }
 
         internal void PrepareDirectReturn(IDT.IDTStackGeneric* stack) {
@@ -998,7 +1255,8 @@ namespace guideXOS.Misc {
 
         public bool Cleanup() {
             if (_cleaned) return true;
-            if (UserThread != null && ThreadPool.IsProcessActive(this)) {
+            if ((UserThread != null || HasWorkers()) &&
+                ThreadPool.IsProcessActive(this)) {
                 // A process's RSP0 stack and CR3 cannot be reclaimed while a
                 // CPU is still executing on them.  The scheduler must first
                 // transfer to a kernel-owned frame.
@@ -1006,9 +1264,22 @@ namespace guideXOS.Misc {
                 return false;
             }
             _cleaned = true;
-            if (UserThread != null) UserThread.Terminated = true;
             State = State == Ring3ProcessState.Failed ?
                 Ring3ProcessState.Failed : Ring3ProcessState.Exited;
+            TerminateOwnedThreads();
+            if (Events != null) Events.CloseAll(wakeWaiters: false);
+            for (int i = 0; i < _workers.Length; i++) {
+                Thread worker = _workers[i];
+                if (worker == null) continue;
+                worker.Terminated = true;
+                ThreadPool.RemoveThread(worker);
+                if (ThreadPool.ContainsThread(worker)) {
+                    Marker("RING3_STALE_USER_THREADS=1");
+                    _cleaned = false;
+                    return false;
+                }
+                RetireWorker(worker);
+            }
             if (UserThread != null) {
                 Thread userThread = UserThread;
                 userThread.OwnerProcess = null;
@@ -1050,6 +1321,9 @@ namespace guideXOS.Misc {
                 Space.Dispose();
                 Space = null;
             }
+            if (_userThreadExitPhysical != 0) {
+                FreePage(ref _userThreadExitPhysical);
+            }
 #if EXPERIMENTAL_RESOLVER_R1R2
             ResolverObservationContract.Clear(ref ResolverTrace);
 #endif
@@ -1084,6 +1358,12 @@ namespace guideXOS.Misc {
             Marker("RING3_KERNEL_STACK_RECLAIMED=1");
             Marker("RING3_PROCESS_HANDLE_INVALIDATED=1");
             return true;
+        }
+
+        private bool HasWorkers() {
+            for (int i = 0; i < _workers.Length; i++)
+                if (_workers[i] != null) return true;
+            return false;
         }
     }
 }

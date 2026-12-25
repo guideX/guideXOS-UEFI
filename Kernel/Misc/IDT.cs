@@ -1051,14 +1051,21 @@ public static class IDT {
             if (stack != null && (stack->irs.cs & 3UL) == 3UL) {
                 Ring3Abi.Dispatch(stack);
                 Ring3Process currentProcess;
+                Thread currentThread = ThreadPool.CurrentThread;
                 if (Ring3Process.TryGetCurrent(out currentProcess) &&
-                    currentProcess.UserThread != null &&
-                    currentProcess.UserThread.Terminated) {
+                    currentThread != null &&
+                    (currentThread.State == KernelThreadState.Blocked ||
+                     currentThread.State == KernelThreadState.Terminating ||
+                     currentThread.State == KernelThreadState.Terminated)) {
                     if (ThreadPool.IsDirectUser) {
-                        currentProcess.PrepareDirectReturn(stack);
+                        if (currentThread.Terminated)
+                            currentProcess.PrepareDirectReturn(stack);
+                        else
+                            stack->rs.rax = Ring3Abi.InvalidOperation;
                     } else if (ThreadPool.SchedulingEnabled) {
-                        // Exit is terminal: never iret back to a user thread
-                        // whose process has already published Exiting state.
+                        // A blocked or terminal thread must leave the CPU at
+                        // this syscall boundary; only the scheduler can
+                        // resume a waiter after its event or timeout wins.
                         ThreadPool.Schedule(stack);
                     }
                 }

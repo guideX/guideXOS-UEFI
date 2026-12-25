@@ -220,6 +220,28 @@ namespace guideXOS {
             return true;
         }
 
+        internal static bool IsExecutableUserAddress(ulong* rootPml4,
+                                                      ulong virtualAddress) {
+            if (!IsCanonicalUser(virtualAddress) || rootPml4 == null) return false;
+            ulong pml4e = rootPml4[(virtualAddress >> 39) & 0x1FFUL];
+            if ((pml4e & 0x5UL) != 0x5UL || (pml4e & (1UL << 63)) != 0)
+                return false;
+            ulong* pdpt = (ulong*)(pml4e & PageMask);
+            ulong pdpte = pdpt[(virtualAddress >> 30) & 0x1FFUL];
+            if ((pdpte & 0x5UL) != 0x5UL || (pdpte & (1UL << 63)) != 0)
+                return false;
+            if ((pdpte & (1UL << 7)) != 0) return true;
+            ulong* pd = (ulong*)(pdpte & PageMask);
+            ulong pde = pd[(virtualAddress >> 21) & 0x1FFUL];
+            if ((pde & 0x5UL) != 0x5UL || (pde & (1UL << 63)) != 0)
+                return false;
+            if ((pde & (1UL << 7)) != 0) return true;
+            ulong* pt = (ulong*)(pde & PageMask);
+            ulong pte = pt[(virtualAddress >> 12) & 0x1FFUL];
+            return (pte & 0x5UL) == 0x5UL &&
+                   (pte & (1UL << 63)) == 0;
+        }
+
         internal static bool TryGetUserPageEntry(ulong* rootPml4,
                                                    ulong virtualAddress,
                                                    out ulong* entry) {
