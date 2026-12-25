@@ -744,7 +744,7 @@
     {
       "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\qac-final-census.json",
       "bytes": 537,
-      "sha256": "7f04a04f4d7a0282bf26ab0c2291fdbc4904e1b71b1580dfdb306d3ba1f6b7bb",
+      "sha256": "294d9533dedab3ef827d992f3675d1a56632b93dfa90cbeed0159adbfda6c003",
       "role": "final QAC census"
     },
     {
@@ -762,7 +762,7 @@
     {
       "path": "D:\\dev\\UEFI_INSTALLER3_ARTIFACTS\\qac-final-status.txt",
       "bytes": 240,
-      "sha256": "44f7e9e6c2b4b3be702387e38952e661a84865d103cc03fd19135539f580969c",
+      "sha256": "22822e926b9faabbd6e86ab322ee9fbcbb7517b98231f63ac1bafa10a233af9b",
       "role": "final QAC census component"
     },
     {
